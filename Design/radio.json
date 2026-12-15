@@ -1,0 +1,163 @@
+{
+ "Hub0": [
+  "Welcome to Highwater. Feed iron ore into an ore crusher, then split its output between two smelting furnaces.",
+  "The water will arrive later. Please keep it out of the furnaces."
+ ],
+ "Hub1": [
+  "Footings approved. Feed iron sheets, channels and rivets into a mechanical assembler.",
+  "That makes one support frame. I will let you discover how many more you need."
+ ],
+ "Hub2": [
+  "Your first cable hoist is ready. Keep making cable drums at the same rate as support frames.",
+  "They are about to spend considerable time together."
+ ],
+ "Hub3": [
+  "One valve goes inside the pump. Two more travel with it as spares.",
+  "This is an unusually frank assessment of the pump."
+ ],
+ "Hub4": [
+  "Ore separation is available. One belt of crushed ore now yields seventy-five iron concentrate and fifteen tin concentrate per minute.",
+  "Please give the tin somewhere to go."
+ ],
+ "Hub5": [
+  "Fit one governor to each cable hoist to make a powered winch.",
+  "The hoist factory you built earlier is now a powered winch factory. Most of it, anyway."
+ ],
+ "Hub6": [
+  "Clinker production releases gas. You may vent it for now.",
+  "Leave room for a pipe. I have seen the next order."
+ ],
+ "Hub7": [
+  "Pressure test complete. Combine a compressor with each powered winch.",
+  "Your first mechanical assembler has been promoted to a permanent position."
+ ],
+ "Hub8": [
+  "One induction furnace can supply one continuous caster. Together they produce ninety wrought iron ingots per minute.",
+  "The distance between them is entirely your decision. It should be short."
+ ],
+ "Hub9": [
+  "Your condensers need every cubic metre of gas from the clinker line.",
+  "If you sold it to the paper mill, congratulations. You are now competing with yourself."
+ ],
+ "Hub10": [
+  "Three intake louvers and one pump kit make a cloud engine.",
+  "Yes. The same pump kit. Please check that the original conveyor is still attached."
+ ],
+ "Study01": [
+  "Machine diagnostics installed. Aim at a machine and press F7.",
+  "It will tell you what it is supposed to be doing."
+ ],
+ "Study02": [
+  "The inspector now measures time spent producing.",
+  "Looking away resets the sample. It does nothing for the machine."
+ ],
+ "Study03": [
+  "The inventory monitor shows input and output stock.",
+  "An empty inlet and a full outlet now require two different excuses."
+ ],
+ "Study04": [
+  "Altimeter calibrated. The inspector shows the height difference to your target.",
+  "Water continues to prefer the lower end of the pipe."
+ ],
+ "Study05": [
+  "Recover mineral filler from kiln gas and water. The new pressure plate needs half as much clinker.",
+  "You may wish to stop venting the savings."
+ ],
+ "Study06": [
+  "Mist collection approved. Supply a sight glass to a kiln to collect water at altitude.",
+  "You have successfully arranged for the weather to deliver a component."
+ ],
+ "Study07": [
+  "Eight cable hoists now fit in one return crate.",
+  "The mechanical assembler at the other end can unpack all eight. I counted."
+ ],
+ "Study08": [
+  "Four compressors can travel as one skid.",
+  "Kindly unpack them before attempting to attach a winch."
+ ],
+ "Study09": [
+  "The downtime monitor remembers the longest interruption while you watch.",
+  "It is particularly good at detecting lunch."
+ ],
+ "Study10": [
+  "Build a gauge and inspect it with a check valve. Four test records earn one survey stamp.",
+  "The paperwork is now automated. A considerable relief to us both."
+ ],
+ "Study11": [
+  "The precision assembler processes four gauges at once using just two valves.",
+  "The other two valves passed by association."
+ ],
+ "Study12": [
+  "The tin scanner shows the nearest surveyed tin deposit in the inspector.",
+  "A blank reading means you have more walking to do."
+ ],
+ "Family1": [
+  "Sheet metal patents approved. Fold casings and seam tubes at the mechanical assembler.",
+  "This should keep the copper department involved."
+ ],
+ "Family2": [
+  "Contact springs and plated contacts are available.",
+  "Apply them together if you would like the tin line to take a short break."
+ ],
+ "Family3": [
+  "Ceramic bearings and glazed switches are ready for manufacture.",
+  "The kiln has acquired two more customers."
+ ],
+ "Family4": [
+  "Use reinforced plates and inertia motors to move more of the work to the iron mine.",
+  "The water you no longer need to pump uphill is especially pleased."
+ ],
+ "Family5": [
+  "Air-cooled glass and oil coolant are licensed.",
+  "You will need less water and more oil. Leave an outlet for spare resin."
+ ],
+ "Family6": [
+  "Frame prisms with aluminium and reinforce vanes with steel.",
+  "Now the bauxite train has room for a return journey."
+ ],
+ "Family7": [
+  "Replace one coil with felt, and replace copper strip with card stock.",
+  "Yes, the electrical department requested paper. They were quite specific."
+ ],
+ "Order1": [
+  "The intake is operating. Sixty hoists and twenty pump kits received.",
+  "You may stop making the hoists as soon as you find out what a winch is made of."
+ ],
+ "Order2": [
+  "Switchyard linked. Ninety powered winches are in service.",
+  "The pump kits arrived with all sixty spare valves. For the record, that was intentional."
+ ],
+ "Order3": [
+  "The incline is carrying freight. Your compressors made the climb.",
+  "The next load needs cooling. I hope you left room for that pipe."
+ ],
+ "Order4": [
+  "Cold front established. The condensers are drawing moisture from the air.",
+  "We are ready to put the water back where it came from. Slightly higher up."
+ ],
+ "Order5": [
+  "Cloudbreak is complete. The first rain has reached the intake.",
+  "Somewhere below it, a pump built to your original design has just switched on.",
+  "Good work, Pioneer."
+ ],
+ "Trial1": [
+  "Six hoists and two pump kits in two minutes. The intake has passed its flow trial.",
+  "Keep this line. You will recognize it later."
+ ],
+ "Trial2": [
+  "The switchyard held its target for the full sample.",
+  "Every hoist found a governor. An excellent arrangement."
+ ],
+ "Trial3": [
+  "The incline trial is complete. Six traction units and two pump kits, on schedule.",
+  "You can stop watching the pressure gauge now."
+ ],
+ "Trial4": [
+  "Six condensers and two pump kits. The cold front is stable.",
+  "The paper mill may submit a formal complaint."
+ ],
+ "Trial5": [
+  "Two cloud engines in two minutes. Every machine from the first ore crusher to the last assembly gantry is accounted for.",
+  "I have run out of improvements to suggest. Please enjoy this brief interval."
+ ]
+}

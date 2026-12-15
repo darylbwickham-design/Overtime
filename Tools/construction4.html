@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Construction desk · Highwater 4</title>
+<style>
+:root{--oil:#14282b;--deep:#0e2224;--pale:#e8efea;--paper:#fafbf7;--amber:#ffb15d;--mint:#82e0c7;--ink:#173133;--teal:#126858;--seal:#41625e;--line:#c8d6ce;--dim:#aac2ba;--brass:#ef9c46;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0}
+button,input,select,a{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:0;padding:0;background:none;line-height:1.3}
+input,select{min-width:0}
+button,a,select,input{touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover,a:hover,summary:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #0c9e8c;outline-offset:3px}
+[hidden]{display:none!important}
+strong,h2{font-weight:660}
+.mono,.label,th,.mutedCount,.flag{font:600 12px/1.4 var(--mono);letter-spacing:.055em}
+.label,th,.flag{text-transform:uppercase}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+.shell{width:min(1370px,94%);margin:auto}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:var(--oil);color:var(--paper);border-top:4px solid var(--amber)}
+header .hud{padding:13px 0;border-bottom:1px solid #365052}
+.brand{font-weight:800;letter-spacing:.13em;color:var(--amber);font-size:15px;display:flex;align-items:center;gap:10px}
+.brand span{font:13px var(--mono);color:var(--dim);letter-spacing:0;padding:2px 6px;border:1px solid #54716e;border-radius:3px}
+.brand svg{width:30px;height:27px;stroke-width:2.1}
+header a{text-decoration:none;color:#e7f3ed;font-size:14px;display:flex;gap:8px;align-items:center}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+h1{font-weight:685;letter-spacing:-.047em;line-height:1.13;font-size:clamp(32px,3vw,42px)}
+h2{letter-spacing:-.03em;font-size:22px;line-height:1.2}
+.head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:23px 0 19px}
+.head p{color:#bfd4ce;margin-top:5px}
+.caption{font-size:13px;color:var(--seal)}
+section,aside{min-width:0}
+#examples{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:0 0 21px}
+#examples button{background:#203b3c;border:1px solid #486662;color:#f0f6f1;padding:10px;min-height:54px;display:flex;gap:10px;align-items:center;text-align:left;border-radius:4px;font-weight:550}
+#examples svg{width:38px;height:30px;color:#aecdc5}
+#examples [aria-pressed=true]{background:#2f3a34;border-color:var(--amber);box-shadow:inset 0 -2px var(--amber);color:var(--amber)}
+#examples [aria-pressed=true] svg{color:var(--amber)}
+#examples button:hover{background:#354e4c}
+#tabs{display:none}
+main{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(390px,1fr);gap:21px;padding:22px 0;align-items:start}
+#catalogue,#list{border-radius:6px;box-shadow:0 3px 8px #102b2812;overflow:hidden}
+#catalogue{background:var(--paper);border:1px solid var(--line)}
+.intro{padding:19px 19px 15px}
+#count{color:var(--teal)}
+.controls{margin-top:15px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(165px,39%)}
+.controls label{display:flex;align-items:center;gap:7px;min-width:0}
+.controls select,.controls label{border-radius:4px;background:#fff;border:1px solid #a3b9ad;color:var(--ink);padding:0 10px;min-height:43px;font:500 14px "Segoe UI",system-ui,sans-serif}
+.controls label:focus-within{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.controls label input{border:0;outline:0;width:100%;background:none}
+input::placeholder{color:#637a74;opacity:1}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.filters button,.outline{padding:6px 9px;border-radius:3px;border:1px solid #bacec3;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.filters [aria-pressed=true]{border-color:var(--teal);background:#e0f1e9;color:#10594e}
+.filters button:hover,.outline:not(:disabled):hover{background:#ebf3ea}
+.hint{padding:9px 19px;background:#e9efea;color:#3d5f5b;display:flex;align-items:center;gap:8px;font-size:13px}
+.record{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;padding:11px 17px;border-top:1px solid #d7e1db}
+.record.active{box-shadow:inset 3px 0 #1c8976;background:#f0f7f0}
+.inspect{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:9px;text-align:left;min-width:0;width:100%;padding:2px 0}
+.inspect svg{width:17px;height:18px;color:#326d64}
+.inspect[aria-expanded=true] svg{transform:rotate(90deg)}
+.inspect.hasArt{grid-template-columns:18px 50px minmax(0,1fr)}
+.inspect img{width:50px;height:50px;object-fit:contain;background:#dce9df;border-radius:3px}
+.name{display:block;font-size:16px;font-weight:650;line-height:1.24;letter-spacing:-.01em}
+.sub{display:block;font-size:13px;color:var(--seal);margin-top:4px;line-height:1.35}
+.add{height:37px;min-width:38px;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--teal);border:1px solid #a4c3b5;border-radius:4px;font:700 14px var(--mono);padding:0 9px}
+.add.on{background:var(--teal);border-color:var(--teal);color:white}
+.add:hover{background:#24685e;color:white}
+.details{grid-column:1/-1;margin-left:27px;font-size:14px;color:#3c5c58;padding:5px 0 7px}
+.details p{margin:7px 0}
+.flag{color:var(--teal);font-size:11px;line-height:1.5}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.compare div{font-size:13px;background:#e9f0ea;padding:10px;border-radius:3px}
+.compare div:first-child{background:#daeae3;color:var(--ink)}
+.compare b{display:block;margin-bottom:5px}
+#pager{padding:15px 18px;border-top:1px solid var(--line)}
+#pager .mono{color:var(--seal)}
+.empty{text-align:center;padding:32px 20px;color:var(--seal)}
+.empty button{color:var(--teal);text-decoration:underline;margin:10px auto}
+#list{background-color:var(--oil);color:var(--paper)}
+#list .intro{background-color:#173134;background-image:linear-gradient(#9bc9ae0b 1px,transparent 1px),linear-gradient(90deg,#9bc9ae0b 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid #395657}
+#list .label{color:var(--amber)}
+#list h2{display:flex;align-items:center;gap:9px}
+#list .caption{color:#bfdbd1;margin-top:9px;font-size:14px}
+.actions{display:flex;align-items:center;gap:14px}
+.actions button{font-size:14px;color:#c6e1d9;text-decoration:underline;text-underline-offset:3px}
+#lines{padding:6px 19px}
+.order{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:49px;font-size:14px}
+.order+.order{border-top:1px solid #2b4646}
+.order small{font:11px var(--mono);color:#bacbc7;display:block}
+.step{flex:none;display:grid;grid-template-columns:30px 58px 30px;align-items:center;gap:1px;border-radius:3px;border:1px solid #506c69;background:#233f3f;overflow:hidden}
+.step button{display:grid;place-items:center;height:30px;color:#e6f7f1;font-weight:600}
+.step button:hover{background:#3e615c}
+.step input{appearance:textfield;-moz-appearance:textfield;background:#0e2122;color:#f1f6f4;font:600 15px var(--mono);text-align:center;border:0;padding:0;height:30px;outline-offset:-2px}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#table{border-top:1px solid #385556;padding:16px 19px 3px;background:#112528}
+#table .hud{color:var(--mint)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:right;padding:7px 0}
+thead th{color:var(--dim);font-size:11px;padding-top:13px;letter-spacing:.04em}
+thead th:last-child{color:var(--amber)}
+th:first-child,td:first-child{text-align:left}
+th:nth-child(n+2){width:22%}
+tbody tr{border-top:1px solid #2a4547}
+td{color:#b7cdc7;font-size:14px}
+td:nth-child(n+2){font:600 16px var(--mono)}
+td:last-child{color:var(--amber)}
+td:first-child{color:#e9f4ef}
+.former td:first-child,.former td:last-child{color:#99b7b1}
+.item{display:flex;align-items:center;gap:10px;min-height:36px}
+.item img,.item svg{width:36px;height:36px;object-fit:contain;flex:none}
+.item svg{color:#98bdb5;width:30px;height:30px;margin:3px}
+details summary{list-style:none;display:flex;gap:5px;align-items:center}
+summary::after{content:'+';font:15px var(--mono);color:#8fb3aa}
+details[open] summary::after{content:'−'}
+.breakdown{padding:3px 0 5px 46px;display:grid;gap:2px;font-size:12px;color:#acccc3}
+#notes{font-size:13px;line-height:1.45;color:#b7d0c8;padding:10px 19px;background:#112528}
+#freight{font-size:13px;border-top:1px solid #385556;padding:12px 19px;color:#c3d8d2}
+#freight .hud{color:var(--mint);font-size:14px}
+#freight p{margin:6px 0 0}
+#export{display:flex;gap:10px;flex-wrap:wrap;padding:14px 19px 18px}
+#export button{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:620;border-radius:3px;border:1px solid #5c7771;padding:9px 13px}
+#export #download{color:#1a2b28;background:var(--amber);border-color:var(--amber)}
+#list .empty{color:var(--dim)}
+footer{padding:0 0 24px}
+.visuallyHidden{position:absolute;overflow:hidden;clip:rect(0,0,0,0);height:1px;width:1px}
+@media(min-width:981px) and (min-height:760px){#catalogue{position:sticky;top:10px}}
+@media(max-width:1430px){#examples button{font-size:14px;gap:7px}#examples svg{width:30px}}
+@media(max-width:1230px){#examples{grid-template-columns:repeat(4,1fr)}#examples button{min-height:42px;padding:5px 10px}main{gap:14px}.filters button{font-size:12px}}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}.order{font-size:13px}.step{grid-template-columns:30px 48px 30px}.intro{padding:16px}}
+@media(max-width:800px){
+ .shell{max-width:640px;width:93%}
+ main{display:block;padding:12px 0}
+ .head{padding:15px 0 14px;gap:5px}
+ .head p{font-size:13px}
+ #examples{gap:5px;padding-bottom:14px}
+ #examples button{font-size:13px;gap:5px;line-height:1.15;padding:7px}
+ #examples svg{width:27px}
+ #tabs{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:0;background:var(--pale);z-index:2;padding:10px 0 0}
+ #tabs button{font-size:15px;font-weight:630;min-height:42px;border-bottom:3px solid #bfcfc4}
+ #tabs [aria-pressed=true]{background:var(--paper);color:var(--teal);border-color:var(--teal)}
+ body[data-pane=list] #catalogue,body[data-pane=catalogue] #list{display:none}
+ .controls{grid-template-columns:minmax(0,1fr) minmax(155px,40%)}
+ .step{grid-template-columns:36px 58px 36px}
+ .step button,.step input{height:36px}
+ .order{font-size:14px;min-height:54px}
+ .actions button{padding:6px 0}
+ .filters button{font-size:13px}
+}
+@media(max-width:540px){
+ .controls{grid-template-columns:1fr}
+ header .hud{padding:10px 0}.brand{font-size:13px;gap:6px}header a{font-size:13px}
+ .head p{margin:5px 0 1px}
+ #examples{grid-template-columns:repeat(2,1fr)}
+ #examples button{gap:9px}
+ .intro{padding:15px 13px}
+ .hint{padding:8px 13px}
+ .inspect.hasArt{grid-template-columns:15px 38px minmax(0,1fr)}
+ .inspect img{width:38px;height:38px}
+ .record{padding:12px 11px}
+ .name{font-size:15px}
+ .details{margin-left:4px}
+ .add{height:40px}
+ #lines,#table,#notes,#export{padding-left:13px;padding-right:13px}
+ .item{gap:6px}
+ .breakdown{padding-left:1px}
+ th:nth-child(n+2){width:23%}
+ .mono{font-size:11px}
+ .step{grid-template-columns:33px 50px 33px}
+ .order{font-size:13px}
+ .filters{gap:5px}
+ .filters button{padding:7px;font-size:12px}
+}
+@media(max-width:370px){
+ .brand span,.brand svg{display:none}#examples button{font-size:12px}
+ #intro h2,h2{font-size:19px}.label,.flag{font-size:10px}
+ .item img,.item svg{display:none}
+ #list .intro .hud{flex-wrap:wrap}
+ thead th{letter-spacing:0;font-size:10px}
+}
+@media print{
+ @page{margin:13mm}
+ body,#list,#table,#notes,#list .intro{background:white!important;color:black!important}
+ #catalogue,header,#tabs,#export,.actions,footer,.step button,summary:after,.item img,.item svg{display:none!important}
+ main,#list,body[data-pane=catalogue] #list{display:block!important;box-shadow:none;overflow:visible}
+ #list *{color:black!important;background:transparent!important;border-color:#aaa!important}
+ .step{display:block;border:0}.order,.item{min-height:24px}
+ .step input{width:75px;text-align:right;font-size:14px}
+ tr,.order{break-inside:avoid}
+ #table,#lines,.intro,#notes{padding:5px!important}
+ td,th{padding:3px 0}
+}
+</style>
+</head>
+<body data-pane="catalogue">
+<header><div class="shell">
+ <div class="hud">
+  <div class="brand"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 5v12m7-12v9M3 10h7M22 5v9m7-9v12m-7-7h7M3 21l7-3 6 3 6-3 7 3M3 26l7-3 6 3 6-3 7 3"/></svg>HIGHWATER <span>6.0</span></div>
+  <a href="Highwater.html"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Industrial catalogue</a>
+ </div>
+ <div class="head">
+  <div><h1>Construction desk</h1><p>Load an example or add individual structures. Each example replaces the current list.</p></div>
+ </div>
+ <nav id="examples" aria-label="Load an example"></nav>
+</div></header>
+<nav id="tabs" class="shell" aria-label="Workspace"><button data-pane="catalogue" aria-pressed="true">Structures</button><button data-pane="list" aria-pressed="false">Shopping list <span id="badge"></span></button></nav>
+<main class="shell">
+ <section id="catalogue" aria-labelledby="structures">
+  <div class="intro">
+   <div class="hud"><h2 id="structures">Structures</h2><span class="mutedCount" id="count"></span></div>
+   <div class="controls">
+    <label><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" id="query" autocomplete="off" aria-label="Search structures, materials or unlocks" placeholder="Search by name or material"></label>
+    <select id="category" aria-label="Category"></select>
+   </div>
+   <div id="filters" class="filters"></div>
+  </div>
+  <div class="hint">Open a row to compare costs. Use + to add one unit.</div>
+  <div id="records"></div>
+  <div class="hud" id="pager"><button id="prev" class="outline">← Previous</button><span class="mono" id="position"></span><button id="next" class="outline">Next →</button></div>
+ </section>
+ <aside id="list" aria-labelledby="order-heading">
+  <div class="intro">
+   <div class="hud"><h2 id="order-heading">Shopping list</h2><div class="actions"><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div></div>
+   <p class="caption" id="context"></p>
+  </div>
+  <div id="lines"></div>
+  <div id="table">
+   <div class="hud"><h2>Materials</h2><span class="mono" id="summary"></span></div>
+   <table>
+    <thead><tr><th scope="col">Component</th><th scope="col">Vanilla</th><th scope="col">Highwater</th></tr></thead>
+    <tbody id="materials"></tbody>
+   </table>
+  </div>
+  <div id="notes"></div>
+  <div id="freight" hidden></div>
+  <div id="export">
+   <button id="download"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M2 13v4h16v-4"/></svg>Save CSV</button>
+   <button id="print"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V3h10v4M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9h1"/></svg>Print list</button>
+  </div>
+ </aside>
+</main>
+<footer class="shell caption">Amounts cover fresh construction. For belts, lifts, beams, pipes and other variable lengths, enter the number of recipe units the build gun charges. Add connections, support poles and power separately.</footer>
+<div class="visuallyHidden" id="status" role="status"></div>
+<script>
+'use strict';
+/* CALCULATE */
+const {rows,examples,materials,pictures,freight}=/* CATALOGUE */;
+
+const $=id=>document.getElementById(id);
+const index=new Map(rows.map(r=>[r.id,r])), format=new Intl.NumberFormat('en-GB');
+const num=n=>n?format.format(n):'–';
+const esc=text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const words=s=>s.toLowerCase().replaceAll(' ',' ').replace(/[^a-z0-9]+/g,' ').trim();
+const svg=(d,size=18,box=20)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 '+box+' '+box+'"><path d="'+d+'"/></svg>';
+const paths=[
+ 'M4 21h11q5 0 5-5v-2q0-5 5-5h11M4 28h11q5 0 5 5v2m0-15q0 8 6 8h10M28 5l8 4-8 4m0 11 8 4-8 4M8 21v7m4-7v7',
+ 'M3 26V14h11l9 8v4zM5 11h9M6 17h6v4H6zM27 15h10v11H27zM23 24h4M2 31h36M6 27v2m9-2v2m14-2v2m6-2v2',
+ 'M4 33V10h31v23M2 7h36M8 13h22v5H8zM8 22h10v10H8zM11 22v4h4v-4M23 27h12M22 32h16M29 21v6',
+ 'M2 19 20 9l18 10-18 10zM2 19v4l18 10 18-10v-4M11 14l18 10m-18 0 18-10m-9 15v4',
+ 'M6 32V17l9 5v-5l9 5V8h6l2 24H6zM10 26h3m4 0h3m4 0h3M24 12h6M6 32H3m29 0h5',
+ 'M3 32h34M5 31V16a4 4 0 0 1 8 0v15M5 20h8M5 24h8M17 31V8a3 3 0 0 1 6 0v23M17 13h6m-6 5h6m-6 5h6m-6 5h6M27 31V17h9v14M27 21h9M23 10h8v7',
+ 'M3 33h34M5 33l2-25h5l2 25M7 13h5M18 33V16h16v17M24 19l-4 7h6l-2 5 7-8h-6l3-4',
+ 'M5 33V7h30v26M5 16h30M5 24h30M2 33h6m24 0h6M9 11h22M9 20h22M9 28h22M18 9v4m4-4v4m-4 5v4m4-4v4m-4 4v4m4-4v4'
+];
+$('examples').innerHTML=examples.map(([title,desc],n)=>'<button data-example="'+n+'" title="'+esc(desc)+'">'+svg(paths[n],36,40)+esc(title)+'</button>').join('');
+const shape={
+ metal:'M3 13 23 3l14 8-20 11zM3 13v5l14 9 20-11v-5M3 23v4l14 9 20-11v-4M17 22v5m0 5v4',
+ coil:'M5 16C5 6 30 5 30 16v9C30 36 5 36 5 25zM5 16c0 10 25 10 25 0M5 21c0 10 25 10 25 0M29 27h6l1 5M12 16c0 4 11 4 11 0s-11-4-11 0z',
+ crate:'M5 12 20 4l15 8v16l-15 8-15-8zM5 12l15 8 15-8M20 20v16M12 8l15 8v7l-4 2v-7L9 10'
+};
+function image(key){
+ if(pictures[key])return '<img src="'+pictures[key]+'" alt="">';
+ const d=/Plate|Sheet|Beam|Channel/.test(materials[key])?shape.metal:/Wire|Cable|Rubber/.test(materials[key])?shape.coil:shape.crate;
+ return svg(d,36,40);
+}
+const bill=cost=>cost?Object.entries(cost).map(([k,v])=>num(v)+' '+esc(materials[k])).join(' · '):'';
+const cats=[...new Set(rows.filter(r=>r.after).map(r=>r.category))].sort();
+$('category').innerHTML=[['','All categories'],...cats.map(c=>[c,c]),['$archive','Reference only']].map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');
+const filters=[['','All'],['Highwater facilities','Facilities'],['Conveyors','Conveyors'],['Foundations','Foundations'],['Rail','Rail'],['$selected','In list']];
+$('filters').innerHTML=filters.map(([v,t])=>'<button data-cat="'+v+'">'+t+'</button>').join('');
+const order=['ConveyorAttachmentSplitter','ConveyorAttachmentMerger','ConveyorPoleStackable','ConveyorLiftMk1','ConveyorBeltMk1','Foundation_8x1_01','HW_Breaker','HW_Hearth'];
+const priority=id=>order.includes(id)?order.indexOf(id):order.length;
+const compare=(a,b)=>a.localeCompare(b,'en-GB',{numeric:true});
+rows.sort((a,b)=>priority(a.id)-priority(b.id)||compare(a.title,b.title));
+for(const r of rows){
+ r.search=words([r.title,r.category,r.gate,r.role,...Object.keys({...r.before,...r.after}).map(key=>materials[key])].join(' '));
+}
+let orders={...examples[0][2]},example=0,filter='',page=0,opened=null,stack=[];
+const unit='Variable length · Enter recipe units', pageSize=8, limit=99999;
+function details(row){
+ const {before,after,desc,gate,role,size,measured}=row;
+ const former=before?(bill(before)||'No materials'):'Highwater facility only';
+ return '<div class="details"><span class="flag">'+esc(gate)+'</span><p>'+esc(desc)+'</p>'+
+ (size?'<p>'+esc(size)+' · width × length × height</p>':'')+
+ (measured?'<p>'+unit+'</p>':'')+
+ '<div class="compare"><div><b>Highwater</b>'+(bill(after)||'No placement')+'</div><div><b>Vanilla</b>'+former+'</div></div></div>';
+}
+function renderCatalogue(){
+ const terms=words($('query').value).split(' ').filter(Boolean);
+ const visible=rows.filter(r=>{
+  if(!terms.every(term=>r.search.includes(term)))return false;
+  if(filter==='$archive')return !r.after;
+  if(filter==='$selected')return !!orders[r.id];
+  return r.after&&(!filter||r.category===filter);
+ });
+ const pages=Math.ceil(visible.length/pageSize);
+ page=Math.max(0,Math.min(page,pages-1));
+ $('category').value=filter==='$selected'?'':filter;
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',filter===b.dataset.cat);
+ $('count').textContent=visible.length+(visible.length===1?' result':' results');
+ $('pager').hidden=pages<2;
+ $('prev').disabled=page===0;
+ $('next').disabled=page+1>=pages;
+ $('position').textContent=(page+1)+' / '+pages;
+ $('records').innerHTML=visible.slice(page*pageSize,(page+1)*pageSize).map(r=>{
+  const id=r.id,active=orders[id],open=opened===id,art=pictures[id];
+  const info=r.after?bill(r.after):esc(r.role)+' · Reference only';
+  return '<div class="record'+(active?' active':'')+'"><button class="inspect'+(art?' hasArt':'')+'" data-open="'+id+'" aria-expanded="'+open+'">'+svg('m7 4 6 6-6 6')+(art?image(id):'')+'<span><span class="name">'+esc(r.title)+'</span><span class="sub">'+info+'</span></span></button>'+
+   (r.after?'<button class="add'+(active?' on':'')+'" data-add="'+id+'" aria-label="Add '+esc(r.title)+'" '+(active>=limit?'disabled':'')+'>'+(active?num(active):'')+svg('M3 10h14M10 3v14',16)+'</button>':'')+
+   (open?details(r):'')+'</div>';
+ }).join('')||'<div class="empty">No structures match this view.<br><button data-reset>Show all structures</button></div>';
+}
+function reset(cat='',keepQuery=false){
+ filter=cat;
+ if(!keepQuery)$('query').value='';
+ opened=null;page=0;renderCatalogue();
+}
+function materialKeys(t){
+ return [...new Set([...Object.keys(t.after),...Object.keys(t.before)])].sort((a,b)=>Number(!!t.after[b])-Number(!!t.after[a])||compare(materials[a],materials[b]));
+}
+function costRows(t){
+ return materialKeys(t).map(k=>{
+  const field=t.after[k]?'after':'before';
+  const parts=Object.entries(orders).filter(([id])=>index.get(id)[field]?.[k]).map(([id,n])=>'<span>'+num(n*index.get(id)[field][k])+' · '+esc(index.get(id).title)+'</span>').join('');
+  return '<tr class="'+(field==='before'?'former':'')+'"><td><details><summary><span class="item">'+image(k)+esc(materials[k])+'</span></summary><div class="breakdown"><b>'+(field==='before'?'Vanilla':'Highwater')+'</b>'+parts+'</div></details></td><td>'+num(t.before[k])+'</td><td>'+num(t.after[k])+'</td></tr>';
+ }).join('');
+}
+function line(id,n){
+ const {title,measured}=index.get(id),label=esc(title);
+ return '<div class="order"><span>'+label+(measured?'<small>Recipe units</small>':'')+'</span><div class="step"><button data-minus="'+id+'" aria-label="'+(n===1?'Remove ':'Subtract one ')+label+'">'+svg(n===1?'M5 5l10 10M5 15 15 5':'M3 10h14',16)+'</button><input aria-label="Quantity of '+label+'" data-qty="'+id+'" value="'+n+'" type="number" min="0" max="'+limit+'" step="1" inputmode="numeric"><button data-plus="'+id+'" aria-label="Increase '+label+'" '+(n>=limit?'disabled':'')+'>'+svg('M3 10h14M10 3v14',16)+'</button></div></div>';
+}
+function freightNote(after){
+ const deliveries=[],div=$('freight');
+ let full=0;
+ for(const {key,n} of freight){
+  const load=after[key]||0,q=Math.floor(load/n),loose=load%n;
+  if(!q)continue;
+  full+=q;
+  deliveries.push('<p>'+esc(materials[key])+' · '+num(q)+' × '+n+(loose?' + '+loose+' loose':'')+'</p>');
+ }
+ div.hidden=!full;
+ if(!full)return;
+ div.innerHTML='<div class="hud"><b>Palletized freight</b><span class="mono">'+num(full)+' full '+(full===1?'pallet':'pallets')+'</span></div>'+
+  deliveries.join('')+'<p>After MAM research, pack these loads at a Mechanical Assembler. Unload at an Ore Separator and return the empties on its second belt. Reusable pallets are excluded from construction totals.</p>';
+}
+function renderOrder(keepLines=false){
+ const t=totals(orders,index);
+ const count=Object.keys(t.after).length;
+ $('badge').textContent='('+Object.keys(orders).length+')';
+ $('undo').disabled=!stack.length;
+ $('clear').disabled=!t.count;
+ $('context').textContent=example!==null?examples[example][1]:t.count?'Edit quantities directly. Enter zero to remove an item.':'';
+ if(!keepLines)$('lines').innerHTML=Object.entries(orders).map(([id,n])=>line(id,n)).join('')||'<p class="empty">Add a structure or load an example to start a list.</p>';
+ $('summary').textContent=count+' Highwater '+(count===1?'part':'parts');
+ $('table').hidden=$('notes').hidden=$('export').hidden=!t.count;
+ $('materials').innerHTML=costRows(t);
+ freightNote(t.after);
+ $('notes').textContent=(t.added?'Vanilla totals exclude '+num(t.added)+' Highwater-only '+(t.added===1?'facility. ':'facilities. '):'')+
+ (Object.keys(orders).some(k=>index.get(k).measured)?'For variable lengths, count build gun recipe units. ':'')+
+ 'Open a component to see where it goes.';
+ for(const button of $('examples').children)button.setAttribute('aria-pressed',Number(button.dataset.example)===example);
+ $('status').textContent=num(t.count)+' units selected. '+count+' different materials.';
+}
+function draw(focus){
+ renderCatalogue();renderOrder();
+ if(focus)document.querySelector(focus)?.focus({preventScroll:true});
+}
+function replace(next,key=null,focus){
+ stack.push({orders,example});
+ if(stack.length>40)stack.shift();
+ orders=next;example=key;
+ draw(focus);
+}
+function quantity(id,n,focus){
+ const next={...orders};
+ if(!Number.isSafeInteger(n)||n<0||n>limit||!index.get(id)?.after)return;
+ if(n===orders[id])return;
+ if(n===0)delete next[id];else next[id]=n;
+ replace(next,null,focus);
+}
+function setPane(pane){
+ document.body.dataset.pane=pane;
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.pane===pane);
+ if(matchMedia('(max-width:800px)').matches)$('tabs').scrollIntoView({block:'start'});
+}
+
+$('tabs').onclick=e=>{const tab=e.target.closest('button');if(tab)setPane(tab.dataset.pane)};
+$('examples').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const i=Number(b.dataset.example);
+ replace({...examples[i][2]},i);
+ setPane('list');
+};
+$('query').oninput=()=>reset(filter,true);
+$('category').onchange=e=>reset(e.target.value,true);
+$('filters').onclick=e=>{const b=e.target.closest('button');if(b)reset(b.dataset.cat)};
+$('records').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {add,open}=b.dataset;
+ if(add)quantity(add,(orders[add]||0)+1,'[data-add="'+add+'"]');
+ else if(open){
+  opened=opened===open?null:open;
+  renderCatalogue();
+  document.querySelector('[data-open="'+open+'"]')?.focus({preventScroll:true});
+ }else reset();
+};
+function turn(n){
+ page+=n;opened=null;renderCatalogue();
+ if($('catalogue').getBoundingClientRect().top<0)$('catalogue').scrollIntoView({block:'start'});
+}
+$('prev').onclick=()=>turn(-1);
+$('next').onclick=()=>turn(1);
+$('lines').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {plus,minus}=b.dataset,id=plus||minus;
+ quantity(id,orders[id]+(plus?1:-1),'[data-'+(plus?'plus':'minus')+'="'+id+'"]');
+};
+$('lines').oninput=e=>{
+ const {qty}=e.target.dataset,n=e.target.valueAsNumber;
+ if(!qty||n<1||n>limit||!Number.isSafeInteger(n)||n===orders[qty])return;
+ if(!e.target.dataset.editing){
+  stack.push({orders,example});if(stack.length>40)stack.shift();
+  e.target.dataset.editing='1';
+ }
+ orders={...orders,[qty]:n};example=null;
+ renderCatalogue();renderOrder(true);
+ const step=e.target.parentNode;
+ step.lastElementChild.disabled=n===limit;
+ step.firstElementChild.innerHTML=svg(n===1?'M5 5l10 10M5 15 15 5':'M3 10h14',16);
+ step.firstElementChild.setAttribute('aria-label',(n===1?'Remove ':'Subtract one ')+index.get(qty).title);
+};
+$('lines').onchange=e=>{
+ const {qty}=e.target.dataset;
+ if(!qty)return;
+ delete e.target.dataset.editing;
+ if(e.target.valueAsNumber===0)quantity(qty,0);
+ else e.target.value=orders[qty];
+};
+$('lines').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('clear').onclick=()=>replace({});
+$('undo').onclick=()=>{
+ if(!stack.length)return;
+ const previous=stack.pop();example=previous.example;orders=previous.orders;draw();
+};
+$('print').onclick=()=>window.print();
+$('download').onclick=()=>{
+ const t=totals(orders,index);
+ const data=[['Highwater 6.0 construction'],['Structure','Recipe units','Scope'],
+  ...Object.entries(orders).map(([id,n])=>[index.get(id).title,n,index.get(id).before?'Both':'Highwater only']),
+  [],['Component','Vanilla','Highwater'],...materialKeys(t).map(k=>[materials[k],t.before[k]||0,t.after[k]||0]),
+  [],['Vanilla totals exclude Highwater-only facilities. Lengths count build gun recipe units.']];
+ const csv=data.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='Highwater-construction.csv';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+draw();
+</script>
+</body>
+</html>

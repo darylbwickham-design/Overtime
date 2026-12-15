@@ -1,0 +1,41 @@
+{
+  "build": "7.0.0",
+  "game": 588266,
+  "tests": [
+    "QA geology sites=454 types=10 unconverted=0 extracted=10/10 scanner=6 stale=0",
+    "QA recess belt=9.387 pipe=8.000 cm",
+    "QA previews complete machines=32 belts=73 pipes=41 errors=0",
+    "QA surfaces queries=3168 hit=1963 belowRoofOrOpen=3003",
+    "QA belts complete machines=32 belts=73 pipes=41 verified=114 ladders=34 walkways=27 floorHits=81",
+    "QA research complete studies=61 links=135 grants=147 locked=2196 available=165",
+    "QA mine complete heads=2 transfers=1 released=2 ore=72 fines=8 debited=80",
+    "QA traverse complete ladders=34 climbs=34 landings=34 snapped=27 built=27 crossed=27",
+    "HighwaterCheck retained 1196/1196 meshes and icons"
+  ],
+  "staticChecks": {
+    "retired": 11,
+    "redirects": 291,
+    "optionalRoutesChecked": 160,
+    "siteKits": 550,
+    "auxiliarySites": 443,
+    "milestones": 42,
+    "tutorial": 6,
+    "stockSchematics": 49,
+    "stockConstruction": 526,
+    "stockManufacturing": 47,
+    "driveChanges": 50,
+    "highwaterRecipes": 457,
+    "highwaterOnNativeMachines": 0,
+    "highwaterBuildings": 32,
+    "items": 244,
+    "optionalItems": 22,
+    "edges": {
+      "local": 54,
+      "external": 45,
+      "milestone": 36
+    },
+    "projectStudies": 28,
+    "branches": 61,
+    "phases": 5
+  }
+}

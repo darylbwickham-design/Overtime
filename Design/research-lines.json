@@ -1,0 +1,164 @@
+{
+  "studies": 61,
+  "project": 28,
+  "controls": {
+    "local": 54,
+    "external": 45,
+    "milestone": 36
+  },
+  "balances": [
+    {
+      "name": "Brick works",
+      "loads": {
+        "Elutriate": 1,
+        "PressBrick": 1,
+        "FireBrick": 2
+      },
+      "net": {
+        "Limestone": -60,
+        "Water": -80,
+        "LimeMeal": 10,
+        "Coke": -20,
+        "Fireclay": 40
+      }
+    },
+    {
+      "name": "Return firing cases",
+      "loads": {
+        "SealCase": 2,
+        "ShakeOut": 1,
+        "Reline": 1,
+        "PinLinks": 2
+      },
+      "net": {
+        "Spindle": -20,
+        "Steam": -20,
+        "Condensate": 20,
+        "Clay": -10,
+        "CoalFines": -10,
+        "StripCoil": -20,
+        "Rivets": -80,
+        "LeafChain": 40
+      }
+    },
+    {
+      "name": "Salt for the ceramics shop",
+      "loads": {
+        "Soften": 1,
+        "RechargeBed": 1,
+        "Crystallise": 1
+      },
+      "net": {
+        "Water": -90,
+        "SoftWater": 120,
+        "Brine": -45,
+        "SaltBlock": 15
+      }
+    },
+    {
+      "name": "All salt recycled",
+      "loads": {
+        "Soften": 1,
+        "RechargeBed": 1,
+        "Crystallise": 1,
+        "SaltReturn": 1
+      },
+      "net": {
+        "Water": -120,
+        "SoftWater": 120,
+        "Brine": -15
+      }
+    },
+    {
+      "name": "Coupled glaze and water works",
+      "loads": {
+        "Soften": 1,
+        "RechargeBed": 1,
+        "Crystallise": 1,
+        "SaltReturn": 0.5,
+        "GlazeMill": 1,
+        "PorcelainFire": 2
+      },
+      "net": {
+        "Water": -105,
+        "SoftWater": 60,
+        "Brine": -30,
+        "Desc_Silica_C": -52.5,
+        "Clay": -60,
+        "Porcelain": 30
+      }
+    },
+    {
+      "name": "Winding shop",
+      "loads": {
+        "RollFoil": 1,
+        "CoatStock": 1,
+        "SpiralWind": 2,
+        "CloseCan": 2
+      },
+      "net": {
+        "Desc_CopperSheet_C": -20,
+        "Card stock": -30,
+        "Varnish": -30,
+        "SoftWater": -40,
+        "Casing": -40,
+        "Bushing": -40,
+        "Capacitor": 40
+      }
+    },
+    {
+      "name": "Vacuum coating",
+      "loads": {
+        "ChargeChamber": 2,
+        "ReleaseMirrors": 1
+      },
+      "net": {
+        "MirrorBlank": -30,
+        "Charge": -5,
+        "Getter": -5,
+        "Mirror": 30
+      }
+    },
+    {
+      "name": "Siderite tailings",
+      "loads": {
+        "ScreenIron": 3,
+        "WindSand": 3,
+        "PanTin": 2
+      },
+      "net": {
+        "Siderite": -180,
+        "Crush": 210,
+        "Grit": 50,
+        "Cassiterite": 10
+      }
+    },
+    {
+      "name": "Copper matte",
+      "loads": {
+        "RoastMatte": 1,
+        "CleanCopper": 1
+      },
+      "net": {
+        "Chalcopyrite": -60,
+        "Flux": -15,
+        "Water": -60,
+        "Copper ore": 75,
+        "BlackSand": 7.5
+      }
+    },
+    {
+      "name": "Wiring loom",
+      "loads": {
+        "CableEnds": 1,
+        "TieLoom": 1
+      },
+      "net": {
+        "Cable": -20,
+        "Rivets": -20,
+        "Gauze": -13.333333333333334,
+        "Loom": 13.333333333333334
+      }
+    }
+  ]
+}

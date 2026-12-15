@@ -1,0 +1,242 @@
+{
+  "Hub0": {
+    "seconds": 11.2995,
+    "sha256": "e9f09cb1c2cfb9dfa103b8d1b48ad385f9d719aaabb23d4aea16528ca05a481a",
+    "peak": -3.0,
+    "rms": -18.7
+  },
+  "Hub1": {
+    "seconds": 10.4963,
+    "sha256": "5a03462b83708185719047eda8b2ed0cfbaa0c53c388335dc6ed88d18436aaf1",
+    "peak": -4.0,
+    "rms": -18.5
+  },
+  "Hub2": {
+    "seconds": 9.0642,
+    "sha256": "4ab912a660396d3cea89f86386b4f31942d82337059dabc18f903e28a26fdf10",
+    "peak": -2.3,
+    "rms": -18.5
+  },
+  "Hub3": {
+    "seconds": 7.794,
+    "sha256": "cd22164a28986f0827e795cc7de958a562580773f652e51799df94aad9a0ce9f",
+    "peak": -3.6,
+    "rms": -18.1
+  },
+  "Hub4": {
+    "seconds": 10.945,
+    "sha256": "4f7d773f6cfaeeb7abe13956ad437569d075fc0b164ddbd70690ae5ec8c6e59c",
+    "peak": -4.1,
+    "rms": -18.2
+  },
+  "Hub5": {
+    "seconds": 9.986,
+    "sha256": "4733e668b1ef86db06311232a78f9a73de637c6db87c92531d69fad4b7da9e19",
+    "peak": -3.3,
+    "rms": -18.6
+  },
+  "Hub6": {
+    "seconds": 7.6212,
+    "sha256": "952c35a08ed90a16b6a2e144fbed4b029ec4da4fa399ccd0af8702e54ebc6364",
+    "peak": -2.6,
+    "rms": -17.5
+  },
+  "Hub7": {
+    "seconds": 8.998,
+    "sha256": "5a6ae063a0ad3ae4b6f69610f9486eedc54bac5940dc1d493006f360287636ad",
+    "peak": -3.0,
+    "rms": -18.7
+  },
+  "Hub8": {
+    "seconds": 11.7615,
+    "sha256": "7f2ff54dfecf8b19699935662cab4d0de8390480e814d7e161e7f3faadd1e00d",
+    "peak": -2.6,
+    "rms": -17.7
+  },
+  "Hub9": {
+    "seconds": 9.7199,
+    "sha256": "d2ac29dc5fc77bbfd346f46190d5542cf8cf7b83784b9887d4846f324f038be2",
+    "peak": -4.7,
+    "rms": -18.0
+  },
+  "Hub10": {
+    "seconds": 9.6938,
+    "sha256": "966cf73a53f51dfac5481854855d684e4cf99f59525aae47d825bf5d780e90da",
+    "peak": -2.6,
+    "rms": -18.7
+  },
+  "Study01": {
+    "seconds": 7.2365,
+    "sha256": "a10e18e4cd23b5b924b258223397d2e830c392af5e091282612737b62684e45b",
+    "peak": -3.2,
+    "rms": -17.3
+  },
+  "Study02": {
+    "seconds": 7.451,
+    "sha256": "ea8fe6c924a3f175bb4841280375ea741c99b13c82340069dd993a8b1321155c",
+    "peak": -2.3,
+    "rms": -17.7
+  },
+  "Study03": {
+    "seconds": 8.0663,
+    "sha256": "1d2145c4e532cf1d5d0ca1374839056c582cb739c0b471b616820fd795f288d0",
+    "peak": -3.0,
+    "rms": -18.2
+  },
+  "Study04": {
+    "seconds": 8.0842,
+    "sha256": "f4b908564680389d36fe5cfc19132ffbadf60480b4738b27f73cc95b94419633",
+    "peak": -4.3,
+    "rms": -18.3
+  },
+  "Study05": {
+    "seconds": 9.172,
+    "sha256": "68f63500695a7e7d1635c26c09998b3973331c882e5196083807dabf1c23e335",
+    "peak": -2.7,
+    "rms": -17.8
+  },
+  "Study06": {
+    "seconds": 9.5081,
+    "sha256": "3c6c9d804295d4ba1b88f403a6b942d89e7de5d9a420ef21cff3e48b7a54a115",
+    "peak": -4.7,
+    "rms": -19.1
+  },
+  "Study07": {
+    "seconds": 8.0641,
+    "sha256": "94dcde86fe483873daae56498f1e14a2d7087c1baf3fe5bd30a1b75f9d2d6abb",
+    "peak": -3.3,
+    "rms": -18.7
+  },
+  "Study08": {
+    "seconds": 6.6443,
+    "sha256": "84ab6db53a68ccf004f3faa01b50663f65a931d96901df6534a909b4cb3c5b2b",
+    "peak": -1.1,
+    "rms": -18.9
+  },
+  "Study09": {
+    "seconds": 7.2038,
+    "sha256": "9d57c2fa340280536e0855e996236eb7f1541377fe47a80e4a932b4e140754ea",
+    "peak": -3.1,
+    "rms": -18.3
+  },
+  "Study10": {
+    "seconds": 10.4951,
+    "sha256": "cbf6be92f347751de13b9acd908eca689bab979ad99d5a750507c6d67efc3e0e",
+    "peak": -1.3,
+    "rms": -18.5
+  },
+  "Study11": {
+    "seconds": 8.1544,
+    "sha256": "e68de4cee2308e50b1eaeaa7bf6e60d1fe21c4f311621e91f31c7e08ffe02261",
+    "peak": -4.5,
+    "rms": -18.7
+  },
+  "Study12": {
+    "seconds": 7.4811,
+    "sha256": "1909ef745fc05be3bfa61d75ff3592e7a5278aa5fef1135bc376479bfb43ce93",
+    "peak": -2.6,
+    "rms": -17.9
+  },
+  "Family1": {
+    "seconds": 8.5698,
+    "sha256": "040b6356f6ba133c06833c43f7a5b10f83cddc926f91460f77e1b02f9b1bbe3d",
+    "peak": -3.1,
+    "rms": -18.5
+  },
+  "Family2": {
+    "seconds": 7.5231,
+    "sha256": "ee8964d27b234342cc809195b7eb1b339098ef30361bb54a69b16c722676774c",
+    "peak": -4.0,
+    "rms": -19.1
+  },
+  "Family3": {
+    "seconds": 7.0157,
+    "sha256": "bd44ba44e29de20e3ba3d08b90643fb9876000f63ad4bce55eeb882ed4849075",
+    "peak": -4.1,
+    "rms": -18.4
+  },
+  "Family4": {
+    "seconds": 9.2153,
+    "sha256": "1aa832bf807ba8c9659f21b5807b55a5eb2e71ff2692f12ebf6f02cb90f83ee2",
+    "peak": -3.4,
+    "rms": -17.4
+  },
+  "Family5": {
+    "seconds": 7.7188,
+    "sha256": "2779ae117a05f69e191359a00b2dd971607d23adbd6ccf7c353154cb454b9a9c",
+    "peak": -3.0,
+    "rms": -17.9
+  },
+  "Family6": {
+    "seconds": 7.757,
+    "sha256": "d128d508485fc98c4322c086d630049f557be5bc60f6235a388ca2c4671cbfd5",
+    "peak": -4.6,
+    "rms": -17.9
+  },
+  "Family7": {
+    "seconds": 9.7314,
+    "sha256": "acaa6c0f0198ddd2db5f1998307be820d8a8b93b0be5f42dd8b5684ebca8a8af",
+    "peak": -5.3,
+    "rms": -20.0
+  },
+  "Order1": {
+    "seconds": 9.0823,
+    "sha256": "ab5f47191cd7e81c98f1501f28eed4dd6c7b96440851363ee7d6258bdb96881c",
+    "peak": -2.9,
+    "rms": -17.9
+  },
+  "Order2": {
+    "seconds": 9.7025,
+    "sha256": "c03e6f3d9ae4443fad636e95796052e0f7888e7e44c89b3d272bced97d5a2c53",
+    "peak": -3.9,
+    "rms": -19.4
+  },
+  "Order3": {
+    "seconds": 8.1755,
+    "sha256": "fe3856331104429d9b44971d365c9c5a0f4d49bda991aa3a2d236dd898cd3630",
+    "peak": -3.1,
+    "rms": -18.9
+  },
+  "Order4": {
+    "seconds": 9.2045,
+    "sha256": "0eda9434bec0c35e8d8ad22a38d094218658fa74c0ba5f6c070cacabb48150f4",
+    "peak": -4.0,
+    "rms": -18.3
+  },
+  "Order5": {
+    "seconds": 10.8469,
+    "sha256": "0a49444cadb64ac771418b7a207b7c4e377952b79ebdf445727d197638a70e34",
+    "peak": -3.7,
+    "rms": -19.0
+  },
+  "Trial1": {
+    "seconds": 8.6799,
+    "sha256": "47238c3079e01983bbc8d95c3ebf5f7f03ba0aa654ed58407d067ecb40d473ee",
+    "peak": -2.4,
+    "rms": -18.9
+  },
+  "Trial2": {
+    "seconds": 6.9166,
+    "sha256": "5d879aab0142873c7f68ce7c07f24c8906fcdd47ef32d25ed3c7953f5b52e04c",
+    "peak": -4.4,
+    "rms": -19.0
+  },
+  "Trial3": {
+    "seconds": 8.7013,
+    "sha256": "b0235f0eef92ad1f00d52f30a13b033a588f1617c8b660b7d12aa2c696c1c782",
+    "peak": -3.7,
+    "rms": -19.4
+  },
+  "Trial4": {
+    "seconds": 7.7061,
+    "sha256": "3c1c18616e95b3139f154cb6434895ca1fb2c770811a5c69c4525011ef2d7089",
+    "peak": -3.4,
+    "rms": -19.1
+  },
+  "Trial5": {
+    "seconds": 12.2015,
+    "sha256": "407641f340abe8cf5c914be17b5f5da8f287aa5f49aa2b2264e6412107961db8",
+    "peak": -2.8,
+    "rms": -18.3
+  }
+}

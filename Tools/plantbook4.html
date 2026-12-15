@@ -1,0 +1,394 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Highwater • Works manual</title>
+<style>
+:root{--ink:#163433;--coal:#102d2d;--teal:#146d62;--muted:#506660;--rule:#bccbc2;--base:#f1f2e9;--white:#fffffa;--accent:#ffd254}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--base);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;cursor:pointer}button{cursor:pointer;border:none;background:none;text-align:left;padding:0}button:hover,a:hover{color:var(--teal);text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e28a20;outline-offset:3px}
+header{background:var(--coal);color:white;border-top:5px solid var(--accent)}.wrap{max-width:1410px;margin:auto;padding:0 4.2vw}
+.top,.row,nav,.tools,.summary,.pair,.step,.between{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top,.between{justify-content:space-between}.top{padding-block:21px}.brand{display:flex;gap:12px;letter-spacing:.11em;font-weight:900;align-items:center;font-size:20px}.stamp{width:34px;height:34px;display:inline-block;background:repeating-linear-gradient(-53deg,var(--accent) 0 6px,transparent 6px 10px);clip-path:polygon(0 0,100% 0,100% 73%,50% 100%,0 73%)}
+small,.cap,.no,.rate,.pill,.num,.tag{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.05em}.cap,small,.tag{text-transform:uppercase}.cap{color:var(--teal)}small{color:var(--muted)}header small{color:#bfd5c7}
+nav{gap:24px;font-size:15px;font-weight:600}nav a{display:inline-block;padding:10px 0;border-bottom:4px solid transparent}nav a[aria-current=true],header a:hover{color:var(--accent);border-color:var(--accent)}
+main{padding:34px 0 45px}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(29px,3.4vw,48px);line-height:1.1;letter-spacing:-.04em}h2{font-size:24px;line-height:1.2;letter-spacing:-.02em}h3{font-size:18px;line-height:1.25}p{color:var(--muted);max-width:75ch;margin-top:10px}.bar{margin-top:23px;padding:16px 0;border-block:1px solid var(--rule);display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:4px}label.grow select,label.grow input{min-width:0;width:100%}select,input{border:1px solid #78968d;border-radius:3px;min-height:41px;padding:7px 10px;background:var(--white);max-width:100%}input[type=search]{cursor:text}input[type=range]{padding:0;accent-color:var(--teal)}.grow{flex:1;min-width:194px}#stage{min-width:0;flex:1}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%);gap:24px;margin-top:22px}.summary{justify-content:start;gap:25px;margin-top:17px}.num{font-size:25px;letter-spacing:-.04em;display:block}
+aside{align-self:start;background:var(--coal);color:white;position:sticky;top:12px;padding:21px;border-radius:5px}aside small,aside p{color:#ccdad3}aside .cap,aside .num,aside a:hover{color:var(--accent)}
+.flat{display:block;width:100%;color:var(--teal);font-weight:600}.no{align-self:start;color:var(--teal);padding-top:4px}.step{flex-wrap:nowrap;gap:14px;border-bottom:1px solid var(--rule);padding:17px 0}.step img{width:123px;height:108px;object-fit:contain}.step .body{flex:1;min-width:0}.step .body>a{font-weight:700;display:inline-block;margin-bottom:2px}.step .num{font-size:16px}
+.bill{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.pill{display:inline-block;border:1px solid #d1dacf;background:#f7f9ee;border-radius:4px;padding:4px 7px;font-size:13px;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}.out .pill{color:#114e43;background:#deeee6;border-color:#a9d0c3}.pill:hover,.flat:hover{background:var(--accent);color:#142c2a}.rate{color:var(--muted);letter-spacing:0}.tag{border-radius:2px;color:#135044;background:#d8e8dc;padding:3px 6px;display:inline-block}
+.net{display:flex;gap:12px;justify-content:space-between;font-size:14px;border-bottom:1px solid #385352;padding:7px 0}.net b{white-space:nowrap;font:600 15px/1.4 Consolas,monospace}aside section{margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:19px}.grid article,.card{background:var(--white);padding:18px;border:1px solid var(--rule);border-radius:4px}
+.machine{display:flex;flex-direction:column;border-top:4px solid var(--ink)!important}.machine:hover{border-color:var(--teal)}.machine img{width:100%;height:182px;object-fit:contain}.machine a{font-size:19px;font-weight:700}.machine p{font-size:14px}.machine small{margin:12px 0}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,348px),1fr));gap:13px;margin-top:17px}.card .cap,.grid article .cap{display:block;margin-top:14px}.card h3{margin:11px 0 3px}.card p{font-size:14px}.card .rate{margin-top:7px}.card .rate a{color:var(--teal)}
+#more{display:block;background:var(--teal);color:white;border-radius:4px;padding:10px 24px;font-weight:700;margin:14px auto}.link{color:var(--teal);text-decoration:underline;font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--rule);padding:20px 0}footer p{font-size:14px}.heroimg{width:190px;height:158px;object-fit:contain}.right{text-align:right}aside .rate{color:white}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}.step img{width:98px;height:83px}.top{padding-block:15px}nav{gap:6px 17px}nav a{padding:4px 0}main{padding-top:24px}}
+@media(max-width:540px){.step{align-items:start;display:grid;grid-template-columns:72px 1fr;gap:5px 10px}.step .no{display:none}.step img{width:72px;height:72px}.step .body{grid-column:2}.bar{gap:10px}.grow,.bar label:first-child{min-width:0;flex:1 0 100%}.summary{gap:14px}nav{font-size:14px}.heroimg{width:120px;height:110px}.pill{font-size:12px}}
+@media print{header,footer,.bar,#more{display:none}aside{position:static}.step,.card,.grid article{break-inside:avoid}*{print-color-adjust:exact}}
+
+#utilities{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px}
+#utilities a{font-size:14px;font-weight:620;padding:8px 14px;border:1px solid #93aea1;border-radius:3px;color:var(--teal)}
+#utilities [aria-current=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.station{display:flex;align-items:center;gap:18px;margin-top:24px;flex-wrap:wrap}
+.station img{width:135px;height:110px;object-fit:contain}
+.station .copy{flex:1;min-width:min(240px,100%)}
+.station .copy p,.mini p,.caption{font-size:14px}
+.service{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(270px,1fr);gap:18px;margin:18px 0}
+.lineSheet{background:var(--coal);color:white;border-radius:5px;padding:20px;min-width:0;background-image:linear-gradient(#cee8de08 1px,transparent 1px),linear-gradient(90deg,#cee8de08 1px,transparent 1px);background-size:18px 18px}
+.lineSheet .cap,.lineSheet b.num,.lineSheet a{color:var(--accent)}.lineSheet p,.lineSheet small{color:#c7dcd6}
+.lineSheet .summary{margin:9px 0 16px;gap:12px 27px}
+.lineSheet .net{font-size:15px}
+.lineSheet label,.lineSheet select,.lineSheet input{width:100%;min-width:0}
+.lineSheet select,.lineSheet input{color:var(--ink);background:#f5f7ee;font-size:15px}
+.lineSheet input[type=number]{cursor:text}
+.lineSheet .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.lineSheet button{color:#ffe19b;padding:5px 9px;border:1px solid #5b7773;border-radius:3px;font-size:13px}
+.lineSheet [role=status]{margin-top:14px}
+.lineSheet svg{display:block;margin:4px 0;width:100%;height:auto;max-height:155px}
+.lineSheet .muted{color:#a7c6be}
+.lineSheet .bad{border-left:3px solid #ffb060;padding:5px 12px;color:#ffe6c8}
+.mini{background:var(--white);border:1px solid var(--rule);padding:18px;border-radius:4px}
+.mini+.mini{margin-top:12px}.mini h3{margin-bottom:6px}
+.mini h3 small{display:block;margin-bottom:4px}
+.mini a.link{display:inline-block;margin:10px 0 0}
+kbd{font:600 13px var(--mono,Consolas,monospace);color:#164940;background:#e9f0e6;border:1px solid #b4c5b7;border-bottom-width:2px;padding:2px 5px;border-radius:3px;white-space:nowrap}
+.mini .net{border-color:var(--rule);gap:8px}
+.mini .net b{font:650 14px/1.4 system-ui,sans-serif;white-space:normal}
+.flowset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:14px 0 2px}
+.flowset a{background:#fcfef7;color:var(--teal);padding:12px 15px;border-left:3px solid var(--teal);font-weight:650}
+.flowset a small{display:block}
+.articleNote{border-left:3px solid var(--teal);padding:4px 12px;font-size:14px}
+@media(max-width:820px){.service{grid-template-columns:1fr}.station img{width:90px;height:90px}}
+@media(max-width:540px){.lineSheet{padding:15px}.station{gap:8px}#utilities a{padding:7px 9px;font-size:13px}.lineSheet .net{font-size:14px}.lineSheet .net b{font-size:14px}.lineSheet .pair{gap:9px}}
+.research-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px;align-items:start}
+.branch{background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--teal);padding:14px;border-radius:4px}
+.branch h2{font-size:19px}.branch .between{gap:5px;margin-bottom:9px}.branch a{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 6px;font-weight:650;border-top:1px solid #dce2d9;overflow-wrap:anywhere}
+.branch a[aria-current=true]{background:var(--coal);color:white}.branch a:hover{box-shadow:inset 3px 0 var(--accent)}
+.research-index .tag,.trail .tag{font-size:10px;flex-shrink:0}
+.tag.required{color:#67410e;background:#ffe29d}.tag.hub{color:#324857;background:#dae4ec}
+.trail{padding:0 9px 0 0;margin:12px 0 0;list-style:none;max-height:57vh;overflow:auto;scrollbar-color:#82aba0 #244847}
+.trail:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media print{.trail{max-height:none;overflow:visible}}
+.trail li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:10px 0}
+.trail li:not(:last-child)::before{position:absolute;top:27px;left:15px;content:"";bottom:-12px;border-left:2px solid #6c978e}
+.trail .marker{font:700 14px/30px Consolas,monospace;border:1px solid #75a59b;background:var(--coal);height:32px;width:32px;text-align:center;border-radius:50%;flex-shrink:0;position:relative}
+.trail .goal .marker{background:var(--accent);color:var(--coal);border-color:var(--accent)}
+.trail a{font-weight:650}.trail small{display:block;margin-bottom:2px;font-size:11px}
+.trail .arcs{font-size:14px;color:#c7dcd6;line-height:1.7}
+.trail .arcs a{font-weight:500;color:white;text-decoration:underline;text-underline-offset:3px}
+.research-plan .mini+.mini{margin-top:10px}.research-plan .mini .cap{display:block;margin:12px 0 3px}
+.research-plan summary{cursor:pointer;font-weight:650}.research-plan .flat{margin-top:5px}
+.research-plan h2,.research-plan h3{margin:6px 0}
+.research-plan .mini:first-child .cap{margin-top:10px}
+.machine-photo{display:grid;justify-items:center;gap:4px;font-size:14px}
+.machine-photo:hover img{filter:drop-shadow(0 4px 5px #16343330)}
+.materials{padding-top:12px}.materials .flat{font-size:14px;margin-top:4px}
+.study-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.study-nav a{font-size:14px}
+.research-bar{gap:10px}.research-bar label{max-width:100%}
+#study-count{display:block;margin-top:16px}
+@media(max-width:540px){.research-bar label{width:100%}.trail li{gap:9px}.trail .arcs{font-size:13px}}
+@media(max-width:820px){.research-plan>div+div{grid-row:1}}
+</style>
+<header><div class="wrap"><div class="top"><a class="brand" href="#lines"><span class="stamp"></span>HIGHWATER</a><small>Works manual &nbsp; / &nbsp; 6.0.0</small></div><nav><a href="#lines">Production lines</a><a href="#build">Line planner</a><a href="#infrastructure">Infrastructure</a><a href="#machines">Machines</a><a href="#jobs">Recipes</a><a href="#research">Research</a><a href="#orders">Deliveries</a><a href="Construction.html">Construction ↗</a></nav></div></header>
+<div class="wrap"><main></main><footer><small>Highwater &nbsp; / &nbsp; Steam Win64 &nbsp; / &nbsp; CL 523335</small><p>Start a new world with onboarding skipped. Keep existing saves separate. Rates assume continuous operation and space for every output.</p></footer></div>
+<script>
+'use strict';
+const {jobs,name,unit,facilities,phases,studies,trees,circuits,ropeways,civil}=/*DATA*/;
+const el=s=>document.querySelector(s),main=el('main'),job=k=>jobs.find(r=>r.id===k),machine=k=>facilities.find(r=>r.id===k);
+const fmt=x=>Number(x.toFixed(3)).toLocaleString('en-GB',{maximumFractionDigits:3});
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const enc=encodeURIComponent;
+const nodes=new Map(studies.map(r=>[r.id,r]));
+const inMAM=r=>'tree' in r;
+const studyLink=(id,title,cl='link')=>'<a class="'+cl+'" href="#research/'+enc(id)+'">'+esc(title||nodes.get(id).title)+'</a>';
+const unlock=j=>j.research?studyLink(j.research):esc(j.gate);
+function materials(inputs){
+ const list=Object.keys(inputs).flatMap(k=>{
+  const ids=new Set(jobs.filter(j=>j.o[k]&&nodes.get(j.research)?.core).map(j=>j.research));
+  return [...ids].map(id=>studyLink(id,name[k]+' → '+nodes.get(id).title,'flat'))
+ });
+ return list.length?'<div class="materials"><small>Research for these parts</small>'+list.join('')+'</div>':''
+}
+function trace(rows){
+ const goals=[...new Set(rows.map(([key])=>job(key).research).filter(id=>id&&inMAM(nodes.get(id))))];
+ return goals.length?'<p>'+studyLink(goals.join('+'),'Trace MAM requirements →')+'</p>':''
+}
+const options=(a,key)=>a.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(v)===String(key)?'selected':'')+'>'+esc(n)+'</option>').join('');
+const href=k=>'#jobs//'+enc(name[k]);
+const bill=(a,m=1,out=false)=>'<div class="bill '+(out?'out':'')+'">'+Object.entries(a).map(([k,v])=>'<a data-part="'+esc(k)+'" href="'+href(k)+'" class="pill">'+fmt(v*m)+(unit[k]?' m³':'')+' '+esc(name[k])+'</a>').join('')+'</div>';
+const tabs=(id,t)=>'<span class="cap">'+id+'</span><h1>'+esc(t)+'</h1>';
+const figure=(a,v)=>'<div><small>'+a+'</small><b class="num">'+v+'</b></div>';
+const select=(key,title,a,v,cl='')=>'<label class="'+cl+'"><small>'+title+'</small><select id="'+key+'">'+options(a,v)+'</select></label>';
+const pic=(b,cl='')=>'<img class="'+cl+'" alt="'+esc(b.title)+'" loading="lazy" src="'+b.icon+'">';
+const photo=b=>'<a class="machine-photo link" href="Machinery/'+enc(b.id)+'.png" target="_blank" rel="noopener" aria-label="Open full-resolution image of '+esc(b.title)+' in a new tab">'+pic(b,'heroimg')+'<span>Full resolution ↗</span></a>';
+const installedMW=b=>b.generation||Math.abs(b.ports[0]);
+const powerRating=b=>installedMW(b)+' MW '+(b.generation||b.ports[0]<0?'output':'');
+const linePower=watts=>figure('Rated load',watts+' MW');
+const generation=rows=>{
+ const g=rows.reduce((sum,[key,n])=>sum+n*machine(job(key).at).generation,0);
+ return g?figure('Gross generation',fmt(g)+' MW'):'';
+};
+function production(idx){
+ const ci=circuits[idx]||circuits[0],oil=ci.title==='Oil works';
+ main.innerHTML=tabs('01 &nbsp; / &nbsp; Production lines',ci.title)+'<p>'+esc(ci.note)+'</p><div class="bar">'+select('plan','Line',circuits.map((r,i)=>[i,r.title]),idx,'grow')+select('qty','Scale',[[.5,'½ line'],[1,'1 line'],[2,'2 lines'],[4,'4 lines'],[8,'8 lines']],1)+(oil?'<label><small id="splitVal">Plastic share</small><input aria-label="Plastic share" type="range" min="0" max="100" step="5" value="50" id="split"></label>':'')+'</div><div class="layout"><div id="stage"></div><aside></aside></div>';
+ el('#plan').onchange=e=>location.hash='lines/'+e.target.value;
+ function refresh(){
+  const factor=+el('#qty').value,s=oil?+el('#split').value/100:.5;
+  if(oil)el('#splitVal').textContent='Plastic '+fmt(s*100)+'% · Rubber '+fmt((1-s)*100)+'%';
+  let count=0,watts=0,net={},links=[],i=0,draft=[];
+  for(const [key,n] of ci.rows){
+   const j=job(key),b=machine(j.at);
+   const ratio=factor*n*(oil?(['Beads','Recipe_Plastic_C'].includes(key)?2*s:['Latex','Recipe_Rubber_C'].includes(key)?2*(1-s):1):1);
+   if(!ratio)continue;draft.push(key+'~'+ratio);
+   const units=Math.ceil(ratio-1e-7),mult=ratio*60/j.s;
+   for(const [k,v] of Object.entries(j.i))net[k]=(net[k]||0)-v*mult;
+   for(const [k,v] of Object.entries(j.o))net[k]=(net[k]||0)+v*mult;
+   count+=units;watts+=units*b.ports[0];
+   links.push('<article class="step"><div class="no">'+String(++i).padStart(2,'0')+'</div><a href="#jobs/'+j.at+'">'+pic(b)+'</a><div class="body"><a href="#jobs/'+j.at+'">'+units+' × '+esc(b.title)+'</a> <small>at '+fmt(100*ratio/units)+'%</small><h3>'+esc(j.title)+'</h3>'+bill(j.i,mult)+'<div class="cap">↓ Out</div>'+bill(j.o,mult,true)+'</div></article>')
+  }
+  el('#stage').innerHTML='<div class="between"><h2>Machine settings</h2><small>Combined flow per minute</small></div>'+links.join('')+'<p><a class="link" id="copy" href="#build/'+draft.join('+')+'">Edit in line planner →</a></p>';
+  const flow=sign=>Object.entries(net).filter(([k,x])=>sign*x>.00001).map(([k,x])=>'<a class="net" href="'+href(k)+'"><span>'+esc(name[k])+'</span><b>'+fmt(Math.abs(x))+(unit[k]?' m³':'')+'</b></a>').join('')||'<p>Closed loop</p>';
+  el('aside').innerHTML='<span class="cap">Site balance</span><div class="summary">'+figure('Buildings',count)+linePower(watts)+generation(ci.rows.map(([k,n])=>[k,n*factor]))+'</div><section><small>Supply each minute</small>'+flow(-1)+'</section><section><small>Collect each minute</small>'+flow(1)+'</section><p>Internal transfers cancel. Prime return loops before starting. Rated load sums the installed machines at 100% and excludes extraction and delivery.</p>'+trace(draft.map(v=>v.split('~')))
+ }
+ el('#qty').onchange=refresh;if(oil)el('#split').oninput=refresh;refresh()
+}
+
+function editor(encoded=''){
+ const rows=[];
+ for(const field of encoded.split('+')){
+  let [key,n]=field.split('~');
+  if(job(key)&&!job(key).route&&Number.isFinite(+n)&&+n>0&&+n<=10000&&!rows.some(r=>r[0]===key))rows.push([key,+n])
+ }
+ main.innerHTML=tabs('Works planning','Build a line')+'<p>Choose a material in the site balance to find the next operation. A quantity of 1.5 installs two machines at 75%. Each Mine Head needs its own normal node. Size freight separately in <a class="link" href="#infrastructure">Infrastructure</a>. Bookmark this page to keep the layout.</p><div class="bar"><label class="grow"><small>Search process or material</small><input type="search" id="want" placeholder="Try copper, gear or wire"></label><label class="grow"><small>Choose an operation</small><select id="operation"></select></label><button class="link" id="insert">Add operation</button></div><div class="layout"><div id="stage"></div><aside></aside></div>';
+ const pick=el('#operation'),term=el('#want');
+ let net={},target='',sign=0;
+ function filter(){
+  const q=term.value.trim().toLowerCase();
+  const list=jobs.filter(j=>!j.route&&!rows.some(r=>r[0]===j.id)).filter(j=>target?(sign===1?j.i[target]&&!j.o[target]:j.o[target]&&!j.i[target]):[j.title,machine(j.at).title,...Object.keys(j.i).map(k=>name[k]),...Object.keys(j.o).map(k=>name[k])].some(v=>v.toLowerCase().includes(q))).sort((a,b)=>a.title.localeCompare(b.title));
+  pick.innerHTML=options(list.map(j=>[j.id,j.title+' · '+machine(j.at).title+(j.node?' · node required':'')]),'')||'<option value="">No other operation</option>';el('#insert').disabled=!list.length;
+  el('#insert').textContent=target?'Match flow':'Add operation'
+ }
+ function reset(){term.value='';target='';sign=0;filter()}
+ function render(){
+  if(!rows.length)el('#stage').innerHTML='<h2>No machines yet</h2><p>Add a process above or copy a line from the example layouts. Use the quantities beside each machine to adjust its throughput.</p><p><a class="link" href="#lines">Browse production lines →</a></p>';
+  else el('#stage').innerHTML=rows.map(([key,n],i)=>{
+   const j=job(key),b=machine(j.at),units=Math.ceil(n-1e-7);
+   return '<article class="step">'+pic(b)+'<div class="body"><h3>'+esc(j.title)+'</h3><a class="link" href="#jobs/'+j.at+'">'+esc(b.title)+'</a><div class="row"><label><small>Quantity</small><input aria-label="Quantity for '+esc(j.title)+'" data-pos="'+i+'" style="width:110px" type="number" min="0.000001" max="10000" step="any" value="'+n+'"></label><span class="rate">'+units+' × '+fmt(100*n/units)+'%</span><button class="link" data-remove="'+i+'">Remove</button></div>'+bill(j.i,n*60/j.s)+'<div class="cap">↓ Out / min</div>'+bill(j.o,n*60/j.s,true)+'</div></article>'
+  }).join('');
+  let count=0,watts=0;net={};const deposits=[];
+  for(const [key,n] of rows){
+   const j=job(key),b=machine(j.at),units=Math.ceil(n-1e-7);count+=units;watts+=b.ports[0]*units;
+   if(j.node)deposits.push('<a class="net" data-seam="'+j.id+'" href="#infrastructure/mine/'+j.id+'"><span>'+units+' × '+esc(name[j.node])+' node</span><b>'+fmt(n*60/j.s*j.debit)+' / min</b></a>');
+   for(const [k,v] of Object.entries(j.i))net[k]=(net[k]||0)-v*n*60/j.s;
+   for(const [k,v] of Object.entries(j.o))net[k]=(net[k]||0)+v*n*60/j.s
+  }
+  const flow=d=>Object.entries(net).filter(([k,x])=>d*x>.0001).map(([k,x])=>'<button style="width:100%;color:white" class="net" data-flow="'+esc(k)+'"><span>'+esc(name[k])+'</span><b>'+fmt(Math.abs(x))+(unit[k]?' m³':'')+' ↗</b></button>').join('')||'<p>None</p>';
+  el('aside').innerHTML='<span class="cap">Site balance</span><div class="summary">'+figure('Buildings',count)+linePower(watts)+generation(rows)+'</div>'+(deposits.length?'<section><small>Required normal nodes · rock cut</small>'+deposits.join('')+'</section>':'')+'<section><small>Supply / min</small>'+flow(-1)+'</section><section><small>Collect / min</small>'+flow(1)+'</section><p>Select a rate to add a matching producer or consumer. Keep initial charges on hand for closed loops.</p>'+trace(rows);
+  document.querySelectorAll('[data-flow]').forEach(a=>a.onclick=()=>{target=a.dataset.flow;sign=Math.sign(net[target]);term.value=name[target];filter();pick.focus()});
+  document.querySelectorAll('[data-pos]').forEach(a=>a.onchange=()=>{if(a.validity.valid&&+a.value>0)rows[+a.dataset.pos][1]=+a.value;render()});
+  document.querySelectorAll('[data-remove]').forEach(a=>a.onclick=()=>{rows.splice(+a.dataset.remove,1);render()});
+  const suffix=rows.map(([key,n])=>key+'~'+n).join('+');
+  const head=el('nav [href^="#build"]');head.href='#build/'+suffix;
+  if(location.hash!==head.hash)history.replaceState(null,'',head.hash);
+  reset()
+ }
+ term.oninput=()=>{target='';filter()};
+ el('#insert').onclick=()=>{
+  const j=job(pick.value);if(!j)return;
+  const m=target?Math.abs(net[target])*j.s/(60*(sign===1?j.i[target]:j.o[target])):1;
+  rows.push([j.id,Math.min(10000,Math.max(.000001,+m.toFixed(8)))]);render()
+ };
+ render()
+}
+function machines(){
+ main.innerHTML=tabs('02 &nbsp; / &nbsp; Equipment','Machine index')+'<p>Choose a machine to inspect its ports, construction materials and available recipes. <a href="Machines.html">Compare footprints and ladder access ↗</a></p><div class="grid">'+facilities.map(b=>'<article class="machine"><div class="between"><span class="tag">'+powerRating(b)+'</span><small>'+b.dim.join(' × ')+' m</small></div><a href="#jobs/'+b.id+'">'+pic(b)+esc(b.title)+' →</a><p>'+esc(b.desc)+'</p><small>'+esc(b.gate)+'</small></article>').join('')+'</div>'
+}
+function ledger(id,q=''){
+ const b=machine(id);
+ main.innerHTML=(b?'<div class="row">'+photo(b)+'<div class="grow">'+tabs('03 &nbsp; / &nbsp; '+esc(b.gate),b.title)+'<p>'+esc(b.desc)+'</p><p class="rate">'+b.dim.join(' × ')+' m &nbsp; · &nbsp; '+powerRating(b)+(b.ports[0]<0?'':' · Belts '+b.ports[1]+' in / '+b.ports[2]+' out · Pipes '+b.ports[3]+' in / '+b.ports[4]+' out')+'</p><p><a href="Machines.html#'+enc(b.id)+'">View footprint and access ↗</a></p>'+bill(b.cost)+materials(b.cost)+'</div></div>':tabs('03 &nbsp; / &nbsp; Works register','Recipe index')+'<p>Search the input, output or operation. Select a material to trace where it comes from and where it goes.</p>')+
+ '<div class="bar"><label class="grow"><small>Find</small><input type="search" id="find" placeholder="Try copper, stator or coolant" value="'+esc(q)+'"></label>'+select('plant','Machine',[['','All equipment'],...facilities.map(b=>[b.id,b.title])],id)+select('side','Material',[['both','Either side'],['o','Produced'],['i','Consumed']],'both')+select('clock','Show quantities',[[1,'Per minute'],[0,'Per batch']],1)+'</div><div class="between" style="margin-top:18px"><h2 id="count"></h2><a href="#machines" class="link">Machine index</a></div><div id="results"></div><button id="more">Show more</button>';
+ let limit=36;
+ function render(){
+  const needle=el('#find').value.trim().toLowerCase(),side=el('#side').value,minute=el('#clock').value==='1';
+  const match=jobs.filter(r=>(!id||r.at===id)&&(side==='both'?[r.title,r.gate,...Object.keys(r.i).map(k=>name[k]),...Object.keys(r.o).map(k=>name[k])]:Object.keys(r[side]).map(k=>name[k])).some(t=>t.toLowerCase().includes(needle)));
+  el('#count').textContent=b&&b.ports[0]<0?'Continuous generation':match.length+' operations';
+  el('#more').style.display=match.length>limit?'block':'none';
+  el('#results').innerHTML=match.slice(0,limit).map(r=>{
+   if(r.route){
+    const lane=ropeways.find(l=>l.key===r.route);
+    return '<article class="card"><span class="tag">Freight manifest</span><h3>'+esc(r.title)+'</h3><small>'+unlock(r)+'</small><span class="cap">Send per skip</span>'+bill(r.i)+'<span class="cap">Receive from the other end</span>'+bill(r.o,1,true)+'<p>Transit time depends on span and rise.</p><a class="link" href="#infrastructure/ropeway/'+lane.key+'">Size the route →</a></article>';
+   }
+   const k=minute?60/r.s:1;
+   return '<article class="card"><div class="between"><span class="tag">'+r.kind+'</span><small>'+fmt(r.s)+' s / batch</small></div><h3>'+esc(r.title)+'</h3><a href="#jobs/'+r.at+'" class="link">'+esc(machine(r.at).title)+'</a>'+(r.hand?' <small>+ manual</small>':'')+'<div class="rate">'+unlock(r)+'</div>'+(r.node?'<p class="articleNote">Requires a clear '+esc(name[r.node])+' node within 24 m. Normal-grade draw of '+fmt(r.debit*k)+(minute?' / min':' per cycle')+'. <a class="link" href="#infrastructure/mine/'+r.id+'">Adjust grade →</a></p>':'')+'<span class="cap">In</span>'+bill(r.i,k)+'<span class="cap">Out</span>'+bill(r.o,k,true)+'</article>'
+  }).join('')||(b&&b.ports[0]<0?'<p>Connect the turbine directly to a power network. It has no recipe selector.</p>':'<p>Try a shorter search or select all equipment.</p>')
+ }
+ el('#plant').onchange=e=>location.hash='jobs/'+e.target.value+'/'+enc(el('#find').value);
+ el('#find').oninput=el('#side').onchange=el('#clock').onchange=()=>{limit=36;render()};el('#more').onclick=()=>{limit+=36;render()};render()
+}
+
+function infrastructure(sub='ropeway',key=''){
+ const links=[['ropeway','Ropeways'],['mine','Mine heads'],['steam','Steam works'],['yard','Site supply']];
+ if(!links.some(x=>x[0]===sub))sub='ropeway';
+ main.innerHTML=tabs('Field reference','Infrastructure')+'<div id="utilities">'+links.map(([k,label])=>'<a aria-current="'+(k===sub)+'" href="#infrastructure/'+k+'">'+label+'</a>').join('')+'</div><div id="utility"></div>';
+ const view=el('#utility');
+ const station=(id,subject,note)=>{
+  const b=machine(id);
+  return '<div class="station"><a href="#jobs/'+id+'">'+pic(b)+'</a><div class="copy"><small>Tier '+b.tier+' · '+esc(b.gate)+'</small><h2>'+subject+'</h2><p>'+note+'</p></div></div>';
+ };
+ const block=(title,text)=>'<section class="mini"><h3>'+title+'</h3>'+text+'</section>';
+ const settings=(names)=>'<div class="flowset">'+names.map(title=>'<a href="#lines/'+circuits.findIndex(c=>c.title===title)+'"><small>Production line</small>'+title+' →</a>').join('')+'</div>';
+ const row=(t,v)=>'<div class="net"><span>'+esc(t)+'</span><b>'+esc(v)+'</b></div>';
+ const rate=(key,v)=>row(name[key],fmt(v)+(unit[key]?' m³':'')+' / min');
+ const paired=(a,b)=>'<div class="service">'+a+'<div>'+b+'</div></div>';
+ const dark=(text)=>'<section class="lineSheet">'+text+'</section>';
+ if(sub==='ropeway'){
+  const first=ropeways.find(l=>l.key===key)||ropeways[0];
+  view.innerHTML=station('Ropeway','Plan a cable span','A pair of powered terminals moves cargo both ways. Each manifest specifies what to send and what can travel back. Products arriving at the far end are the same items you loaded.')+
+   paired(dark(select('lane','Freight manifest',ropeways.map(r=>[r.key,r.title]),first.key)+
+    '<div class="pair"><label><small>Horizontal span · m</small><input type="number" step="any" min="36" max="600" value="180" id="distance"></label><label><small>Rise to receiver · m</small><input type="number" step="any" min="-600" max="600" value="0" id="rise"></label></div>'+
+    '<div class="row"><button data-span="180,0">Level · 180 m</button><button data-span="120,90">Climb · 90 m</button><button data-span="120,-90">Descent · 90 m</button></div><div role="status" id="trips"></div>'),
+    block('Connect the terminals','<p>In a standalone game, allow a clear crossing at least 36 m horizontally and at most 600 m end to end. Keep the slope within 80%. Power each terminal at '+machine('Ropeway').ports[0]+' MW. From within 30 m, aim at the loading end and press <kbd>Ctrl + J</kbd>. Repeat at the receiving end.</p><p>Choose opposite settings for the same cargo. After researching Machine Diagnostics, press <kbd>F7</kbd> to check their status. Aim at an end and press <kbd>Ctrl + Shift + J</kbd> to disconnect.</p><div id="manifest"></div>')+
+    block('Where a trip stalls','<p>Both ends need power for the clock to run. Cargo stays at the sending terminal until arrival. Allow room for it on the receiving belt. A skip can make its return trip empty.</p><p>Nominal travel time is 3 seconds plus the three-dimensional span and half the uphill rise, divided by 15 m/s. Each direction has its own climb penalty.</p><a class="link" href="#jobs/Ropeway">All terminal settings →</a>'));
+  function show(){
+   const r=ropeways.find(v=>v.key===el('#lane').value);
+   const d=el('#distance').valueAsNumber,z=el('#rise').valueAsNumber,span=Math.hypot(d,z);
+   const box=el('#trips');
+   el('#manifest').innerHTML='<p><b>'+esc(r.gate)+'</b></p>'+r.jobs.map((id,i)=>row(i?'B · Receiving':'A · Loading',job(id).title)).join('');
+   if(!Number.isFinite(span)||d<36||Math.abs(z)>.8*d||span>600){
+    box.innerHTML='<p class="bad">Allow 36 m horizontally, a slope no steeper than 80% and a maximum span of 600 m.</p>';return;
+   }
+   const away=3+(span+.5*Math.max(z,0))/15,back=3+(span+.5*Math.max(-z,0))/15,round=away+back;
+   const trips=60/round,out=r.capacity*trips,ret=r.returnCapacity*trips;
+   const yA=64+40*z/span,yB=64-40*z/span;
+   const stamp=(x,y,label)=>'<rect x="'+(x-15)+'" y="'+(y-14)+'" width="30" height="28" rx="2" fill="#0f2f2d" stroke="#ffd254" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" fill="#ffd254">'+label+'</text>';
+   const graphic='<svg viewBox="0 0 420 137" aria-label="Terminal elevations" role="img"><path d="M26 '+yA+'H394V'+yB+'" fill="none" stroke="#89b4ad" stroke-dasharray="4 6"/><path d="M26 '+yA+'L394 '+yB+'" stroke="#ffdb79" stroke-width="2"/><path d="M210 64v13m-13 0h26v13h-26z" fill="#4d8b7f" stroke="#cfe9d7" stroke-width="2"/>'+stamp(26,yA,'A')+stamp(394,yB,'B')+'<text x="210" y="40" fill="#e7f3eb" text-anchor="middle" font-size="16">'+fmt(span)+' m</text></svg>';
+   const mine=jobs.find(j=>j.node===r.send&&j.i[r.back]);
+   const ratio=mine?Math.min(out/(mine.o[r.send]*60/mine.s),ret/(mine.i[r.back]*60/mine.s)):0;
+   box.innerHTML=graphic+'<div class="summary">'+figure('Outbound',fmt(away)+' s')+figure('Return',fmt(back)+' s')+figure('Round trip',fmt(round)+' s')+'</div><span class="cap">A → B · '+r.capacity+' per skip</span>'+rate(r.send,out)+'<p class="cap">B → A · up to '+r.returnCapacity+' per skip</p>'+rate(r.back,ret)+
+    '<p class="caption">Assumes full outbound loads and space at both ends. The return rate is available capacity. Empty trips carry zero.</p>'+
+    (mine?'<p><a href="#infrastructure/mine/'+mine.id+'">Normal mine head</a> · This span can carry '+fmt(ratio*100)+'% of one head’s main ore stream and its returning tools. Move the screened material separately.</p>':'');
+  }
+  el('#lane').onchange=()=>{show();history.replaceState(null,'','#infrastructure/ropeway/'+el('#lane').value)};
+  el('#distance').oninput=el('#rise').oninput=show;
+  document.querySelectorAll('[data-span]').forEach(a=>a.onclick=()=>{[el('#distance').value,el('#rise').value]=a.dataset.span.split(',');show()});
+  show();return;
+ }
+ if(sub==='mine'){
+  const mines=jobs.filter(j=>j.node);
+  const initial=mines.find(r=>r.id===key)||mines[0];
+  view.innerHTML=station('MineHead','Budget the node and both belts','The Mine Head needs an unoccupied matching node within 24 m of its centre. Leave space for a tool belt, one service pipe and both outgoing belts.')+
+   paired(dark(select('seam','Ore and service profile',mines.map(r=>[r.id,r.title]),initial.id)+'<div class="row" style="margin-top:10px">'+select('grade','Node purity',[[.5,'Impure'],[1,'Normal'],[2,'Pure']],1,'grow')+'</div><div role="status" id="draw"></div>'),
+    block('Reserve the seam','<p>Choose the ore on the head. Research Machine Diagnostics in the MAM to check the connection with <kbd>F7</kbd>. An existing miner or another head can already hold the node. Clear the recipe or dismantle the head to release its claim.</p><p>At 100% clock speed, an impure node gives half the normal rate. A pure node gives twice the rate. The line planner uses a normal node and accounts for the rock cut at the face separately.</p>')+
+    block('Keep both exits clear','<p>Choose a belt that can carry the main ore rate. Collect the screened byproduct from the other outlet. If either belt fills up, both products stop. The service pipe must match the recipe.</p><a class="link" href="#jobs/MineHead">Inspect all six settings →</a>'));
+  function show(){
+   const j=job(el('#seam').value),f=+el('#grade').value*60/j.s;
+   const line=ropeways.find(l=>l.send===j.node);
+   el('#draw').innerHTML='<div class="summary">'+figure('Node debit / min',fmt(j.debit*f))+figure('Cycle',fmt(60/f)+' s')+'</div><span class="cap">'+esc(j.gate)+' · site supplies</span>'+Object.entries(j.i).map(([k,n])=>rate(k,n*f)).join('')+'<p class="cap">Collect on two belts</p>'+Object.entries(j.o).map(([k,n])=>rate(k,n*f)).join('')+'<p class="caption">The node supplies both output streams. The tool and service fluid are consumed each cycle.</p>'+(line?'<p><a href="#infrastructure/ropeway/'+line.key+'">Check the '+esc(line.title)+' ropeway →</a></p>':'');
+  }
+  el('#seam').onchange=()=>{show();history.replaceState(null,'','#infrastructure/mine/'+el('#seam').value)};el('#grade').onchange=show;show();return;
+ }
+
+ if(sub==='steam'){
+  const burn=job('CoalSteam'),expand=job('ExpandSteam'),recover=job('RecoverWater'),cure=job('CureAsh'),plant=machine('SteamTurbine');
+  const fresh=Object.keys(expand.i).find(k=>k!=='Steam');
+  const load=machine('Boiler').ports[0]+machine(recover.at).ports[0];
+  view.innerHTML=station('SteamTurbine','Close the steam circuit','A boiler feeds a turbine. A rotary kiln recovers water from the exhaust. The figures here assume a coal fire and a fully primed circuit.')+
+   paired(dark('<span class="cap">One coal boiler · steady state</span><div class="summary">'+figure('Gross',plant.generation+' MW')+figure('Boiler + recovery',load+' MW')+figure('After both',plant.generation-load+' MW')+'</div>'+
+    row('Coal into boiler','30 / min')+row('Recovered boiler water',fmt(burn.i[fresh]*60/burn.s)+' m³/min')+row('Steam into turbine',fmt(burn.o.Steam*60/burn.s)+' m³/min')+row('Fresh cooling water',fmt(expand.i[fresh]*60/expand.s)+' m³/min')+row('Condensate to recovery',fmt(expand.o.Condensate*60/expand.s)+' m³/min')+row('Fly ash to storage',fmt(burn.o.FlyAsh*60/burn.s)+' / min')+
+    '<p class="caption">Allow extra power for water extraction, pumps and ash handling. Connect the turbine to the grid before starting. A dry or blocked installation cannot deliver the rated output.</p>'),
+    block('Start cold','<p>Use separate power to run the boiler and recovery kiln. Prime the boiler with fresh water. Connect the steam pipe and a separate cooling water pipe to the turbine. Wait for condensate to reach the kiln, then switch the boiler feed to recovered water.</p>')+
+    block('Divert a fifth to curing','<p>Send '+fmt(cure.i.Condensate*60/cure.s)+' m³/min of condensate to a kiln on Steam Curing and the other 80 to Feedwater Recovery. Join their water outlets. Feed the binder to a Mechanical Assembler. Set aside 32 Precast Panels for Oil Processing.</p><p>Full panel storage can stop the power circuit. Keep a buffer for ash and a bypass to the recovery kiln.</p>'))+
+   settings(['Coal steam station','Precast works','Coke steam station']);
+  return;
+ }
+ const issue=(tier,condition)=>row(condition,tier+'×');
+ view.innerHTML=station('Gantry','Supply a construction site','Start site supply with your first Storage Container in a standalone game. The Assembly Gantry shown here adds direct pallet assembly after Industrial Manufacturing and the MAM freight studies.')+
+  paired(dark('<span class="cap">Reserve limit per marked container</span><p>A request uses the current build preview and subtracts what is already in your backpack. Each container can supply only the reserve its own site supports.</p>'+
+   issue(1,'Marked container')+issue(2,'Add a foundation within 6 m')+issue(4,'Also add a walkway within 12 m')+issue(8,'Plus a rail station or linked ropeway within '+civil.terminalM+' m')+
+   '<p class="caption">Measure from the container centre. Floors and walkways must be within 4 m vertically. Extra stock is capped at one stack per material, except when a single preview needs more.</p><p><a href="Construction.html">Estimate the shopping list →</a></p>'),
+   block('Register a supply point','<p>Run a belt into a Storage Container or Industrial Storage Container. Aim at it within 12 m and press <kbd>Ctrl + F6</kbd>. Press again to remove the mark. The marks and reserve are saved. Up to 128 containers can be marked.</p><p>Use <kbd>Alt + F6</kbd> to survey the nearest yard. Cycle 1, 2, 4 or 8 previews with <kbd>Shift + F6</kbd>.</p>')+
+   block('Request one delivery','<p>Stand within '+civil.rangeM+' m of marked stock. With a build preview active, press <kbd>F6</kbd> once. The site supplies available parts up to the lower of your reserve and the site limit. Make space in your backpack before retrying a short delivery.</p><p>Transfers happen only on request. Carry radioactive or special items separately. The build gun spends materials as usual.</p>'))+
+   '<h2>Prefabricated shipments</h2><p>Set a gantry at the loading end and an Ore Separator at the site. Keep the part belt moving into your marked container. Return pallets from the separator’s second belt.</p><div class="grid">'+
+   civil.jobs.map(p=>'<article><small>'+esc(job(p.id).gate)+'</small><h3>'+esc(name[p.part])+'</h3><p>'+p.pallets+' pallets of '+p.perPallet+' every '+p.seconds+' seconds</p><b class="num">'+p.partsPerMinute+' / min</b>'+bill(job(p.id).i)+'</article>').join('')+'</div>'+settings(['Construction freight','Prefab yard']);
+}
+
+// Follow all incoming edges. A shared parent is visited once even when
+// several selected recipes depend on different children of the same study.
+function research(selection=''){
+ const goals=[...new Set(selection.split('+').filter(id=>nodes.has(id)))];
+ const mam=studies.filter(inMAM),milestones=studies.filter(r=>!inMAM(r));
+ const route=new Map(),tiers=new Map();
+ function visit(id){
+  if(tiers.has(id))return tiers.get(id);
+  const r=nodes.get(id);
+  const tier=Math.max(r.tier||0,...r.parent.map(visit));
+  tiers.set(id,tier);
+  return tier
+ }
+ goals.forEach(visit);
+ // The stable sort preserves dependency order within a tier, including
+ // two studies sharing the same HUB gate and a cross-branch prerequisite.
+ const path=Array.from(tiers.keys(),id=>nodes.get(id)).sort((a,b)=>tiers.get(a.id)-tiers.get(b.id));
+ path.forEach((r,i)=>route.set(r.id,i+1));
+ const tag=r=>'<span class="tag '+(inMAM(r)?r.core?'required':'':'hub')+'">'+(inMAM(r)?r.core?'Required':'Optional':'HUB · '+r.tier)+'</span>';
+ const branch=r=>inMAM(r)?trees[r.tree]:'HUB · Tier '+r.tier;
+ const links=ids=>ids.map(id=>studyLink(id)).join(' + ');
+ function details(r){
+  const next=studies.filter(x=>x.parent.includes(r.id));
+  const uses=circuits.map((c,i)=>[c,i]).filter(([c])=>c.rows.some(([key])=>r.jobs.includes(key)));
+  return '<div class="mini" data-goal="'+esc(r.id)+'"><div class="between"><small>'+esc(branch(r))+'</small>'+tag(r)+'</div><h2>'+esc(r.title)+'</h2><p>'+esc(r.note)+'</p>'+
+   (r.parent.length?'<span class="cap">Requires all</span>'+links(r.parent):'')+
+   (Object.keys(r.i).length?'<span class="cap">'+(inMAM(r)?'Study cost':'Milestone cost')+'</span>'+bill(r.i)+(inMAM(r)?'':materials(r.i)):'')+
+   (r.builds.length?'<span class="cap">Equipment</span>'+r.builds.map(k=>'<a class="flat" href="#jobs/'+enc(k)+'">'+esc(machine(k).title)+'</a>').join(''):'')+
+   (r.jobs.length?'<span class="cap">Recipes</span>'+r.jobs.map(k=>'<a class="flat" href="#jobs/'+enc(job(k).at)+'/'+enc(job(k).title)+'">'+esc(job(k).title)+'</a>').join(''):'')+
+   (uses.length?'<span class="cap">Production lines</span>'+uses.map(([c,i])=>'<a class="flat" href="#lines/'+i+'">'+esc(c.title)+' →</a>').join(''):'')+
+   (next.length?'<span class="cap">Leads to</span><div class="bill">'+next.map(x=>studyLink(x.id,x.title,'pill')).join('')+'</div>':'')+'</div>'
+ }
+ function plan(){
+  if(!path.length)return '';
+  const costs={};
+  for(const r of path.filter(inMAM))for(const [k,v] of Object.entries(r.i))costs[k]=(costs[k]||0)+v;
+  const steps=path.map(r=>{
+   const here=goals.includes(r.id);
+   const prev=r.parent.map(id=>studyLink(id,route.get(id)+' · '+nodes.get(id).title,'')).join(' + ');
+   return '<li data-step="'+esc(r.id)+'" class="'+(here?'goal':'')+'"><span class="marker">'+route.get(r.id)+'</span><div><small>'+esc(branch(r))+'</small>'+
+    (here?'<strong>'+esc(r.title)+'</strong>':studyLink(r.id))+
+    (prev?'<div class="arcs">Needs '+prev+'</div>':'')+'</div></li>'
+  }).join('');
+  const n=path.filter(inMAM).length;
+  return '<div class="service research-plan"><div><div class="lineSheet"><span class="cap">Prerequisite order</span><h2>'+n+' MAM '+(n===1?'study':'studies')+' · '+(path.length-n)+' HUB '+(path.length-n===1?'milestone':'milestones')+'</h2>'+
+   '<p>Shared studies appear once. Select a HUB milestone to see the parts and research needed to pay for it.</p><ol class="trail" tabindex="0" aria-label="Study order">'+steps+'</ol></div>'+
+   (n?'<div class="mini"><details open><summary>Combined MAM cost</summary><p>Includes the selected studies and shared prerequisites. HUB payments are listed separately.</p><div id="total-bill">'+bill(costs)+'</div></details></div>':'')+
+   '<p><a class="link" href="#research">Clear selection</a></p></div><div>'+goals.map(id=>details(nodes.get(id))).join('')+'</div></div>'
+ }
+ main.innerHTML=tabs('04 &nbsp; / &nbsp; Research',goals.length===1?nodes.get(goals[0]).title:goals.length?'Line requirements':'Research branches')+
+  plan()+'<h2>'+mam.length+' MAM studies across '+trees.length+' branches</h2><p>Choose a study to trace its prerequisites, total the materials and see what opens next. The campaign requires '+mam.filter(r=>r.core).length+' studies. The other '+mam.filter(r=>!r.core).length+' offer tools, alternate recipes and freight options.</p>'+
+  '<div class="bar research-bar"><label class="grow"><small>Find a study, material or recipe</small><input type="search" id="research-query" placeholder="Try gauges or copper"></label>'+
+  select('branch','Branch',[['','All branches'],...trees.map((t,i)=>[i,t]).filter(([i])=>mam.some(s=>s.tree===i))],'')+
+  select('scope','Show',[['all','All studies'],['required','Required'],['optional','Optional']],'all')+
+  '</div><small id="study-count" role="status"></small><div class="research-index"></div><h3 style="margin-top:22px">HUB milestones</h3><div class="study-nav">'+milestones.map(r=>studyLink(r.id,r.title,'pill')).join('')+'</div>';
+ function refresh(){
+  const q=el('#research-query').value.trim().toLowerCase(),scope=el('#scope').value,branch=el('#branch').value;
+  const seen=mam.filter(r=>(branch===''||r.tree===+branch)&&(scope==='all'||r.core===(scope==='required'))&&
+   (!q||[trees[r.tree],r.title,r.note,...r.jobs.map(k=>job(k).title),...Object.keys(r.i).map(k=>name[k]),...r.jobs.flatMap(k=>Object.keys(job(k).o).map(v=>name[v]))].some(t=>t.toLowerCase().includes(q))));
+  el('#study-count').textContent=seen.length+' of '+mam.length+' studies';
+  el('.research-index').innerHTML=trees.map((t,i)=>{
+   const rows=seen.filter(r=>r.tree===i);
+   if(!rows.length)return '';
+   return '<section class="branch"><div class="between"><h2>'+esc(t)+'</h2><small>'+String(rows.length).padStart(2,'0')+'</small></div>'+
+    rows.map(r=>'<a data-study="'+esc(r.id)+'" href="#research/'+enc(r.id)+'" aria-current="'+goals.includes(r.id)+'"><span>'+esc(r.title)+'</span>'+tag(r)+'</a>').join('')+'</section>'
+  }).join('')||'<p>No studies match. Try a different branch or a shorter search.</p>'
+ }
+ el('#scope').onchange=el('#branch').onchange=el('#research-query').oninput=refresh;refresh()
+}
+function route(){
+ const [mode,id,q]=location.hash.slice(1).split('/').map(decodeURIComponent);
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',String(a.hash.split("/")[0]==='#'+(mode||'lines'))));
+ if(mode==='infrastructure')infrastructure(id,q);
+ else if(mode==='build')editor(id);
+ else if(mode==='machines')machines();
+ else if(mode==='jobs')ledger(id||'',q);
+ else if(mode==='research')research(id);
+ else if(mode==='orders')main.innerHTML=tabs('05 &nbsp; / &nbsp; Space Elevator','Project deliveries')+'<div class="grid">'+phases.map((p,i)=>'<article><small>Phase 0'+(i+1)+'</small><h2>'+esc(p.title)+'</h2>'+bill(p.i)+materials(p.i)+'</article>').join('')+'</div>';
+ else production(+id||0);
+ window.scrollTo(0,0)
+}
+window.onhashchange=route;route()
+</script></html>

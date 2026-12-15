@@ -1,0 +1,1885 @@
+{
+ "mapSize": 2048,
+ "sheets": [
+  {
+   "tag": "Breaker",
+   "caption": "Ore Crusher",
+   "meshes": [
+    "Breaker"
+   ],
+   "texelsPerCm": 0.322,
+   "islands": 894,
+   "coverage": 0.9237,
+   "unique": 874
+  },
+  {
+   "tag": "DriveBreaker",
+   "caption": "Ore Crusher",
+   "meshes": [
+    "Drive_Breaker_0",
+    "Drive_Breaker_1",
+    "Drive_Breaker_2",
+    "Drive_Breaker_3",
+    "Drive_Breaker_4",
+    "Drive_Breaker_5",
+    "Drive_Breaker_6",
+    "Drive_Breaker_7",
+    "Drive_Breaker_8",
+    "Drive_Breaker_9",
+    "Drive_Breaker_10",
+    "Drive_Breaker_11"
+   ],
+   "texelsPerCm": 0.836,
+   "islands": 873,
+   "coverage": 0.8611,
+   "unique": 860
+  },
+  {
+   "tag": "Hearth",
+   "caption": "Smelting Furnace",
+   "meshes": [
+    "Hearth"
+   ],
+   "texelsPerCm": 0.472,
+   "islands": 798,
+   "coverage": 0.931,
+   "unique": 776
+  },
+  {
+   "tag": "DriveHearth",
+   "caption": "Smelting Furnace",
+   "meshes": [
+    "Drive_Hearth_0",
+    "Drive_Hearth_1",
+    "Drive_Hearth_2",
+    "Drive_Hearth_3",
+    "Drive_Hearth_4",
+    "Drive_Hearth_5",
+    "Drive_Hearth_6",
+    "Drive_Hearth_7",
+    "Drive_Hearth_8",
+    "Drive_Hearth_9",
+    "Drive_Hearth_10",
+    "Drive_Hearth_11",
+    "Drive_Hearth_12",
+    "Drive_Hearth_13",
+    "Drive_Hearth_14",
+    "Drive_Hearth_15",
+    "Drive_Hearth_16",
+    "Drive_Hearth_17"
+   ],
+   "texelsPerCm": 2.282,
+   "islands": 581,
+   "coverage": 0.8077,
+   "unique": 568
+  },
+  {
+   "tag": "Rollstand",
+   "caption": "Rolling Mill",
+   "meshes": [
+    "Rollstand"
+   ],
+   "texelsPerCm": 0.333,
+   "islands": 996,
+   "coverage": 0.8741,
+   "unique": 978
+  },
+  {
+   "tag": "DriveRollstand",
+   "caption": "Rolling Mill",
+   "meshes": [
+    "Drive_Rollstand_0",
+    "Drive_Rollstand_1",
+    "Drive_Rollstand_2",
+    "Drive_Rollstand_3",
+    "Drive_Rollstand_4",
+    "Drive_Rollstand_5",
+    "Drive_Rollstand_6",
+    "Drive_Rollstand_7",
+    "Drive_Rollstand_8",
+    "Drive_Rollstand_9",
+    "Drive_Rollstand_10",
+    "Drive_Rollstand_11",
+    "Drive_Rollstand_12",
+    "Drive_Rollstand_13",
+    "Drive_Rollstand_14",
+    "Drive_Rollstand_15",
+    "Drive_Rollstand_16",
+    "Drive_Rollstand_17",
+    "Drive_Rollstand_18",
+    "Drive_Rollstand_19",
+    "Drive_Rollstand_20",
+    "Drive_Rollstand_21",
+    "Drive_Rollstand_22",
+    "Drive_Rollstand_23",
+    "Drive_Rollstand_24",
+    "Drive_Rollstand_25",
+    "Drive_Rollstand_26",
+    "Drive_Rollstand_27",
+    "Drive_Rollstand_28",
+    "Drive_Rollstand_29",
+    "Drive_Rollstand_30",
+    "Drive_Rollstand_31",
+    "Drive_Rollstand_32",
+    "Drive_Rollstand_33",
+    "Drive_Rollstand_34",
+    "Drive_Rollstand_35",
+    "Drive_Rollstand_36",
+    "Drive_Rollstand_37",
+    "Drive_Rollstand_38",
+    "Drive_Rollstand_39",
+    "Drive_Rollstand_40",
+    "Drive_Rollstand_41",
+    "Drive_Rollstand_42",
+    "Drive_Rollstand_43",
+    "Drive_Rollstand_44",
+    "Drive_Rollstand_45",
+    "Drive_Rollstand_46",
+    "Drive_Rollstand_47",
+    "Drive_Rollstand_48",
+    "Drive_Rollstand_49",
+    "Drive_Rollstand_50",
+    "Drive_Rollstand_51",
+    "Drive_Rollstand_52",
+    "Drive_Rollstand_53",
+    "Drive_Rollstand_54",
+    "Drive_Rollstand_55",
+    "Drive_Rollstand_56",
+    "Drive_Rollstand_57",
+    "Drive_Rollstand_58",
+    "Drive_Rollstand_59",
+    "Drive_Rollstand_60",
+    "Drive_Rollstand_61",
+    "Drive_Rollstand_62",
+    "Drive_Rollstand_63",
+    "Drive_Rollstand_64",
+    "Drive_Rollstand_65",
+    "Drive_Rollstand_66",
+    "Drive_Rollstand_67",
+    "Drive_Rollstand_68",
+    "Drive_Rollstand_69",
+    "Drive_Rollstand_70",
+    "Drive_Rollstand_71",
+    "Drive_Rollstand_72",
+    "Drive_Rollstand_73",
+    "Drive_Rollstand_74",
+    "Drive_Rollstand_75",
+    "Drive_Rollstand_76",
+    "Drive_Rollstand_77",
+    "Drive_Rollstand_78",
+    "Drive_Rollstand_79"
+   ],
+   "texelsPerCm": 0.872,
+   "islands": 405,
+   "coverage": 0.8271,
+   "unique": 393
+  },
+  {
+   "tag": "Toolbench",
+   "caption": "Machining Center",
+   "meshes": [
+    "Toolbench"
+   ],
+   "texelsPerCm": 0.448,
+   "islands": 828,
+   "coverage": 0.9241,
+   "unique": 809
+  },
+  {
+   "tag": "DriveToolbench",
+   "caption": "Machining Center",
+   "meshes": [
+    "Drive_Toolbench_0",
+    "Drive_Toolbench_1",
+    "Drive_Toolbench_2",
+    "Drive_Toolbench_3",
+    "Drive_Toolbench_4",
+    "Drive_Toolbench_5",
+    "Drive_Toolbench_6",
+    "Drive_Toolbench_7",
+    "Drive_Toolbench_8",
+    "Drive_Toolbench_9",
+    "Drive_Toolbench_10",
+    "Drive_Toolbench_11",
+    "Drive_Toolbench_12",
+    "Drive_Toolbench_13",
+    "Drive_Toolbench_14",
+    "Drive_Toolbench_15",
+    "Drive_Toolbench_16",
+    "Drive_Toolbench_17",
+    "Drive_Toolbench_18",
+    "Drive_Toolbench_19",
+    "Drive_Toolbench_20",
+    "Drive_Toolbench_21",
+    "Drive_Toolbench_22",
+    "Drive_Toolbench_23",
+    "Drive_Toolbench_24",
+    "Drive_Toolbench_25",
+    "Drive_Toolbench_26",
+    "Drive_Toolbench_27",
+    "Drive_Toolbench_28",
+    "Drive_Toolbench_29",
+    "Drive_Toolbench_30",
+    "Drive_Toolbench_31",
+    "Drive_Toolbench_32",
+    "Drive_Toolbench_33",
+    "Drive_Toolbench_34",
+    "Drive_Toolbench_35",
+    "Drive_Toolbench_36",
+    "Drive_Toolbench_37",
+    "Drive_Toolbench_38",
+    "Drive_Toolbench_39",
+    "Drive_Toolbench_40",
+    "Drive_Toolbench_41",
+    "Drive_Toolbench_42"
+   ],
+   "texelsPerCm": 2.583,
+   "islands": 749,
+   "coverage": 0.8845,
+   "unique": 738
+  },
+  {
+   "tag": "Fittingtable",
+   "caption": "Mechanical Assembler",
+   "meshes": [
+    "Fittingtable"
+   ],
+   "texelsPerCm": 0.283,
+   "islands": 1017,
+   "coverage": 0.9077,
+   "unique": 997
+  },
+  {
+   "tag": "DriveFittingtable",
+   "caption": "Mechanical Assembler",
+   "meshes": [
+    "Drive_Fittingtable_0",
+    "Drive_Fittingtable_1",
+    "Drive_Fittingtable_2",
+    "Drive_Fittingtable_3",
+    "Drive_Fittingtable_4",
+    "Drive_Fittingtable_5",
+    "Drive_Fittingtable_6",
+    "Drive_Fittingtable_7",
+    "Drive_Fittingtable_8",
+    "Drive_Fittingtable_9",
+    "Drive_Fittingtable_10",
+    "Drive_Fittingtable_11",
+    "Drive_Fittingtable_12",
+    "Drive_Fittingtable_13",
+    "Drive_Fittingtable_14",
+    "Drive_Fittingtable_15",
+    "Drive_Fittingtable_16",
+    "Drive_Fittingtable_17",
+    "Drive_Fittingtable_18",
+    "Drive_Fittingtable_19",
+    "Drive_Fittingtable_20",
+    "Drive_Fittingtable_21",
+    "Drive_Fittingtable_22",
+    "Drive_Fittingtable_23",
+    "Drive_Fittingtable_24",
+    "Drive_Fittingtable_25",
+    "Drive_Fittingtable_26",
+    "Drive_Fittingtable_27",
+    "Drive_Fittingtable_28",
+    "Drive_Fittingtable_29",
+    "Drive_Fittingtable_30",
+    "Drive_Fittingtable_31",
+    "Drive_Fittingtable_32",
+    "Drive_Fittingtable_33",
+    "Drive_Fittingtable_34"
+   ],
+   "texelsPerCm": 0.935,
+   "islands": 622,
+   "coverage": 0.8699,
+   "unique": 608
+  },
+  {
+   "tag": "Shaker",
+   "caption": "Ore Separator",
+   "meshes": [
+    "Shaker"
+   ],
+   "texelsPerCm": 0.283,
+   "islands": 1093,
+   "coverage": 0.9001,
+   "unique": 1074
+  },
+  {
+   "tag": "DriveShaker",
+   "caption": "Ore Separator",
+   "meshes": [
+    "Drive_Shaker_0",
+    "Drive_Shaker_1",
+    "Drive_Shaker_2",
+    "Drive_Shaker_3",
+    "Drive_Shaker_4",
+    "Drive_Shaker_5",
+    "Drive_Shaker_6",
+    "Drive_Shaker_7",
+    "Drive_Shaker_8",
+    "Drive_Shaker_9",
+    "Drive_Shaker_10",
+    "Drive_Shaker_11",
+    "Drive_Shaker_12",
+    "Drive_Shaker_13",
+    "Drive_Shaker_14",
+    "Drive_Shaker_15",
+    "Drive_Shaker_16",
+    "Drive_Shaker_17",
+    "Drive_Shaker_18",
+    "Drive_Shaker_19",
+    "Drive_Shaker_20",
+    "Drive_Shaker_21",
+    "Drive_Shaker_22",
+    "Drive_Shaker_23",
+    "Drive_Shaker_24",
+    "Drive_Shaker_25",
+    "Drive_Shaker_26",
+    "Drive_Shaker_27",
+    "Drive_Shaker_28",
+    "Drive_Shaker_29",
+    "Drive_Shaker_30"
+   ],
+   "texelsPerCm": 0.618,
+   "islands": 374,
+   "coverage": 0.8405,
+   "unique": 357
+  },
+  {
+   "tag": "Alloypot",
+   "caption": "Alloy Furnace",
+   "meshes": [
+    "Alloypot"
+   ],
+   "texelsPerCm": 0.302,
+   "islands": 957,
+   "coverage": 0.8799,
+   "unique": 932
+  },
+  {
+   "tag": "DriveAlloypot",
+   "caption": "Alloy Furnace",
+   "meshes": [
+    "Drive_Alloypot_0",
+    "Drive_Alloypot_1",
+    "Drive_Alloypot_2",
+    "Drive_Alloypot_3",
+    "Drive_Alloypot_4",
+    "Drive_Alloypot_5",
+    "Drive_Alloypot_6",
+    "Drive_Alloypot_7",
+    "Drive_Alloypot_8",
+    "Drive_Alloypot_9",
+    "Drive_Alloypot_10",
+    "Drive_Alloypot_11",
+    "Drive_Alloypot_12",
+    "Drive_Alloypot_13",
+    "Drive_Alloypot_14",
+    "Drive_Alloypot_15",
+    "Drive_Alloypot_16",
+    "Drive_Alloypot_17",
+    "Drive_Alloypot_18",
+    "Drive_Alloypot_19",
+    "Drive_Alloypot_20",
+    "Drive_Alloypot_21",
+    "Drive_Alloypot_22",
+    "Drive_Alloypot_23",
+    "Drive_Alloypot_24",
+    "Drive_Alloypot_25",
+    "Drive_Alloypot_26",
+    "Drive_Alloypot_27",
+    "Drive_Alloypot_28",
+    "Drive_Alloypot_29",
+    "Drive_Alloypot_30",
+    "Drive_Alloypot_31",
+    "Drive_Alloypot_32",
+    "Drive_Alloypot_33"
+   ],
+   "texelsPerCm": 0.902,
+   "islands": 818,
+   "coverage": 0.9309,
+   "unique": 803
+  },
+  {
+   "tag": "Kiln",
+   "caption": "Rotary Kiln",
+   "meshes": [
+    "Kiln"
+   ],
+   "texelsPerCm": 0.231,
+   "islands": 1060,
+   "coverage": 0.8857,
+   "unique": 1037
+  },
+  {
+   "tag": "DriveKiln",
+   "caption": "Rotary Kiln",
+   "meshes": [
+    "Drive_Kiln_0",
+    "Drive_Kiln_1",
+    "Drive_Kiln_2",
+    "Drive_Kiln_3",
+    "Drive_Kiln_4",
+    "Drive_Kiln_5",
+    "Drive_Kiln_6",
+    "Drive_Kiln_7",
+    "Drive_Kiln_8",
+    "Drive_Kiln_9",
+    "Drive_Kiln_10",
+    "Drive_Kiln_11",
+    "Drive_Kiln_12",
+    "Drive_Kiln_13",
+    "Drive_Kiln_14",
+    "Drive_Kiln_15",
+    "Drive_Kiln_16",
+    "Drive_Kiln_17",
+    "Drive_Kiln_18",
+    "Drive_Kiln_19",
+    "Drive_Kiln_20",
+    "Drive_Kiln_21",
+    "Drive_Kiln_22",
+    "Drive_Kiln_23",
+    "Drive_Kiln_24"
+   ],
+   "texelsPerCm": 0.695,
+   "islands": 312,
+   "coverage": 0.7654,
+   "unique": 292
+  },
+  {
+   "tag": "Gantry",
+   "caption": "Assembly Gantry",
+   "meshes": [
+    "Gantry"
+   ],
+   "texelsPerCm": 0.16,
+   "islands": 985,
+   "coverage": 0.8676,
+   "unique": 963
+  },
+  {
+   "tag": "DriveGantry",
+   "caption": "Assembly Gantry",
+   "meshes": [
+    "Drive_Gantry_0",
+    "Drive_Gantry_1",
+    "Drive_Gantry_2",
+    "Drive_Gantry_3",
+    "Drive_Gantry_4",
+    "Drive_Gantry_5",
+    "Drive_Gantry_6",
+    "Drive_Gantry_7",
+    "Drive_Gantry_8",
+    "Drive_Gantry_9",
+    "Drive_Gantry_10",
+    "Drive_Gantry_11",
+    "Drive_Gantry_12",
+    "Drive_Gantry_13",
+    "Drive_Gantry_14",
+    "Drive_Gantry_15",
+    "Drive_Gantry_16",
+    "Drive_Gantry_17",
+    "Drive_Gantry_18",
+    "Drive_Gantry_19",
+    "Drive_Gantry_20",
+    "Drive_Gantry_21",
+    "Drive_Gantry_22",
+    "Drive_Gantry_23"
+   ],
+   "texelsPerCm": 0.396,
+   "islands": 917,
+   "coverage": 0.8566,
+   "unique": 902
+  },
+  {
+   "tag": "Melttower",
+   "caption": "Induction Furnace",
+   "meshes": [
+    "Melttower"
+   ],
+   "texelsPerCm": 0.25,
+   "islands": 1071,
+   "coverage": 0.8937,
+   "unique": 1049
+  },
+  {
+   "tag": "DriveMelttower",
+   "caption": "Induction Furnace",
+   "meshes": [
+    "Drive_Melttower_0",
+    "Drive_Melttower_1",
+    "Drive_Melttower_2",
+    "Drive_Melttower_3",
+    "Drive_Melttower_4",
+    "Drive_Melttower_5",
+    "Drive_Melttower_6",
+    "Drive_Melttower_7",
+    "Drive_Melttower_8",
+    "Drive_Melttower_9",
+    "Drive_Melttower_10",
+    "Drive_Melttower_11",
+    "Drive_Melttower_12",
+    "Drive_Melttower_13"
+   ],
+   "texelsPerCm": 1.24,
+   "islands": 456,
+   "coverage": 0.5075,
+   "unique": 440
+  },
+  {
+   "tag": "Castingwheel",
+   "caption": "Continuous Caster",
+   "meshes": [
+    "Castingwheel"
+   ],
+   "texelsPerCm": 0.31,
+   "islands": 1207,
+   "coverage": 0.8961,
+   "unique": 1187
+  },
+  {
+   "tag": "DriveCastingwheel",
+   "caption": "Continuous Caster",
+   "meshes": [
+    "Drive_Castingwheel_0",
+    "Drive_Castingwheel_1",
+    "Drive_Castingwheel_2",
+    "Drive_Castingwheel_3",
+    "Drive_Castingwheel_4",
+    "Drive_Castingwheel_5",
+    "Drive_Castingwheel_6",
+    "Drive_Castingwheel_7",
+    "Drive_Castingwheel_8",
+    "Drive_Castingwheel_9",
+    "Drive_Castingwheel_10",
+    "Drive_Castingwheel_11",
+    "Drive_Castingwheel_12",
+    "Drive_Castingwheel_13",
+    "Drive_Castingwheel_14",
+    "Drive_Castingwheel_15",
+    "Drive_Castingwheel_16",
+    "Drive_Castingwheel_17",
+    "Drive_Castingwheel_18",
+    "Drive_Castingwheel_19",
+    "Drive_Castingwheel_20",
+    "Drive_Castingwheel_21",
+    "Drive_Castingwheel_22",
+    "Drive_Castingwheel_23",
+    "Drive_Castingwheel_24",
+    "Drive_Castingwheel_25",
+    "Drive_Castingwheel_26",
+    "Drive_Castingwheel_27",
+    "Drive_Castingwheel_28"
+   ],
+   "texelsPerCm": 0.796,
+   "islands": 606,
+   "coverage": 0.9386,
+   "unique": 593
+  },
+  {
+   "tag": "Still",
+   "caption": "Solvent Still",
+   "meshes": [
+    "Still"
+   ],
+   "texelsPerCm": 0.234,
+   "islands": 915,
+   "coverage": 0.8982,
+   "unique": 893
+  },
+  {
+   "tag": "DriveStill",
+   "caption": "Solvent Still",
+   "meshes": [
+    "Drive_Still_0",
+    "Drive_Still_1",
+    "Drive_Still_2",
+    "Drive_Still_3",
+    "Drive_Still_4",
+    "Drive_Still_5",
+    "Drive_Still_6",
+    "Drive_Still_7",
+    "Drive_Still_8",
+    "Drive_Still_9",
+    "Drive_Still_10",
+    "Drive_Still_11",
+    "Drive_Still_12",
+    "Drive_Still_13"
+   ],
+   "texelsPerCm": 2.831,
+   "islands": 431,
+   "coverage": 0.7271,
+   "unique": 418
+  },
+  {
+   "tag": "Mixer",
+   "caption": "Industrial Mixer",
+   "meshes": [
+    "Mixer"
+   ],
+   "texelsPerCm": 0.287,
+   "islands": 1161,
+   "coverage": 0.9127,
+   "unique": 1139
+  },
+  {
+   "tag": "DriveMixer",
+   "caption": "Industrial Mixer",
+   "meshes": [
+    "Drive_Mixer_0",
+    "Drive_Mixer_1",
+    "Drive_Mixer_2",
+    "Drive_Mixer_3",
+    "Drive_Mixer_4",
+    "Drive_Mixer_5",
+    "Drive_Mixer_6",
+    "Drive_Mixer_7",
+    "Drive_Mixer_8",
+    "Drive_Mixer_9",
+    "Drive_Mixer_10"
+   ],
+   "texelsPerCm": 1.465,
+   "islands": 460,
+   "coverage": 0.8612,
+   "unique": 446
+  },
+  {
+   "tag": "Cleanbench",
+   "caption": "Precision Assembler",
+   "meshes": [
+    "Cleanbench"
+   ],
+   "texelsPerCm": 0.269,
+   "islands": 939,
+   "coverage": 0.9171,
+   "unique": 918
+  },
+  {
+   "tag": "DriveCleanbench",
+   "caption": "Precision Assembler",
+   "meshes": [
+    "Drive_Cleanbench_0",
+    "Drive_Cleanbench_1",
+    "Drive_Cleanbench_2",
+    "Drive_Cleanbench_3",
+    "Drive_Cleanbench_4",
+    "Drive_Cleanbench_5",
+    "Drive_Cleanbench_6",
+    "Drive_Cleanbench_7",
+    "Drive_Cleanbench_8",
+    "Drive_Cleanbench_9",
+    "Drive_Cleanbench_10",
+    "Drive_Cleanbench_11",
+    "Drive_Cleanbench_12",
+    "Drive_Cleanbench_13",
+    "Drive_Cleanbench_14",
+    "Drive_Cleanbench_15",
+    "Drive_Cleanbench_16",
+    "Drive_Cleanbench_17",
+    "Drive_Cleanbench_18"
+   ],
+   "texelsPerCm": 1.251,
+   "islands": 345,
+   "coverage": 0.7897,
+   "unique": 332
+  },
+  {
+   "tag": "Wetassembly",
+   "caption": "Hydraulic Press",
+   "meshes": [
+    "Wetassembly"
+   ],
+   "texelsPerCm": 0.203,
+   "islands": 1068,
+   "coverage": 0.9167,
+   "unique": 1049
+  },
+  {
+   "tag": "DriveWetassembly",
+   "caption": "Hydraulic Press",
+   "meshes": [
+    "Drive_Wetassembly_0",
+    "Drive_Wetassembly_1",
+    "Drive_Wetassembly_2",
+    "Drive_Wetassembly_3",
+    "Drive_Wetassembly_4",
+    "Drive_Wetassembly_5",
+    "Drive_Wetassembly_6",
+    "Drive_Wetassembly_7",
+    "Drive_Wetassembly_8",
+    "Drive_Wetassembly_9",
+    "Drive_Wetassembly_10",
+    "Drive_Wetassembly_11",
+    "Drive_Wetassembly_12"
+   ],
+   "texelsPerCm": 0.579,
+   "islands": 290,
+   "coverage": 0.7825,
+   "unique": 274
+  },
+  {
+   "tag": "Washdeck",
+   "caption": "Ore Washer",
+   "meshes": [
+    "Washdeck"
+   ],
+   "texelsPerCm": 0.216,
+   "islands": 1108,
+   "coverage": 0.9168,
+   "unique": 1086
+  },
+  {
+   "tag": "DriveWashdeck",
+   "caption": "Ore Washer",
+   "meshes": [
+    "Drive_Washdeck_0",
+    "Drive_Washdeck_1",
+    "Drive_Washdeck_2",
+    "Drive_Washdeck_3",
+    "Drive_Washdeck_4",
+    "Drive_Washdeck_5",
+    "Drive_Washdeck_6",
+    "Drive_Washdeck_7",
+    "Drive_Washdeck_8",
+    "Drive_Washdeck_9",
+    "Drive_Washdeck_10",
+    "Drive_Washdeck_11",
+    "Drive_Washdeck_12",
+    "Drive_Washdeck_13",
+    "Drive_Washdeck_14",
+    "Drive_Washdeck_15",
+    "Drive_Washdeck_16",
+    "Drive_Washdeck_17",
+    "Drive_Washdeck_18",
+    "Drive_Washdeck_19",
+    "Drive_Washdeck_20",
+    "Drive_Washdeck_21",
+    "Drive_Washdeck_22",
+    "Drive_Washdeck_23",
+    "Drive_Washdeck_24",
+    "Drive_Washdeck_25",
+    "Drive_Washdeck_26"
+   ],
+   "texelsPerCm": 0.781,
+   "islands": 691,
+   "coverage": 0.6905,
+   "unique": 671
+  },
+  {
+   "tag": "Cylindermill",
+   "caption": "Paper Mill",
+   "meshes": [
+    "Cylindermill"
+   ],
+   "texelsPerCm": 0.231,
+   "islands": 1047,
+   "coverage": 0.8792,
+   "unique": 1026
+  },
+  {
+   "tag": "DriveCylindermill",
+   "caption": "Paper Mill",
+   "meshes": [
+    "Drive_Cylindermill_0",
+    "Drive_Cylindermill_1",
+    "Drive_Cylindermill_2",
+    "Drive_Cylindermill_3",
+    "Drive_Cylindermill_4",
+    "Drive_Cylindermill_5",
+    "Drive_Cylindermill_6",
+    "Drive_Cylindermill_7",
+    "Drive_Cylindermill_8",
+    "Drive_Cylindermill_9",
+    "Drive_Cylindermill_10",
+    "Drive_Cylindermill_11",
+    "Drive_Cylindermill_12",
+    "Drive_Cylindermill_13",
+    "Drive_Cylindermill_14",
+    "Drive_Cylindermill_15",
+    "Drive_Cylindermill_16",
+    "Drive_Cylindermill_17",
+    "Drive_Cylindermill_18",
+    "Drive_Cylindermill_19",
+    "Drive_Cylindermill_20",
+    "Drive_Cylindermill_21",
+    "Drive_Cylindermill_22",
+    "Drive_Cylindermill_23",
+    "Drive_Cylindermill_24",
+    "Drive_Cylindermill_25",
+    "Drive_Cylindermill_26",
+    "Drive_Cylindermill_27",
+    "Drive_Cylindermill_28",
+    "Drive_Cylindermill_29",
+    "Drive_Cylindermill_30",
+    "Drive_Cylindermill_31",
+    "Drive_Cylindermill_32",
+    "Drive_Cylindermill_33",
+    "Drive_Cylindermill_34",
+    "Drive_Cylindermill_35",
+    "Drive_Cylindermill_36",
+    "Drive_Cylindermill_37",
+    "Drive_Cylindermill_38",
+    "Drive_Cylindermill_39",
+    "Drive_Cylindermill_40",
+    "Drive_Cylindermill_41",
+    "Drive_Cylindermill_42",
+    "Drive_Cylindermill_43"
+   ],
+   "texelsPerCm": 0.49,
+   "islands": 218,
+   "coverage": 0.9109,
+   "unique": 203
+  },
+  {
+   "tag": "RidgeRotor",
+   "caption": "Wind Turbine Mk.1",
+   "meshes": [
+    "RidgeRotor"
+   ],
+   "texelsPerCm": 0.508,
+   "islands": 834,
+   "coverage": 0.8551,
+   "unique": 816
+  },
+  {
+   "tag": "DriveRidgeRotor",
+   "caption": "Wind Turbine Mk.1",
+   "meshes": [
+    "Drive_RidgeRotor_0",
+    "Drive_RidgeRotor_1",
+    "Drive_RidgeRotor_2"
+   ],
+   "texelsPerCm": 0.742,
+   "islands": 1123,
+   "coverage": 0.9436,
+   "unique": 1114
+  },
+  {
+   "tag": "HighMast",
+   "caption": "Wind Turbine Mk.2",
+   "meshes": [
+    "HighMast"
+   ],
+   "texelsPerCm": 0.28,
+   "islands": 884,
+   "coverage": 0.8536,
+   "unique": 863
+  },
+  {
+   "tag": "DriveHighMast",
+   "caption": "Wind Turbine Mk.2",
+   "meshes": [
+    "Drive_HighMast_0",
+    "Drive_HighMast_1",
+    "Drive_HighMast_2",
+    "Drive_HighMast_3"
+   ],
+   "texelsPerCm": 0.32,
+   "islands": 1371,
+   "coverage": 0.948,
+   "unique": 1362
+  },
+  {
+   "tag": "Settler",
+   "caption": "Settling Tank",
+   "meshes": [
+    "Settler"
+   ],
+   "texelsPerCm": 0.368,
+   "islands": 825,
+   "coverage": 0.8556,
+   "unique": 806
+  },
+  {
+   "tag": "DriveSettler",
+   "caption": "Settling Tank",
+   "meshes": [
+    "Drive_Settler_0",
+    "Drive_Settler_1",
+    "Drive_Settler_2",
+    "Drive_Settler_3",
+    "Drive_Settler_4",
+    "Drive_Settler_5",
+    "Drive_Settler_6"
+   ],
+   "texelsPerCm": 7.038,
+   "islands": 155,
+   "coverage": 0.8448,
+   "unique": 147
+  },
+  {
+   "tag": "Preheater",
+   "caption": "Feed Heater",
+   "meshes": [
+    "Preheater"
+   ],
+   "texelsPerCm": 0.279,
+   "islands": 889,
+   "coverage": 0.8918,
+   "unique": 869
+  },
+  {
+   "tag": "DrivePreheater",
+   "caption": "Feed Heater",
+   "meshes": [
+    "Drive_Preheater_0",
+    "Drive_Preheater_1",
+    "Drive_Preheater_2",
+    "Drive_Preheater_3",
+    "Drive_Preheater_4",
+    "Drive_Preheater_5",
+    "Drive_Preheater_6",
+    "Drive_Preheater_7",
+    "Drive_Preheater_8",
+    "Drive_Preheater_9",
+    "Drive_Preheater_10",
+    "Drive_Preheater_11",
+    "Drive_Preheater_12",
+    "Drive_Preheater_13",
+    "Drive_Preheater_14",
+    "Drive_Preheater_15",
+    "Drive_Preheater_16",
+    "Drive_Preheater_17"
+   ],
+   "texelsPerCm": 15.91,
+   "islands": 41,
+   "coverage": 0.7136,
+   "unique": 34
+  },
+  {
+   "tag": "Fractionator",
+   "caption": "Fractionating Column",
+   "meshes": [
+    "Fractionator"
+   ],
+   "texelsPerCm": 0.301,
+   "islands": 889,
+   "coverage": 0.9059,
+   "unique": 869
+  },
+  {
+   "tag": "DriveFractionator",
+   "caption": "Fractionating Column",
+   "meshes": [
+    "Drive_Fractionator_0",
+    "Drive_Fractionator_1",
+    "Drive_Fractionator_2",
+    "Drive_Fractionator_3",
+    "Drive_Fractionator_4",
+    "Drive_Fractionator_5",
+    "Drive_Fractionator_6",
+    "Drive_Fractionator_7",
+    "Drive_Fractionator_8",
+    "Drive_Fractionator_9",
+    "Drive_Fractionator_10",
+    "Drive_Fractionator_11"
+   ],
+   "texelsPerCm": 7.043,
+   "islands": 137,
+   "coverage": 0.8036,
+   "unique": 129
+  },
+  {
+   "tag": "Reactor",
+   "caption": "Process Reactor",
+   "meshes": [
+    "Reactor"
+   ],
+   "texelsPerCm": 0.302,
+   "islands": 1124,
+   "coverage": 0.9278,
+   "unique": 1103
+  },
+  {
+   "tag": "DriveReactor",
+   "caption": "Process Reactor",
+   "meshes": [
+    "Drive_Reactor_0",
+    "Drive_Reactor_1",
+    "Drive_Reactor_2",
+    "Drive_Reactor_3",
+    "Drive_Reactor_4",
+    "Drive_Reactor_5",
+    "Drive_Reactor_6"
+   ],
+   "texelsPerCm": 3.122,
+   "islands": 357,
+   "coverage": 0.8143,
+   "unique": 348
+  },
+  {
+   "tag": "Filler",
+   "caption": "Filling Station",
+   "meshes": [
+    "Filler"
+   ],
+   "texelsPerCm": 0.35,
+   "islands": 903,
+   "coverage": 0.8876,
+   "unique": 882
+  },
+  {
+   "tag": "DriveFiller",
+   "caption": "Filling Station",
+   "meshes": [
+    "Drive_Filler_0",
+    "Drive_Filler_1",
+    "Drive_Filler_2",
+    "Drive_Filler_3",
+    "Drive_Filler_4",
+    "Drive_Filler_5",
+    "Drive_Filler_6"
+   ],
+   "texelsPerCm": 3.058,
+   "islands": 206,
+   "coverage": 0.8813,
+   "unique": 196
+  },
+  {
+   "tag": "OilMill",
+   "caption": "Wet Machining Center",
+   "meshes": [
+    "OilMill"
+   ],
+   "texelsPerCm": 0.247,
+   "islands": 774,
+   "coverage": 0.8583,
+   "unique": 755
+  },
+  {
+   "tag": "DriveOilMill",
+   "caption": "Wet Machining Center",
+   "meshes": [
+    "Drive_OilMill_0",
+    "Drive_OilMill_1",
+    "Drive_OilMill_2",
+    "Drive_OilMill_3",
+    "Drive_OilMill_4",
+    "Drive_OilMill_5",
+    "Drive_OilMill_6",
+    "Drive_OilMill_7",
+    "Drive_OilMill_8",
+    "Drive_OilMill_9"
+   ],
+   "texelsPerCm": 0.933,
+   "islands": 231,
+   "coverage": 0.8168,
+   "unique": 222
+  },
+  {
+   "tag": "Accelerator",
+   "caption": "Induction Ring",
+   "meshes": [
+    "Accelerator"
+   ],
+   "texelsPerCm": 0.174,
+   "islands": 1667,
+   "coverage": 0.9103,
+   "unique": 1644
+  },
+  {
+   "tag": "DriveAccelerator",
+   "caption": "Induction Ring",
+   "meshes": [
+    "Drive_Accelerator_0",
+    "Drive_Accelerator_1",
+    "Drive_Accelerator_2",
+    "Drive_Accelerator_3",
+    "Drive_Accelerator_4",
+    "Drive_Accelerator_5",
+    "Drive_Accelerator_6",
+    "Drive_Accelerator_7",
+    "Drive_Accelerator_8",
+    "Drive_Accelerator_9",
+    "Drive_Accelerator_10"
+   ],
+   "texelsPerCm": 2.512,
+   "islands": 208,
+   "coverage": 0.8758,
+   "unique": 196
+  },
+  {
+   "tag": "Transmuter",
+   "caption": "Matter Separator",
+   "meshes": [
+    "Transmuter"
+   ],
+   "texelsPerCm": 0.215,
+   "islands": 1073,
+   "coverage": 0.9137,
+   "unique": 1050
+  },
+  {
+   "tag": "DriveTransmuter",
+   "caption": "Matter Separator",
+   "meshes": [
+    "Drive_Transmuter_0",
+    "Drive_Transmuter_1",
+    "Drive_Transmuter_2",
+    "Drive_Transmuter_3",
+    "Drive_Transmuter_4",
+    "Drive_Transmuter_5",
+    "Drive_Transmuter_6",
+    "Drive_Transmuter_7",
+    "Drive_Transmuter_8",
+    "Drive_Transmuter_9",
+    "Drive_Transmuter_10",
+    "Drive_Transmuter_11"
+   ],
+   "texelsPerCm": 0.682,
+   "islands": 771,
+   "coverage": 0.9185,
+   "unique": 759
+  },
+  {
+   "tag": "Imprinter",
+   "caption": "Quantum Imprinter",
+   "meshes": [
+    "Imprinter"
+   ],
+   "texelsPerCm": 0.227,
+   "islands": 997,
+   "coverage": 0.8689,
+   "unique": 974
+  },
+  {
+   "tag": "DriveImprinter",
+   "caption": "Quantum Imprinter",
+   "meshes": [
+    "Drive_Imprinter_0",
+    "Drive_Imprinter_1",
+    "Drive_Imprinter_2",
+    "Drive_Imprinter_3",
+    "Drive_Imprinter_4",
+    "Drive_Imprinter_5",
+    "Drive_Imprinter_6",
+    "Drive_Imprinter_7",
+    "Drive_Imprinter_8",
+    "Drive_Imprinter_9",
+    "Drive_Imprinter_10",
+    "Drive_Imprinter_11",
+    "Drive_Imprinter_12",
+    "Drive_Imprinter_13",
+    "Drive_Imprinter_14",
+    "Drive_Imprinter_15",
+    "Drive_Imprinter_16",
+    "Drive_Imprinter_17"
+   ],
+   "texelsPerCm": 0.7,
+   "islands": 525,
+   "coverage": 0.8373,
+   "unique": 511
+  },
+  {
+   "tag": "MineHead",
+   "caption": "Mine Head",
+   "meshes": [
+    "MineHead"
+   ],
+   "texelsPerCm": 0.194,
+   "islands": 1009,
+   "coverage": 0.8904,
+   "unique": 990
+  },
+  {
+   "tag": "DriveMineHead",
+   "caption": "Mine Head",
+   "meshes": [
+    "Drive_MineHead_0",
+    "Drive_MineHead_1",
+    "Drive_MineHead_2",
+    "Drive_MineHead_3",
+    "Drive_MineHead_4",
+    "Drive_MineHead_5",
+    "Drive_MineHead_6",
+    "Drive_MineHead_7",
+    "Drive_MineHead_8",
+    "Drive_MineHead_9",
+    "Drive_MineHead_10",
+    "Drive_MineHead_11",
+    "Drive_MineHead_12",
+    "Drive_MineHead_13",
+    "Drive_MineHead_14",
+    "Drive_MineHead_15",
+    "Drive_MineHead_16",
+    "Drive_MineHead_17",
+    "Drive_MineHead_18",
+    "Drive_MineHead_19",
+    "Drive_MineHead_20",
+    "Drive_MineHead_21",
+    "Drive_MineHead_22",
+    "Drive_MineHead_23",
+    "Drive_MineHead_24",
+    "Drive_MineHead_25",
+    "Drive_MineHead_26",
+    "Drive_MineHead_27",
+    "Drive_MineHead_28",
+    "Drive_MineHead_29",
+    "Drive_MineHead_30",
+    "Drive_MineHead_31"
+   ],
+   "texelsPerCm": 0.722,
+   "islands": 707,
+   "coverage": 0.8828,
+   "unique": 696
+  },
+  {
+   "tag": "Boiler",
+   "caption": "Water-Tube Boiler",
+   "meshes": [
+    "Boiler"
+   ],
+   "texelsPerCm": 0.167,
+   "islands": 1000,
+   "coverage": 0.9018,
+   "unique": 977
+  },
+  {
+   "tag": "DriveBoiler",
+   "caption": "Water-Tube Boiler",
+   "meshes": [
+    "Drive_Boiler_0",
+    "Drive_Boiler_1",
+    "Drive_Boiler_2",
+    "Drive_Boiler_3",
+    "Drive_Boiler_4",
+    "Drive_Boiler_5",
+    "Drive_Boiler_6",
+    "Drive_Boiler_7",
+    "Drive_Boiler_8",
+    "Drive_Boiler_9",
+    "Drive_Boiler_10",
+    "Drive_Boiler_11",
+    "Drive_Boiler_12"
+   ],
+   "texelsPerCm": 2.033,
+   "islands": 346,
+   "coverage": 0.3816,
+   "unique": 335
+  },
+  {
+   "tag": "SteamTurbine",
+   "caption": "Steam Turbine",
+   "meshes": [
+    "SteamTurbine"
+   ],
+   "texelsPerCm": 0.193,
+   "islands": 1007,
+   "coverage": 0.9151,
+   "unique": 987
+  },
+  {
+   "tag": "DriveSteamTurbine",
+   "caption": "Steam Turbine",
+   "meshes": [
+    "Drive_SteamTurbine_0",
+    "Drive_SteamTurbine_1",
+    "Drive_SteamTurbine_2",
+    "Drive_SteamTurbine_3",
+    "Drive_SteamTurbine_4",
+    "Drive_SteamTurbine_5",
+    "Drive_SteamTurbine_6",
+    "Drive_SteamTurbine_7",
+    "Drive_SteamTurbine_8"
+   ],
+   "texelsPerCm": 0.64,
+   "islands": 1240,
+   "coverage": 0.7429,
+   "unique": 1230
+  },
+  {
+   "tag": "Ropeway",
+   "caption": "Ropeway Terminal",
+   "meshes": [
+    "Ropeway"
+   ],
+   "texelsPerCm": 0.34,
+   "islands": 901,
+   "coverage": 0.9197,
+   "unique": 882
+  },
+  {
+   "tag": "DriveRopeway",
+   "caption": "Ropeway Terminal",
+   "meshes": [
+    "Drive_Ropeway_0",
+    "Drive_Ropeway_1",
+    "Drive_Ropeway_2",
+    "Drive_Ropeway_3",
+    "Drive_Ropeway_4",
+    "Drive_Ropeway_5"
+   ],
+   "texelsPerCm": 1.449,
+   "islands": 382,
+   "coverage": 0.9113,
+   "unique": 372
+  },
+  {
+   "tag": "Kit1",
+   "caption": "PARTS   /   01",
+   "meshes": [
+    "P_Crush",
+    "P_Iron",
+    "P_Tin",
+    "P_Richiron",
+    "P_Tinfines",
+    "P_Liquidiron",
+    "P_Sheet",
+    "P_Channel"
+   ],
+   "texelsPerCm": 2.368,
+   "islands": 1587,
+   "coverage": 0.9485,
+   "unique": 1569
+  },
+  {
+   "tag": "Kit2",
+   "caption": "PARTS   /   02",
+   "meshes": [
+    "P_Tube",
+    "P_Spindle",
+    "P_Gear",
+    "P_Flywheel",
+    "P_Casing",
+    "P_Spring",
+    "P_Gauze",
+    "P_Rivets"
+   ],
+   "texelsPerCm": 3.421,
+   "islands": 804,
+   "coverage": 0.8908,
+   "unique": 795
+  },
+  {
+   "tag": "Kit3",
+   "caption": "PARTS   /   03",
+   "meshes": [
+    "P_Trestle",
+    "P_Drum",
+    "P_Checkvalve",
+    "P_Liftpump",
+    "P_Cablehoist",
+    "P_Sumppack",
+    "P_Copper",
+    "P_Bronze"
+   ],
+   "texelsPerCm": 2.438,
+   "islands": 725,
+   "coverage": 0.9126,
+   "unique": 705
+  },
+  {
+   "tag": "Kit4",
+   "caption": "PARTS   /   04",
+   "meshes": [
+    "P_Bearingset",
+    "P_Coil",
+    "P_Ribbon",
+    "P_Contact",
+    "P_Switchblock",
+    "P_Escapement",
+    "P_Fieldcage",
+    "P_Governor"
+   ],
+   "texelsPerCm": 2.765,
+   "islands": 923,
+   "coverage": 0.9465,
+   "unique": 907
+  },
+  {
+   "tag": "Kit5",
+   "caption": "PARTS   /   05",
+   "meshes": [
+    "P_Poweredwinch",
+    "P_Clinker",
+    "P_Kilngas",
+    "P_Insulator",
+    "P_Pressurebed",
+    "P_Motor",
+    "P_Valvechest",
+    "P_Manifold"
+   ],
+   "texelsPerCm": 2.327,
+   "islands": 1126,
+   "coverage": 0.9187,
+   "unique": 1104
+  },
+  {
+   "tag": "Kit6",
+   "caption": "PARTS   /   06",
+   "meshes": [
+    "P_Tripplate",
+    "P_Triprelay",
+    "P_Compressor",
+    "P_Tractionunit",
+    "P_Mineralpulp",
+    "P_Cardstock",
+    "P_Felt",
+    "P_Surveyroll"
+   ],
+   "texelsPerCm": 2.505,
+   "islands": 640,
+   "coverage": 0.9049,
+   "unique": 618
+  },
+  {
+   "tag": "Kit7",
+   "caption": "PARTS   /   07",
+   "meshes": [
+    "P_Resin",
+    "P_Lightoil",
+    "P_Coolant",
+    "P_Seal",
+    "P_Sightglass",
+    "P_Sightpack",
+    "P_Jacket",
+    "P_Heatstack"
+   ],
+   "texelsPerCm": 2.517,
+   "islands": 614,
+   "coverage": 0.9387,
+   "unique": 593
+  },
+  {
+   "tag": "Kit8",
+   "caption": "PARTS   /   08",
+   "meshes": [
+    "P_Coldhead",
+    "P_Linecondenser",
+    "P_Alumina",
+    "P_Redsand",
+    "P_Aluminium",
+    "P_Steel",
+    "P_Slewring",
+    "P_Wafer"
+   ],
+   "texelsPerCm": 2.443,
+   "islands": 1175,
+   "coverage": 0.9383,
+   "unique": 1151
+  },
+  {
+   "tag": "Kit9",
+   "caption": "PARTS   /   09",
+   "meshes": [
+    "P_Potting",
+    "P_Servoboard",
+    "P_Prism",
+    "P_Servodrive",
+    "P_Slewframe",
+    "P_Trimvane",
+    "P_Skyrudder",
+    "P_Cloudlouvre"
+   ],
+   "texelsPerCm": 2.307,
+   "islands": 933,
+   "coverage": 0.9362,
+   "unique": 911
+  },
+  {
+   "tag": "Kit10",
+   "caption": "PARTS   /   10",
+   "meshes": [
+    "P_Cloudengine",
+    "P_Surveystamp",
+    "P_Cassiterite",
+    "P_Mineralfiller",
+    "P_Hoistcrate",
+    "P_Compressorskid",
+    "P_Gauge",
+    "P_Testrecord"
+   ],
+   "texelsPerCm": 2.286,
+   "islands": 1292,
+   "coverage": 0.93,
+   "unique": 1269
+  },
+  {
+   "tag": "Kit11",
+   "caption": "PARTS   /   11",
+   "meshes": [
+    "P_Die",
+    "P_WornDie",
+    "P_PressKit",
+    "P_BearingBlank",
+    "P_BearingTray",
+    "P_EmptyTray",
+    "P_FilterFrame",
+    "P_LoadedFilter"
+   ],
+   "texelsPerCm": 2.794,
+   "islands": 834,
+   "coverage": 0.9346,
+   "unique": 810
+  },
+  {
+   "tag": "Kit12",
+   "caption": "PARTS   /   12",
+   "meshes": [
+    "P_FilterCake",
+    "P_CeramicBed",
+    "P_CopperSludge",
+    "P_MineralSalt",
+    "P_PackingRing",
+    "P_ServiceKit",
+    "P_CellStack",
+    "P_SpentCell"
+   ],
+   "texelsPerCm": 2.073,
+   "islands": 732,
+   "coverage": 0.951,
+   "unique": 705
+  },
+  {
+   "tag": "Kit13",
+   "caption": "PARTS   /   13",
+   "meshes": [
+    "P_ChargedCell",
+    "P_RotorCore",
+    "P_Strap",
+    "P_SlugBlank",
+    "P_Slab",
+    "P_MillScale",
+    "P_StripCoil",
+    "P_Scrap"
+   ],
+   "texelsPerCm": 2.623,
+   "islands": 951,
+   "coverage": 0.9384,
+   "unique": 930
+  },
+  {
+   "tag": "Kit14",
+   "caption": "PARTS   /   14",
+   "meshes": [
+    "P_GrindingWheel",
+    "P_Broach",
+    "P_LoadedBroach",
+    "P_DullBroach",
+    "P_Grindings",
+    "P_DriveShaft",
+    "P_Axlebox",
+    "P_Wheelset"
+   ],
+   "texelsPerCm": 2.56,
+   "islands": 570,
+   "coverage": 0.9401,
+   "unique": 553
+  },
+  {
+   "tag": "Kit15",
+   "caption": "PARTS   /   15",
+   "meshes": [
+    "P_Ferrite",
+    "P_Magnet",
+    "P_RotorStack",
+    "P_PolishingPad",
+    "P_SpentPad",
+    "P_OpticalFlat",
+    "P_LensBlank",
+    "P_Interferometer"
+   ],
+   "texelsPerCm": 2.415,
+   "islands": 387,
+   "coverage": 0.922,
+   "unique": 362
+  },
+  {
+   "tag": "Kit16",
+   "caption": "PARTS   /   16",
+   "meshes": [
+    "P_Inverter",
+    "P_BearingSteel",
+    "P_Emulsion",
+    "P_SumpOil",
+    "P_CokingCoal",
+    "P_CoalFines",
+    "P_Coke",
+    "P_CoalTar"
+   ],
+   "texelsPerCm": 2.199,
+   "islands": 1601,
+   "coverage": 0.9361,
+   "unique": 1579
+  },
+  {
+   "tag": "Kit17",
+   "caption": "PARTS   /   17",
+   "meshes": [
+    "P_Creosote",
+    "P_Pitch",
+    "P_CarbonBlack",
+    "P_CarbonBlock",
+    "P_GraphiteRod",
+    "P_CarbonBrush",
+    "P_Refractory",
+    "P_ActivatedCarbon"
+   ],
+   "texelsPerCm": 2.426,
+   "islands": 1164,
+   "coverage": 0.9316,
+   "unique": 1143
+  },
+  {
+   "tag": "Kit18",
+   "caption": "PARTS   /   18",
+   "meshes": [
+    "P_Catalyst",
+    "P_SpentCatalyst",
+    "P_SpentFilter",
+    "P_Brine",
+    "P_Caustic",
+    "P_Solvent",
+    "P_SpentSolvent",
+    "P_Etchant"
+   ],
+   "texelsPerCm": 2.691,
+   "islands": 786,
+   "coverage": 0.929,
+   "unique": 759
+  },
+  {
+   "tag": "Kit19",
+   "caption": "PARTS   /   19",
+   "meshes": [
+    "P_SpentEtchant",
+    "P_DigestLiquor",
+    "P_SpentLiquor",
+    "P_Quicklime",
+    "P_Bleach",
+    "P_Gypsum",
+    "P_CopperFlake",
+    "P_Laminate"
+   ],
+   "texelsPerCm": 2.419,
+   "islands": 889,
+   "coverage": 0.9034,
+   "unique": 860
+  },
+  {
+   "tag": "Kit20",
+   "caption": "PARTS   /   20",
+   "meshes": [
+    "P_EtchedPanel",
+    "P_MaskFilm",
+    "P_CleanWafer",
+    "P_FilterMedia"
+   ],
+   "texelsPerCm": 2.909,
+   "islands": 280,
+   "coverage": 0.9226,
+   "unique": 261
+  },
+  {
+   "tag": "Kit21",
+   "caption": "SITE   /   21",
+   "meshes": [
+    "P_DryCrude",
+    "P_HotCrude",
+    "P_Naphtha",
+    "P_Pellet",
+    "P_Gum",
+    "P_Idler",
+    "P_TapBox",
+    "P_Girder"
+   ],
+   "texelsPerCm": 3.024,
+   "islands": 686,
+   "coverage": 0.8997,
+   "unique": 674
+  },
+  {
+   "tag": "Kit22",
+   "caption": "FREIGHT   /   22",
+   "meshes": [
+    "P_Pallet",
+    "P_BeltLoad",
+    "P_GridLoad",
+    "P_TrussLoad",
+    "P_LimeMeal",
+    "P_CuRod",
+    "P_Armoured",
+    "P_Turbine"
+   ],
+   "texelsPerCm": 2.184,
+   "islands": 1622,
+   "coverage": 0.9182,
+   "unique": 1607
+  },
+  {
+   "tag": "Kit23",
+   "caption": "INFRASTRUCTURE   /   23",
+   "meshes": [
+    "P_Steam",
+    "P_Condensate",
+    "P_FlyAsh",
+    "P_AshBinder",
+    "P_DeckPanel",
+    "P_Sheave",
+    "P_HaulRope",
+    "P_HaulSkip",
+    "Span"
+   ],
+   "texelsPerCm": 2.66,
+   "islands": 681,
+   "coverage": 0.911,
+   "unique": 672
+  },
+  {
+   "tag": "Kit24",
+   "caption": "SPECIALTIES   /   24",
+   "meshes": [
+    "P_Clay",
+    "P_Greenware",
+    "P_Fireclay",
+    "P_Saggar",
+    "P_HotCase",
+    "P_SpentCase",
+    "P_HardenedPin",
+    "P_LeafChain"
+   ],
+   "texelsPerCm": 2.941,
+   "islands": 869,
+   "coverage": 0.9456,
+   "unique": 858
+  },
+  {
+   "tag": "Kit25",
+   "caption": "SPECIALTIES   /   25",
+   "meshes": [
+    "P_Zeolite",
+    "P_WetZeolite",
+    "P_SoftWater",
+    "P_BitterWater",
+    "P_SaltBlock",
+    "P_Glaze",
+    "P_Porcelain",
+    "P_Bushing"
+   ],
+   "texelsPerCm": 2.689,
+   "islands": 530,
+   "coverage": 0.9317,
+   "unique": 509
+  },
+  {
+   "tag": "Kit26",
+   "caption": "SPECIALTIES   /   26",
+   "meshes": [
+    "P_Foil",
+    "P_Varnish",
+    "P_Dielectric",
+    "P_WoundFoil",
+    "P_Capacitor",
+    "P_Contactor",
+    "P_Cubicle",
+    "P_DrivePack"
+   ],
+   "texelsPerCm": 3.002,
+   "islands": 651,
+   "coverage": 0.9312,
+   "unique": 634
+  },
+  {
+   "tag": "Kit27",
+   "caption": "SPECIALTIES   /   27",
+   "meshes": [
+    "P_Bellows",
+    "P_BackingPump",
+    "P_Viewport",
+    "P_ColdTrap",
+    "P_VacuumBench",
+    "P_MirrorBlank",
+    "P_Mirror",
+    "P_Spectrometer"
+   ],
+   "texelsPerCm": 2.52,
+   "islands": 597,
+   "coverage": 0.9214,
+   "unique": 580
+  },
+  {
+   "tag": "Kit28",
+   "caption": "SPECIALTIES   /   28",
+   "meshes": [
+    "P_LoadedChamber",
+    "P_Getter",
+    "P_SpentGetter",
+    "P_Crucible",
+    "P_Charge",
+    "P_Sample",
+    "P_Assay",
+    "P_Standard"
+   ],
+   "texelsPerCm": 2.844,
+   "islands": 655,
+   "coverage": 0.9356,
+   "unique": 636
+  },
+  {
+   "tag": "Kit29",
+   "caption": "SPECIALTIES   /   29",
+   "meshes": [
+    "P_Siderite",
+    "P_Chalcopyrite",
+    "P_Marl",
+    "P_Shale",
+    "P_Quartzite",
+    "P_Laterite",
+    "P_Brimstone",
+    "P_Auriferite"
+   ],
+   "texelsPerCm": 2.749,
+   "islands": 2350,
+   "coverage": 0.9683,
+   "unique": 2335
+  },
+  {
+   "tag": "Kit30",
+   "caption": "SPECIALTIES   /   30",
+   "meshes": [
+    "P_Breccia",
+    "P_Veinstone",
+    "P_Grit",
+    "P_Gangue",
+    "P_Flux",
+    "P_BlackSand",
+    "P_CopperMatte",
+    "P_Liner"
+   ],
+   "texelsPerCm": 2.881,
+   "islands": 2936,
+   "coverage": 0.9469,
+   "unique": 2921
+  },
+  {
+   "tag": "Kit31",
+   "caption": "SPECIALTIES   /   31",
+   "meshes": [
+    "P_Lead",
+    "P_Loom",
+    "P_Rack",
+    "P_Core",
+    "P_Section",
+    "P_Log",
+    "P_Pattern",
+    "P_Jig"
+   ],
+   "texelsPerCm": 3.825,
+   "islands": 443,
+   "coverage": 0.9335,
+   "unique": 430
+  },
+  {
+   "tag": "Ore",
+   "caption": "TIN",
+   "meshes": [
+    "Outcrop"
+   ],
+   "texelsPerCm": 0.752,
+   "islands": 1676,
+   "coverage": 0.9367,
+   "unique": 1672
+  }
+ ]
+}

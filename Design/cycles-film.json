@@ -1,0 +1,338 @@
+{
+  "version": "3.3.0",
+  "run": "Foundry33",
+  "source": "1920x1080",
+  "fps": 30,
+  "order": [
+    "Mixer",
+    "Washdeck",
+    "Rollstand",
+    "Alloypot",
+    "Cylindermill",
+    "Gantry",
+    "Breaker",
+    "Hearth",
+    "Toolbench",
+    "Fittingtable",
+    "Shaker",
+    "Kiln",
+    "Melttower",
+    "Castingwheel",
+    "Still",
+    "Cleanbench",
+    "Wetassembly"
+  ],
+  "cycles": {
+    "Breaker": {
+      "take": "Foundry33",
+      "machine": "Ore Crusher",
+      "recipe": "Crush",
+      "product": "Crushed Iron Ore",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "HWPartCrush",
+          "stored": 4,
+          "batch": 4
+        }
+      ]
+    },
+    "Hearth": {
+      "take": "Foundry33",
+      "machine": "Smelting Furnace",
+      "recipe": "Directiron",
+      "product": "Iron Billet",
+      "seconds": 6,
+      "frames": 180,
+      "observedCompletionFrame": 180,
+      "outputs": [
+        {
+          "key": "HWPartIron",
+          "stored": 3,
+          "batch": 3
+        }
+      ]
+    },
+    "Rollstand": {
+      "take": "Mill33",
+      "machine": "Rolling Mill",
+      "recipe": "Channel",
+      "product": "Iron Channel",
+      "seconds": 6,
+      "frames": 180,
+      "observedCompletionFrame": 180,
+      "outputs": [
+        {
+          "key": "HWPartChannel",
+          "stored": 1,
+          "batch": 1
+        }
+      ],
+      "angle": "Angles/Rollstand.mp4",
+      "secondTake": "Detail33",
+      "startWide": false
+    },
+    "Toolbench": {
+      "take": "Foundry33",
+      "machine": "Machining Center",
+      "recipe": "Gear",
+      "product": "Gear",
+      "seconds": 8,
+      "frames": 240,
+      "observedCompletionFrame": 240,
+      "outputs": [
+        {
+          "key": "HWPartGear",
+          "stored": 1,
+          "batch": 1
+        }
+      ]
+    },
+    "Fittingtable": {
+      "take": "Foundry33",
+      "machine": "Mechanical Assembler",
+      "recipe": "Motor",
+      "product": "Geared Motor",
+      "seconds": 12,
+      "frames": 360,
+      "observedCompletionFrame": 360,
+      "outputs": [
+        {
+          "key": "HWPartMotor",
+          "stored": 1,
+          "batch": 1
+        }
+      ]
+    },
+    "Shaker": {
+      "take": "Foundry33",
+      "machine": "Ore Separator",
+      "recipe": "Pierce",
+      "product": "Punched Strip",
+      "seconds": 6,
+      "frames": 180,
+      "observedCompletionFrame": 180,
+      "outputs": [
+        {
+          "key": "HWPartStrap",
+          "stored": 2,
+          "batch": 2
+        },
+        {
+          "key": "HWPartSlugBlank",
+          "stored": 1,
+          "batch": 1
+        }
+      ]
+    },
+    "Alloypot": {
+      "take": "Foundry33",
+      "machine": "Alloy Furnace",
+      "recipe": "Bronze",
+      "product": "Bronze Ingot",
+      "seconds": 6,
+      "frames": 180,
+      "observedCompletionFrame": 180,
+      "outputs": [
+        {
+          "key": "HWPartBronze",
+          "stored": 3,
+          "batch": 3
+        }
+      ],
+      "angle": "Angles/Alloypot.mp4",
+      "secondTake": "Detail33",
+      "startWide": false
+    },
+    "Kiln": {
+      "take": "Foundry33",
+      "machine": "Rotary Kiln",
+      "recipe": "Clinker",
+      "product": "Clinker",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "HWPartClinker",
+          "stored": 2,
+          "batch": 2
+        },
+        {
+          "key": "HWPartKilngas",
+          "stored": 1000,
+          "batch": 1000
+        }
+      ]
+    },
+    "Gantry": {
+      "take": "Beam33",
+      "machine": "Assembly Gantry",
+      "recipe": "Compressor",
+      "product": "Compressor",
+      "seconds": 20,
+      "frames": 600,
+      "observedCompletionFrame": 600,
+      "outputs": [
+        {
+          "key": "HWPartCompressor",
+          "stored": 1,
+          "batch": 1
+        }
+      ],
+      "angle": "Angles/Gantry.mp4",
+      "secondTake": "Detail33",
+      "startWide": true
+    },
+    "Melttower": {
+      "take": "Foundry33",
+      "machine": "Induction Furnace",
+      "recipe": "Liquidiron",
+      "product": "Molten Iron",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "HWPartLiquidiron",
+          "stored": 6000,
+          "batch": 6000
+        }
+      ]
+    },
+    "Castingwheel": {
+      "take": "Foundry33",
+      "machine": "Continuous Caster",
+      "recipe": "Continuousiron",
+      "product": "Iron Ingot (Continuous Casting)",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "Desc_IronIngot_C",
+          "stored": 6,
+          "batch": 6
+        }
+      ]
+    },
+    "Still": {
+      "take": "Foundry33",
+      "machine": "Distillation Column",
+      "recipe": "Oilsplit",
+      "product": "Oil Distillation",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "HWPartResin",
+          "stored": 2,
+          "batch": 2
+        },
+        {
+          "key": "HWPartLightoil",
+          "stored": 2000,
+          "batch": 2000
+        }
+      ]
+    },
+    "Mixer": {
+      "take": "Foundry33",
+      "machine": "Industrial Mixer",
+      "recipe": "Coolant",
+      "product": "Coolant",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "HWPartCoolant",
+          "stored": 2000,
+          "batch": 2000
+        }
+      ],
+      "angle": "Angles/Mixer.mp4",
+      "secondTake": "Detail33",
+      "startWide": false
+    },
+    "Cleanbench": {
+      "take": "Foundry33",
+      "machine": "Precision Assembler",
+      "recipe": "Servoboard",
+      "product": "Servo Board",
+      "seconds": 6,
+      "frames": 180,
+      "observedCompletionFrame": 180,
+      "outputs": [
+        {
+          "key": "HWPartServoboard",
+          "stored": 1,
+          "batch": 1
+        }
+      ]
+    },
+    "Wetassembly": {
+      "take": "Foundry33",
+      "machine": "Hydraulic Press",
+      "recipe": "Channelbed",
+      "product": "Alternate: Reinforced Pressure Plate",
+      "seconds": 12,
+      "frames": 360,
+      "observedCompletionFrame": 360,
+      "outputs": [
+        {
+          "key": "HWPartPressurebed",
+          "stored": 1,
+          "batch": 1
+        }
+      ]
+    },
+    "Washdeck": {
+      "take": "Foundry33",
+      "machine": "Ore Washer",
+      "recipe": "Alumina",
+      "product": "Alumina",
+      "seconds": 4,
+      "frames": 120,
+      "observedCompletionFrame": 120,
+      "outputs": [
+        {
+          "key": "HWPartAlumina",
+          "stored": 4,
+          "batch": 4
+        },
+        {
+          "key": "HWPartRedsand",
+          "stored": 4,
+          "batch": 4
+        }
+      ],
+      "angle": "Angles/Washdeck.mp4",
+      "secondTake": "Detail33",
+      "startWide": false
+    },
+    "Cylindermill": {
+      "take": "Foundry33",
+      "machine": "Paper Mill",
+      "recipe": "Cardstock",
+      "product": "Cardstock",
+      "seconds": 6,
+      "frames": 180,
+      "observedCompletionFrame": 180,
+      "outputs": [
+        {
+          "key": "HWPartCardstock",
+          "stored": 3,
+          "batch": 3
+        }
+      ],
+      "angle": "Angles/Cylindermill.mp4",
+      "secondTake": "Detail33",
+      "startWide": false
+    }
+  },
+  "secondCamera": "Detail33"
+}

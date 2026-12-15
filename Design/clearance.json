@@ -1,0 +1,613 @@
+{
+  "description": "Offline checks in centimetres. Margins ordered min XYZ, max XYZ. Sweeps cover the quantized keys and their interpolated midpoints. Access uses an 80 x 80 x 180 standing envelope against colliders and a 160 cm high interior core against art. Linkages and selected working clearances are checked separately. This is not a general self-intersection solver or in-game placement test.",
+  "result": [
+    {
+      "id": "Breaker",
+      "title": "Ore Crusher",
+      "tri": 87827,
+      "parts": 12,
+      "checks": 3108996,
+      "margins": [
+        1,
+        13.947,
+        0,
+        1,
+        6.5,
+        64
+      ],
+      "samples": 2824,
+      "lanes": 0,
+      "constraints": 500,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Hearth",
+      "title": "Smelting Furnace",
+      "tri": 68145,
+      "parts": 18,
+      "checks": 2035242,
+      "margins": [
+        1,
+        13.947,
+        0,
+        1,
+        6.5,
+        7.471
+      ],
+      "samples": 8356,
+      "lanes": 0,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Rollstand",
+      "title": "Rolling Mill",
+      "tri": 111203,
+      "parts": 80,
+      "checks": 18533452,
+      "margins": [
+        1,
+        13.947,
+        0,
+        1,
+        6.5,
+        10
+      ],
+      "samples": 75234,
+      "lanes": 0,
+      "constraints": 4464,
+      "maxJointErrorCm": 0.0179
+    },
+    {
+      "id": "Toolbench",
+      "title": "Machining Center",
+      "tri": 74399,
+      "parts": 43,
+      "checks": 18854957,
+      "margins": [
+        1,
+        13.947,
+        0,
+        1,
+        6.5,
+        41.5
+      ],
+      "samples": 40324,
+      "lanes": 0,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Fittingtable",
+      "title": "Mechanical Assembler",
+      "tri": 120965,
+      "parts": 35,
+      "checks": 19614357,
+      "margins": [
+        1,
+        0,
+        0,
+        1,
+        6.5,
+        16
+      ],
+      "samples": 25609,
+      "lanes": 6,
+      "constraints": 9974,
+      "maxJointErrorCm": 0.0647
+    },
+    {
+      "id": "Shaker",
+      "title": "Ore Separator",
+      "tri": 115851,
+      "parts": 31,
+      "checks": 7404130,
+      "margins": [
+        1,
+        0,
+        0,
+        1,
+        6.5,
+        1.35
+      ],
+      "samples": 13013,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Alloypot",
+      "title": "Alloy Furnace",
+      "tri": 159591,
+      "parts": 34,
+      "checks": 52973944,
+      "margins": [
+        1,
+        0,
+        0,
+        1,
+        6.5,
+        60.723
+      ],
+      "samples": 39682,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Kiln",
+      "title": "Rotary Kiln",
+      "tri": 145217,
+      "parts": 25,
+      "checks": 8795376,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        30
+      ],
+      "samples": 11307,
+      "lanes": 10,
+      "constraints": 905,
+      "maxJointErrorCm": 0.0105
+    },
+    {
+      "id": "Gantry",
+      "title": "Assembly Gantry",
+      "tri": 166345,
+      "parts": 24,
+      "checks": 39132247,
+      "margins": [
+        1,
+        0,
+        0,
+        1,
+        6.5,
+        163
+      ],
+      "samples": 23158,
+      "lanes": 10,
+      "constraints": 8064,
+      "maxJointErrorCm": 0.0455
+    },
+    {
+      "id": "Melttower",
+      "title": "Induction Furnace",
+      "tri": 128799,
+      "parts": 14,
+      "checks": 3903120,
+      "margins": [
+        1,
+        0,
+        0,
+        0.5,
+        7,
+        89
+      ],
+      "samples": 12054,
+      "lanes": 10,
+      "constraints": 2748,
+      "maxJointErrorCm": 0.1289
+    },
+    {
+      "id": "Castingwheel",
+      "title": "Continuous Caster",
+      "tri": 95673,
+      "parts": 29,
+      "checks": 40102075,
+      "margins": [
+        0.5,
+        0,
+        0,
+        1,
+        6.5,
+        88
+      ],
+      "samples": 45081,
+      "lanes": 6,
+      "constraints": 24044,
+      "maxJointErrorCm": 0.0433
+    },
+    {
+      "id": "Still",
+      "title": "Solvent Still",
+      "tri": 191601,
+      "parts": 14,
+      "checks": 4951406,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        117
+      ],
+      "samples": 17230,
+      "lanes": 10,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Mixer",
+      "title": "Industrial Mixer",
+      "tri": 209998,
+      "parts": 11,
+      "checks": 34133547,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        6
+      ],
+      "samples": 22075,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Cleanbench",
+      "title": "Precision Assembler",
+      "tri": 103174,
+      "parts": 19,
+      "checks": 6290800,
+      "margins": [
+        1,
+        0,
+        0,
+        1,
+        11,
+        94.175
+      ],
+      "samples": 8243,
+      "lanes": 6,
+      "constraints": 1768,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Wetassembly",
+      "title": "Hydraulic Press",
+      "tri": 154387,
+      "parts": 13,
+      "checks": 7270952,
+      "margins": [
+        0.5,
+        0,
+        0,
+        1,
+        7.5,
+        66.25
+      ],
+      "samples": 7351,
+      "lanes": 10,
+      "constraints": 928,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Washdeck",
+      "title": "Ore Washer",
+      "tri": 228209,
+      "parts": 27,
+      "checks": 24819867,
+      "margins": [
+        0.5,
+        0,
+        0,
+        1,
+        7,
+        141
+      ],
+      "samples": 28627,
+      "lanes": 10,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Cylindermill",
+      "title": "Paper Mill",
+      "tri": 155579,
+      "parts": 44,
+      "checks": 7875535,
+      "margins": [
+        0.5,
+        0,
+        0,
+        1,
+        7,
+        109
+      ],
+      "samples": 44105,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "RidgeRotor",
+      "title": "Wind Turbine Mk.1",
+      "tri": 50410,
+      "parts": 3,
+      "checks": 4391994,
+      "margins": [
+        66.311,
+        13.947,
+        0,
+        94.417,
+        11,
+        5.5
+      ],
+      "samples": 823,
+      "lanes": 0,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "HighMast",
+      "title": "Wind Turbine Mk.2",
+      "tri": 121265,
+      "parts": 4,
+      "checks": 13700720,
+      "margins": [
+        142.5,
+        0,
+        0,
+        144,
+        11,
+        5.5
+      ],
+      "samples": 2456,
+      "lanes": 10,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Settler",
+      "title": "Settling Tank",
+      "tri": 113100,
+      "parts": 7,
+      "checks": 564114,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        59.26
+      ],
+      "samples": 2919,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Preheater",
+      "title": "Feed Heater",
+      "tri": 187797,
+      "parts": 18,
+      "checks": 288308,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        279
+      ],
+      "samples": 9266,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Fractionator",
+      "title": "Fractionating Column",
+      "tri": 160336,
+      "parts": 12,
+      "checks": 633354,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        160
+      ],
+      "samples": 5804,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Reactor",
+      "title": "Process Reactor",
+      "tri": 125800,
+      "parts": 7,
+      "checks": 1199968,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7,
+        121.79
+      ],
+      "samples": 2919,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Filler",
+      "title": "Filling Station",
+      "tri": 73612,
+      "parts": 7,
+      "checks": 304832,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        11,
+        53.5
+      ],
+      "samples": 1956,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "OilMill",
+      "title": "Wet Machining Center",
+      "tri": 114009,
+      "parts": 10,
+      "checks": 2672556,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        11,
+        36.15
+      ],
+      "samples": 5491,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Accelerator",
+      "title": "Induction Ring",
+      "tri": 242664,
+      "parts": 11,
+      "checks": 2172784,
+      "margins": [
+        0.5,
+        0,
+        0,
+        1,
+        7.5,
+        156
+      ],
+      "samples": 8019,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Transmuter",
+      "title": "Matter Separator",
+      "tri": 184408,
+      "parts": 12,
+      "checks": 10960368,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        7.5,
+        100.5
+      ],
+      "samples": 7724,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Imprinter",
+      "title": "Quantum Imprinter",
+      "tri": 159694,
+      "parts": 18,
+      "checks": 13597800,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        11,
+        166.5
+      ],
+      "samples": 12215,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "MineHead",
+      "title": "Mine Head",
+      "tri": 244904,
+      "parts": 32,
+      "checks": 22671168,
+      "margins": [
+        0.2,
+        0,
+        0,
+        0.2,
+        12,
+        64
+      ],
+      "samples": 23870,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Boiler",
+      "title": "Water-Tube Boiler",
+      "tri": 170766,
+      "parts": 13,
+      "checks": 1923526,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        2,
+        80
+      ],
+      "samples": 6381,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "SteamTurbine",
+      "title": "Steam Turbine",
+      "tri": 172901,
+      "parts": 9,
+      "checks": 3346985,
+      "margins": [
+        0.5,
+        0,
+        0,
+        0.5,
+        2,
+        29
+      ],
+      "samples": 4073,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    },
+    {
+      "id": "Ropeway",
+      "title": "Ropeway Terminal",
+      "tri": 69198,
+      "parts": 6,
+      "checks": 11669020,
+      "margins": [
+        1,
+        0,
+        0,
+        1,
+        2.5,
+        40
+      ],
+      "samples": 11558,
+      "lanes": 6,
+      "constraints": 0,
+      "maxJointErrorCm": 0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highwater • Machine footprints</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 'Segoe UI',sans-serif;background:#f4f3ed;color:#1b3234}header{background:#183333;color:white;border-bottom:4px solid #f8b32b;padding:14px max(4vw,16px);display:flex;gap:1em;align-items:center;flex-wrap:wrap}header a{color:white;margin-left:auto}header b{letter-spacing:.16em}header b:before{content:"";display:inline-block;vertical-align:-2px;width:22px;height:16px;background:repeating-linear-gradient(120deg,#ffbc37 0 5px,transparent 5px 8px);margin-right:10px}
+main{width:min(1340px,92%);margin:20px auto}nav{display:flex;align-items:center;gap:9px;margin-bottom:14px}select,button{font:inherit;background:#fffefa;border:1px solid #87a19a;padding:8px 13px;color:inherit;border-radius:3px;cursor:pointer;min-height:44px}button{font-size:21px;padding:4px 15px}button:hover{background:#214c49;color:white}select{max-width:70%;font-weight:600}nav span{margin-left:auto}small,nav span,.label{font:600 12px/1.6 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}article{display:grid;grid-template-columns:54% 1fr;background:#fffefa;border:1px solid #b7c1b9}figure{position:relative;display:grid;place-items:center;margin:0;min-width:0;background:#dfe5dd}figure a{display:block;width:100%}figure img{display:block;width:100%;aspect-ratio:1;object-fit:contain}figure small{position:absolute;bottom:12px;left:16px;color:#264841}aside{padding:clamp(18px,3vw,40px);align-self:center;min-width:0}h1{font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.033em;margin:.3em 0}p{margin:.8em 0}section{border-top:1px solid #c6d1c8;margin-top:18px;padding-top:16px}svg{display:block;width:100%;max-height:285px;background:#f1f3ee;border:1px solid #ced6ce;margin:8px 0}.key{font-size:13px;display:flex;gap:14px;flex-wrap:wrap}.key b{margin-right:4px;font-size:17px}.detail{font-size:14px}footer{display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between;margin:16px 0 28px}a{color:#175f57}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #de8a18;outline-offset:2px}
+@media(max-width:850px){article{grid-template-columns:1fr}figure img{max-height:52vh}header small,nav span{display:none}select{flex:1;min-width:0}aside{padding:20px}figure small{background:#dfe5ddbd;left:6px;bottom:3px;padding:2px 4px}}
+</style></head><body>
+<header><b>HIGHWATER</b><small>Machine footprints &nbsp; / &nbsp; 6.0</small><a href="Highwater.html">Works manual</a></header>
+<main><nav><button id="prev" aria-label="Previous machine">←</button><select id="pick" aria-label="Choose machine"></select><button id="next" aria-label="Next machine">→</button><span id="counter"></span></nav>
+<article><figure><a id="full" href="#"><img id="image" alt=""></a><small>Open full size ↗</small></figure>
+<aside><div class="label" id="size"></div><h1 id="title"></h1><p id="caption"></p>
+<section><div class="label">Plan view · service side below</div><div id="plan"></div>
+<div class="key"><span><b style="color:#cf7607">■</b>Belt</span><span><b style="color:#028bb8">●</b>Pipe</span><span><b style="color:#a03744">▥</b>Ladder</span><span><b style="color:#007659">▬</b>Walkway</span></div>
+<p id="ports" class="detail"></p><p id="access" class="detail"></p></section>
+</aside></article>
+<footer><a href="Specialties6.png">View the new parts ↗</a><a href="Works6.png">Workshop gallery ↗</a><a href="District6.png">Infrastructure gallery ↗</a><a href="Construction.html">Construction estimates →</a></footer>
+</main>
+<script>
+const rows=/*ROWS*/,q=id=>document.getElementById(id);
+let current=0;
+for(const b of rows)q('pick').add(new Option(b.title,b.id));
+function select(i){location.hash=rows[(i+rows.length)%rows.length].id}
+q('prev').onclick=()=>select(current-1);q('next').onclick=()=>select(current+1);
+q('pick').onchange=e=>location.hash=e.target.value;
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='ArrowLeft')select(current-1);if(e.key==='ArrowRight')select(current+1)});
+function plan(b){
+ const k=Math.min(330/b.l,190/b.w),w=b.l*k,h=b.w*k,left=240-w/2,top=130-h/2,low=top+h;
+ let s='<svg viewBox="0 0 480 276" role="img" aria-label="Footprint divided into eight metre foundations with connection centres"><rect x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" fill="#e1ebe4" stroke="#214941" stroke-width="2"/>';
+ function line(x,y,a,d,c='#a6bbae',t=1){return '<path d="M'+x+' '+y+'L'+a+' '+d+'" stroke="'+c+'" stroke-width="'+t+'"/>'}
+ function text(x,y,v,f=13){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Segoe UI" fill="#1c413c" font-weight="600" paint-order="stroke" stroke="'+(x===240?'#e1ebe4':'#f1f3ee')+'" stroke-width="4" font-size="'+f+'">'+v+'</text>'}
+ for(let x=800;x<b.l;x+=800)s+=line(left+x*k,top,left+x*k,low);
+ for(let y=800;y<b.w;y+=800)s+=line(left,top+y*k,left+w,top+y*k);
+ s+=text(240,125,b.l/100+' × '+b.w/100+' m',18)+text(240,146,(b.l/800)+' × '+(b.w/800)+' tiles',13);
+ for(const p of b.ports){
+  const x=p.out?left+w:left,y=130-p.y*k;
+  s+=p.fluid?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#028bb8"/>':'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#cf7607"/>';
+ }
+ if(b.ports.some(p=>!p.out))s+=text(left-34,135,'IN →');
+ if(b.ports.some(p=>p.out))s+=text(left+w+36,135,'→ OUT');
+ if(b.snap)s+=line(240-200*k,low,240+200*k,low,'#007659',7);
+ for(const [x,y,start,z] of b.climbs){
+  const u=240+x*k,v=130-y*k;
+  for(let d of [-5,5])s+=line(u+d,v-6,u+d,v+7,'#a03744',2);
+  for(let d of [-4,0,4])s+=line(u-5,v+d,u+5,v+d,'#a03744',2);
+ }
+ return s+'</svg>';
+}
+function paint(){
+ current=Math.max(0,rows.findIndex(b=>b.id===location.hash.slice(1)));
+ const b=rows[current],url='Machinery/'+b.id+'.png';
+ q('pick').value=b.id;q('full').href=url;q('image').src=url;q('image').alt=b.title;
+ q('counter').textContent=String(current+1).padStart(2,'0')+' / '+rows.length;
+ q('size').textContent=b.l/100+' × '+b.w/100+' m footprint · '+b.h/100+' m clearance';
+ q('title').textContent=b.title;document.title=b.title+' • Highwater';q('caption').textContent=b.description;
+ q('plan').innerHTML=plan(b);
+ const labels=[];
+ for(const fluid of [false,true]){
+  const pins=b.ports.filter(p=>p.fluid===fluid),out=pins.filter(p=>p.out).length;
+  if(pins.length)labels.push((fluid?'Pipe centres at 1.8 m':'Belt centres at 1 m')+' · '+(pins.length-out)+' in / '+out+' out.');
+ }
+ q('ports').textContent=labels.join(' ' )||'No conveyor or pipeline connections.';
+ q('access').textContent=b.snap?'Snap a straight walkway or catwalk at the middle of the service edge, 4 m above the foundation. '+b.climbs.map(([x,y,start,z])=>'Climb from '+start/100+' to '+z/100+' m, '+(x+b.l/2)/100+' m from the left edge.').join(' '):'Ground access. This footprint has no raised walkway connection.';
+}
+addEventListener('hashchange',paint);paint()
+</script></body></html>

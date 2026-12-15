@@ -1,0 +1,370 @@
+{
+  "version": "6.0.0",
+  "machines": [
+    {
+      "machine": "Breaker",
+      "parts": 12,
+      "work": 6,
+      "recipes": 15,
+      "stock": 13
+    },
+    {
+      "machine": "Hearth",
+      "parts": 18,
+      "work": 12,
+      "recipes": 16,
+      "stock": 8
+    },
+    {
+      "machine": "Rollstand",
+      "parts": 80,
+      "work": 71,
+      "recipes": 22,
+      "stock": 13
+    },
+    {
+      "machine": "Toolbench",
+      "parts": 43,
+      "work": 37,
+      "recipes": 38,
+      "stock": 20
+    },
+    {
+      "machine": "Fittingtable",
+      "parts": 35,
+      "work": 24,
+      "recipes": 167,
+      "stock": 57
+    },
+    {
+      "machine": "Shaker",
+      "parts": 31,
+      "work": 26,
+      "recipes": 21,
+      "stock": 0
+    },
+    {
+      "machine": "Alloypot",
+      "parts": 34,
+      "work": 32,
+      "recipes": 31,
+      "stock": 18
+    },
+    {
+      "machine": "Kiln",
+      "parts": 25,
+      "work": 21,
+      "recipes": 43,
+      "stock": 2
+    },
+    {
+      "machine": "Gantry",
+      "parts": 24,
+      "work": 11,
+      "recipes": 35,
+      "stock": 14
+    },
+    {
+      "machine": "Melttower",
+      "parts": 14,
+      "work": 8,
+      "recipes": 1,
+      "stock": 0
+    },
+    {
+      "machine": "Castingwheel",
+      "parts": 29,
+      "work": 18,
+      "recipes": 1,
+      "stock": 0
+    },
+    {
+      "machine": "Still",
+      "parts": 14,
+      "work": 6,
+      "recipes": 9,
+      "stock": 1
+    },
+    {
+      "machine": "Mixer",
+      "parts": 11,
+      "work": 9,
+      "recipes": 41,
+      "stock": 13
+    },
+    {
+      "machine": "Cleanbench",
+      "parts": 19,
+      "work": 13,
+      "recipes": 52,
+      "stock": 23
+    },
+    {
+      "machine": "Wetassembly",
+      "parts": 13,
+      "work": 5,
+      "recipes": 40,
+      "stock": 14
+    },
+    {
+      "machine": "Washdeck",
+      "parts": 27,
+      "work": 25,
+      "recipes": 19,
+      "stock": 6
+    },
+    {
+      "machine": "Cylindermill",
+      "parts": 44,
+      "work": 37,
+      "recipes": 7,
+      "stock": 0
+    },
+    {
+      "machine": "RidgeRotor",
+      "parts": 3,
+      "work": 0,
+      "recipes": 0,
+      "stock": 0
+    },
+    {
+      "machine": "HighMast",
+      "parts": 4,
+      "work": 0,
+      "recipes": 0,
+      "stock": 0
+    },
+    {
+      "machine": "Settler",
+      "parts": 7,
+      "work": 5,
+      "recipes": 1,
+      "stock": 0
+    },
+    {
+      "machine": "Preheater",
+      "parts": 18,
+      "work": 16,
+      "recipes": 2,
+      "stock": 0
+    },
+    {
+      "machine": "Fractionator",
+      "parts": 12,
+      "work": 10,
+      "recipes": 1,
+      "stock": 0
+    },
+    {
+      "machine": "Reactor",
+      "parts": 7,
+      "work": 5,
+      "recipes": 46,
+      "stock": 22
+    },
+    {
+      "machine": "Filler",
+      "parts": 7,
+      "work": 5,
+      "recipes": 24,
+      "stock": 24
+    },
+    {
+      "machine": "OilMill",
+      "parts": 10,
+      "work": 8,
+      "recipes": 6,
+      "stock": 0
+    },
+    {
+      "machine": "Accelerator",
+      "parts": 11,
+      "work": 9,
+      "recipes": 12,
+      "stock": 12
+    },
+    {
+      "machine": "Transmuter",
+      "parts": 12,
+      "work": 10,
+      "recipes": 25,
+      "stock": 25
+    },
+    {
+      "machine": "Imprinter",
+      "parts": 18,
+      "work": 16,
+      "recipes": 6,
+      "stock": 6
+    },
+    {
+      "machine": "MineHead",
+      "parts": 32,
+      "work": 30,
+      "recipes": 6,
+      "stock": 0
+    },
+    {
+      "machine": "Boiler",
+      "parts": 13,
+      "work": 11,
+      "recipes": 3,
+      "stock": 0
+    },
+    {
+      "machine": "SteamTurbine",
+      "parts": 9,
+      "work": 7,
+      "recipes": 1,
+      "stock": 0
+    },
+    {
+      "machine": "Ropeway",
+      "parts": 6,
+      "work": 4,
+      "recipes": 24,
+      "stock": 0
+    }
+  ],
+  "gear": {
+    "outsideWallTriangles": 136,
+    "slotCutProgress": [
+      0.23625,
+      0.27083,
+      0.30562,
+      0.34042,
+      0.375,
+      0.40979,
+      0.44458,
+      0.47917,
+      0.51396,
+      0.54875,
+      0.58333,
+      0.61813,
+      0.65292,
+      0.6875,
+      0.72229,
+      0.75708
+    ],
+    "maxGapAxisErrorCm": 0.0016295108607690758,
+    "maxArborErrorCm": 0.0000013328003749250113,
+    "maxToolContactErrorCm": 0.5169125000000179
+  },
+  "fluids": {
+    "Mixer": {
+      "recipes": 41,
+      "uncoveredPercent": 21.58,
+      "armErrorCm": 0.000026154573140786313,
+      "clearanceCm": 45.5,
+      "chargeSamples": 259
+    },
+    "Washdeck": {
+      "recipes": 19,
+      "uncoveredPercent": 16.19,
+      "crankErrorCm": 0.021925661322727077,
+      "jetImpacts": 7885
+    },
+    "Still": {
+      "maxFloatErrorCm": 0.05244954427084281
+    }
+  },
+  "winding": {
+    "turns": 4,
+    "maxPitchDeviationCm": 0.01531743586703449
+  },
+  "gantry": {
+    "crossheadErrorCm": 6.252776074688882e-13,
+    "wheelSlipCm": 0.017634467631807024,
+    "treadRadiusCm": 45,
+    "railTopCm": 1416,
+    "axleHeightCm": 1461
+  },
+  "rollingMill": {
+    "samples": 1201,
+    "leafGapCm": 0.020762660090200023,
+    "hydraulicErrorCm": 0.02439225143491819,
+    "clampGapCm": 0,
+    "materialLengthErrorCm": 0.004828723110096966,
+    "curlingGapCm": 0.03659993062596587,
+    "weldErrorCm": 0.028066613769539117
+  },
+  "alloy": {
+    "ladles": 2,
+    "castings": 5,
+    "ramSamples": 7204,
+    "maxRodErrorCm": 0.02725364691690318,
+    "maxAxisErrorCm": 0.02727455760950756,
+    "minEngagementCm": 20.26104426891459,
+    "impactSamples": 888,
+    "simultaneousGateSamples": 334,
+    "maxRunnerErrorCm": 0.03950552423461671,
+    "maxPushErrorCm": 2.842170943040401e-14
+  },
+  "paper": {
+    "sheetLengthCm": 236,
+    "cuts": 3,
+    "stacks": 3,
+    "feedCm": 708,
+    "maxNipSlipCm": 0.04934020084900041,
+    "maxSheetGapCm": 5.684341886080802e-14,
+    "maxRegistrationErrorCm": 0.02875000000001382,
+    "knifeClearanceCm": 0.25
+  },
+  "stations": {
+    "stages": {
+      "Settler": [
+        0.34917,
+        0.62917
+      ],
+      "Preheater": [
+        0.0775,
+        0.14875,
+        0.21958,
+        0.29042,
+        0.36167,
+        0.4325
+      ],
+      "Fractionator": [
+        0.06792,
+        0.13083,
+        0.19375,
+        0.25667,
+        0.31958,
+        0.3825,
+        0.44583
+      ],
+      "Reactor": [
+        0.07917,
+        0.22917
+      ]
+    },
+    "floatErrorCm": 0.02587890625,
+    "heaterErrorCm": 0,
+    "reactorTurns": 2.0000000000000013,
+    "sealSamples": 682,
+    "nozzleErrorCm": 0,
+    "cutSamples": 1085,
+    "quillErrorCm": 0,
+    "cutterGapCm": 0,
+    "viseGapCm": 0,
+    "trayErrorCm": 0,
+    "formingErrorCm": 0.02880859375,
+    "minimumElectrodeGapCm": -0.02880859375,
+    "formingSamples": 185,
+    "orbitErrorCm": 0.3202793156635835,
+    "targetErrorCm": 0,
+    "packetSamples": 5271,
+    "activationSamples": 102,
+    "printedColumns": 6,
+    "platenErrorCm": 0,
+    "bridgeErrorCm": 0,
+    "returnErrorCm": 0.015625000000056843,
+    "traceErrorCm": 0.01845703125000231
+  },
+  "keys": 320066,
+  "stockRecipes": 291,
+  "customRecipes": 424,
+  "totalRecipes": 715,
+  "motionAliases": 334,
+  "movingComponents": 569
+}
