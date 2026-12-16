@@ -162,7 +162,17 @@ bool UHWTree::Layout(const TCHAR* Name,const TCHAR* Details,const TCHAR* Icon,co
             const int32 Key=Links.AddDefaultValue_Invalid_NeedsRehash();
             ChildPoint.Write(Links.GetKeyPtr(Key),At);
             FScriptArrayHelper Bends(Points,Points->ContainerPtrToValuePtr<void>(Links.GetValuePtr(Key)));
-            RoadPoint.Write(Bends.GetRawPtr(Bends.AddValue()),At);
+            // The UI draws a stem before the first cell on a staggered grid.
+            FIntPoint Cell=From;
+            while(Cell!=At){
+                if(Cell.X!=At.X){
+                    Cell.Y+=(Cell.X%2==0?1:0);
+                    Cell.X+=Cell.X<At.X?1:-1;
+                    if(Cell.Y>=At.Y)return false;
+                } else ++Cell.Y;
+                if(Cell!=At && ByPosition.Contains(Cell))return false;
+                RoadPoint.Write(Bends.GetRawPtr(Bends.AddValue()),Cell);
+            }
             Links.Rehash();
         }
     }
@@ -178,3 +188,4 @@ void UHighwaterWorld::AdaptPhase(int32 Number,const TCHAR* Title,const FBill& Bi
     // Keep the localized phase name supplied by the game.
     Phase->mCosts=Bill;
 }
+

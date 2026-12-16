@@ -113,6 +113,7 @@ require('./network.cjs')(data);
 for(const extra of require('./seams.cjs').extra)items.push({...extra,n:extra.id,fluid:false,uses:[],makes:[],stockUses:[]});
 require('./expedition.cjs')(data);
 require('./patch701.cjs')(data);
+require('./mam-layout.cjs')(schematics);
 for(const r of recipes)r.title=r.title.replace(/Iron Ingot \(/g,'Iron Billet (');
 for(const s of [...schematics,...data.stock])if(s.text)s.text=s.text.replace(/Iron Ingot \(/g,'Iron Billet (');
 const machineText=require('../Design/machines.json');
@@ -130,3 +131,4 @@ for(const [group,entries] of [['parts',items],['industry',data.industrialProduct
 }
 if(require.main===module){fs.writeFileSync(path.join(root,'Design','stock.json'),JSON.stringify(data.stock,null,2));fs.writeFileSync(path.join(root,'Design','campaign.json'),JSON.stringify(data,null,2));console.log(Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])))}
 module.exports=data;
+

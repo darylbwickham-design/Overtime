@@ -10,5 +10,6 @@ const rows={
 ['Actuator Plate','Drive Frame','Control Harness','Adaptive Console','Flight Control Unit','Orbital Frame','Field Generator','Turbine Module','Propulsion Charge','Orbital Server','Power Router','Warp Assembly'].forEach((name,i)=>rows['SpaceElevatorPart_'+(i+1)]=[name]);
 module.exports=Object.entries(rows).map(([id,[title,art]])=>{
  const source='Desc_'+id+'_C';if(!db.pathOf[source])throw Error(source);
- return {id,source,title,art,path:db.pathOf[source]};
+ return {id,source,title,art:art||'OT_'+id,path:db.pathOf[source]};
 });
+

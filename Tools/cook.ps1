@@ -1,9 +1,9 @@
-param([switch]$FieldPatch,[string]$Meshes='', [switch]$ReuseGeometry,[switch]$SkipBake,[switch]$BakeOnly,[string]$Engine='D:/UECSS87/Engine')
+param([switch]$StockPatch,[switch]$FieldPatch,[string]$Meshes='', [switch]$ReuseGeometry,[switch]$SkipBake,[switch]$BakeOnly,[string]$Engine='D:/UECSS87/Engine')
 $ErrorActionPreference='Stop'
 $mod=(Resolve-Path "$PSScriptRoot/..").Path
 $artRoot=if($env:HW_ART6){$env:HW_ART6}else{"$mod/../../tmp/HWArt6"}
 $work=(New-Item -ItemType Directory $artRoot -Force).FullName
-$logs=(New-Item -ItemType Directory "$mod/../../tmp/HWLogs" -Force).FullName
+$logs=if($StockPatch){(New-Item -ItemType Directory "$work/Logs" -Force).FullName}else{(New-Item -ItemType Directory "$mod/../../tmp/HWLogs" -Force).FullName}
 $project=Join-Path $work 'FactoryGame.uproject'
 foreach($folder in @('Config','Content','Mods/Highwater/Content/Works','Releases/HWBase/Windows')){New-Item -ItemType Directory "$work/$folder" -Force|Out-Null}
 Copy-Item -LiteralPath "$PSScriptRoot/DefaultEngine.ini","$PSScriptRoot/DefaultGame.ini" -Destination "$work/Config" -Force
@@ -24,7 +24,7 @@ function Start-HighwaterCommandlet([string]$stage,[string[]]$arguments) {
  $child.WaitForExit()
  if ($child.ExitCode -ne 0){Get-Content "$logs/$stage-stdout.log" -Tail 26; throw "$stage failed with exit code $($child.ExitCode)"}
 }
-$baker=if($FieldPatch){'bake701.py'}else{'bake.py'}
+$baker=if($StockPatch){'bake-stock.py'}elseif($FieldPatch){'bake701.py'}else{'bake.py'}
 if(!$SkipBake){
  $oldMeshes=$env:HIGHWATER_REBAKE
  try {
@@ -36,3 +36,5 @@ if(!$SkipBake){
 if($BakeOnly){return}
 Start-HighwaterCommandlet 'cook' @('-run=Cook','-legacyiterative','-TargetPlatform=Windows','-CookSkipRequests',"-CookDir=`"$work/Mods/Highwater/Content/Works`"",'-SkipCookingEditorContent','-AllowUncookedAssetReferences','-fileopenlog','-DLCName=Highwater','-BasedOnReleaseVersion=HWBase')
 (Get-ChildItem "$work/Mods/Highwater/Saved/Cooked/Windows/FactoryGame/Mods/Highwater/Content/Works/*.uasset").Count
+
+

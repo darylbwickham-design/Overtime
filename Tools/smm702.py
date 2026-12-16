@@ -1,5 +1,5 @@
 """Package the Windows alpha using the existing verified compact V7 asset container."""
-import hashlib,json,shutil
+import hashlib,json,shutil,os
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
 mod=Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ desc=json.loads((mod/'Highwater.uplugin').read_text())
 assert desc['SemVersion']==desc['VersionName']=='7.0.2'
 desc['Version']=8
 desc['Description']='BROKEN WIP. Overtime will be completely overhauled. Use a throwaway save and expect to start over. Windows Steam CL 588266 only.'
-target=out/'Overtime.zip'
+target=out/'Overtime.staging.zip'
 with ZipFile(releases/'Highwater-7.0.0/SMM/Highwater.zip') as base, ZipFile(releases/'Highwater-7.0.1/Highwater-7.0.1-Steam-Win64.zip') as patch, ZipFile(target,'w',ZIP_DEFLATED,compresslevel=6) as z:
     for name in base.namelist():
         if name.endswith('/'+dll):z.writestr(name,raw)
@@ -32,8 +32,12 @@ with ZipFile(releases/'Highwater-7.0.0/SMM/Highwater.zip') as base, ZipFile(rele
     for n in patch.namelist():
         if n.startswith('Highwater/Content/Paks/Windows/HighwaterFieldFactoryGame-Windows.'):
             z.writestr('Windows/'+n.split('/',1)[1],patch.read(n),compress_type=ZIP_STORED if n.endswith('.ucas') else ZIP_DEFLATED)
+    stock=Path(os.environ['HW_ART6'])/'package'
+    for ext in ['pak','utoc','ucas']:
+        name='HighwaterStockFactoryGame-Windows.'+ext
+        z.write(stock/name,'Windows/Content/Paks/Windows/'+name,compress_type=ZIP_STORED if ext=='ucas' else ZIP_DEFLATED)
 with ZipFile(target) as z:
-    assert len(set(z.namelist()))==len(z.namelist())==29
+    assert len(set(z.namelist()))==len(z.namelist())==32
     assert all(n.startswith('Windows/') and '..' not in n for n in z.namelist())
     assert z.testzip() is None and target.stat().st_size < 1000000000
     assert z.read('Windows/Binaries/Win64/'+dll)==raw
@@ -45,4 +49,6 @@ shutil.copyfile(mod/'CHANGELOG-702.md',out/'Changelog.md')
 shutil.copyfile(mod/'SMR-LISTING.md',out/'Listing.md')
 with target.open('rb') as f: checksum=hashlib.file_digest(f,'sha256').hexdigest()
 (out/'SHA256.txt').write_text(checksum+'  Overtime.zip\n')
+target=target.replace(out/'Overtime.zip')
 print(target,target.stat().st_size,checksum)
+

@@ -11,6 +11,18 @@ void UHighwaterWorld::PatchProducts()
 {
  // Reconcile inherited alternates, build-gun bills, MAM costs and unedited outputs.
  // Never rewrite player inventories, live conveyors, or a third-party mod.
+ // Existing stacks retain their original class and quantity. Mirror only the
+ // visual fields of mapped factory goods so old stacks use the same art.
+ for(const auto& Pair:Products){
+  if(!Pair.Key||!Pair.Value)continue;
+  UObject* OriginalItem=Pair.Key->GetDefaultObject();
+  UObject* NewItem=Pair.Value->GetDefaultObject();
+  for(const TCHAR* FieldName:{TEXT("mSmallIcon"),TEXT("mPersistentBigIcon"),TEXT("mConveyorMesh")}){
+   auto* Property=FindFProperty<FObjectProperty>(UFGItemDescriptor::StaticClass(),FieldName);
+   if(Property && Property->GetObjectPropertyValue_InContainer(NewItem))
+    Property->CopyCompleteValue_InContainer(OriginalItem,NewItem);
+  }
+ }
  int32 Updated=0;
  auto Remap=[&](UObject* Object,const TCHAR* Field){
   auto* Array=FindFProperty<FArrayProperty>(Object->GetClass(),Field);
@@ -132,3 +144,4 @@ void UHighwaterWorld::CheckFieldProducts()
  auto* Mesh=MeshField?MeshField->GetObjectPropertyValue_InContainer(Rod):nullptr;
  UE_LOG(LogHighwater,Display,TEXT("HighwaterCheck records=%d stale=%d strata=%d painted=%d/%d rod=%s"),Seen,Bad,VeinMaterials.Num(),Painted,Visible,*GetNameSafe(Mesh));
 }
+
