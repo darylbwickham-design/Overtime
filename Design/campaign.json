@@ -4951,7 +4951,7 @@
         "Ropeway"
       ],
       "stockUses": [
-        "Highwater Field Station"
+        "Overtime Field Station"
       ],
       "host": "Banded ore",
       "description": "A dense iron carbonate. Weathered surfaces develop a rusty brown coating."
@@ -5501,7 +5501,7 @@
       },
       "gate": "Hub4",
       "hand": false,
-      "title": "Iron Ingot (Concentrate)",
+      "title": "Iron Billet (Concentrate)",
       "station": "Smelting Furnace"
     },
     {
@@ -5533,7 +5533,7 @@
       },
       "gate": "Hub8",
       "hand": false,
-      "title": "Iron Ingot (Continuous Casting)",
+      "title": "Iron Billet (Continuous Casting)",
       "station": "Continuous Caster"
     },
     {
@@ -13085,7 +13085,7 @@
     {
       "n": "Breaker",
       "id": "Breaker",
-      "desc": "Breaks siderite for the furnace. Also dresses copper, stone, coal, quartz and caterium ores.",
+      "desc": "Crushes ore into smaller pieces for smelting and separation.",
       "gate": 0,
       "i": {
         "Iron Rod": 4,
@@ -13106,7 +13106,7 @@
     {
       "n": "Hearth",
       "id": "Hearth",
-      "desc": "Smelt crushed siderite directly into iron billets or feed enriched iron concentrate. Crushed chalcopyrite yields blister copper.",
+      "desc": "Smelts crushed siderite or iron concentrate into iron billets. Crushed chalcopyrite yields blister copper.",
       "gate": 0,
       "i": {
         "Iron Plate": 6,
@@ -13127,7 +13127,7 @@
     {
       "n": "Roll stand",
       "id": "Rollstand",
-      "desc": "Forms sheet, channel and pipe. Add a separate line for polymer sheet once naphtha is available.",
+      "desc": "Rolls metal stock into sheets, channels and pipe. The rollers can also form polymer sheet.",
       "gate": 0,
       "i": {
         "Iron Rod": 6,
@@ -13148,7 +13148,7 @@
     {
       "n": "Tool bench",
       "id": "Toolbench",
-      "desc": "Cut small batches of gears, pins and fasteners. Feed separate lines for rivets and gear blanks.",
+      "desc": "Cuts gears, pins and fasteners from metal blanks.",
       "gate": 0,
       "i": {
         "Iron Plate": 6,
@@ -13169,7 +13169,7 @@
     {
       "n": "Fitting table",
       "id": "Fittingtable",
-      "desc": "Four belt inlets feed one fixture. Leave a clear lane for the output. This table builds everything from a drum to a governor. Output amplification disabled to preserve return quantities.",
+      "desc": "Brings parts from four conveyors together at a single assembly fixture. Output amplification is disabled to prevent duplicate returns.",
       "gate": 0,
       "i": {
         "Channel": 8,
@@ -13192,7 +13192,7 @@
     {
       "n": "Shaker",
       "id": "Shaker",
-      "desc": "Separates strips from punchings, steel from scale and concentrates from ore. Leave room for both conveyor outlets. Output amplification disabled to preserve return quantities.",
+      "desc": "Sorts crushed ore, scrap and mill scale into two separate conveyor streams. Output amplification is disabled to prevent duplicate returns.",
       "gate": 1,
       "i": {
         "Channel": 4,
@@ -13215,7 +13215,7 @@
     {
       "n": "Alloy pot",
       "id": "Alloypot",
-      "desc": "Combine two solids in one crucible. Cast bronze for bearings now and structural alloys later.",
+      "desc": "Melts two solid ingredients together to produce alloys such as bronze.",
       "gate": 4,
       "i": {
         "Casing": 2,
@@ -13237,7 +13237,7 @@
     {
       "n": "Kiln",
       "id": "Kiln",
-      "desc": "Sinter ferrite and fire cement. Fit an exhaust pipeline before firing batches which release kiln gas. Output amplification disabled to preserve return quantities.",
+      "desc": "Fires cement and sinters ferrite in a rotating drum. Some batches also release kiln gas. Output amplification is disabled to prevent duplicate returns.",
       "gate": 4,
       "i": {
         "Desc_SteelPipe_C": 8,
@@ -13261,7 +13261,7 @@
     {
       "n": "Gantry",
       "id": "Gantry",
-      "desc": "Assemble compressors, traction units and the final cloud engine in the same four-input bay. Output amplification disabled to preserve return quantities.",
+      "desc": "Lifts heavy components into position to assemble compressors, traction units and cloud engines. Output amplification is disabled to prevent duplicate returns.",
       "gate": 7,
       "i": {
         "Powered winch": 2,
@@ -13286,7 +13286,7 @@
     {
       "n": "Melt tower",
       "id": "Melttower",
-      "desc": "Melts 75 Iron Concentrate into 90 m³ of Molten Iron per minute. Connect the pipe outlet to a Continuous Caster.",
+      "desc": "Melts iron concentrate and delivers molten iron to a continuous caster by pipe.",
       "gate": 8,
       "i": {
         "Compressor": 3,
@@ -13307,7 +13307,7 @@
     {
       "n": "Casting wheel",
       "id": "Castingwheel",
-      "desc": "Casts standard iron ingots at 90 per minute from molten iron.",
+      "desc": "Cools a continuous stream of molten iron and cuts the solid metal into billets.",
       "gate": 8,
       "i": {
         "Pressure bed": 6,
@@ -13328,7 +13328,7 @@
     {
       "n": "Still",
       "id": "Still",
-      "desc": "Separates prepared feeds into fuel, solvent and recovered solids. Raw oil enters a settling tank first. Output amplification disabled to preserve return quantities.",
+      "desc": "Distils prepared feedstocks into fuels and solvents and recovers residual solids. Output amplification is disabled to prevent duplicate returns.",
       "gate": 6,
       "i": {
         "Desc_SteelPipe_C": 18,
@@ -13352,7 +13352,7 @@
     {
       "n": "Mixer",
       "id": "Mixer",
-      "desc": "Three pipe inlets mix oil, kiln gas and water into coolant. Can also recover mineral filler. Output amplification disabled to preserve return quantities.",
+      "desc": "Blends oil, kiln gas and water into coolant. Other batches recover mineral filler. Output amplification is disabled to prevent duplicate returns.",
       "gate": 6,
       "i": {
         "Motor": 3,
@@ -13374,7 +13374,7 @@
     {
       "n": "Clean bench",
       "id": "Cleanbench",
-      "desc": "Locate circuit boards, connectors and optical parts in a clean fixture. Four belt inputs keep supplies separate.",
+      "desc": "Holds circuit boards, connectors and optical components in alignment during assembly.",
       "gate": 6,
       "i": {
         "Desc_SteelPipe_C": 6,
@@ -13397,7 +13397,7 @@
     {
       "n": "Wet assembly",
       "id": "Wetassembly",
-      "desc": "Fit a fluid circuit to a three-belt assembly line. Useful for pressure plates and cold heads. Output amplification disabled to preserve return quantities.",
+      "desc": "Presses components together under hydraulic load. Three conveyor inputs and a pipe supply the press. Output amplification is disabled to prevent duplicate returns.",
       "gate": 6,
       "i": {
         "Motor": 2,
@@ -13419,7 +13419,7 @@
     {
       "n": "Wash deck",
       "id": "Washdeck",
-      "desc": "Quenches loaded racks and washes ores. The return belt carries racks, salts or tailings depending on the feed. Output amplification disabled to preserve return quantities.",
+      "desc": "Washes ore and quenches loaded racks. The second conveyor carries racks, salts or tailings. Output amplification is disabled to prevent duplicate returns.",
       "gate": 4,
       "i": {
         "Desc_SteelPlate_C": 8,
@@ -13443,7 +13443,7 @@
     {
       "n": "Cylinder mill",
       "id": "Cylindermill",
-      "desc": "Run one mill for pulp, then split it between felt and card mills. Kiln gas and water enter beside the belt.",
+      "desc": "Processes mineral pulp into felt and card stock using water and kiln gas.",
       "gate": 7,
       "i": {
         "Motor": 3,
@@ -13465,7 +13465,7 @@
     {
       "n": "Ridge rotor",
       "id": "RidgeRotor",
-      "desc": "A self-governing 24 MW turbine for an isolated pump or mine.",
+      "desc": "A compact wind turbine rated at 24 MW.",
       "w": 800,
       "l": 800,
       "h": 1680,
@@ -13488,7 +13488,7 @@
     {
       "n": "High mast",
       "id": "HighMast",
-      "desc": "A remote 150 MW supply with battery-backed governor.",
+      "desc": "A 150 MW wind turbine with a battery-backed governor.",
       "w": 1600,
       "l": 1600,
       "h": 2920,
@@ -13514,7 +13514,7 @@
       "id": "Settler",
       "n": "Settler",
       "title": "Settling Tank",
-      "desc": "Separates produced water from the oil arriving at the works. The first pipe carries oil and the second carries water. Both outlets must drain.",
+      "desc": "Separates water from crude oil. Both outlets must drain before the next batch can settle.",
       "gate": 6,
       "l": 1600,
       "w": 1600,
@@ -13536,7 +13536,7 @@
       "id": "Preheater",
       "n": "Preheater",
       "title": "Feed Heater",
-      "desc": "Warms a metered stream of oil. Two heaters use the oil and water from one settling tank. Heat recovery frees water for other uses.",
+      "desc": "Heats oil before fractionation. Heat recovery reduces the demand for fresh water.",
       "gate": 6,
       "l": 2400,
       "w": 1600,
@@ -13559,7 +13559,7 @@
       "id": "Fractionator",
       "n": "Fractionator",
       "title": "Fractionating Column",
-      "desc": "Splits heated feed into naphtha and heavy oil residue. Keep their pipelines separate. A blocked outlet holds up the next cut.",
+      "desc": "Separates heated oil into naphtha and heavy oil residue. Each fraction leaves through its own pipe.",
       "gate": 6,
       "l": 2400,
       "w": 1600,
@@ -13583,7 +13583,7 @@
       "id": "Reactor",
       "n": "Reactor",
       "title": "Process Reactor",
-      "desc": "Runs a stirred batch at controlled temperature. Use separate reactors for polymer pellets and uncured rubber or dedicate a vessel to recovering process chemicals. Output amplification disabled to preserve return quantities.",
+      "desc": "Controls the temperature of a stirred batch to produce polymers or recover process chemicals. Output amplification is disabled to prevent duplicate returns.",
       "gate": 6,
       "l": 1600,
       "w": 1600,
@@ -13608,7 +13608,7 @@
       "id": "Filler",
       "n": "Filler",
       "title": "Filling Station",
-      "desc": "Meters a liquid or gas into containers. To unload it, connect a return belt for the empty packaging. Output amplification disabled to preserve return quantities.",
+      "desc": "Fills and empties containers of liquid or gas. Empty containers leave by conveyor. Output amplification is disabled to prevent duplicate returns.",
       "gate": 15,
       "l": 1600,
       "w": 1600,
@@ -13631,7 +13631,7 @@
       "id": "OilMill",
       "n": "OilMill",
       "title": "Wet Machining Center",
-      "desc": "Clamps the work under a travelling cutter. Collect the used cutting fluid separately and return it through a recovery line. Output amplification disabled to preserve return quantities.",
+      "desc": "Machines parts under a stream of cutting fluid. Used fluid leaves through a separate outlet for recovery. Output amplification is disabled to prevent duplicate returns.",
       "gate": 6,
       "l": 2400,
       "w": 1600,
@@ -13655,7 +13655,7 @@
       "id": "Accelerator",
       "n": "Accelerator",
       "title": "Induction Ring",
-      "desc": "Circulates a charge around a ring of powered magnets. Plan for a continuous 500 MW load while the ring operates.",
+      "desc": "Circulates a charge through a ring of electromagnets. Draws 500 MW while operating.",
       "gate": 8,
       "l": 3200,
       "w": 2400,
@@ -13680,7 +13680,7 @@
       "id": "Transmuter",
       "n": "Transmuter",
       "title": "Matter Separator",
-      "desc": "Aligns material in an alternating field before discharging the selected fraction. A separate connection handles process fluid.",
+      "desc": "Separates material in an alternating field. A dedicated pipe carries process fluid.",
       "gate": 10,
       "l": 2400,
       "w": 1600,
@@ -13705,7 +13705,7 @@
       "id": "Imprinter",
       "n": "Imprinter",
       "title": "Quantum Imprinter",
-      "desc": "Registers layers in a field chamber. Keep the exhaust clear and reserve one gigawatt per operating chamber.",
+      "desc": "Aligns successive layers in a field chamber. Each active chamber draws 1 GW.",
       "gate": 10,
       "l": 2400,
       "w": 1600,
@@ -13749,7 +13749,7 @@
         "Lift pump": 2,
         "Jig": 2
       },
-      "desc": "Anchor within 24 m of a matching seam. Supply tools and process fluid. Both product belts must be clear. Output follows node purity.",
+      "desc": "Extracts material from a matching seam within 24 m. Output depends on node purity. Requires tools, process fluid and two clear output belts.",
       "singleYield": true
     },
     {
@@ -13774,7 +13774,7 @@
         "Lift pump": 2,
         "Check valve": 2
       },
-      "desc": "Supply 30 coal and 100 m³ of water per minute. Send 80 m³ of steam to a turbine and 10 fly ash to a kiln. Start with fresh water, then switch the feed pipe to recovered water. Output amplification disabled to preserve return quantities.",
+      "desc": "Burns coal to turn water into steam. Fly ash leaves by conveyor. Recovered water can replace fresh feedwater. Output amplification is disabled to prevent duplicate returns.",
       "singleYield": true
     },
     {
@@ -13800,7 +13800,7 @@
         "TapBox": 4,
         "Loom": 2
       },
-      "desc": "Generates 150 MW at full speed. Pipe in 80 m³ of steam and 20 m³ of cooling water per minute. Return 100 m³ of condensate through a kiln on Feedwater Recovery. Keep separate starting power for the boiler and kiln.",
+      "desc": "Generates 150 MW from steam and cooling water. The condensate can be treated and returned to the boiler.",
       "base": "AHWSteamBase",
       "generation": 150,
       "singleYield": true
@@ -13828,7 +13828,7 @@
         "Girder": 6,
         "Cable hoist": 2
       },
-      "desc": "Link two powered terminals over a clear span of 36 to 600 m. Aim at each with Ctrl+J. Use Ctrl+Shift+J to disconnect. Choose opposite freight settings at the ends. Items wait on the sending side until delivery. An empty return is automatic.",
+      "desc": "Carries freight between powered terminals 36 to 600 m apart. Set one end to send and the other to receive. Press Ctrl+J while aiming at each terminal to link them, or Ctrl+Shift+J to disconnect.",
       "singleYield": true
     }
   ],
@@ -14227,7 +14227,7 @@
         "DrivePack": 8
       },
       "parent": [],
-      "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Ingot (Continuous Casting), Resin Distillation.",
+      "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation.",
       "icon": "Laterite",
       "recipes": [
         "Liquidiron",
@@ -16251,10 +16251,10 @@
     },
     {
       "id": "Recipe_TradingPost_C",
-      "title": "Highwater Field Station",
+      "title": "Overtime Field Station",
       "category": "Site services",
       "role": "First landing",
-      "description": "Place the field station with 20 siderite. Its bench prepares your first furnace feed.",
+      "description": "The field station houses the Craft Bench and the HUB terminal for milestone deliveries.",
       "before": {
         "Desc_OreIron_C": 20
       },
@@ -36030,7 +36030,7 @@
       },
       "grant": "Hub8",
       "icon": "Laterite",
-      "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Ingot (Continuous Casting), Resin Distillation."
+      "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation."
     },
     {
       "kind": "schematic",
@@ -43481,7 +43481,7 @@
       "kind": "recipe",
       "id": "Recipe_TradingPost_C",
       "path": "/Game/FactoryGame/Recipes/Buildings/Recipe_TradingPost.Recipe_TradingPost_C",
-      "title": "Highwater Field Station",
+      "title": "Overtime Field Station",
       "i": {
         "Siderite": 20
       },
@@ -43561,7 +43561,7 @@
       },
       "title": "HUB Upgrade 1",
       "icon": "Crush",
-      "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+      "text": "Deliver the requested parts to the HUB to complete this upgrade."
     },
     {
       "kind": "schematic",
@@ -43573,7 +43573,7 @@
       },
       "title": "HUB Upgrade 2",
       "icon": "Sheet",
-      "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+      "text": "Deliver the requested parts to the HUB to complete this upgrade."
     },
     {
       "kind": "schematic",
@@ -43585,7 +43585,7 @@
       },
       "title": "HUB Upgrade 3",
       "icon": "Spindle",
-      "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+      "text": "Deliver the requested parts to the HUB to complete this upgrade."
     },
     {
       "kind": "schematic",
@@ -43598,7 +43598,7 @@
       },
       "title": "HUB Upgrade 4",
       "icon": "Gear",
-      "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+      "text": "Deliver the requested parts to the HUB to complete this upgrade."
     },
     {
       "kind": "schematic",
@@ -43611,7 +43611,7 @@
       },
       "title": "HUB Upgrade 5",
       "icon": "Channel",
-      "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+      "text": "Deliver the requested parts to the HUB to complete this upgrade."
     },
     {
       "kind": "schematic",
@@ -43625,7 +43625,7 @@
       },
       "title": "HUB Upgrade 6",
       "icon": "Core",
-      "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+      "text": "Deliver the requested parts to the HUB to complete this upgrade."
     }
   ],
   "industrialProducts": [

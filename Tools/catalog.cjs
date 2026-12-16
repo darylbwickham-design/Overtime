@@ -113,6 +113,13 @@ require('./network.cjs')(data);
 for(const extra of require('./seams.cjs').extra)items.push({...extra,n:extra.id,fluid:false,uses:[],makes:[],stockUses:[]});
 require('./expedition.cjs')(data);
 require('./patch701.cjs')(data);
+for(const r of recipes)r.title=r.title.replace(/Iron Ingot \(/g,'Iron Billet (');
+for(const s of [...schematics,...data.stock])if(s.text)s.text=s.text.replace(/Iron Ingot \(/g,'Iron Billet (');
+const machineText=require('../Design/machines.json');
+for(const b of buildings){
+ assert(machineText[b.id],b.id);
+ b.desc=machineText[b.id]+(b.desc.includes('Output amplification disabled')?' Output amplification is disabled to prevent duplicate returns.':'');
+}
 const descriptions=require('../Design/descriptions.json');
 for(const [group,entries] of [['parts',items],['industry',data.industrialProducts]]){
  for(const item of entries){

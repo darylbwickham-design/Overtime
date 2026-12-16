@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
 mod=Path(__file__).resolve().parents[1]
 releases=Path('D:/Highwater')
-out=releases/'Highwater-7.0.2/SMM/WIP'
+out=Path('D:/Overtime/Overtime-7.0.2/SMM')
 out.mkdir(exist_ok=True,parents=True)
 dll='FactoryGameSteam-Highwater-Win64-Shipping.dll'
 binary=mod.parents[1]/'tmp/FL3121/Mods/Highwater/Binaries/Win64'/dll
@@ -19,12 +19,13 @@ assert all(line.encode('utf-16le') in raw for line in lines)
 desc=json.loads((mod/'Highwater.uplugin').read_text())
 assert desc['SemVersion']==desc['VersionName']=='7.0.2'
 desc['Version']=8
-desc['Description']='BROKEN WIP. Highwater will be completely overhauled. Use a throwaway save and expect to start over. Windows Steam CL 588266 only.'
-target=out/'Highwater.zip'
+desc['Description']='BROKEN WIP. Overtime will be completely overhauled. Use a throwaway save and expect to start over. Windows Steam CL 588266 only.'
+target=out/'Overtime.zip'
 with ZipFile(releases/'Highwater-7.0.0/SMM/Highwater.zip') as base, ZipFile(releases/'Highwater-7.0.1/Highwater-7.0.1-Steam-Win64.zip') as patch, ZipFile(target,'w',ZIP_DEFLATED,compresslevel=6) as z:
     for name in base.namelist():
         if name.endswith('/'+dll):z.writestr(name,raw)
         elif name=='Windows/Highwater.uplugin':z.writestr(name,json.dumps(desc,indent=2))
+        elif name=='Windows/Resources/Icon128.png':z.writestr(name,(mod/'Resources/Icon128.png').read_bytes())
         elif name.endswith('.ucas'):
             with base.open(name) as src,z.open(name,'w') as dst:shutil.copyfileobj(src,dst,1024*1024)
         else:z.writestr(name,base.read(name))
@@ -37,9 +38,11 @@ with ZipFile(target) as z:
     assert z.testzip() is None and target.stat().st_size < 1000000000
     assert z.read('Windows/Binaries/Win64/'+dll)==raw
     assert json.loads(z.read('Windows/Highwater.uplugin'))==desc
+    assert z.read('Windows/Resources/Icon128.png')==(mod/'Resources/Icon128.png').read_bytes()
+shutil.copyfile(mod/'Resources/Icon128.png',out/'Icon128.png')
 shutil.copyfile(mod/'Design/descriptions.json',out/'descriptions.json')
 shutil.copyfile(mod/'CHANGELOG-702.md',out/'Changelog.md')
 shutil.copyfile(mod/'SMR-LISTING.md',out/'Listing.md')
 with target.open('rb') as f: checksum=hashlib.file_digest(f,'sha256').hexdigest()
-(out/'SHA256.txt').write_text(checksum+'  Highwater.zip\n')
+(out/'SHA256.txt').write_text(checksum+'  Overtime.zip\n')
 print(target,target.stat().st_size,checksum)

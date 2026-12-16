@@ -368,7 +368,7 @@
     },
     "grant": "Hub8",
     "icon": "Laterite",
-    "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Ingot (Continuous Casting), Resin Distillation."
+    "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation."
   },
   {
     "kind": "schematic",
@@ -7819,7 +7819,7 @@
     "kind": "recipe",
     "id": "Recipe_TradingPost_C",
     "path": "/Game/FactoryGame/Recipes/Buildings/Recipe_TradingPost.Recipe_TradingPost_C",
-    "title": "Highwater Field Station",
+    "title": "Overtime Field Station",
     "i": {
       "Siderite": 20
     },
@@ -7899,7 +7899,7 @@
     },
     "title": "HUB Upgrade 1",
     "icon": "Crush",
-    "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+    "text": "Deliver the requested parts to the HUB to complete this upgrade."
   },
   {
     "kind": "schematic",
@@ -7911,7 +7911,7 @@
     },
     "title": "HUB Upgrade 2",
     "icon": "Sheet",
-    "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+    "text": "Deliver the requested parts to the HUB to complete this upgrade."
   },
   {
     "kind": "schematic",
@@ -7923,7 +7923,7 @@
     },
     "title": "HUB Upgrade 3",
     "icon": "Spindle",
-    "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+    "text": "Deliver the requested parts to the HUB to complete this upgrade."
   },
   {
     "kind": "schematic",
@@ -7936,7 +7936,7 @@
     },
     "title": "HUB Upgrade 4",
     "icon": "Gear",
-    "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+    "text": "Deliver the requested parts to the HUB to complete this upgrade."
   },
   {
     "kind": "schematic",
@@ -7949,7 +7949,7 @@
     },
     "title": "HUB Upgrade 5",
     "icon": "Channel",
-    "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+    "text": "Deliver the requested parts to the HUB to complete this upgrade."
   },
   {
     "kind": "schematic",
@@ -7963,6 +7963,6 @@
     },
     "title": "HUB Upgrade 6",
     "icon": "Core",
-    "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
+    "text": "Deliver the requested parts to the HUB to complete this upgrade."
   }
 ]

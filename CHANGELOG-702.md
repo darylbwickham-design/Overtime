@@ -1,8 +1,8 @@
-**BROKEN WIP. Highwater will be completely overhauled. Use a throwaway save and expect to start over.**
+**BROKEN WIP. Overtime will be completely overhauled. Use a throwaway save and expect to start over.**
 
-## Highwater 7.0.2 · Windows alpha
+## Overtime 7.0.2 · Windows alpha
 
-Every Highwater item now has its own description. The new text describes materials, components and their function. Production rates and unlock details remain in the recipe and research screens.
+Every Overtime item now has its own description. The new text describes materials, components and their function. Production rates and unlock details remain in the recipe and research screens.
 
 ### Changes since 7.0.0
 
@@ -10,7 +10,7 @@ Every Highwater item now has its own description. The new text describes materia
 - Smelt crushed siderite directly into iron billets. Grind chalk for concrete without a separate limestone step.
 - Copper rods now appear as strapped bundles of straight bars.
 - Ten mineral types have new surface materials.
-- The HUB retains its original milestone names. Highwater machinery and processes unlock through their corresponding milestones.
+- The HUB retains its original milestone names. Overtime machinery and processes unlock through their corresponding milestones.
 
 ### Compatibility
 

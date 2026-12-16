@@ -1,18 +1,20 @@
-# Highwater
+# Overtime
+
+![Overtime factory clock](Resources/Icon128.png)
 
 **7.0.2 is a broken work in progress. Progression can stall. Use a throwaway save and expect to start over when the overhaul lands.**
 
 [7.0.2 changes](CHANGELOG-702.md)
 
-A factory overhaul for Satisfactory. Mine siderite, recover cassiterite from the heavy sand and feed split streams into specialist machines. Highwater adds 32 buildables, over 400 production recipes and 61 MAM studies. All five Space Elevator phases have a path that leaves hard drives unspent.
+A factory overhaul for Satisfactory. Mine siderite, recover cassiterite from the heavy sand and feed split streams into specialist machines. Overtime adds 32 buildables, over 400 production recipes and 61 MAM studies. All five Space Elevator phases have a path that leaves hard drives unspent.
 
-[Mod overview, screenshots and production film](https://lumi-con.com/highwater/) · [Older Windows alpha (7.0.0)](https://github.com/darylbwickham-design/Highwater/releases/tag/v7.0.0) · [Search the works register](https://lumi-con.com/highwater/register.html)
+[Mod overview, screenshots and production film](https://lumi-con.com/overtime/) · [Search the works register](https://lumi-con.com/overtime/register.html)
 
-[![Assembly gantry in the Grass Fields](docs/assembly-gantry.jpg)](https://lumi-con.com/highwater/#film)
+[![Assembly gantry in the Grass Fields](docs/assembly-gantry.jpg)](https://lumi-con.com/overtime/#film)
 
 ## Play
 
-Use a **new world** with the default resource layout. The tested platform is Steam on Windows, game build 588266, with Satisfactory Mod Loader 3.12.1. Keep earlier Highwater worlds on their original version. Use the Windows payload in the release ZIP for a manual install into a dedicated mod profile. See the [Satisfactory mod installation guide](https://docs.ficsit.app/satisfactory-modding/latest/ManualInstallDirections.html). Multiplayer and dedicated servers are unverified.
+Use a **new world** with the default resource layout. The tested platform is Steam on Windows, game build 588266, with Satisfactory Mod Loader 3.12.1. Use a throwaway save. Use the Windows payload in the release ZIP for a manual install into a dedicated mod profile. See the [Satisfactory mod installation guide](https://docs.ficsit.app/satisfactory-modding/latest/ManualInstallDirections.html). Multiplayer and dedicated servers are unverified.
 
 ## Two paths out of a siderite seam
 
@@ -23,6 +25,8 @@ A crusher takes four siderite and produces four crushed siderite in four seconds
 Transfer Yard opens the way to Core Library. Core Library, Bearing Works and Machine Diagnostics lead to Gauge Testing. To unlock Recovered Drawings, complete Core Library and Gauge Testing, then spend one hard drive, two bore logs and a drill jig. A jig, a log and a survey stamp now yield three pattern cards. Spend cards alongside the relevant factory products to open Sheet-Metal Works or Instrument Wire.
 
 ## Source and build
+
+The internal mod reference remains `Highwater` so that Unreal can resolve the original asset paths and saved class names. The display name is Overtime.
 
 * `Source/Highwater` contains the native module, generated classes and runtime systems.
 * `Tools/catalog.cjs` assembles the campaign. `Design/campaign.json` is its generated snapshot. `Tools/codegen.cjs` writes the native class catalogue.
@@ -35,4 +39,4 @@ The art and test scripts preserve the development workspace layout. For an art b
 
 ## License
 
-MIT applies to the original Highwater code and authored content. Satisfactory, its underlying assets and technology belong to their respective owners. Highwater is an unofficial community project.
+MIT applies to the original Overtime code and authored content. Satisfactory, its underlying assets and technology belong to their respective owners. Overtime is an unofficial community project.

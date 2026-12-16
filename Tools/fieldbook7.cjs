@@ -3,7 +3,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const d=require('./catalog.cjs'),db=require('./database.cjs'),proof=require('../Design/cross-check.json');
 const {items,buildings,recipes,raw,stock,schematics,phases}=d;
 assert(proof.success&&proof.stats.highwaterRecipes===recipes.length);
-const label=k=>items.find(x=>x.n===k)?.title||db.by[raw[k]?.split('/').at(-1)+'_C']?.mDisplayName||db.by[k]?.mDisplayName||k;
+const peers=Object.fromEntries(d.industrialProducts.map(x=>[x.source,x.title]));
+for(const item of items.filter(x=>x.source))peers[raw[item.host].split('/').at(-1)+'_C']=item.title;
+for(const [id,key] of Object.entries(d.canonical))peers[id]=items.find(i=>i.n===key).title;
+const label=k=>peers[k]||peers[raw[k]?.split('/').at(-1)+'_C']||items.find(x=>x.n===k)?.title||db.by[raw[k]?.split('/').at(-1)+'_C']?.mDisplayName||db.by[k]?.mDisplayName||k;
 const step=id=>schematics.find(x=>x.id===id).title;
 const number=x=>Number(x.toFixed(2)).toLocaleString('en-GB');
 const bill=(x,k=1)=>Object.entries(x||{}).map(([s,n])=>number(n*k)+(d.fluids.includes(s)?' m³ ':' ')+label(s)).join(' · ');
@@ -34,14 +37,14 @@ for(const x of d.redirects){
  const row={...original,...patch},t=row.s;
  const fix=obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,db.fluid(k)?v/1000:v]));
  const inputs=fix(row.i),outputs=fix(row.o);
- add('Transfers',row.title,x.station+'  /  '+(row.alternate?'Alternate':'Transferred recipe'),bill(inputs)+'   →   '+bill(outputs),number(t)+' seconds per batch');
+ add('Transfers',row.title.replaceAll('Limestone','Chalk').replaceAll('Iron Ore','Siderite').replaceAll('Iron Ingot','Iron Billet'),x.station+'  /  '+(row.alternate?'Alternate':'Transferred recipe'),bill(inputs)+'   →   '+bill(outputs),number(t)+' seconds per batch');
 }
 for(const x of phases)add('Orders',x.n,'Space Elevator  /  Phase '+x.index,bill(x.i));
 for(const [id,p] of Object.entries(proof.proof))if(id.startsWith('phase:'))assert(p.tier<=9);
-const page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Highwater • Works register</title><style>'+
+const page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overtime • Works register</title><style>'+
 '*{box-sizing:border-box}body{background:#e9e7dc;color:#162f32;font:16px/1.55 Segoe UI,Arial,sans-serif;margin:0}header{background:#143235;color:#f3f2e9;border-top:6px solid #f7a13e}header div,main{max-width:1160px;margin:auto;padding:26px 4vw}h1{font-size:clamp(34px,5vw,54px);font-weight:600;letter-spacing:-2px;margin:0}small,b{font:600 13px/1.55 Consolas,monospace;letter-spacing:.6px}small{color:#ffc179}p{margin:7px 0;max-width:72ch;white-space:pre-line}details{padding:16px 20px;background:#f8f7ef;border-left:4px solid #c97724}summary{cursor:pointer;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}button,input{color:inherit;font:inherit;padding:9px 14px;border:1px solid #7a908f;border-radius:4px;background:transparent}button{cursor:pointer}button[aria-pressed=true],button:hover{background:#16474a;color:white}input{width:100%;padding:14px 18px;background:white;margin-top:16px}h2{font-size:23px;margin:0 0 2px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:12px}article{padding:18px 21px;border-top:3px solid #518782;background:#faf9f2;overflow-wrap:anywhere}b{color:#236764}output{display:block;font-size:14px;margin:14px 0}aside{color:#76511e;font-weight:600;font-size:15px;margin-top:10px}</style>'+
-'<header><div><small>HIGHWATER   /   7.0.0     •     NEW WORLDS</small><h1>Works register</h1><p>Follow a material from the seam to the workshop. Search by input, product, machine or research prerequisite.</p></div></header><main>'+
-'<details><summary>First shift and field notes</summary><p>Build the HUB with 20 siderite. At the bench, choose Crushed Siderite, then make Iron Ingots. The first crusher takes 60 siderite per minute. Split its output across two furnaces.</p><p>Look for chalcopyrite at copper sites and chalk at limestone sites. Prepare a core sample by cutting siderite at the bench. Save a crash-site drive for Recovered Drawings if you want the alternate families.</p><p>For tin, run three separators on Siderite Classification, three on Air Classification and two on Tin Sand. With 180 siderite per minute you get 210 crushed ore, 50 silica grit and 10 cassiterite. Clear both outlets on every separator.</p><p>Rates assume full speed and clear outlets. A ropeway manifest describes both directions of travel. Transfers lists recipes that used to run in retired machines.</p></details>'+
+'<header><div><small>OVERTIME   /   7.0.2     •     NEW WORLDS</small><h1>Works register</h1><p>Follow a material from the seam to the workshop. Search by input, product, machine or research prerequisite.</p></div></header><main>'+
+'<details><summary>First shift and field notes</summary><p>Build the HUB with 20 siderite. At the bench, choose Crushed Siderite, then make Iron Billets. The first crusher takes 60 siderite per minute. Split its output across two furnaces.</p><p>Look for chalcopyrite at copper sites and chalk at limestone sites. Prepare a core sample by cutting siderite at the bench. Save a crash-site drive for Recovered Drawings if you want the alternate families.</p><p>For tin, run three separators on Siderite Classification, three on Air Classification and two on Tin Sand. With 180 siderite per minute you get 210 crushed ore, 50 silica grit and 10 cassiterite. Clear both outlets on every separator.</p><p>Rates assume full speed and clear outlets. A ropeway manifest describes both directions of travel. Transfers lists recipes that used to run in retired machines.</p></details>'+
 '<input type="search" placeholder="Try siderite, wiring loom or cooling" aria-label="Search register"><nav></nav><output aria-live="polite"></output><section></section></main><script>const rows='+JSON.stringify(cards).replaceAll('<','\\u003c')+';'+
 String.raw`const $=s=>document.querySelector(s);let active='Seams';
 const elem=(tag,msg,parent)=>{const x=document.createElement(tag);x.textContent=msg;parent.appendChild(x);return x};
@@ -59,5 +62,5 @@ function render(){
  $('output').textContent=area.children.length?area.children.length+' entries':'No matches. Try a material or a shorter name.';
 }render();</script></html>`;
 assert(!page.includes('undefined')&&!page.includes('NaN'));
-fs.writeFileSync(path.join(__dirname,'../Design/Highwater.html'),page);
+fs.writeFileSync(path.join(__dirname,'../Design/Overtime.html'),page);
 console.log('Works register',cards.length,'entries');

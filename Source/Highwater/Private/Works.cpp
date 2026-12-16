@@ -145,10 +145,10 @@ namespace HWPlant
   return Socket;
  }
 }
-UHWStockGroup::UHWStockGroup(){mDisplayName=FText::FromString(TEXT("Highwater"));mMenuPriority=12;}
-UHWBuildGroup::UHWBuildGroup(){mDisplayName=FText::FromString(TEXT("Highwater"));mMenuPriority=12;}
+UHWStockGroup::UHWStockGroup(){mDisplayName=FText::FromString(TEXT("Overtime"));mMenuPriority=12;}
+UHWBuildGroup::UHWBuildGroup(){mDisplayName=FText::FromString(TEXT("Overtime"));mMenuPriority=12;}
 void UHWBuildGroup::Icon(UTexture2D* Texture){mCategoryIcon.SetResourceObject(Texture);mCategoryIcon.ImageSize=FVector2D(128,128);}
-UHWPlantGroup::UHWPlantGroup(){mDisplayName=FText::FromString(TEXT("Waterworks"));mMenuPriority=1;}
+UHWPlantGroup::UHWPlantGroup(){mDisplayName=FText::FromString(TEXT("Industrial machinery"));mMenuPriority=1;}
 void UHWStock::Setup(UClass* Peer,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Fluid)
 {
  mUseDisplayNameAndDescription=true;

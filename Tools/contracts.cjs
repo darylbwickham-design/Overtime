@@ -50,8 +50,8 @@ const start=[
  ['5','Works Dispatch','Core',{Core:4,Sheet:16,Gear:8,Wire:30}]
 ];
 module.exports=({stock,schematics,items,siteKits})=>{
- Object.assign(siteKits.find(x=>x.id==='Recipe_TradingPost_C'),{after:{Siderite:20},title:'Highwater Field Station',description:'Place the field station with 20 siderite. Its bench prepares your first furnace feed.'});
- stock.push({kind:'recipe',id:'Recipe_TradingPost_C',path:db.plans.Recipe_TradingPost_C.path,title:'Highwater Field Station',i:{Siderite:20},build:true});
+ Object.assign(siteKits.find(x=>x.id==='Recipe_TradingPost_C'),{after:{Siderite:20},title:'Overtime Field Station',description:'The field station houses the Craft Bench and the HUB terminal for milestone deliveries.'});
+ stock.push({kind:'recipe',id:'Recipe_TradingPost_C',path:db.plans.Recipe_TradingPost_C.path,title:'Overtime Field Station',i:{Siderite:20},build:true});
  for(const [k,title,icon,text,i] of [
   ['2-3','Spring Launchers','Spring','Wind the springs and fit the stops before connecting the launch pads.',{Spring:24,Sheet:16,Cable:25}],
   ['4-2','Secured Stores','Jig','Drill matching locks for remote inventory access.',{Jig:8,Spindle:20,Wire:80}],
@@ -65,7 +65,7 @@ module.exports=({stock,schematics,items,siteKits})=>{
  for(const [k,title,icon,i] of start){
   const id='Schematic_Tutorial'+k+'_C';
   stock.push({kind:'schematic',id,path:db.steps[id].path,i});
-  orders['Tutorial'+k]=[title,icon,'Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard.'];
+  orders['Tutorial'+k]=[title,icon,'Deliver the requested parts to the HUB to complete this upgrade.'];
  }
  for(const x of stock.filter(x=>x.kind==='schematic')){
   const k=x.path.split('.').pop().slice(10,-2);
