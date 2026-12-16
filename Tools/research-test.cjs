@@ -3,10 +3,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const c=require('./catalog.cjs'),proof=require('../Design/cross-check.json');
 const steps=c.schematics.filter(s=>!s.t),stock=c.items.slice(180,220),analyses=[];
 assert(proof.success&&proof.issues.length===0);
-assert.equal(steps.length,61);
+assert.equal(steps.length,63);
 assert.equal(new Set(steps.map(s=>s.tree)).size,9);
 assert.equal(steps.filter(s=>s.core).length,28);
-assert.deepEqual(proof.stats.edges,{local:54,external:45,milestone:37});
+assert.deepEqual(proof.stats.edges,{local:56,external:46,milestone:38});
 assert.deepEqual(stock.map(p=>p.id),require('./Art/parts6.cjs').names);
 for(const p of stock){
  assert(p.makes.length&&p.uses.length,p.id+' has no industrial use or source');
@@ -77,5 +77,6 @@ for(const [load,unload,rebuild,carrier] of [['ChargeChamber','ReleaseMirrors',nu
 const out={studies:steps.length,project:steps.filter(s=>s.core).length,controls:proof.stats.edges,balances:analyses};
 fs.writeFileSync(path.resolve(__dirname,'../Design/research-lines.json'),JSON.stringify(out,null,2)+'\n');
 console.log(steps.length+' studies, '+analyses.length+' line balances, 3 unprimed, primed and blocked loops verified.');
+
 
 

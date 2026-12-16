@@ -1716,6 +1716,61 @@ class UHWPartJig : public UHWStock
  GENERATED_BODY()
 };
 UCLASS()
+class UHWPartCuTube : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuMesh : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartSolderWire : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuTrim : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartConverterTap : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuSlag : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartSmelterGas : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuAnode : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuCathode : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuResidue : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartCuHarvest : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
 class AHWPlantBreaker : public AHWMachine
 {
  GENERATED_BODY()
@@ -4520,6 +4575,116 @@ class UHWMakeCoreRead : public UHWPlan
  GENERATED_BODY()
 };
 UCLASS()
+class UHWMakeCopperTubeDraw : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeWeaveCopper : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSolderCast : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeStampContacts : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeReturnTrim : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeScrapSolder : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSolderLeads : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeShieldLoom : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeCoiledJacket : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSolderBoard : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeBlowMatte : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeBreakTap : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSlagGrit : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSlagConcrete : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeScrubOffgas : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeOffgasAcid : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeAnodeCast : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeCathodePlate : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeStripRack : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeAnodeRecovery : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeCathodeRod : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeCathodeFoil : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
 class UHWHub0 : public UHWStep
 {
  GENERATED_BODY()
@@ -4876,6 +5041,16 @@ class UHWPetrology : public UHWStep
 };
 UCLASS()
 class UHWArchive : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWGasWorks : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTankhouse : public UHWStep
 {
  GENERATED_BODY()
 };

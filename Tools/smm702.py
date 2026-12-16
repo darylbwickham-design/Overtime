@@ -11,7 +11,7 @@ binary=mod.parents[1]/'tmp/FL3121/Mods/Highwater/Binaries/Win64'/dll
 code=(mod/'Source/Highwater/Private/WorksCatalog.cpp').read_text()
 data=json.loads((mod/'Design/descriptions.json').read_text())
 lines=[v for group in data.values() for v in group.values()]
-assert len(lines)==len(set(lines))==338
+assert len(lines)==len(set(lines))==349
 assert all('TEXT("'+x+'")' in code for x in lines)
 assert all(x not in code for x in ['Standard output at 100%','Also available at the Craft Bench','Research includes '])
 raw=binary.read_bytes()
@@ -51,4 +51,5 @@ with target.open('rb') as f: checksum=hashlib.file_digest(f,'sha256').hexdigest(
 (out/'SHA256.txt').write_text(checksum+'  Overtime.zip\n')
 target=target.replace(out/'Overtime.zip')
 print(target,target.stat().st_size,checksum)
+
 

@@ -3,7 +3,7 @@
 // one half row. The final vertical segment consumes two.
 const layouts=[
  'Study01:30 Study02:32 Failure:25 Study03:45',
- 'Study04:30 Exchange:32 PolishWater:25 Study05:45 TailWater:38 Study06:58',
+ 'Study04:30 Exchange:32 PolishWater:25 Study05:45 TailWater:38 Study06:58 GasWorks:47 Tankhouse:49',
  'Chain:30 Study07:32 Rigging:25 Study08:45 Study09:47',
  'Petrology:30 Study10:32 HoistTest:25 Study11:45 Study12:38 Sampling:58 Certification:5a',
  'Archive:30 Family1:14 Family2:34 Family4:54 Family3:27 Family7:36 Family5:56 Family6:58',
@@ -39,5 +39,6 @@ module.exports=steps=>{
   }
  }
 };
+
 
 

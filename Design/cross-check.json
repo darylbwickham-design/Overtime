@@ -12,18 +12,18 @@
     "stockConstruction": 526,
     "stockManufacturing": 47,
     "driveChanges": 50,
-    "highwaterRecipes": 452,
+    "highwaterRecipes": 474,
     "highwaterOnNativeMachines": 0,
     "highwaterBuildings": 32,
-    "items": 244,
-    "optionalItems": 22,
+    "items": 255,
+    "optionalItems": 29,
     "edges": {
-      "local": 54,
-      "external": 45,
-      "milestone": 37
+      "local": 56,
+      "external": 46,
+      "milestone": 38
     },
     "projectStudies": 28,
-    "branches": 61,
+    "branches": 63,
     "phases": 5
   },
   "issues": [],
@@ -4991,6 +4991,40 @@
       "recipes": {
         "TracePattern": 4
       }
+    },
+    {
+      "id": "GasWorks",
+      "core": false,
+      "parents": [
+        "Study05"
+      ],
+      "tier": 6,
+      "recipes": {
+        "BlowMatte": 6,
+        "BreakTap": 6,
+        "SlagGrit": 6,
+        "SlagConcrete": 6,
+        "ScrubOffgas": 6,
+        "OffgasAcid": 6
+      }
+    },
+    {
+      "id": "Tankhouse",
+      "core": false,
+      "parents": [
+        "GasWorks",
+        "Hub8",
+        "ThinStrip"
+      ],
+      "tier": 7,
+      "recipes": {
+        "AnodeCast": 7,
+        "CathodePlate": 7,
+        "StripRack": 7,
+        "AnodeRecovery": 7,
+        "CathodeRod": 7,
+        "CathodeFoil": 7
+      }
     }
   ],
   "items": [
@@ -6457,6 +6491,72 @@
       "source": "made:IndexJig",
       "tier": 2,
       "optional": false
+    },
+    {
+      "name": "CuTube",
+      "source": "made:CopperTubeDraw",
+      "tier": 3,
+      "optional": false
+    },
+    {
+      "name": "CuMesh",
+      "source": "made:WeaveCopper",
+      "tier": 3,
+      "optional": false
+    },
+    {
+      "name": "SolderWire",
+      "source": "made:SolderCast",
+      "tier": 3,
+      "optional": false
+    },
+    {
+      "name": "CuTrim",
+      "source": "made:StampContacts",
+      "tier": 3,
+      "optional": false
+    },
+    {
+      "name": "ConverterTap",
+      "source": "made:BlowMatte",
+      "tier": 6,
+      "optional": true
+    },
+    {
+      "name": "CuSlag",
+      "source": "made:BreakTap",
+      "tier": 6,
+      "optional": true
+    },
+    {
+      "name": "SmelterGas",
+      "source": "made:BlowMatte",
+      "tier": 6,
+      "optional": true
+    },
+    {
+      "name": "CuAnode",
+      "source": "made:AnodeCast",
+      "tier": 7,
+      "optional": true
+    },
+    {
+      "name": "CuCathode",
+      "source": "made:StripRack",
+      "tier": 7,
+      "optional": true
+    },
+    {
+      "name": "CuResidue",
+      "source": "made:StripRack",
+      "tier": 7,
+      "optional": true
+    },
+    {
+      "name": "CuHarvest",
+      "source": "made:CathodePlate",
+      "tier": 7,
+      "optional": true
     }
   ],
   "phases": [
@@ -10757,7 +10857,7 @@
       "id": "Trimvane",
       "at": "Gantry",
       "use": [
-        2,
+        3,
         0,
         1,
         0
@@ -10922,7 +11022,7 @@
       "id": "Steelspar",
       "at": "Gantry",
       "use": [
-        3,
+        4,
         0,
         1,
         0
@@ -11387,7 +11487,7 @@
         2,
         0,
         1,
-        1
+        0
       ],
       "ok": true
     },
@@ -11639,7 +11739,7 @@
       "use": [
         1,
         1,
-        1,
+        2,
         0
       ],
       "ok": true
@@ -11679,11 +11779,11 @@
     },
     {
       "id": "SaltLeach",
-      "at": "Wash deck",
+      "at": "Kiln",
       "use": [
-        1,
-        1,
         2,
+        0,
+        1,
         0
       ],
       "ok": true
@@ -14984,6 +15084,248 @@
         1,
         0,
         2,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "CopperTubeDraw",
+      "at": "Roll stand",
+      "use": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "WeaveCopper",
+      "at": "Roll stand",
+      "use": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "SolderCast",
+      "at": "Alloy pot",
+      "use": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "StampContacts",
+      "at": "Shaker",
+      "use": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "ReturnTrim",
+      "at": "Hearth",
+      "use": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "ScrapSolder",
+      "at": "Alloy pot",
+      "use": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "SolderLeads",
+      "at": "Fitting table",
+      "use": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "ShieldLoom",
+      "at": "Fitting table",
+      "use": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "CoiledJacket",
+      "at": "Fitting table",
+      "use": [
+        4,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "SolderBoard",
+      "at": "Clean bench",
+      "use": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "BlowMatte",
+      "at": "Kiln",
+      "use": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "BreakTap",
+      "at": "Shaker",
+      "use": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "SlagGrit",
+      "at": "Wet assembly",
+      "use": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "SlagConcrete",
+      "at": "Wet assembly",
+      "use": [
+        3,
+        1,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "ScrubOffgas",
+      "at": "Mixer",
+      "use": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "OffgasAcid",
+      "at": "Reactor",
+      "use": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "id": "AnodeCast",
+      "at": "Alloy pot",
+      "use": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "CathodePlate",
+      "at": "Reactor",
+      "use": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "StripRack",
+      "at": "Shaker",
+      "use": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "AnodeRecovery",
+      "at": "Wash deck",
+      "use": [
+        1,
+        1,
+        2,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "CathodeRod",
+      "at": "Roll stand",
+      "use": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "id": "CathodeFoil",
+      "at": "Roll stand",
+      "use": [
+        1,
+        0,
+        1,
         0
       ],
       "ok": true
@@ -18878,6 +19220,54 @@
         "Hub4"
       ]
     },
+    "plan:CopperTubeDraw": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:WeaveCopper": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:SolderCast": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:StampContacts": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:ReturnTrim": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:ScrapSolder": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:SolderLeads": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
+    "plan:ShieldLoom": {
+      "tier": 3,
+      "from": [
+        "Hub4"
+      ]
+    },
     "permit:Alloypot": {
       "tier": 3,
       "from": [
@@ -19212,7 +19602,7 @@
       "tier": 3,
       "from": [
         "plan:Coil",
-        "Copper",
+        "Desc_Wire_C",
         "Tool bench",
         "Power connection"
       ]
@@ -19221,7 +19611,7 @@
       "tier": 3,
       "from": [
         "plan:Coil",
-        "Copper",
+        "Desc_Wire_C",
         "Tool bench",
         "Power connection"
       ]
@@ -19586,6 +19976,182 @@
       "tier": 3,
       "from": [
         "made:BackplaneFrame"
+      ]
+    },
+    "automated:CopperTubeDraw": {
+      "tier": 3,
+      "from": [
+        "plan:CopperTubeDraw",
+        "Copper",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "made:CopperTubeDraw": {
+      "tier": 3,
+      "from": [
+        "plan:CopperTubeDraw",
+        "Copper",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "CuTube": {
+      "tier": 3,
+      "from": [
+        "made:CopperTubeDraw"
+      ]
+    },
+    "automated:WeaveCopper": {
+      "tier": 3,
+      "from": [
+        "plan:WeaveCopper",
+        "Desc_Wire_C",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "made:WeaveCopper": {
+      "tier": 3,
+      "from": [
+        "plan:WeaveCopper",
+        "Desc_Wire_C",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "CuMesh": {
+      "tier": 3,
+      "from": [
+        "made:WeaveCopper"
+      ]
+    },
+    "automated:SolderCast": {
+      "tier": 3,
+      "from": [
+        "plan:SolderCast",
+        "Tin",
+        "CuRod",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "made:SolderCast": {
+      "tier": 3,
+      "from": [
+        "plan:SolderCast",
+        "Tin",
+        "CuRod",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "SolderWire": {
+      "tier": 3,
+      "from": [
+        "made:SolderCast"
+      ]
+    },
+    "automated:StampContacts": {
+      "tier": 3,
+      "from": [
+        "plan:StampContacts",
+        "Ribbon",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "made:StampContacts": {
+      "tier": 3,
+      "from": [
+        "plan:StampContacts",
+        "Ribbon",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "CuTrim": {
+      "tier": 3,
+      "from": [
+        "made:StampContacts"
+      ]
+    },
+    "automated:ReturnTrim": {
+      "tier": 3,
+      "from": [
+        "plan:ReturnTrim",
+        "CuTrim",
+        "Hearth",
+        "Power connection"
+      ]
+    },
+    "made:ReturnTrim": {
+      "tier": 3,
+      "from": [
+        "plan:ReturnTrim",
+        "CuTrim",
+        "Hearth",
+        "Power connection"
+      ]
+    },
+    "automated:ScrapSolder": {
+      "tier": 3,
+      "from": [
+        "plan:ScrapSolder",
+        "Tin",
+        "CuTrim",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "made:ScrapSolder": {
+      "tier": 3,
+      "from": [
+        "plan:ScrapSolder",
+        "Tin",
+        "CuTrim",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "automated:SolderLeads": {
+      "tier": 3,
+      "from": [
+        "plan:SolderLeads",
+        "Desc_Cable_C",
+        "SolderWire",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "made:SolderLeads": {
+      "tier": 3,
+      "from": [
+        "plan:SolderLeads",
+        "Desc_Cable_C",
+        "SolderWire",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "automated:ShieldLoom": {
+      "tier": 3,
+      "from": [
+        "plan:ShieldLoom",
+        "Lead",
+        "CuMesh",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "made:ShieldLoom": {
+      "tier": 3,
+      "from": [
+        "plan:ShieldLoom",
+        "Lead",
+        "CuMesh",
+        "Fitting table",
+        "Power connection"
       ]
     },
     "Desc_Water_C": {
@@ -26495,6 +27061,12 @@
         "Hub7"
       ]
     },
+    "plan:SolderBoard": {
+      "tier": 6,
+      "from": [
+        "Hub7"
+      ]
+    },
     "permit:Gantry": {
       "tier": 6,
       "from": [
@@ -27477,6 +28049,28 @@
         "Power connection"
       ]
     },
+    "automated:SolderBoard": {
+      "tier": 6,
+      "from": [
+        "plan:SolderBoard",
+        "EtchedPanel",
+        "SolderWire",
+        "Contact",
+        "Clean bench",
+        "Power connection"
+      ]
+    },
+    "made:SolderBoard": {
+      "tier": 6,
+      "from": [
+        "plan:SolderBoard",
+        "EtchedPanel",
+        "SolderWire",
+        "Contact",
+        "Clean bench",
+        "Power connection"
+      ]
+    },
     "made:Recipe_PipelinePumpMK2_C": {
       "tier": 6,
       "from": [
@@ -28408,6 +29002,12 @@
         "Hub8"
       ]
     },
+    "plan:CoiledJacket": {
+      "tier": 7,
+      "from": [
+        "Hub8"
+      ]
+    },
     "permit:Melttower": {
       "tier": 7,
       "from": [
@@ -28677,34 +29277,6 @@
         "made:Jacket"
       ]
     },
-    "automated:Heatstack": {
-      "tier": 7,
-      "from": [
-        "plan:Heatstack",
-        "Coil",
-        "Ribbon",
-        "GraphiteRod",
-        "Fitting table",
-        "Power connection"
-      ]
-    },
-    "made:Heatstack": {
-      "tier": 7,
-      "from": [
-        "plan:Heatstack",
-        "Coil",
-        "Ribbon",
-        "GraphiteRod",
-        "Fitting table",
-        "Power connection"
-      ]
-    },
-    "Heat stack": {
-      "tier": 7,
-      "from": [
-        "made:Heatstack"
-      ]
-    },
     "automated:LightOilCoking": {
       "tier": 7,
       "from": [
@@ -28825,7 +29397,7 @@
       "tier": 7,
       "from": [
         "plan:SaltAcid",
-        "MineralSalt",
+        "Desc_Sulfur_C",
         "Desc_Water_C",
         "Mixer",
         "Power connection",
@@ -28836,7 +29408,7 @@
       "tier": 7,
       "from": [
         "plan:SaltAcid",
-        "MineralSalt",
+        "Desc_Sulfur_C",
         "Desc_Water_C",
         "Mixer",
         "Power connection",
@@ -29297,6 +29869,30 @@
         "made:BauxiteScreen"
       ]
     },
+    "automated:CoiledJacket": {
+      "tier": 7,
+      "from": [
+        "plan:CoiledJacket",
+        "CuTube",
+        "Sheet",
+        "CuMesh",
+        "Casing",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "made:CoiledJacket": {
+      "tier": 7,
+      "from": [
+        "plan:CoiledJacket",
+        "CuTube",
+        "Sheet",
+        "CuMesh",
+        "Casing",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
     "automated:Recipe_AluminaSolution_C": {
       "tier": 7,
       "from": [
@@ -29515,6 +30111,34 @@
       "tier": 7,
       "from": [
         "Window"
+      ]
+    },
+    "automated:Heatstack": {
+      "tier": 7,
+      "from": [
+        "plan:Heatstack",
+        "CuTube",
+        "Ribbon",
+        "Desc_AluminumPlate_C",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "made:Heatstack": {
+      "tier": 7,
+      "from": [
+        "plan:Heatstack",
+        "CuTube",
+        "Ribbon",
+        "Desc_AluminumPlate_C",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "Heat stack": {
+      "tier": 7,
+      "from": [
+        "made:Heatstack"
       ]
     },
     "automated:AnodeStack": {
@@ -32542,7 +33166,7 @@
       "from": [
         "plan:Alumina",
         "Desc_OreBauxite_C",
-        "Desc_Water_C",
+        "DigestLiquor",
         "Wash deck",
         "Power connection",
         "Build_Pipeline_C"
@@ -32553,7 +33177,7 @@
       "from": [
         "plan:Alumina",
         "Desc_OreBauxite_C",
-        "Desc_Water_C",
+        "DigestLiquor",
         "Wash deck",
         "Power connection",
         "Build_Pipeline_C"
@@ -32569,8 +33193,8 @@
       "tier": 9,
       "from": [
         "plan:Aluminium",
-        "Alumina",
         "Desc_AluminumIngot_C",
+        "CuRod",
         "Alloy pot",
         "Power connection"
       ]
@@ -32579,8 +33203,8 @@
       "tier": 9,
       "from": [
         "plan:Aluminium",
-        "Alumina",
         "Desc_AluminumIngot_C",
+        "CuRod",
         "Alloy pot",
         "Power connection"
       ]
@@ -32772,7 +33396,8 @@
       "from": [
         "plan:Trimvane",
         "Aluminium",
-        "Red sand",
+        "Rivets",
+        "Spindle",
         "Gantry",
         "Power connection"
       ]
@@ -32782,7 +33407,8 @@
       "from": [
         "plan:Trimvane",
         "Aluminium",
-        "Red sand",
+        "Rivets",
+        "Spindle",
         "Gantry",
         "Power connection"
       ]
@@ -32876,10 +33502,9 @@
       "from": [
         "plan:CalcinedAluminum",
         "Alumina",
-        "Desc_PetroleumCoke_C",
+        "Clay",
         "Kiln",
-        "Power connection",
-        "Build_Pipeline_C"
+        "Power connection"
       ]
     },
     "made:CalcinedAluminum": {
@@ -32887,10 +33512,9 @@
       "from": [
         "plan:CalcinedAluminum",
         "Alumina",
-        "Desc_PetroleumCoke_C",
+        "Clay",
         "Kiln",
-        "Power connection",
-        "Build_Pipeline_C"
+        "Power connection"
       ]
     },
     "automated:CooledBattery": {
@@ -35824,10 +36448,9 @@
       "from": [
         "plan:SaltLeach",
         "FilterCake",
-        "Desc_Water_C",
-        "Wash deck",
-        "Power connection",
-        "Build_Pipeline_C"
+        "Flux",
+        "Kiln",
+        "Power connection"
       ]
     },
     "made:SaltLeach": {
@@ -35835,10 +36458,9 @@
       "from": [
         "plan:SaltLeach",
         "FilterCake",
-        "Desc_Water_C",
-        "Wash deck",
-        "Power connection",
-        "Build_Pipeline_C"
+        "Flux",
+        "Kiln",
+        "Power connection"
       ]
     },
     "automated:SaltResin": {
@@ -36113,6 +36735,52 @@
         "Family4"
       ]
     },
+    "GasWorks": {
+      "tier": 6,
+      "from": [
+        "Build_Mam_C",
+        "Study05",
+        "CopperMatte",
+        "Quicklime",
+        "CuTube"
+      ]
+    },
+    "plan:BlowMatte": {
+      "tier": 6,
+      "from": [
+        "GasWorks"
+      ]
+    },
+    "plan:BreakTap": {
+      "tier": 6,
+      "from": [
+        "GasWorks"
+      ]
+    },
+    "plan:SlagGrit": {
+      "tier": 6,
+      "from": [
+        "GasWorks"
+      ]
+    },
+    "plan:SlagConcrete": {
+      "tier": 6,
+      "from": [
+        "GasWorks"
+      ]
+    },
+    "plan:ScrubOffgas": {
+      "tier": 6,
+      "from": [
+        "GasWorks"
+      ]
+    },
+    "plan:OffgasAcid": {
+      "tier": 6,
+      "from": [
+        "GasWorks"
+      ]
+    },
     "automated:Channelbed": {
       "tier": 6,
       "from": [
@@ -36241,6 +36909,156 @@
         "Desc_Plastic_C",
         "Desc_Water_C",
         "Wet assembly",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:BlowMatte": {
+      "tier": 6,
+      "from": [
+        "plan:BlowMatte",
+        "CopperMatte",
+        "Flux",
+        "Kiln",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:BlowMatte": {
+      "tier": 6,
+      "from": [
+        "plan:BlowMatte",
+        "CopperMatte",
+        "Flux",
+        "Kiln",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "ConverterTap": {
+      "tier": 6,
+      "from": [
+        "made:BlowMatte"
+      ]
+    },
+    "SmelterGas": {
+      "tier": 6,
+      "from": [
+        "made:BlowMatte"
+      ]
+    },
+    "automated:BreakTap": {
+      "tier": 6,
+      "from": [
+        "plan:BreakTap",
+        "ConverterTap",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "made:BreakTap": {
+      "tier": 6,
+      "from": [
+        "plan:BreakTap",
+        "ConverterTap",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "CuSlag": {
+      "tier": 6,
+      "from": [
+        "made:BreakTap"
+      ]
+    },
+    "automated:SlagGrit": {
+      "tier": 6,
+      "from": [
+        "plan:SlagGrit",
+        "CuSlag",
+        "Desc_Cement_C",
+        "Wet assembly",
+        "Power connection"
+      ]
+    },
+    "made:SlagGrit": {
+      "tier": 6,
+      "from": [
+        "plan:SlagGrit",
+        "CuSlag",
+        "Desc_Cement_C",
+        "Wet assembly",
+        "Power connection"
+      ]
+    },
+    "automated:SlagConcrete": {
+      "tier": 6,
+      "from": [
+        "plan:SlagConcrete",
+        "CuSlag",
+        "Desc_Cement_C",
+        "Gauze",
+        "Desc_Water_C",
+        "Wet assembly",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:SlagConcrete": {
+      "tier": 6,
+      "from": [
+        "plan:SlagConcrete",
+        "CuSlag",
+        "Desc_Cement_C",
+        "Gauze",
+        "Desc_Water_C",
+        "Wet assembly",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:ScrubOffgas": {
+      "tier": 6,
+      "from": [
+        "plan:ScrubOffgas",
+        "LimeMeal",
+        "SmelterGas",
+        "Desc_Water_C",
+        "Mixer",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:ScrubOffgas": {
+      "tier": 6,
+      "from": [
+        "plan:ScrubOffgas",
+        "LimeMeal",
+        "SmelterGas",
+        "Desc_Water_C",
+        "Mixer",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:OffgasAcid": {
+      "tier": 6,
+      "from": [
+        "plan:OffgasAcid",
+        "SmelterGas",
+        "Desc_Water_C",
+        "Reactor",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:OffgasAcid": {
+      "tier": 6,
+      "from": [
+        "plan:OffgasAcid",
+        "SmelterGas",
+        "Desc_Water_C",
+        "Reactor",
         "Power connection",
         "Build_Pipeline_C"
       ]
@@ -36696,6 +37514,54 @@
         "TailWater"
       ]
     },
+    "Tankhouse": {
+      "tier": 7,
+      "from": [
+        "Build_Mam_C",
+        "GasWorks",
+        "Hub8",
+        "ThinStrip",
+        "Copper",
+        "CuMesh",
+        "Desc_SulfuricAcid_C"
+      ]
+    },
+    "plan:AnodeCast": {
+      "tier": 7,
+      "from": [
+        "Tankhouse"
+      ]
+    },
+    "plan:CathodePlate": {
+      "tier": 7,
+      "from": [
+        "Tankhouse"
+      ]
+    },
+    "plan:StripRack": {
+      "tier": 7,
+      "from": [
+        "Tankhouse"
+      ]
+    },
+    "plan:AnodeRecovery": {
+      "tier": 7,
+      "from": [
+        "Tankhouse"
+      ]
+    },
+    "plan:CathodeRod": {
+      "tier": 7,
+      "from": [
+        "Tankhouse"
+      ]
+    },
+    "plan:CathodeFoil": {
+      "tier": 7,
+      "from": [
+        "Tankhouse"
+      ]
+    },
     "automated:ClayReturn": {
       "tier": 7,
       "from": [
@@ -36740,6 +37606,148 @@
         "Reactor",
         "Power connection",
         "Build_Pipeline_C"
+      ]
+    },
+    "automated:AnodeCast": {
+      "tier": 7,
+      "from": [
+        "plan:AnodeCast",
+        "Copper",
+        "Coke",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "made:AnodeCast": {
+      "tier": 7,
+      "from": [
+        "plan:AnodeCast",
+        "Copper",
+        "Coke",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "CuAnode": {
+      "tier": 7,
+      "from": [
+        "made:AnodeCast"
+      ]
+    },
+    "automated:CathodePlate": {
+      "tier": 7,
+      "from": [
+        "plan:CathodePlate",
+        "CuAnode",
+        "Desc_SulfuricAcid_C",
+        "Reactor",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:CathodePlate": {
+      "tier": 7,
+      "from": [
+        "plan:CathodePlate",
+        "CuAnode",
+        "Desc_SulfuricAcid_C",
+        "Reactor",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "CuHarvest": {
+      "tier": 7,
+      "from": [
+        "made:CathodePlate"
+      ]
+    },
+    "automated:StripRack": {
+      "tier": 7,
+      "from": [
+        "plan:StripRack",
+        "CuHarvest",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "made:StripRack": {
+      "tier": 7,
+      "from": [
+        "plan:StripRack",
+        "CuHarvest",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "CuCathode": {
+      "tier": 7,
+      "from": [
+        "made:StripRack"
+      ]
+    },
+    "CuResidue": {
+      "tier": 7,
+      "from": [
+        "made:StripRack"
+      ]
+    },
+    "automated:AnodeRecovery": {
+      "tier": 7,
+      "from": [
+        "plan:AnodeRecovery",
+        "CuResidue",
+        "Desc_Water_C",
+        "Wash deck",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:AnodeRecovery": {
+      "tier": 7,
+      "from": [
+        "plan:AnodeRecovery",
+        "CuResidue",
+        "Desc_Water_C",
+        "Wash deck",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:CathodeRod": {
+      "tier": 7,
+      "from": [
+        "plan:CathodeRod",
+        "CuCathode",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "made:CathodeRod": {
+      "tier": 7,
+      "from": [
+        "plan:CathodeRod",
+        "CuCathode",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "automated:CathodeFoil": {
+      "tier": 7,
+      "from": [
+        "plan:CathodeFoil",
+        "CuCathode",
+        "Roll stand",
+        "Power connection"
+      ]
+    },
+    "made:CathodeFoil": {
+      "tier": 7,
+      "from": [
+        "plan:CathodeFoil",
+        "CuCathode",
+        "Roll stand",
+        "Power connection"
       ]
     },
     "Cycle4": {
@@ -37210,8 +38218,9 @@
       "from": [
         "plan:Steelspar",
         "Aluminium",
-        "Red sand",
         "Steel",
+        "Rivets",
+        "Spindle",
         "Gantry",
         "Power connection"
       ]
@@ -37221,8 +38230,9 @@
       "from": [
         "plan:Steelspar",
         "Aluminium",
-        "Red sand",
         "Steel",
+        "Rivets",
+        "Spindle",
         "Gantry",
         "Power connection"
       ]

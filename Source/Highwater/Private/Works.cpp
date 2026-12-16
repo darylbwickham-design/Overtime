@@ -159,7 +159,7 @@ void UHWStock::Setup(UClass* Peer,const TCHAR* Key,const TCHAR* Title,const TCHA
  mCategory=UFGItemDescriptor::GetCategory(Peer);mCanBeDiscarded=true;
  mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Key);
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
- mFluidColor=mGasColor=Fluid==2?FColor(198,177,141):FString(Key).Contains(TEXT("Coolant"))?FColor(38,215,184):FString(Key).Contains(TEXT("iron"))?FColor(246,80,15):FColor(218,175,65);
+ mFluidColor=mGasColor=FString(Key).Contains(TEXT("SmelterGas"))?FColor(192,199,78):Fluid==2?FColor(198,177,141):FString(Key).Contains(TEXT("Coolant"))?FColor(38,215,184):FString(Key).Contains(TEXT("iron"))?FColor(246,80,15):FColor(218,175,65);
 }
 void UHWCassiterite::Setup(UClass* Peer,const TCHAR* Details)
 {
@@ -330,3 +330,4 @@ void UHWStock::Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details
  }
  UpdateCachedStackSize();
 }
+

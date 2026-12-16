@@ -110,7 +110,7 @@ function art(k){
 }
 const write=(n,v)=>fs.writeFileSync(path.join(raw,n),v);
 const parts=require('./parts701.cjs').concat(require('./distinct-stock.cjs').map(id=>({id,art:'OT_'+id})));
-const w=96,W=w*10,H=w*11,grid=Buffer.alloc(W*H*4);
+const w=96,W=w*10,H=w*12,grid=Buffer.alloc(W*H*4);
 for(const [i,{id,art:key}] of parts.entries()){
  const m=M.stockFinish(()=>M.extract(()=>{if(!distinct(id))art(id);details(id)}));
  const {lo,centre,size}=M.bounds(m),R=Math.max(...m.v.map(p=>Math.hypot(p[0]-centre[0],p[1]-centre[1])));
@@ -140,6 +140,33 @@ function mineral(col,grain,style,count){
 }
 function distinct(k){
  switch(k){
+  case 'CuTube':
+  for(const [y,z] of [[-12,0],[0,0],[12,0],[-6,10.4],[6,10.4]])c([0,y,z],6,84,10,X,24,4.5,.35);
+  both(s=>{b(25*s,0,5,5,36,23,2,2);b(25*s,-10,17,6,7,2,11)});return true;
+ case 'CuMesh':
+  seq(17,i=>M.rod([-33,i*3-24,0],[33,i*3-24,0],.7,10,6));
+  seq(21,i=>M.rod([i*3-30,-25,1],[i*3-30,25,1],.7,11,6));
+  c([0,18,10],10,67,10,X,24,5);seq(10,i=>ring([i*7-31,18,10],X,10,.65,11));return true;
+ case 'SolderWire':
+  both(s=>c([0,0,17*s],23,4,8,Z,24,6));c(O,17,32,3,Z,24,6);
+  seq(10,i=>ring([0,0,i*3-13.5],Z,17,1.5,4));ring([0,0,19],Z,12,2,11);return true;
+ case 'CuTrim':
+  b(0,0,0,64,42,6,2);both(s=>{b(30*s,0,6,4,42,13,3);b(0,20*s,6,60,3,13,3)});
+  seq(7,i=>place([0,0,4+i*2],Z,.16*sin(i*2),()=>{both(s=>b(0,s*11,0,53,4,1.8,10));seq(5,j=>b(j*12-24,0,0,4,19,1.8,10))}));return true;
+ case 'ConverterTap':
+  b(0,0,0,68,42,20,10,5);b(0,0,10,66,40,6,16,2);seq(12,i=>b(14*(i%4)-21,11*Math.floor(i/4)-11,13,13,10,4,i%4?2:17,1,i*.3));return true;
+ case 'CuSlag':mineral(16,7.6,0,28);seq(5,i=>b(i*6-12,6*cos(i),11,4,5,3,10,1,i));return true;
+ case 'SmelterGas':
+  c(O,18,50,3,Z,24,0,3);both(s=>c([0,0,18*s],19,6,7));c([0,0,27],9,6,2);c([0,0,31],5,4,11);
+  b(0,-18,0,18,3,18,1);seq(3,i=>b(0,-20,i*5-5,13-3*i,1,2,7));return true;
+ case 'CuAnode':
+  seq(3,i=>{b(0,0,i*7,47,56,7,10,1);both(s=>b(28*s,21,7*i,12,9,7,10,1))});return true;
+ case 'CuCathode':
+  seq(6,i=>b(0,0,i*2.5,54,63,2.5,10,.6));both(s=>b(18*s,0,6,4,64,16,8));b(0,-16,14,12,11,1,5);return true;
+ case 'CuResidue':mineral(18,2.6,1,66);c([0,0,2],26,6,2,Z,24);return true;
+ case 'CuHarvest':
+  b(0,0,0,65,44,6,2);b(0,0,4,57,41,3,17);both(s=>{b(s*30,0,28,4,44,55,3);b(0,s*15,53,66,5,5,11)});
+  seq(6,i=>{b(i*9-22.5,0,32,3,33,42,10);b(i*9-22.5,0,56,4,43,3,3)});return true;
  case 'IronPlate':
   seq(3,i=>b(i*3,0,i*5,65,42,5,3,1));
   both(s=>{b(4,s*21,4,48,1,3,4);b(20,s*21,9,9,1,3,6)});
@@ -192,5 +219,6 @@ function details(k){
  case 'SpaceElevatorPart_12':both(s=>c([s*18,0,0],31,6,22,X,24,17));break;
  }
 }
+
 
 

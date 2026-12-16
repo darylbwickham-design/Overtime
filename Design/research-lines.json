@@ -1,10 +1,10 @@
 {
-  "studies": 61,
+  "studies": 63,
   "project": 28,
   "controls": {
-    "local": 54,
-    "external": 45,
-    "milestone": 37
+    "local": 56,
+    "external": 46,
+    "milestone": 38
   },
   "balances": [
     {

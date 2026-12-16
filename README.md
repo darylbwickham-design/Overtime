@@ -4,9 +4,9 @@
 
 **7.0.2 is a broken work in progress. Progression can stall. Use a throwaway save and expect to start over when the overhaul lands.**
 
-[7.0.2 changes](CHANGELOG-702.md)
+[7.0.2 changes](CHANGELOG-702.md) · [Copper works and line balances](COPPER-WORKS.md)
 
-A factory overhaul for Satisfactory. Mine siderite, recover cassiterite from the heavy sand and feed split streams into specialist machines. Overtime adds 32 buildables, over 400 production recipes and 61 MAM studies. All five Space Elevator phases have a path that leaves hard drives unspent.
+A factory overhaul for Satisfactory. Mine siderite, recover cassiterite from the heavy sand and feed split streams into specialist machines. Overtime adds 32 buildables, 474 production recipes and 63 MAM studies. All five Space Elevator phases have a path that leaves hard drives unspent.
 
 [Mod overview, screenshots and production film](https://lumi-con.com/overtime/) · [Search the works register](https://lumi-con.com/overtime/register.html)
 
@@ -40,3 +40,4 @@ The art and test scripts preserve the development workspace layout. For an art b
 ## License
 
 MIT applies to the original Overtime code and authored content. Satisfactory, its underlying assets and technology belong to their respective owners. Overtime is an unofficial community project.
+

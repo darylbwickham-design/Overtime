@@ -35,20 +35,20 @@ const peers=new Map();
 for(const [key,ids] of Object.entries({
  'Banded ore':'Crush Richiron Tinfines Cassiterite Redsand Grit Gangue BlackSand Clay CopperMatte',
  Coal:'CokingCoal CoalFines',
- Desc_CopperIngot_C:'Iron Tin Copper Bronze Aluminium Steel BearingSteel Slab',
- 'Iron Plate':'Sheet Channel Tube Casing Gauze Rivets Trestle Drum Spring BearingBlank Strap SlugBlank StripCoil CopperFlake Girder Pallet CuRod DeckPanel HardenedPin LeafChain Foil Liner Section',
+ Desc_CopperIngot_C:'CuAnode CuCathode ConverterTap Iron Tin Copper Bronze Aluminium Steel BearingSteel Slab',
+ 'Iron Plate':'CuTube Sheet Channel Tube Casing Gauze Rivets Trestle Drum Spring BearingBlank Strap SlugBlank StripCoil CopperFlake Girder Pallet CuRod DeckPanel HardenedPin LeafChain Foil Liner Section',
  Desc_Rotor_C:'Spindle Gear Flywheel Checkvalve Liftpump Cablehoist Sumppack Bearingset Escapement Governor Poweredwinch Pressurebed Motor Valvechest Manifold Tripplate Compressor Tractionunit Sightpack Jacket Heatstack Coldhead Linecondenser Slewring Servodrive Slewframe FilterFrame RotorCore DriveShaft Axlebox Wheelset RotorStack Idler Turbine Sheave HaulRope HaulSkip Bushing Bellows BackingPump ColdTrap VacuumBench LoadedChamber',
- Wire:'Coil Ribbon Contact Fieldcage CarbonBrush Magnet Armoured WoundFoil Lead Loom Core',
+ Wire:'CuMesh SolderWire Coil Ribbon Contact Fieldcage CarbonBrush Magnet Armoured WoundFoil Lead Loom Core',
  Desc_CircuitBoard_C:'Switchblock Triprelay Wafer Servoboard CellStack SpentCell ChargedCell Inverter EtchedPanel CleanWafer TapBox Capacitor Contactor Cubicle DrivePack Rack',
  Desc_SpaceElevatorPart_1_C:'Trimvane Skyrudder Cloudlouvre Cloudengine Hoistcrate Compressorskid BeltLoad GridLoad TrussLoad',
  Desc_Cement_C:'Mineralpulp Alumina Bleach Clinker Insulator Mineralfiller CeramicBed MineralSalt Refractory Quicklime Gypsum LimeMeal FlyAsh AshBinder Greenware Fireclay Saggar Zeolite WetZeolite SaltBlock Glaze Porcelain Crucible Flux',
  Desc_Plastic_C:'Resin Seal Potting PackingRing Laminate MaskFilm FilterMedia Pellet Gum Varnish Dielectric',
  Desc_Fabric_C:'Cardstock Felt Surveyroll PolishingPad SpentPad',
  Desc_QuartzCrystal_C:'Sightglass Prism OpticalFlat LensBlank Viewport MirrorBlank Mirror',
- Desc_AluminumScrap_C:'FilterCake CopperSludge MillScale Scrap Grindings Ferrite HotCase SpentCase',
+ Desc_AluminumScrap_C:'CuTrim CuResidue CuSlag FilterCake CopperSludge MillScale Scrap Grindings Ferrite HotCase SpentCase',
  Desc_PetroleumCoke_C:'Coke Pitch CarbonBlack CarbonBlock GraphiteRod ActivatedCarbon Catalyst SpentCatalyst Getter SpentGetter',
  Desc_Filter_C:'LoadedFilter SpentFilter',
- Desc_ModularFrame_C:'Die WornDie PressKit BearingTray EmptyTray ServiceKit GrindingWheel Broach LoadedBroach DullBroach Jig',
+ Desc_ModularFrame_C:'CuHarvest Die WornDie PressKit BearingTray EmptyTray ServiceKit GrindingWheel Broach LoadedBroach DullBroach Jig',
  Desc_CrystalOscillator_C:'Gauge Interferometer Spectrometer',
  'Hard Drive':'Surveystamp Testrecord Charge Sample Assay Standard Log Pattern'
 })){
@@ -66,7 +66,7 @@ for(let i of items){
  const info=i.description;
  const peer=peers.get(i.id)||(i.fluid?refs.Water:null);
  assert(peer,i.id);
- body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?peer+','+t(info):[peer,t(partArt(i.id)),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
+ body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?peer+','+t(info):[peer,t(partArt(i.id)),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam'||i.n==='SmelterGas')?2:+i.fluid].join(','))+');')
 }
 for(let [j,b] of buildings.entries()){
  let gen=b.ports[0]<0,a=type('AHWPlant'+b.id,b.base||(gen?'AHWGenerator':'AHWMachine'),true),u=type('UHWBuild'+b.id,'UHWBuilding'),p=type('UHWPlace'+b.id,'UHWPlan');
@@ -181,6 +181,7 @@ dataFile('WorksAccess.inl',buildings.flatMap(b=>{
  return ['if(FCString::Strcmp(Key,'+t(b.id)+')==0){',...plan.ladders.map((x,i)=>' Ladder(Owner,Frame,'+i+','+x.join(',')+');'),' Dock(Owner,Frame,FVector('+plan.point.join(',')+'));return;','}']
 }));
 dataFile('WorksVoice.inl',Object.entries(script).filter(([k])=>/^(Study|Family)/.test(k)).map(([k,r])=>list([t(k),t(r.join(' ')),audio[k].seconds.toFixed(4)+'f'])+','));
+
 
 
 

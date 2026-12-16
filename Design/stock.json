@@ -136,7 +136,7 @@
     },
     "grant": "Hub4",
     "icon": "Liner",
-    "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Ore Separation, Tin Ingot."
+    "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot."
   },
   {
     "kind": "schematic",
@@ -481,7 +481,7 @@
     },
     "grant": "Hub10",
     "icon": "Mirror",
-    "text": "Unlocks Matter Separator, Quantum Imprinter, Alumina, Aluminum Alloy, Slewing Ring, Potting Compound."
+    "text": "Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound."
   },
   {
     "kind": "schematic",

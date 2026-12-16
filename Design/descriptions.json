@@ -1,10 +1,10 @@
 {
   "parts": {
-    "Crush": "Broken iron carbonate with fresh fracture faces exposed to furnace heat.",
+    "Crush": "Crushed iron carbonate with scattered grains of cassiterite from the same vein.",
     "Iron": "A solid length of iron stock with a uniform cross section for rolling or machining.",
     "Tin": "A soft, low-melting metal that gives bronze its hardness.",
     "Richiron": "The iron-rich fraction of crushed siderite, separated from the lighter rock.",
-    "Tinfines": "Fine grains of tin oxide concentrated from heavy mineral sand.",
+    "Tinfines": "A dense fraction of tin oxide grains separated from crushed rock or heavy sand.",
     "Liquidiron": "A stream of iron hot enough to flow into a continuous casting mould.",
     "Sheet": "Flat iron stock rolled to a consistent thickness.",
     "Channel": "A folded iron section with raised edges that resist bending.",
@@ -60,7 +60,7 @@
     "Linecondenser": "A cooled section of pipe that returns vapour to liquid form.",
     "Alumina": "A pale aluminium oxide powder refined from laterite.",
     "Redsand": "Iron oxides give this coarse refining residue its rusty colour.",
-    "Aluminium": "A lightweight alloy with a high strength-to-weight ratio.",
+    "Aluminium": "Copper strengthens this aluminium alloy for light, load-bearing aircraft components.",
     "Steel": "Hard steel that holds a cutting edge under repeated loads.",
     "Slewring": "A large bearing that supports a rotating structure around an open centre.",
     "Wafer": "A thin slice of crystalline silicon with a flat working face.",
@@ -243,7 +243,18 @@
     "Section": "A slice of rock polished to expose the boundaries between mineral grains.",
     "Log": "A depth-by-depth record of the rock and mineral layers encountered during drilling.",
     "Pattern": "A punched card encoding the sequence of operations for a machine tool.",
-    "Jig": "A rigid guide that locates a drill over the same points on successive workpieces."
+    "Jig": "A rigid guide that locates a drill over the same points on successive workpieces.",
+    "CuTube": "A hollow copper section drawn to a uniform wall thickness for heat exchangers and cooling circuits.",
+    "CuMesh": "Fine copper wires woven into a flexible screen that conducts electricity across the weave.",
+    "SolderWire": "A tin-rich joining alloy that melts below the temperature of the copper contacts it joins.",
+    "CuTrim": "Clean edges and webs left after copper strip passes through a stamping die.",
+    "ConverterTap": "A cooled copper casting with a brittle layer of iron-rich slag on its upper face.",
+    "CuSlag": "Iron and silica form a dense, glassy solid with small inclusions of copper.",
+    "SmelterGas": "A sulphur dioxide-rich gas collected as air oxidises the sulphides in copper matte.",
+    "CuAnode": "A thick plate cast from fire-refined copper. Its two lugs hang from the bars of a refining cell.",
+    "CuCathode": "A dense sheet of high-purity copper deposited on a starter plate by electrolysis.",
+    "CuResidue": "Fine insoluble particles that settle beneath the anodes during copper refining.",
+    "CuHarvest": "A lifted set of plated cathodes with a removable tray of sediment below the plates."
   },
   "industry": {
     "PetroleumCoke": "Carbon-rich granules left after the heaviest oil fractions break down.",

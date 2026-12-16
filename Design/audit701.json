@@ -2,7 +2,7 @@
   "summary": {
     "products": 94,
     "solids": 86,
-    "workshopRecipes": 452,
+    "workshopRecipes": 474,
     "stockTargets": 672,
     "grants": 18,
     "reachablePhases": 5
@@ -151,7 +151,15 @@
         "RoastMatte",
         "CleanCopper",
         "FireLiner",
-        "BackplaneFrame"
+        "BackplaneFrame",
+        "CopperTubeDraw",
+        "WeaveCopper",
+        "SolderCast",
+        "StampContacts",
+        "ReturnTrim",
+        "ScrapSolder",
+        "SolderLeads",
+        "ShieldLoom"
       ],
       "buildings": [
         "Alloypot",
@@ -326,7 +334,8 @@
         "SolventReclaim",
         "SolventKiln",
         "BleachedStock",
-        "Raffinate"
+        "Raffinate",
+        "SolderBoard"
       ],
       "buildings": [
         "Gantry",
@@ -380,7 +389,8 @@
         "Desilicate",
         "MineBauxite",
         "LiftBauxiteLoad",
-        "LiftBauxiteReturn"
+        "LiftBauxiteReturn",
+        "CoiledJacket"
       ],
       "buildings": [
         "Melttower",

@@ -116,7 +116,7 @@
       "id": "Crush",
       "fluid": false,
       "uses": [
-        "Gravity split"
+        "Siderite and Cassiterite Separation"
       ],
       "makes": [
         "Breaker",
@@ -129,7 +129,7 @@
         "Alternate: Coke Steel Ingot",
         "HUB Upgrade 1"
       ],
-      "description": "Broken iron carbonate with fresh fracture faces exposed to furnace heat."
+      "description": "Crushed iron carbonate with scattered grains of cassiterite from the same vein."
     },
     {
       "n": "Iron",
@@ -169,9 +169,11 @@
         "Bronze",
         "Contact",
         "Plated contacts",
-        "Tinned Wire",
+        "Tinned Contacts",
         "Cracking Catalyst",
-        "Pressed Contacts"
+        "Pressed Contacts",
+        "Tin-Copper Solder",
+        "Solder from Clean Trimmings"
       ],
       "makes": [
         "Hearth",
@@ -214,7 +216,7 @@
       ],
       "title": "Tin Concentrate",
       "stockUses": [],
-      "description": "Fine grains of tin oxide concentrated from heavy mineral sand."
+      "description": "A dense fraction of tin oxide grains separated from crushed rock or heavy sand."
     },
     {
       "n": "Liquid iron",
@@ -245,7 +247,8 @@
         "Palletized Idler Assembly",
         "Freight Skip",
         "Chain Sling Skip",
-        "Mount a Polished Section"
+        "Mount a Polished Section",
+        "Coiled Cooling Jacket"
       ],
       "makes": [
         "Roll stand"
@@ -621,6 +624,8 @@
         "Lift pump",
         "Escapement",
         "Slew ring",
+        "Riveted Trim Vane",
+        "Alternate: Steel-Spar Trim Vane",
         "Make gauge",
         "Spline Broach",
         "Turbine Cartridge",
@@ -734,7 +739,8 @@
         "Jacket",
         "Inertia motor",
         "Power Capacitor",
-        "Impregnated Capacitor"
+        "Impregnated Capacitor",
+        "Coiled Cooling Jacket"
       ],
       "makes": [
         "Roll stand",
@@ -806,7 +812,8 @@
         "Precast Panels - Receiving",
         "Ceramic Filter",
         "Getter Cartridge",
-        "Loom Assembly"
+        "Loom Assembly",
+        "Slag Aggregate Panel"
       ],
       "makes": [
         "Roll stand",
@@ -901,7 +908,9 @@
         "Trestle",
         "Check valve",
         "Trip plate",
+        "Riveted Trim Vane",
         "Folded casing",
+        "Alternate: Steel-Spar Trim Vane",
         "Gusseted Support",
         "Stamped Machine Casing",
         "Strip-Reinforced Plate",
@@ -1165,16 +1174,18 @@
       "fluid": false,
       "uses": [
         "Bronze",
-        "Coil",
         "Ribbon",
         "Contact",
         "Plated contacts",
         "Electrode Stack",
-        "Copper Rod"
+        "Copper Rod",
+        "Copper Tube Drawing",
+        "Fire Refining and Anode Casting"
       ],
       "makes": [
-        "Wash deck",
-        "Alloy pot"
+        "Alloy pot",
+        "Hearth",
+        "Shaker"
       ],
       "title": "Blister Copper",
       "stockUses": [
@@ -1242,7 +1253,6 @@
       "fluid": false,
       "uses": [
         "Field cage",
-        "Heat stack",
         "Inertia motor",
         "Felt-wound cage",
         "Motor Armature",
@@ -1270,7 +1280,7 @@
       "uses": [
         "Switch block",
         "Trip relay",
-        "Heat stack",
+        "Finned Heat Exchanger",
         "Folded casing",
         "Seamed tube",
         "Contact spring",
@@ -1279,7 +1289,8 @@
         "Braided Gland Packing",
         "Wound Stator",
         "Magnetic Rotor",
-        "Flexible Connector"
+        "Flexible Connector",
+        "Stamped Contacts"
       ],
       "makes": [
         "Roll stand"
@@ -1305,14 +1316,16 @@
         "Porcelain Feedthrough",
         "Line Contactor",
         "Relay Backplane",
-        "Prewired Switchboard"
+        "Prewired Switchboard",
+        "Soldered Control Board"
       ],
       "makes": [
         "Alloy pot",
         "Alloy pot",
         "Fitting table",
         "Alloy pot",
-        "Wet assembly"
+        "Wet assembly",
+        "Shaker"
       ],
       "title": "Electrical Contact",
       "stockUses": [
@@ -1473,7 +1486,6 @@
         "Sulfur Scrubbing"
       ],
       "makes": [
-        "Kiln",
         "Kiln",
         "Kiln",
         "Kiln",
@@ -1909,7 +1921,8 @@
       ],
       "makes": [
         "Fitting table",
-        "Wet assembly"
+        "Wet assembly",
+        "Fitting table"
       ],
       "title": "Cooling Jacket",
       "stockUses": [
@@ -1982,8 +1995,7 @@
       "id": "Alumina",
       "fluid": false,
       "uses": [
-        "Aluminium",
-        "Calcined Aluminum Scrap",
+        "High-Alumina Firebrick",
         "Cooled Battery"
       ],
       "makes": [
@@ -1998,8 +2010,6 @@
       "id": "Redsand",
       "fluid": false,
       "uses": [
-        "Trim vane",
-        "Steel spar",
         "Silica from Red Sand",
         "High Alumina Firebrick",
         "Sand Digestion",
@@ -2020,16 +2030,16 @@
       "id": "Aluminium",
       "fluid": false,
       "uses": [
-        "Trim vane",
+        "Riveted Trim Vane",
         "Framed prism",
-        "Steel spar"
+        "Alternate: Steel-Spar Trim Vane"
       ],
       "makes": [
         "Alloy pot"
       ],
-      "title": "Aluminum Alloy",
+      "title": "Aluminium-Copper Alloy",
       "stockUses": [],
-      "description": "A lightweight alloy with a high strength-to-weight ratio."
+      "description": "Copper strengthens this aluminium alloy for light, load-bearing aircraft components."
     },
     {
       "n": "Steel",
@@ -2037,7 +2047,7 @@
       "fluid": false,
       "uses": [
         "Slew ring",
-        "Steel spar"
+        "Alternate: Steel-Spar Trim Vane"
       ],
       "makes": [
         "Alloy pot"
@@ -2466,7 +2476,7 @@
       "title": "Copper Filter Cake",
       "fluid": false,
       "uses": [
-        "Copper Recovery"
+        "Concentrate Smelting"
       ],
       "makes": [
         "Shaker"
@@ -2518,7 +2528,6 @@
       "uses": [
         "Salt-fired Ceramic",
         "Resin Treatment",
-        "Acid Recovery",
         "Cutting Fluid",
         "Salt Leaching",
         "Liquor Regeneration"
@@ -2834,7 +2843,8 @@
       "makes": [
         "Fitting table",
         "Ropeway",
-        "Ropeway"
+        "Ropeway",
+        "Wet assembly"
       ],
       "stockUses": [],
       "description": "Bonded abrasive grains remove thin layers of metal as the wheel turns."
@@ -3231,7 +3241,8 @@
         "Carbon Lining",
         "Activated Carbon",
         "Mixed Coke Firing",
-        "Brick Firing"
+        "Brick Firing",
+        "Fire Refining and Anode Casting"
       ],
       "makes": [
         "Hearth",
@@ -3347,7 +3358,6 @@
       "title": "Graphite Electrode",
       "fluid": false,
       "uses": [
-        "Heat stack",
         "Carbon Brush",
         "Evaporation Crucible"
       ],
@@ -3388,6 +3398,7 @@
         "Cracking Catalyst"
       ],
       "makes": [
+        "Kiln",
         "Kiln",
         "Kiln",
         "Fitting table"
@@ -3584,6 +3595,7 @@
       "title": "Digestion Liquor",
       "fluid": true,
       "uses": [
+        "Caustic Alumina Recovery",
         "Filtered Bauxite"
       ],
       "makes": [
@@ -3663,7 +3675,8 @@
         "Kiln",
         "Mixer",
         "Mixer",
-        "Reactor"
+        "Reactor",
+        "Mixer"
       ],
       "stockUses": [],
       "description": "A soft calcium sulphate mineral that contains water in its crystal structure."
@@ -3683,7 +3696,8 @@
       ],
       "makes": [
         "Reactor",
-        "Reactor"
+        "Reactor",
+        "Wash deck"
       ],
       "stockUses": [
         "Alternate: Pure Copper Ingot"
@@ -3716,7 +3730,8 @@
         "Flexible Connector",
         "Photolithographic Servo Board",
         "Interlocked Trip Relay",
-        "Optical Batch Test"
+        "Optical Batch Test",
+        "Soldered Control Board"
       ],
       "makes": [
         "Reactor",
@@ -4112,7 +4127,8 @@
         "Carbonated Concrete",
         "Steam Curing",
         "Brick Moulding",
-        "Crushed Firebrick Concrete"
+        "Crushed Firebrick Concrete",
+        "Wet Chalk Scrubbing"
       ],
       "makes": [
         "Breaker",
@@ -4132,11 +4148,14 @@
         "Wire"
       ],
       "uses": [
+        "Aluminium-Copper Alloy",
         "Porcelain Feedthrough",
         "Reclaimed Foil",
-        "Busbar Switchgear"
+        "Busbar Switchgear",
+        "Tin-Copper Solder"
       ],
       "makes": [
+        "Roll stand",
         "Roll stand"
       ],
       "description": "Straight lengths of drawn copper with a uniform round section."
@@ -4250,7 +4269,8 @@
       ],
       "makes": [
         "Fitting table",
-        "Ropeway"
+        "Ropeway",
+        "Wet assembly"
       ],
       "stockUses": [
         "Oil Processing",
@@ -4313,6 +4333,7 @@
       "title": "Washed Clay",
       "fluid": false,
       "uses": [
+        "High-Alumina Firebrick",
         "Brick Moulding",
         "Case Relining",
         "Porcelain Firing",
@@ -4582,7 +4603,8 @@
       ],
       "makes": [
         "Roll stand",
-        "Alloy pot"
+        "Alloy pot",
+        "Roll stand"
       ],
       "stockUses": [],
       "description": "A thin, flexible sheet of copper with a large conducting surface."
@@ -5236,10 +5258,12 @@
       "n": "Flux",
       "fluid": false,
       "uses": [
+        "Concentrate Smelting",
         "Copper Matte",
         "Copper Matte Converting",
         "Liner Firing",
-        "Sulfur Recovery"
+        "Sulfur Recovery",
+        "Air-Blown Matte Conversion"
       ],
       "makes": [
         "Fitting table"
@@ -5270,9 +5294,11 @@
       "n": "CopperMatte",
       "fluid": false,
       "uses": [
-        "Copper Matte Converting"
+        "Copper Matte Converting",
+        "Air-Blown Matte Conversion"
       ],
       "makes": [
+        "Kiln",
         "Kiln"
       ],
       "stockUses": [],
@@ -5301,9 +5327,11 @@
       "n": "Lead",
       "fluid": false,
       "uses": [
-        "Loom Assembly"
+        "Loom Assembly",
+        "Shielded Wiring Loom"
       ],
       "makes": [
+        "Fitting table",
         "Fitting table"
       ],
       "stockUses": [],
@@ -5319,6 +5347,7 @@
         "Prewired Switchboard"
       ],
       "makes": [
+        "Fitting table",
         "Fitting table"
       ],
       "stockUses": [
@@ -5424,6 +5453,168 @@
         "Enhanced Asset Security"
       ],
       "description": "A rigid guide that locates a drill over the same points on successive workpieces."
+    },
+    {
+      "id": "CuTube",
+      "n": "CuTube",
+      "title": "Drawn Copper Tube",
+      "fluid": false,
+      "uses": [
+        "Finned Heat Exchanger",
+        "Coiled Cooling Jacket"
+      ],
+      "makes": [
+        "Roll stand"
+      ],
+      "stockUses": [],
+      "description": "A hollow copper section drawn to a uniform wall thickness for heat exchangers and cooling circuits."
+    },
+    {
+      "id": "CuMesh",
+      "n": "CuMesh",
+      "title": "Copper Mesh",
+      "fluid": false,
+      "uses": [
+        "Shielded Wiring Loom",
+        "Coiled Cooling Jacket"
+      ],
+      "makes": [
+        "Roll stand"
+      ],
+      "stockUses": [],
+      "description": "Fine copper wires woven into a flexible screen that conducts electricity across the weave."
+    },
+    {
+      "id": "SolderWire",
+      "n": "SolderWire",
+      "title": "Tin-Copper Solder",
+      "fluid": false,
+      "uses": [
+        "Soldered Leads",
+        "Soldered Control Board"
+      ],
+      "makes": [
+        "Alloy pot",
+        "Alloy pot"
+      ],
+      "stockUses": [],
+      "description": "A tin-rich joining alloy that melts below the temperature of the copper contacts it joins."
+    },
+    {
+      "id": "CuTrim",
+      "n": "CuTrim",
+      "title": "Copper Trimmings",
+      "fluid": false,
+      "uses": [
+        "Clean Copper Remelt",
+        "Solder from Clean Trimmings"
+      ],
+      "makes": [
+        "Shaker"
+      ],
+      "stockUses": [],
+      "description": "Clean edges and webs left after copper strip passes through a stamping die."
+    },
+    {
+      "id": "ConverterTap",
+      "n": "ConverterTap",
+      "title": "Converter Casting",
+      "fluid": false,
+      "uses": [
+        "Converter Slag Separation"
+      ],
+      "makes": [
+        "Kiln"
+      ],
+      "stockUses": [],
+      "description": "A cooled copper casting with a brittle layer of iron-rich slag on its upper face."
+    },
+    {
+      "id": "CuSlag",
+      "n": "CuSlag",
+      "title": "Copper Smelter Slag",
+      "fluid": false,
+      "uses": [
+        "Slag-Bonded Grinding Wheel",
+        "Slag Aggregate Panel"
+      ],
+      "makes": [
+        "Shaker"
+      ],
+      "stockUses": [],
+      "description": "Iron and silica form a dense, glassy solid with small inclusions of copper."
+    },
+    {
+      "id": "SmelterGas",
+      "n": "SmelterGas",
+      "title": "Smelter Gas",
+      "fluid": true,
+      "uses": [
+        "Wet Chalk Scrubbing",
+        "Contact Process Acid"
+      ],
+      "makes": [
+        "Kiln"
+      ],
+      "stockUses": [],
+      "description": "A sulphur dioxide-rich gas collected as air oxidises the sulphides in copper matte."
+    },
+    {
+      "id": "CuAnode",
+      "n": "CuAnode",
+      "title": "Copper Anode",
+      "fluid": false,
+      "uses": [
+        "Copper Electrorefining"
+      ],
+      "makes": [
+        "Alloy pot"
+      ],
+      "stockUses": [],
+      "description": "A thick plate cast from fire-refined copper. Its two lugs hang from the bars of a refining cell."
+    },
+    {
+      "id": "CuCathode",
+      "n": "CuCathode",
+      "title": "Copper Cathode",
+      "fluid": false,
+      "uses": [
+        "High-Conductivity Rod",
+        "Cathode Foil Rolling"
+      ],
+      "makes": [
+        "Shaker"
+      ],
+      "stockUses": [],
+      "description": "A dense sheet of high-purity copper deposited on a starter plate by electrolysis."
+    },
+    {
+      "id": "CuResidue",
+      "n": "CuResidue",
+      "title": "Anode Slime",
+      "fluid": false,
+      "uses": [
+        "Anode Slime Washing"
+      ],
+      "makes": [
+        "Shaker"
+      ],
+      "stockUses": [],
+      "description": "Fine insoluble particles that settle beneath the anodes during copper refining."
+    },
+    {
+      "id": "CuHarvest",
+      "n": "CuHarvest",
+      "title": "Cathode Rack",
+      "fluid": false,
+      "uses": [
+        "Cathode Stripping"
+      ],
+      "makes": [
+        "Reactor"
+      ],
+      "stockUses": [],
+      "description": "A lifted set of plated cathodes with a removable tray of sediment below the plates."
     }
   ],
   "recipes": [
@@ -5460,7 +5651,7 @@
       "station": "Smelting Furnace"
     },
     {
-      "name": "Gravity split",
+      "name": "Siderite and Cassiterite Separation",
       "id": "Gravitysplit",
       "machine": "Shaker",
       "s": 4,
@@ -5473,7 +5664,7 @@
       },
       "gate": "Hub4",
       "hand": false,
-      "title": "Ore Separation",
+      "title": "Siderite and Cassiterite Separation",
       "station": "Ore Separator"
     },
     {
@@ -5844,19 +6035,19 @@
       "station": "Machining Center"
     },
     {
-      "name": "Coil",
+      "name": "Wound Copper Coil",
       "id": "Coil",
       "machine": "Tool bench",
       "s": 6,
       "i": {
-        "Copper": 4
+        "Wire": 8
       },
       "o": {
         "Coil": 1
       },
       "gate": "Hub4",
       "hand": false,
-      "title": "Copper Coil",
+      "title": "Wound Copper Coil",
       "station": "Machining Center"
     },
     {
@@ -6359,21 +6550,21 @@
       "station": "Mechanical Assembler"
     },
     {
-      "name": "Heat stack",
+      "name": "Finned Heat Exchanger",
       "id": "Heatstack",
       "machine": "Fitting table",
       "s": 12,
       "i": {
-        "Coil": 4,
+        "CuTube": 4,
         "Ribbon": 8,
-        "GraphiteRod": 1
+        "Desc_AluminumPlate_C": 2
       },
       "o": {
         "Heat stack": 1
       },
       "gate": "Hub8",
       "hand": false,
-      "title": "Heat Exchanger",
+      "title": "Finned Heat Exchanger",
       "station": "Mechanical Assembler"
     },
     {
@@ -6415,13 +6606,13 @@
       "station": "Assembly Gantry"
     },
     {
-      "name": "Alumina",
+      "name": "Caustic Alumina Recovery",
       "id": "Alumina",
       "machine": "Wash deck",
       "s": 4,
       "i": {
         "Bauxite": 8,
-        "Water": 8
+        "DigestLiquor": 8
       },
       "o": {
         "Alumina": 4,
@@ -6429,24 +6620,24 @@
       },
       "gate": "Hub10",
       "hand": false,
-      "title": "Alumina",
+      "title": "Caustic Alumina Recovery",
       "station": "Ore Washer"
     },
     {
-      "name": "Aluminium",
+      "name": "Aluminium-Copper Alloy",
       "id": "Aluminium",
       "machine": "Alloy pot",
-      "s": 6,
+      "s": 20,
       "i": {
-        "Alumina": 3,
-        "Desc_AluminumIngot_C": 3
+        "Desc_AluminumIngot_C": 19,
+        "CuRod": 1
       },
       "o": {
-        "Aluminium": 6
+        "Aluminium": 20
       },
       "gate": "Hub10",
       "hand": false,
-      "title": "Aluminum Alloy",
+      "title": "Aluminium-Copper Alloy",
       "station": "Alloy Furnace"
     },
     {
@@ -6595,20 +6786,21 @@
       "station": "Assembly Gantry"
     },
     {
-      "name": "Trim vane",
+      "name": "Riveted Trim Vane",
       "id": "Trimvane",
       "machine": "Gantry",
       "s": 20,
       "i": {
         "Aluminium": 20,
-        "Red sand": 20
+        "Rivets": 16,
+        "Spindle": 1
       },
       "o": {
         "Trim vane": 1
       },
       "gate": "Hub10",
       "hand": false,
-      "title": "Trim Vane",
+      "title": "Riveted Trim Vane",
       "station": "Assembly Gantry"
     },
     {
@@ -6858,21 +7050,22 @@
       "station": "Precision Assembler"
     },
     {
-      "name": "Steel spar",
+      "name": "Alternate: Steel-Spar Trim Vane",
       "id": "Steelspar",
       "machine": "Gantry",
       "s": 18,
       "i": {
         "Aluminium": 10,
-        "Red sand": 10,
-        "Steel": 10
+        "Steel": 10,
+        "Rivets": 8,
+        "Spindle": 1
       },
       "o": {
         "Trim vane": 1
       },
       "gate": "Family6",
       "hand": false,
-      "title": "Alternate: Steel Trim Vane",
+      "title": "Alternate: Steel-Spar Trim Vane",
       "station": "Assembly Gantry"
     },
     {
@@ -7586,17 +7779,16 @@
     },
     {
       "id": "CalcinedAluminum",
-      "name": "Calcined Aluminum Scrap",
-      "title": "Calcined Aluminum Scrap",
+      "name": "High-Alumina Firebrick",
+      "title": "High-Alumina Firebrick",
       "machine": "Kiln",
       "s": 4,
       "i": {
         "Alumina": 4,
-        "Desc_PetroleumCoke_C": 3
+        "Clay": 2
       },
       "o": {
-        "Desc_AluminumScrap_C": 6,
-        "Kiln gas": 1
+        "Refractory": 4
       },
       "gate": "Hub10",
       "station": "Rotary Kiln"
@@ -7965,8 +8157,8 @@
     },
     {
       "id": "WetCopper",
-      "name": "Copper Sludge",
-      "title": "Copper Sludge",
+      "name": "Copper Ore Washing",
+      "title": "Copper Ore Washing",
       "machine": "Wash deck",
       "station": "Ore Washer",
       "gate": "Cycle3",
@@ -7976,7 +8168,8 @@
         "Water": 12
       },
       "o": {
-        "CopperSludge": 4
+        "CopperSludge": 4,
+        "MineralSalt": 2
       }
     },
     {
@@ -8029,19 +8222,18 @@
     },
     {
       "id": "SaltLeach",
-      "name": "Copper Recovery",
-      "title": "Copper Recovery",
-      "machine": "Wash deck",
-      "station": "Ore Washer",
+      "name": "Concentrate Smelting",
+      "title": "Concentrate Smelting",
+      "machine": "Kiln",
+      "station": "Rotary Kiln",
       "gate": "Cycle3",
       "s": 8,
       "i": {
         "FilterCake": 4,
-        "Water": 4
+        "Flux": 1
       },
       "o": {
-        "Copper": 12,
-        "MineralSalt": 2
+        "CopperMatte": 7
       }
     },
     {
@@ -8063,14 +8255,14 @@
     },
     {
       "id": "SaltAcid",
-      "name": "Acid Recovery",
-      "title": "Acid Recovery",
+      "name": "Sulphur-Derived Acid",
+      "title": "Sulphur-Derived Acid",
       "machine": "Mixer",
       "station": "Industrial Mixer",
       "gate": "Hub8",
       "s": 8,
       "i": {
-        "MineralSalt": 8,
+        "Desc_Sulfur_C": 2,
         "Water": 8
       },
       "o": {
@@ -8314,8 +8506,8 @@
     },
     {
       "id": "TinSolder",
-      "name": "Tinned Wire",
-      "title": "Tinned Wire",
+      "name": "Tinned Contacts",
+      "title": "Tinned Contacts",
       "machine": "Alloy pot",
       "station": "Alloy Furnace",
       "gate": "Hub4",
@@ -13087,6 +13279,383 @@
       "hand": false,
       "machine": "Shaker",
       "station": "Ore Separator"
+    },
+    {
+      "id": "CopperTubeDraw",
+      "name": "Copper Tube Drawing",
+      "title": "Copper Tube Drawing",
+      "machine": "Roll stand",
+      "station": "Rolling Mill",
+      "gate": "Hub4",
+      "s": 6,
+      "i": {
+        "Copper": 3
+      },
+      "o": {
+        "CuTube": 3
+      },
+      "hand": false
+    },
+    {
+      "id": "WeaveCopper",
+      "name": "Copper Screen Weaving",
+      "title": "Copper Screen Weaving",
+      "machine": "Roll stand",
+      "station": "Rolling Mill",
+      "gate": "Hub4",
+      "s": 6,
+      "i": {
+        "Wire": 6
+      },
+      "o": {
+        "CuMesh": 2
+      },
+      "hand": false
+    },
+    {
+      "id": "SolderCast",
+      "name": "Tin-Copper Solder",
+      "title": "Tin-Copper Solder",
+      "machine": "Alloy pot",
+      "station": "Alloy Furnace",
+      "gate": "Hub4",
+      "s": 12,
+      "i": {
+        "Tin": 4,
+        "CuRod": 1
+      },
+      "o": {
+        "SolderWire": 6
+      },
+      "hand": false
+    },
+    {
+      "id": "StampContacts",
+      "name": "Stamped Contacts",
+      "title": "Stamped Contacts",
+      "machine": "Shaker",
+      "station": "Ore Separator",
+      "gate": "Hub4",
+      "s": 15,
+      "i": {
+        "Ribbon": 6
+      },
+      "o": {
+        "Contact": 10,
+        "CuTrim": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "ReturnTrim",
+      "name": "Clean Copper Remelt",
+      "title": "Clean Copper Remelt",
+      "machine": "Hearth",
+      "station": "Smelting Furnace",
+      "gate": "Hub4",
+      "s": 20,
+      "i": {
+        "CuTrim": 4
+      },
+      "o": {
+        "Copper": 3
+      },
+      "hand": false
+    },
+    {
+      "id": "ScrapSolder",
+      "name": "Solder from Clean Trimmings",
+      "title": "Solder from Clean Trimmings",
+      "machine": "Alloy pot",
+      "station": "Alloy Furnace",
+      "gate": "Hub4",
+      "s": 15,
+      "i": {
+        "Tin": 5,
+        "CuTrim": 1
+      },
+      "o": {
+        "SolderWire": 7
+      },
+      "hand": false
+    },
+    {
+      "id": "SolderLeads",
+      "name": "Soldered Leads",
+      "title": "Soldered Leads",
+      "machine": "Fitting table",
+      "station": "Mechanical Assembler",
+      "gate": "Hub4",
+      "s": 6,
+      "i": {
+        "Cable": 3,
+        "SolderWire": 1
+      },
+      "o": {
+        "Lead": 8
+      },
+      "hand": false
+    },
+    {
+      "id": "ShieldLoom",
+      "name": "Shielded Wiring Loom",
+      "title": "Shielded Wiring Loom",
+      "machine": "Fitting table",
+      "station": "Mechanical Assembler",
+      "gate": "Hub4",
+      "s": 12,
+      "i": {
+        "Lead": 5,
+        "CuMesh": 1
+      },
+      "o": {
+        "Loom": 2
+      },
+      "hand": false
+    },
+    {
+      "id": "CoiledJacket",
+      "name": "Coiled Cooling Jacket",
+      "title": "Coiled Cooling Jacket",
+      "machine": "Fitting table",
+      "station": "Mechanical Assembler",
+      "gate": "Hub8",
+      "s": 12,
+      "i": {
+        "CuTube": 3,
+        "Sheet": 1,
+        "CuMesh": 1,
+        "Casing": 1
+      },
+      "o": {
+        "Jacket": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "SolderBoard",
+      "name": "Soldered Control Board",
+      "title": "Soldered Control Board",
+      "machine": "Clean bench",
+      "station": "Precision Assembler",
+      "gate": "Hub7",
+      "s": 12,
+      "i": {
+        "EtchedPanel": 1,
+        "SolderWire": 1,
+        "Contact": 2
+      },
+      "o": {
+        "Desc_CircuitBoard_C": 2
+      },
+      "hand": false
+    },
+    {
+      "id": "BlowMatte",
+      "name": "Air-Blown Matte Conversion",
+      "title": "Air-Blown Matte Conversion",
+      "machine": "Kiln",
+      "station": "Rotary Kiln",
+      "gate": "GasWorks",
+      "s": 8,
+      "i": {
+        "CopperMatte": 6,
+        "Flux": 1
+      },
+      "o": {
+        "ConverterTap": 1,
+        "SmelterGas": 4
+      },
+      "hand": false
+    },
+    {
+      "id": "BreakTap",
+      "name": "Converter Slag Separation",
+      "title": "Converter Slag Separation",
+      "machine": "Shaker",
+      "station": "Ore Separator",
+      "gate": "GasWorks",
+      "s": 8,
+      "i": {
+        "ConverterTap": 1
+      },
+      "o": {
+        "Copper": 12,
+        "CuSlag": 2
+      },
+      "hand": false
+    },
+    {
+      "id": "SlagGrit",
+      "name": "Slag-Bonded Grinding Wheel",
+      "title": "Slag-Bonded Grinding Wheel",
+      "machine": "Wet assembly",
+      "station": "Hydraulic Press",
+      "gate": "GasWorks",
+      "s": 8,
+      "i": {
+        "CuSlag": 2,
+        "Desc_Cement_C": 1
+      },
+      "o": {
+        "GrindingWheel": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "SlagConcrete",
+      "name": "Slag Aggregate Panel",
+      "title": "Slag Aggregate Panel",
+      "machine": "Wet assembly",
+      "station": "Hydraulic Press",
+      "gate": "GasWorks",
+      "s": 8,
+      "i": {
+        "CuSlag": 2,
+        "Desc_Cement_C": 1,
+        "Gauze": 1,
+        "Water": 2
+      },
+      "o": {
+        "DeckPanel": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "ScrubOffgas",
+      "name": "Wet Chalk Scrubbing",
+      "title": "Wet Chalk Scrubbing",
+      "machine": "Mixer",
+      "station": "Industrial Mixer",
+      "gate": "GasWorks",
+      "s": 8,
+      "i": {
+        "LimeMeal": 2,
+        "SmelterGas": 4,
+        "Water": 4
+      },
+      "o": {
+        "Gypsum": 2
+      },
+      "hand": false
+    },
+    {
+      "id": "OffgasAcid",
+      "name": "Contact Process Acid",
+      "title": "Contact Process Acid",
+      "machine": "Reactor",
+      "station": "Process Reactor",
+      "gate": "GasWorks",
+      "s": 8,
+      "i": {
+        "SmelterGas": 4,
+        "Water": 4
+      },
+      "o": {
+        "Desc_SulfuricAcid_C": 4
+      },
+      "hand": false
+    },
+    {
+      "id": "AnodeCast",
+      "name": "Fire Refining and Anode Casting",
+      "title": "Fire Refining and Anode Casting",
+      "machine": "Alloy pot",
+      "station": "Alloy Furnace",
+      "gate": "Tankhouse",
+      "s": 8,
+      "i": {
+        "Copper": 6,
+        "Coke": 1
+      },
+      "o": {
+        "CuAnode": 3
+      },
+      "hand": false
+    },
+    {
+      "id": "CathodePlate",
+      "name": "Copper Electrorefining",
+      "title": "Copper Electrorefining",
+      "machine": "Reactor",
+      "station": "Process Reactor",
+      "gate": "Tankhouse",
+      "s": 8,
+      "i": {
+        "CuAnode": 3,
+        "Desc_SulfuricAcid_C": 1
+      },
+      "o": {
+        "CuHarvest": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "StripRack",
+      "name": "Cathode Stripping",
+      "title": "Cathode Stripping",
+      "machine": "Shaker",
+      "station": "Ore Separator",
+      "gate": "Tankhouse",
+      "s": 8,
+      "i": {
+        "CuHarvest": 1
+      },
+      "o": {
+        "CuCathode": 5,
+        "CuResidue": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "AnodeRecovery",
+      "name": "Anode Slime Washing",
+      "title": "Anode Slime Washing",
+      "machine": "Wash deck",
+      "station": "Ore Washer",
+      "gate": "Tankhouse",
+      "s": 16,
+      "i": {
+        "CuResidue": 4,
+        "Water": 4
+      },
+      "o": {
+        "CopperFlake": 1,
+        "Desc_OreGold_C": 1
+      },
+      "hand": false
+    },
+    {
+      "id": "CathodeRod",
+      "name": "High-Conductivity Rod",
+      "title": "High-Conductivity Rod",
+      "machine": "Roll stand",
+      "station": "Rolling Mill",
+      "gate": "Tankhouse",
+      "s": 8,
+      "i": {
+        "CuCathode": 5
+      },
+      "o": {
+        "CuRod": 8
+      },
+      "hand": false
+    },
+    {
+      "id": "CathodeFoil",
+      "name": "Cathode Foil Rolling",
+      "title": "Cathode Foil Rolling",
+      "machine": "Roll stand",
+      "station": "Rolling Mill",
+      "gate": "Tankhouse",
+      "s": 8,
+      "i": {
+        "CuCathode": 5
+      },
+      "o": {
+        "Foil": 16
+      },
+      "hand": false
     }
   ],
   "buildings": [
@@ -13972,7 +14541,7 @@
         "Jig": 3
       },
       "parent": [],
-      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Ore Separation, Tin Ingot.",
+      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot.",
       "icon": "Liner",
       "recipes": [
         "Leantin",
@@ -14011,7 +14580,15 @@
         "RoastMatte",
         "CleanCopper",
         "FireLiner",
-        "BackplaneFrame"
+        "BackplaneFrame",
+        "CopperTubeDraw",
+        "WeaveCopper",
+        "SolderCast",
+        "StampContacts",
+        "ReturnTrim",
+        "ScrapSolder",
+        "SolderLeads",
+        "ShieldLoom"
       ],
       "builds": [
         "Alloypot",
@@ -14213,7 +14790,8 @@
         "SolventReclaim",
         "SolventKiln",
         "BleachedStock",
-        "Raffinate"
+        "Raffinate",
+        "SolderBoard"
       ],
       "builds": [
         "Gantry",
@@ -14276,7 +14854,8 @@
         "Desilicate",
         "MineBauxite",
         "LiftBauxiteLoad",
-        "LiftBauxiteReturn"
+        "LiftBauxiteReturn",
+        "CoiledJacket"
       ],
       "builds": [
         "Melttower",
@@ -14337,7 +14916,7 @@
         "Mirror": 12
       },
       "parent": [],
-      "text": "Unlocks Matter Separator, Quantum Imprinter, Alumina, Aluminum Alloy, Slewing Ring, Potting Compound.",
+      "text": "Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound.",
       "icon": "Mirror",
       "recipes": [
         "Alumina",
@@ -15954,6 +16533,66 @@
       "title": "Recovered Drawings"
     },
     {
+      "id": "GasWorks",
+      "title": "Smelter Gas Recovery",
+      "n": "Smelter Gas Recovery",
+      "t": 0,
+      "tree": 1,
+      "parent": [
+        "Study05"
+      ],
+      "i": {
+        "CopperMatte": 12,
+        "Quicklime": 8,
+        "CuTube": 12
+      },
+      "icon": "SmelterGas",
+      "text": "Collect sulphur dioxide from matte conversion. Scrub it with chalk for gypsum or recover the sulphur as process acid.",
+      "core": false,
+      "recipes": [
+        "BlowMatte",
+        "BreakTap",
+        "SlagGrit",
+        "SlagConcrete",
+        "ScrubOffgas",
+        "OffgasAcid"
+      ],
+      "builds": [],
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "Tankhouse",
+      "title": "Copper Electrorefining",
+      "n": "Copper Electrorefining",
+      "t": 0,
+      "tree": 1,
+      "parent": [
+        "GasWorks",
+        "Hub8",
+        "ThinStrip"
+      ],
+      "i": {
+        "Copper": 20,
+        "CuMesh": 6,
+        "Desc_SulfuricAcid_C": 4
+      },
+      "icon": "CuCathode",
+      "text": "Cast anodes, run the refining bath and strip the cathodes. The residue carries traces of precious metals. Also requires Foil Rolling.",
+      "core": false,
+      "recipes": [
+        "AnodeCast",
+        "CathodePlate",
+        "StripRack",
+        "AnodeRecovery",
+        "CathodeRod",
+        "CathodeFoil"
+      ],
+      "builds": [],
+      "x": 4,
+      "y": 4
+    },
+    {
       "id": "Hub11",
       "n": "Field Research",
       "stock": "/Game/FactoryGame/Schematics/Progression/Schematic_1-3.Schematic_1-3_C",
@@ -16222,7 +16861,8 @@
     "Desc_SulfuricAcid_C",
     "Desc_AluminaSolution_C",
     "Desc_QuantumEnergy_C",
-    "Desc_NitricAcid_C"
+    "Desc_NitricAcid_C",
+    "SmelterGas"
   ],
   "siteKits": [
     {
@@ -35432,6 +36072,111 @@
       "id": "HWMakeCleanCopper",
       "to": "Alloypot",
       "motion": "Bronze"
+    },
+    {
+      "id": "HWMakeCopperTubeDraw",
+      "to": "Rollstand",
+      "motion": "Tube"
+    },
+    {
+      "id": "HWMakeWeaveCopper",
+      "to": "Rollstand",
+      "motion": "Gauze"
+    },
+    {
+      "id": "HWMakeSolderCast",
+      "to": "Alloypot",
+      "motion": "Bronze"
+    },
+    {
+      "id": "HWMakeStampContacts",
+      "to": "Shaker",
+      "motion": "Pierce"
+    },
+    {
+      "id": "HWMakeReturnTrim",
+      "to": "Hearth",
+      "motion": "Copper"
+    },
+    {
+      "id": "HWMakeScrapSolder",
+      "to": "Alloypot",
+      "motion": "Bronze"
+    },
+    {
+      "id": "HWMakeSolderLeads",
+      "to": "Fittingtable",
+      "motion": "CableReel"
+    },
+    {
+      "id": "HWMakeShieldLoom",
+      "to": "Fittingtable",
+      "motion": "WindCore"
+    },
+    {
+      "id": "HWMakeCoiledJacket",
+      "to": "Fittingtable",
+      "motion": "Jacket"
+    },
+    {
+      "id": "HWMakeSolderBoard",
+      "to": "Cleanbench",
+      "motion": "Servoboard"
+    },
+    {
+      "id": "HWMakeBlowMatte",
+      "to": "Kiln",
+      "motion": "Clinker"
+    },
+    {
+      "id": "HWMakeBreakTap",
+      "to": "Shaker",
+      "motion": "HotRoll"
+    },
+    {
+      "id": "HWMakeSlagGrit",
+      "to": "Wetassembly",
+      "motion": "Channelbed"
+    },
+    {
+      "id": "HWMakeSlagConcrete",
+      "to": "Wetassembly",
+      "motion": "Channelbed"
+    },
+    {
+      "id": "HWMakeScrubOffgas",
+      "to": "Mixer",
+      "motion": "Fillerrecovery"
+    },
+    {
+      "id": "HWMakeAnodeCast",
+      "to": "Alloypot",
+      "motion": "Bronze"
+    },
+    {
+      "id": "HWMakeStripRack",
+      "to": "Shaker",
+      "motion": "StripFilter"
+    },
+    {
+      "id": "HWMakeAnodeRecovery",
+      "to": "Washdeck",
+      "motion": "SaltLeach"
+    },
+    {
+      "id": "HWMakeCathodeRod",
+      "to": "Rollstand",
+      "motion": "Ribbon"
+    },
+    {
+      "id": "HWMakeCathodeFoil",
+      "to": "Rollstand",
+      "motion": "Ribbon"
+    },
+    {
+      "id": "HWMakeSaltLeach",
+      "to": "Kiln",
+      "motion": "Clinker"
     }
   ],
   "processPlants": {
@@ -35811,7 +36556,7 @@
       },
       "grant": "Hub4",
       "icon": "Liner",
-      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Ore Separation, Tin Ingot."
+      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot."
     },
     {
       "kind": "schematic",
@@ -36156,7 +36901,7 @@
       },
       "grant": "Hub10",
       "icon": "Mirror",
-      "text": "Unlocks Matter Separator, Quantum Imprinter, Alumina, Aluminum Alloy, Slewing Ring, Potting Compound."
+      "text": "Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound."
     },
     {
       "kind": "schematic",
