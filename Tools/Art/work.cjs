@@ -21,7 +21,7 @@ function attach({b,move,rigs}){
  if(!author)return;
  function work(label,pivot,draw,pose,opts={}){
   const allowed=opts.recipes||[];
-  for(const key of allowed)if(!recipes.some(r=>r.machine===b.n&&r.id===key))throw Error(b.id+' unknown recipe '+key);
+  for(const key of allowed)if(!recipes.some(r=>r.machine===b.n&&r.id===key)&&!require("../catalog.cjs").motionAliases.some(a=>a.to===b.id&&a.motion===key))throw Error(b.id+' unknown recipe '+key);
   move(label,pivot,Z,1,40,draw);
   const rig=rigs.at(-1);
   rig.recipes=allowed;
@@ -49,3 +49,4 @@ function locked(id,p){
  return !!beats[id]&&![2,4].includes(p.mode)&&!(id==='Still'&&p.mode===0);
 }
 module.exports={attach,resolve,beats,locked};
+

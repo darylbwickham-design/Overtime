@@ -2,73 +2,74 @@
   {
     "kind": "schematic",
     "id": "Schematic_StartingRecipes_C",
-    "title": "First Heat",
+    "title": "Starting Blueprints",
     "path": "/Game/FactoryGame/Schematics/Schematic_StartingRecipes.Schematic_StartingRecipes_C",
     "grant": "Hub0",
     "icon": "Siderite",
-    "text": "Break siderite at the bench. Smelt the crushed ore before rolling sheet or turning spindles."
+    "text": "Unlocks Ore Crusher, Smelting Furnace, Rolling Mill, Machining Center, Mechanical Assembler, Crushed Siderite."
   },
   {
     "kind": "schematic",
     "id": "Schematic_1-1_C",
-    "title": "Structural Bay",
+    "title": "Base Building",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_1-1.Schematic_1-1_C",
     "i": {
-      "Desc_Cement_C": 60,
+      "Sheet": 30,
       "Channel": 20,
-      "Iron Plate": 30
+      "Desc_Cement_C": 60
     },
     "grant": "Hub2",
     "icon": "Channel",
-    "text": "Roll channels and crush chalk for the concrete crew. Lay out foundations before setting the first row of machines."
+    "text": "Unlocks Iron Tube, Machine Casing, Spring, Wire Mesh, Check Valve, Lift Pump."
   },
   {
     "kind": "schematic",
     "id": "Schematic_1-2_C",
-    "title": "Transfer Yard",
+    "title": "Logistics",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_1-2.Schematic_1-2_C",
     "i": {
-      "Iron Plate": 40,
+      "Sheet": 40,
       "Gear": 8,
-      "Wire": 80
+      "CuRod": 20
     },
     "grant": "Hub1",
     "icon": "Gear",
-    "text": "Put a belt between the crusher and the furnace. The new separator also recovers heavy sand from screenings."
+    "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Drawn Iron Rod."
   },
   {
     "kind": "schematic",
     "id": "Schematic_1-3_C",
-    "title": "Sample Office",
+    "title": "Field Research",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_1-3.Schematic_1-3_C",
     "i": {
-      "Desc_IronScrew_C": 60,
+      "Core": 3,
       "Spindle": 10,
-      "Cable": 24,
-      "Core": 3
+      "CuRod": 12,
+      "Rivets": 24
     },
     "icon": "Core",
-    "text": "Bring a cut core. The MAM can compare polished sections with samples from a copper seam."
+    "text": "Unlocks Quartz Sand, Refined Sulfur, Caterium Concentrate, SAM Concentrate, Mount a Polished Section.",
+    "grant": "Hub11"
   },
   {
     "kind": "schematic",
     "id": "Schematic_2-1_C",
-    "title": "Assembly Fixtures",
+    "title": "Part Assembly",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C",
     "i": {
-      "Desc_IronPlateReinforced_C": 18,
+      "Trestle": 6,
+      "Casing": 6,
       "Flywheel": 8,
-      "Spindle": 12,
-      "Cable": 40
+      "Loom": 4
     },
     "grant": "Hub3",
     "icon": "Jig",
-    "text": "Use a jig to keep repeated drilling operations aligned. Fit the first pump and commission the mechanical shop."
+    "text": "Unlocks Pump Kit, Riveted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
   },
   {
     "kind": "schematic",
     "id": "Schematic_2-2_C",
-    "title": "Clearing Detail",
+    "title": "Obstacle Clearing",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_2-2.Schematic_2-2_C",
     "i": {
       "Desc_IronScrew_C": 40,
@@ -81,7 +82,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_2-5_C",
-    "title": "Surplus Depot",
+    "title": "Resource Sink Bonus Program",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_2-5.Schematic_2-5_C",
     "i": {
       "Desc_Cement_C": 80,
@@ -95,7 +96,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_3-2_C",
-    "title": "Powered Conveyors",
+    "title": "Logistics Mk.2",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-2.Schematic_3-2_C",
     "i": {
       "Desc_IronPlateReinforced_C": 20,
@@ -103,12 +104,13 @@
       "Channel": 30
     },
     "icon": "Drum",
-    "text": "Build drives and frames for the next belt speed."
+    "text": "Unlocks Mine Head, Siderite Extraction, Chalcopyrite Extraction, Chalk Extraction, Bituminous Coal Extraction.",
+    "grant": "Hub14"
   },
   {
     "kind": "schematic",
     "id": "Schematic_3-1_C",
-    "title": "Boiler Feed",
+    "title": "Coal Power",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-1.Schematic_3-1_C",
     "i": {
       "Desc_Rotor_C": 20,
@@ -117,12 +119,13 @@
       "Cable": 60
     },
     "icon": "Sump pack",
-    "text": "Prime the coal supply with graded bituminous coal. Keep water flowing while the first fuel arrives."
+    "text": "Unlocks Water-Tube Boiler, Steam Turbine, Coal Screening, Coal Firing, Mixed Coke Firing, Steam Expansion.",
+    "grant": "Hub12"
   },
   {
     "kind": "schematic",
     "id": "Schematic_3-4_C",
-    "title": "Steel and Refractories",
+    "title": "Basic Steel Production",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C",
     "i": {
       "Desc_ModularFrame_C": 20,
@@ -133,12 +136,12 @@
     },
     "grant": "Hub4",
     "icon": "Liner",
-    "text": "Protect the kiln with fired liners. Flux and grit also give the copper line a use for siderite screenings."
+    "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Crushed Ore, Ore Separation, Tin Ingot."
   },
   {
     "kind": "schematic",
     "id": "Schematic_3-3_C",
-    "title": "Road Haulage",
+    "title": "Vehicular Transport",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-3.Schematic_3-3_C",
     "i": {
       "Desc_ModularFrame_C": 15,
@@ -146,12 +149,13 @@
       "Desc_Rotor_C": 25
     },
     "icon": "Cable hoist",
-    "text": "Send heavy parts to an outlying mine. Bring back graded mineral loads."
+    "text": "Unlocks Ropeway Terminal, Cable Sheave, Winding Rope, Siderite - Loading, Siderite - Receiving, Chalcopyrite - Loading.",
+    "grant": "Hub13"
   },
   {
     "kind": "schematic",
     "id": "Schematic_4-1_C",
-    "title": "Bearing Works",
+    "title": "Advanced Steel Production",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-1.Schematic_4-1_C",
     "i": {
       "Desc_SteelPipe_C": 60,
@@ -162,12 +166,12 @@
     },
     "grant": "Hub5",
     "icon": "Bearing set",
-    "text": "Smelt tin from sand and alloy it with copper. Machine the races before assembling the bearings."
+    "text": "Unlocks Wind Turbine Mk.1, Field Winding, Speed Governor, Powered Winch, Crush Washer, Fibre Gland Packing."
   },
   {
     "kind": "schematic",
     "id": "Schematic_4-3_C",
-    "title": "Grid Protection",
+    "title": "Expanded Power Infrastructure",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-3.Schematic_4-3_C",
     "i": {
       "Desc_SteelPlateReinforced_C": 20,
@@ -181,7 +185,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_4-4_C",
-    "title": "Pneumatic Transit",
+    "title": "Hypertubes",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-4.Schematic_4-4_C",
     "i": {
       "Desc_SteelPipe_C": 70,
@@ -194,7 +198,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_4-5_C",
-    "title": "Jig Shop",
+    "title": "FICSIT Blueprints",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-5.Schematic_4-5_C",
     "i": {
       "Desc_ModularFrame_C": 32,
@@ -209,7 +213,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_5-3_C",
-    "title": "Steel Beltways",
+    "title": "Logistics Mk.3",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-3.Schematic_5-3_C",
     "i": {
       "Desc_SteelPlate_C": 100,
@@ -222,7 +226,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_5-1_C",
-    "title": "Crude Distillation",
+    "title": "Oil Processing",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C",
     "i": {
       "Desc_Motor_C": 30,
@@ -235,12 +239,12 @@
     },
     "grant": "Hub6",
     "icon": "Manifold",
-    "text": "Settle the crude, recover heat and feed the column. Reserve space for both fractions."
+    "text": "Unlocks Solvent Still, Industrial Mixer, Precision Assembler, Hydraulic Press, Settling Tank, Feed Heater."
   },
   {
     "kind": "schematic",
     "id": "Schematic_5-4_C",
-    "title": "Drum Filling",
+    "title": "Fluid Packaging",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C",
     "i": {
       "Desc_Plastic_C": 160,
@@ -248,12 +252,13 @@
       "Valve chest": 10
     },
     "icon": "Casing",
-    "text": "Fill and empty drums at opposite ends of a freight line. Allow space for the return belt."
+    "text": "Unlocks Filling Station.",
+    "grant": "Hub15"
   },
   {
     "kind": "schematic",
     "id": "Schematic_5-2_C",
-    "title": "Heavy Assembly",
+    "title": "Industrial Manufacturing",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C",
     "i": {
       "Desc_ModularFrame_C": 60,
@@ -264,12 +269,12 @@
     },
     "grant": "Hub7",
     "icon": "Rack",
-    "text": "Interlock the gantry drives and plumb the manifold before lifting heavy frames."
+    "text": "Unlocks Assembly Gantry, Paper Mill, Pressure Plate, Safety Relay, Compressor, Mineral Pulp."
   },
   {
     "kind": "schematic",
     "id": "Schematic_5-5_C",
-    "title": "Fuel Manifolds",
+    "title": "Petroleum Power",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-5.Schematic_5-5_C",
     "i": {
       "Desc_Motor_C": 40,
@@ -283,7 +288,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-1_C",
-    "title": "Governor Drives",
+    "title": "Logistics Mk.4",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-1.Schematic_6-1_C",
     "i": {
       "Desc_SteelPlateReinforced_C": 50,
@@ -296,7 +301,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-3_C",
-    "title": "Rope and Rail",
+    "title": "Monorail Train Technology",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-3.Schematic_6-3_C",
     "i": {
       "Desc_Motor_C": 60,
@@ -312,7 +317,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-5_C",
-    "title": "Pressure Mains",
+    "title": "Pipeline Engineering Mk.2",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-5.Schematic_6-5_C",
     "i": {
       "Desc_Plastic_C": 120,
@@ -325,7 +330,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-7_C",
-    "title": "Block Signals",
+    "title": "Railway Signalling",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-7.Schematic_6-7_C",
     "i": {
       "Desc_Computer_C": 20,
@@ -339,7 +344,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-6_C",
-    "title": "Drawing Office",
+    "title": "FICSIT Blueprints Mk.2",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-6.Schematic_6-6_C",
     "i": {
       "Desc_Computer_C": 24,
@@ -352,7 +357,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_7-1_C",
-    "title": "Laterite Circuit",
+    "title": "Bauxite Refinement",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-1.Schematic_7-1_C",
     "i": {
       "Desc_Computer_C": 30,
@@ -363,12 +368,12 @@
     },
     "grant": "Hub8",
     "icon": "Laterite",
-    "text": "Screen laterite into bauxite and grit. Route the grit back to the kiln and wash the bauxite separately."
+    "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Ingot (Continuous Casting), Resin Distillation."
   },
   {
     "kind": "schematic",
     "id": "Schematic_7-2_C",
-    "title": "Lightweight Conveyors",
+    "title": "Logistics Mk.5",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-2.Schematic_7-2_C",
     "i": {
       "Desc_AluminumPlate_C": 150,
@@ -381,7 +386,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_7-5_C",
-    "title": "Optical Controls",
+    "title": "Control System Development",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-5.Schematic_7-5_C",
     "i": {
       "Desc_AluminumCasing_C": 100,
@@ -396,7 +401,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_7-4_C",
-    "title": "Flight Instruments",
+    "title": "Aeronautical Engineering",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-4.Schematic_7-4_C",
     "i": {
       "Desc_ModularFrameLightweight_C": 24,
@@ -410,7 +415,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_8-2_C",
-    "title": "Thermal Jackets",
+    "title": "Advanced Aluminum Production",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-2.Schematic_8-2_C",
     "i": {
       "Desc_ModularFrameLightweight_C": 32,
@@ -420,12 +425,12 @@
     },
     "grant": "Hub9",
     "icon": "Jacket",
-    "text": "Fit a cooling jacket around the hot end. Keep the return circuit clear."
+    "text": "Unlocks Wind Turbine Mk.2, Cold Head, Line Condenser, Switched AI Limiter, High-Speed Relay Connector, Calibrated Radio Control Unit."
   },
   {
     "kind": "schematic",
     "id": "Schematic_8-1_C",
-    "title": "Reactor Hall",
+    "title": "Nuclear Power",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-1.Schematic_8-1_C",
     "i": {
       "Desc_ComputerSuper_C": 24,
@@ -434,12 +439,13 @@
       "Trip relay": 60
     },
     "icon": "Veinstone",
-    "text": "Separate uraninite with water. Keep the ore line shielded and provide a route for the residue."
+    "text": "Unlocks Uranium Concentrate.",
+    "grant": "Hub16"
   },
   {
     "kind": "schematic",
     "id": "Schematic_8-4_C",
-    "title": "Cryogenic Works",
+    "title": "Leading-Edge Production",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-4.Schematic_8-4_C",
     "i": {
       "Desc_ModularFrameFused_C": 20,
@@ -452,7 +458,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_8-5_C",
-    "title": "Beam Cooling",
+    "title": "Particle Enrichment",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-5.Schematic_8-5_C",
     "i": {
       "Desc_MotorLightweight_C": 20,
@@ -465,7 +471,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_9-1_C",
-    "title": "Conversion Hall",
+    "title": "Matter Conversion",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C",
     "i": {
       "Desc_ModularFrameFused_C": 32,
@@ -475,12 +481,12 @@
     },
     "grant": "Hub10",
     "icon": "Mirror",
-    "text": "Align the optics and supply the final process cells with power and cooling."
+    "text": "Unlocks Matter Separator, Quantum Imprinter, Alumina, Aluminum Alloy, Slewing Ring, Potting Compound."
   },
   {
     "kind": "schematic",
     "id": "Schematic_9-2_C",
-    "title": "Timing Arrays",
+    "title": "Quantum Encoding",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C",
     "i": {
       "Desc_TimeCrystal_C": 24,
@@ -490,12 +496,13 @@
       "Rack": 8
     },
     "icon": "Servo drive",
-    "text": "Mount the servo drives alongside the timing lattice."
+    "text": "Unlocks Printed Servo Board, Servo Turbo Motor, Photolithographic Servo Board.",
+    "grant": "Hub17"
   },
   {
     "kind": "schematic",
     "id": "Schematic_9-3_C",
-    "title": "Master Patterns",
+    "title": "FICSIT Blueprints Mk.3",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-3.Schematic_9-3_C",
     "i": {
       "Desc_TemporalProcessor_C": 20,
@@ -508,7 +515,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_9-4_C",
-    "title": "Phase Alignment",
+    "title": "Spatial Energy Regulation",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-4.Schematic_9-4_C",
     "i": {
       "Desc_QuantumOscillator_C": 24,
@@ -521,7 +528,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_9-5_C",
-    "title": "Final Calibration",
+    "title": "Peak Efficiency",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-5.Schematic_9-5_C",
     "i": {
       "Desc_FicsiteMesh_C": 250,
@@ -539,6 +546,9 @@
     "build": false,
     "i": {
       "Crush": 1
+    },
+    "o": {
+      "Iron": 1
     }
   },
   {
@@ -1540,7 +1550,7 @@
     "title": "Aluminum Scrap",
     "build": false,
     "i": {
-      "Coal": 2,
+      "Shale": 2,
       "Desc_AluminaSolution_C": 4
     },
     "s": 1,
@@ -1557,11 +1567,11 @@
     "build": false,
     "i": {
       "Rich iron": 6,
-      "Desc_CopperIngot_C": 1
+      "Copper": 1
     },
     "s": 8,
     "o": {
-      "Desc_IronIngot_C": 7
+      "Iron": 7
     },
     "alternate": true
   },
@@ -1573,11 +1583,11 @@
     "build": false,
     "i": {
       "Scrap": 6,
-      "Limestone": 3
+      "Marl": 3
     },
     "s": 12,
     "o": {
-      "Desc_IronIngot_C": 4
+      "Iron": 4
     },
     "alternate": true
   },
@@ -1593,7 +1603,7 @@
     },
     "s": 12,
     "o": {
-      "Desc_IronIngot_C": 4
+      "Iron": 4
     },
     "alternate": true
   },
@@ -1609,7 +1619,7 @@
     },
     "s": 12,
     "o": {
-      "Desc_IronIngot_C": 6
+      "Iron": 6
     },
     "alternate": true
   },
@@ -1620,7 +1630,7 @@
     "title": "Alternate: Solid Steel Ingot",
     "build": false,
     "i": {
-      "Desc_IronIngot_C": 3,
+      "Iron": 3,
       "Coke": 2
     },
     "s": 6,
@@ -1720,7 +1730,7 @@
     },
     "s": 8,
     "o": {
-      "Desc_CopperIngot_C": 8
+      "Copper": 8
     },
     "alternate": true
   },
@@ -1736,7 +1746,7 @@
     },
     "s": 8,
     "o": {
-      "Desc_CopperIngot_C": 3
+      "Copper": 3
     },
     "alternate": true
   },
@@ -1752,7 +1762,7 @@
     },
     "s": 10,
     "o": {
-      "Desc_CopperIngot_C": 8
+      "Copper": 8
     },
     "alternate": true
   },
@@ -1768,7 +1778,7 @@
     },
     "s": 12,
     "o": {
-      "Desc_CopperIngot_C": 11
+      "Copper": 11
     },
     "alternate": true
   },
@@ -3914,7 +3924,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3925,7 +3935,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3936,7 +3946,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3947,7 +3957,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3958,7 +3968,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3969,7 +3979,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3980,7 +3990,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -3991,7 +4001,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4002,7 +4012,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4013,7 +4023,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4024,7 +4034,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4035,7 +4045,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4046,7 +4056,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4057,7 +4067,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4068,7 +4078,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4079,7 +4089,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4090,7 +4100,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4101,7 +4111,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4112,7 +4122,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4123,7 +4133,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4134,7 +4144,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4145,7 +4155,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4156,7 +4166,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4167,7 +4177,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4178,7 +4188,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4189,7 +4199,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4200,7 +4210,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4211,7 +4221,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4222,7 +4232,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4233,7 +4243,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4244,7 +4254,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4255,7 +4265,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4266,7 +4276,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4277,7 +4287,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4288,7 +4298,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4299,7 +4309,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4310,7 +4320,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4321,7 +4331,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 4,
-      "Limestone": 6
+      "Marl": 6
     }
   },
   {
@@ -4332,7 +4342,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 4,
-      "Limestone": 6
+      "Marl": 6
     }
   },
   {
@@ -4343,7 +4353,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 4,
-      "Limestone": 6
+      "Marl": 6
     }
   },
   {
@@ -4354,7 +4364,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -4365,7 +4375,7 @@
     "build": true,
     "i": {
       "Desc_Cement_C": 2,
-      "Limestone": 3
+      "Marl": 3
     }
   },
   {
@@ -7624,12 +7634,11 @@
   {
     "kind": "recipe",
     "id": "Recipe_Concrete_C",
-    "title": "Concrete",
+    "title": "Chalk Concrete",
     "build": false,
     "path": "/Game/FactoryGame/Recipes/Constructor/Recipe_Concrete.Recipe_Concrete_C",
     "i": {
-      "LimeMeal": 2,
-      "Limestone": 2
+      "LimeMeal": 3
     },
     "o": {
       "Desc_Cement_C": 2
@@ -7792,7 +7801,7 @@
     "title": "Diamonds",
     "i": {
       "GraphiteRod": 3,
-      "Coal": 6
+      "Shale": 6
     }
   },
   {
@@ -7825,7 +7834,7 @@
       "Sheet": 16,
       "Cable": 25
     },
-    "title": "Spring Launchers",
+    "title": "Jump Pads",
     "icon": "Spring",
     "text": "Wind the springs and fit the stops before connecting the launch pads."
   },
@@ -7838,7 +7847,7 @@
       "Spindle": 20,
       "Wire": 80
     },
-    "title": "Secured Stores",
+    "title": "Enhanced Asset Security",
     "icon": "Jig",
     "text": "Drill matching locks for remote inventory access."
   },
@@ -7851,7 +7860,7 @@
       "Loom": 8,
       "Desc_Motor_C": 16
     },
-    "title": "Personal Thrusters",
+    "title": "Jetpack",
     "icon": "Manifold",
     "text": "Fit a compact fuel manifold and test the harness."
   },
@@ -7864,7 +7873,7 @@
       "Gauze": 60,
       "Desc_AluminumCasing_C": 32
     },
-    "title": "Sealed Workwear",
+    "title": "Hazmat Suit",
     "icon": "Liner",
     "text": "Prepare insulation and fine filters before handling uraninite."
   },
@@ -7877,7 +7886,7 @@
       "Desc_AluminumPlate_C": 60,
       "Desc_Computer_C": 20
     },
-    "title": "Lift Controls",
+    "title": "Hoverpack",
     "icon": "Rack",
     "text": "Fit a local regulator to the aerial work platform."
   },
@@ -7888,7 +7897,7 @@
     "i": {
       "Crush": 6
     },
-    "title": "Bench Tools",
+    "title": "HUB Upgrade 1",
     "icon": "Crush",
     "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
   },
@@ -7900,7 +7909,7 @@
       "Sheet": 4,
       "Rivets": 8
     },
-    "title": "Rolling Stock",
+    "title": "HUB Upgrade 2",
     "icon": "Sheet",
     "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
   },
@@ -7912,7 +7921,7 @@
       "Spindle": 4,
       "Wire": 12
     },
-    "title": "First Circuit",
+    "title": "HUB Upgrade 3",
     "icon": "Spindle",
     "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
   },
@@ -7925,7 +7934,7 @@
       "Sheet": 8,
       "Cable": 6
     },
-    "title": "Drive Assembly",
+    "title": "HUB Upgrade 4",
     "icon": "Gear",
     "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
   },
@@ -7938,7 +7947,7 @@
       "Desc_Cement_C": 10,
       "Cable": 8
     },
-    "title": "Yard Supports",
+    "title": "HUB Upgrade 5",
     "icon": "Channel",
     "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
   },
@@ -7952,7 +7961,7 @@
       "Gear": 8,
       "Wire": 30
     },
-    "title": "Works Dispatch",
+    "title": "HUB Upgrade 6",
     "icon": "Core",
     "text": "Highwater field station. Prepare the shipment at the Craft Bench or send parts from the yard."
   }

@@ -79,13 +79,14 @@ class UHWStock : public UFGItemDescriptor
  GENERATED_BODY()
 public:
  void Setup(const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Fluid);
+ void Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details,const TCHAR* Art);
 };
 UCLASS()
 class UHWCassiterite : public UFGResourceDescriptor
 {
  GENERATED_BODY()
 public:
- void Setup();
+ void Setup(const TCHAR* Details);
 };
 UCLASS(Abstract)
 class UHWSeam : public UFGResourceDescriptor
@@ -224,6 +225,11 @@ private:
  double NoticeEnds=0;
  double NoticeDuration=1;
  TMap<UClass*,UClass*> SeamTypes;
+ UPROPERTY(Transient) TMap<TObjectPtr<UClass>,TObjectPtr<UClass>> Products;
+ void PatchProducts();
+ void CheckFieldProducts();
+ void DressNode(AFGResourceNode* Node);
+ UPROPERTY(Transient) TMap<TObjectPtr<UClass>,TObjectPtr<class UMaterialInstanceDynamic>> VeinMaterials;
  void MapSites(ULevel* Level,UWorld* World);
  bool bHeld=false;
  void RefreshStudies();

@@ -47,6 +47,7 @@ void UHighwaterWorld::OnWorldBeginPlay(UWorld& World)
 {
  Super::OnWorldBeginPlay(World);
  if(!bReady)return;
+ PatchProducts();
  // Change the scanner grants themselves before they are purchased. The
  // subsystem pass also handles imported unlocks and delayed replication.
  for(TObjectIterator<UFGUnlockScannableResource> Reward;Reward;++Reward)
@@ -75,7 +76,8 @@ void UHighwaterWorld::OnWorldBeginPlay(UWorld& World)
   for(TObjectIterator<UTexture2D> It;It;++It)if(It->GetPathName().StartsWith(TEXT("/Highwater/Works/I_")))Art.Add(*It);
   for(TObjectIterator<UStaticMesh> It;It;++It)if(It->GetPathName().StartsWith(TEXT("/Highwater/Works/SM_")))Art.Add(*It);
   FTimerHandle Audit;
-  World.GetTimerManager().SetTimer(Audit,FTimerDelegate::CreateWeakLambda(this,[Art](){
+  World.GetTimerManager().SetTimer(Audit,FTimerDelegate::CreateWeakLambda(this,[this,Art](){
+   CheckFieldProducts();
    int32 Alive=0;for(auto Ref:Art)Alive+=Ref.IsValid();
    UE_LOG(LogHighwater,Display,TEXT("HighwaterCheck retained %d/%d meshes and icons"),Alive,Art.Num());
   }),7.f,false);
@@ -251,7 +253,7 @@ void UHighwaterWorld::MapSites(ULevel* Level,UWorld* World)
 {
  if(!Level||World!=GetWorld())return;
  for(AActor* A:Level->Actors)if(auto* N=Cast<AFGResourceNode>(A))
-  if(auto** New=SeamTypes.Find(N->GetResourceClass().Get()))N->SetResourceClass(*New);
+  {if(auto** New=SeamTypes.Find(N->GetResourceClass().Get()))N->SetResourceClass(*New);DressNode(N);}
 }
 int32 UHighwaterWorld::MapScanner(UObject* Owner,FName Field)
 {
@@ -277,8 +279,9 @@ void UHighwaterWorld::Survey()
  int32 Changed=0,Failed=0,Remapped=0;
  for(TActorIterator<AFGResourceNode> It(W);It;++It)
  {
-  auto** New=SeamTypes.Find(It->GetResourceClass().Get());if(!New)continue;
-  It->SetResourceClass(*New);
+  auto** New=SeamTypes.Find(It->GetResourceClass().Get());
+  if(New)It->SetResourceClass(*New);
+  DressNode(*It);if(!New)continue;
   if(It->GetResourceClass().Get()!=*New)++Failed;else ++Changed;
  }
  // Keep the game's progression for each scanner entry, including later unlocks.

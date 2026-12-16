@@ -6,6 +6,501 @@
 #include "SteamBase.h"
 #include "WorksCatalog.generated.h"
 UCLASS()
+class UHWProductPetroleumCoke : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCompactedCoal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductHeavyOilResidue : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSulfuricAcid : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductNitricAcid : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductAluminaSolution : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductQuantumEnergy : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductDarkEnergy : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductDissolvedSilica : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductLiquidFuel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPackagedNitrogenGas : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPackagedAlumina : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPackagedNitricAcid : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPackagedSulfuricAcid : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPackagedOilResidue : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductOreCopper : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductRawQuartz : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductOreGold : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSAM : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductOreUranium : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSulfur : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductOreBauxite : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductIronPlate : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductIronRod : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductIronPlateReinforced : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductWire : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCable : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCement : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductRotor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductIronScrew : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSteelIngot : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSteelPlate : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSteelPipe : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductModularFrame : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSilica : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPlastic : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCopperSheet : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCircuitBoard : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductMotor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSteelPlateReinforced : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductRubber : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPolymerResin : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductHighSpeedWire : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductHighSpeedConnector : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductStator : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductGoldIngot : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductModularFrameHeavy : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCircuitBoardHighSpeed : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductQuartzCrystal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCrystalOscillator : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductElectromagneticControlRod : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductAluminumPlateReinforced : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductModularFrameFused : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductModularFrameLightweight : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPressureConversionCube : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCopperDust : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductGasTank : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductMotorLightweight : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductComputerSuper : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductCoolingSystem : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductDiamond : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductTimeCrystal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductAluminumPlate : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSAMIngot : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSAMFluctuator : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductFicsiteIngot : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductFicsiteMesh : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductAluminumIngot : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductDarkMatter : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductQuantumOscillator : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductTemporalProcessor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductAluminumCasing : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductUraniumCell : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductComputer : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductAluminumScrap : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductFluidCanister : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductFabric : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSingularityCell : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPlutoniumCell : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductPlutoniumPellet : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductNonFissibleUranium : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductFicsonium : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_1 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_2 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_3 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_4 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_5 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_6 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_7 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_8 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_9 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_10 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_11 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWProductSpaceElevatorPart_12 : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeHandPick : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeMarlBreak : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDirectiron : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeCopper : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeShaleBreak : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
 class UHWPartCrush : public UHWStock
 {
  GENERATED_BODY()
@@ -1770,11 +2265,6 @@ class UHWMakeCrush : public UHWPlan
  GENERATED_BODY()
 };
 UCLASS()
-class UHWMakeDirectiron : public UHWPlan
-{
- GENERATED_BODY()
-};
-UCLASS()
 class UHWMakeLeantin : public UHWPlan
 {
  GENERATED_BODY()
@@ -1881,11 +2371,6 @@ class UHWMakeCablehoist : public UHWPlan
 };
 UCLASS()
 class UHWMakeSumppack : public UHWPlan
-{
- GENERATED_BODY()
-};
-UCLASS()
-class UHWMakeCopper : public UHWPlan
 {
  GENERATED_BODY()
 };
@@ -3885,22 +4370,7 @@ class UHWMakeAcceptance : public UHWPlan
  GENERATED_BODY()
 };
 UCLASS()
-class UHWMakeHandPick : public UHWPlan
-{
- GENERATED_BODY()
-};
-UCLASS()
 class UHWMakeCopperBreak : public UHWPlan
-{
- GENERATED_BODY()
-};
-UCLASS()
-class UHWMakeMarlBreak : public UHWPlan
-{
- GENERATED_BODY()
-};
-UCLASS()
-class UHWMakeShaleBreak : public UHWPlan
 {
  GENERATED_BODY()
 };
@@ -4406,6 +4876,41 @@ class UHWPetrology : public UHWStep
 };
 UCLASS()
 class UHWArchive : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub11 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub12 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub13 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub14 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub15 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub16 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub17 : public UHWStep
 {
  GENERATED_BODY()
 };

@@ -112,5 +112,14 @@ const data={raw,items,recipes,buildings,schematics,phases,fluids:h.fluids};
 require('./network.cjs')(data);
 for(const extra of require('./seams.cjs').extra)items.push({...extra,n:extra.id,fluid:false,uses:[],makes:[],stockUses:[]});
 require('./expedition.cjs')(data);
+require('./patch701.cjs')(data);
+const descriptions=require('../Design/descriptions.json');
+for(const [group,entries] of [['parts',items],['industry',data.industrialProducts]]){
+ for(const item of entries){
+  item.description=descriptions[group][item.id];
+  assert(item.description&&item.description.endsWith('.'),item.id);
+  if(item.source&&group==='parts')item.note=item.description;
+ }
+}
 if(require.main===module){fs.writeFileSync(path.join(root,'Design','stock.json'),JSON.stringify(data.stock,null,2));fs.writeFileSync(path.join(root,'Design','campaign.json'),JSON.stringify(data,null,2));console.log(Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])))}
 module.exports=data;

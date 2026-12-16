@@ -22,7 +22,7 @@ for (const change of data.stock) {
   const source = (change.kind==='recipe'?plans:steps)[change.id];
   assert(source && source.path===change.path,'Stock class mismatch for '+change.id);
 }
-const alias = k => data.raw[k] ? data.raw[k].split('/').at(-1) + '_C' : k;
+const alias = k => {const id=data.raw[k]?data.raw[k].split('/').at(-1)+'_C':k;return data.canonical[id]||id};
 const keys = b => Object.keys(b || {}).map(alias);
 const liquid = k => fluid(alias(k)) || data.fluids.includes(k);
 const issue = [];
@@ -112,7 +112,7 @@ const mam = {
 for (const [branch,parent] of Object.entries(mam)) {
   const id = 'Research_'+branch+'_C', s = by[id];
   assert(s,id);
-  const need = ['Build_Mam_C',...ids(s.mCost,/\.(\w+_C)'/g)];
+  const need = ['Build_Mam_C',...ids(s.mCost,/\.(\w+_C)'/g).map(alias)];
   if(parent) need.push('Research_'+parent+'_C');
   add(id,need,1);
   unlock({id,grants:ids(JSON.stringify(s.mUnlocks),/\.(Recipe_\w+_C)'/g)});

@@ -161,11 +161,11 @@ void UHWStock::Setup(const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,in
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
  mFluidColor=mGasColor=Fluid==2?FColor(198,177,141):FString(Key).Contains(TEXT("Coolant"))?FColor(38,215,184):FString(Key).Contains(TEXT("iron"))?FColor(246,80,15):FColor(218,175,65);
 }
-void UHWCassiterite::Setup()
+void UHWCassiterite::Setup(const TCHAR* Details)
 {
  mUseDisplayNameAndDescription=true;
  mDisplayName=FText::FromString(TEXT("Cassiterite"));
- mDescription=FText::FromString(TEXT("Separate heavy sand from siderite screenings or copper tailings. Smelt the cassiterite directly or recover limestone in the separator."));
+ mDescription=FText::FromString(Details);
  mForm=EResourceForm::RF_SOLID;mStackSize=EStackSize::SS_BIG;mCanBeDiscarded=true;mCategory=UHWStockGroup::StaticClass();
  UpdateCachedStackSize();
  mCompassTexture=mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_Cassiterite"));
@@ -180,7 +180,7 @@ void UHWSeam::Setup(UClass* ParentOre,const TCHAR* Key,const TCHAR* Title,const 
  auto* Host=ParentOre->GetDefaultObject<UFGResourceDescriptor>();
  for(TFieldIterator<FProperty> P(UFGResourceDescriptor::StaticClass());P;++P)
  {
-  if(P->GetOwnerStruct()==UFGResourceDescriptor::StaticClass()||P->GetFName()==TEXT("mRadioactiveDecay"))
+  if(P->GetOwnerStruct()==UFGResourceDescriptor::StaticClass()||P->GetFName()==TEXT("mRadioactiveDecay")||P->GetFName()==TEXT("mEnergyValue"))
    P->CopyCompleteValue_InContainer(this,Host);
  }
  mUseDisplayNameAndDescription=true;
@@ -311,4 +311,22 @@ void AHWGenerator::Factory_StopPowerProduction_Implementation()
 void AHWGenerator::Factory_TickPowerProduction_Implementation(float dt)
 {
  if(mPowerInfo)mPowerInfo->SetDynamicProductionCapacity(mPowerProduction);
+}
+
+void UHWStock::Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details,const TCHAR* Art)
+{
+ auto* Host=Original->GetDefaultObject<UFGItemDescriptor>();
+ // Preserve the physical stack, radiation and presentation defaults for compatible parts.
+ for(TFieldIterator<FProperty> P(UFGItemDescriptor::StaticClass());P;++P)
+  if(P->GetOwnerStruct()==UFGItemDescriptor::StaticClass()&&!P->HasAnyPropertyFlags(CPF_Transient|CPF_InstancedReference|CPF_ContainsInstancedReference))
+   P->CopyCompleteValue_InContainer(this,Host);
+ mUseDisplayNameAndDescription=true;
+ mDisplayName=FText::FromString(Name);
+ mDescription=FText::FromString(Details);
+ mCategory=UHWStockGroup::StaticClass();
+ if(*Art){
+  mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Art);
+  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Art);
+ }
+ UpdateCachedStackSize();
 }

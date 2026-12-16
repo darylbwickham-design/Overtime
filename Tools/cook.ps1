@@ -1,4 +1,4 @@
-param([string]$Meshes='', [switch]$ReuseGeometry,[switch]$SkipBake,[switch]$BakeOnly,[string]$Engine='D:/UECSS87/Engine')
+param([switch]$FieldPatch,[string]$Meshes='', [switch]$ReuseGeometry,[switch]$SkipBake,[switch]$BakeOnly,[string]$Engine='D:/UECSS87/Engine')
 $ErrorActionPreference='Stop'
 $mod=(Resolve-Path "$PSScriptRoot/..").Path
 $artRoot=if($env:HW_ART6){$env:HW_ART6}else{"$mod/../../tmp/HWArt6"}
@@ -24,11 +24,12 @@ function Start-HighwaterCommandlet([string]$stage,[string[]]$arguments) {
  $child.WaitForExit()
  if ($child.ExitCode -ne 0){Get-Content "$logs/$stage-stdout.log" -Tail 26; throw "$stage failed with exit code $($child.ExitCode)"}
 }
+$baker=if($FieldPatch){'bake701.py'}else{'bake.py'}
 if(!$SkipBake){
  $oldMeshes=$env:HIGHWATER_REBAKE
  try {
   $env:HIGHWATER_REBAKE=$Meshes
-  Start-HighwaterCommandlet 'bake' @('-run=pythonscript',"-script=`"$mod/Tools/bake.py`"")
+  Start-HighwaterCommandlet 'bake' @('-run=pythonscript',"-script=`"$mod/Tools/$baker`"")
  } finally {$env:HIGHWATER_REBAKE=$oldMeshes}
  if(!(Select-String -Path "$logs/bake.log" -SimpleMatch 'HIGHWATER ART COMPLETE' -Quiet)){throw 'Missing completion marker'}
 }

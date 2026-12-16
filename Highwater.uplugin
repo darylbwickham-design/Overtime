@@ -1,31 +1,6 @@
 {
-  "FileVersion": 3,
-  "Version": 7,
-  "VersionName": "7.0.0",
-  "SemVersion": "7.0.0",
-  "GameVersion": ">=588266 <588267",
-  "FriendlyName": "Highwater",
-  "CreatedBy": "Highwater Works",
-  "Description": "Highwater reworks the journey from raw minerals to the Space Elevator. Start a new world. Steam Windows client, CL 588266.",
-  "Category": "Modding",
-  "CanContainContent": true,
-  "Modules": [
-    {
-      "Name": "Highwater",
-      "Type": "Runtime",
-      "LoadingPhase": "PostDefault"
-    }
-  ],
-  "Plugins": [
-    {
-      "Name": "SML",
-      "Enabled": true,
-      "SemVersion": "^3.12.1"
-    },
-    {
-      "Name": "AbstractInstance",
-      "Enabled": true,
-      "BasePlugin": true
-    }
-  ]
+ "FileVersion":3,"Version":70002,"VersionName":"7.0.2","SemVersion":"7.0.2","GameVersion":">=588266 <588267",
+ "FriendlyName":"Highwater","CreatedBy":"Highwater Works","Description":"Links steel, carbon, chemical and precision production through recoverable materials. Replaces solid ore chains and the milestone campaign. New worlds only.",
+ "Category":"Modding","CanContainContent":true,"Modules":[{"Name":"Highwater","Type":"Runtime","LoadingPhase":"PostDefault"}],
+ "Plugins":[{"Name":"SML","Enabled":true,"SemVersion":"^3.12.1"},{"Name":"AbstractInstance","Enabled":true,"BasePlugin":true}]
 }

@@ -11,7 +11,8 @@ const t=v=>'TEXT('+JSON.stringify(v.replaceAll('³','3').replace(/[^\x20-\x7e]/g
 const cs=x=>x+'::StaticClass()',def=x=>'GetMutableDefault<'+x+'>()',list=xs=>'{'+xs.join(', ')+'}';
 function type(n,b,ctor=false){decl.push('UCLASS()',`class ${n} : public ${b}`,'{',' GENERATED_BODY()',...(ctor?['public:',` ${n}();`]:[]),'};');return n}
 const body=[],refs={};
-function base(n,p){let key='Base'+n.replace(/\W/g,'');body.push(`UClass* ${key}=LoadClass<UObject>(nullptr,${t(p+'.'+p.split('/').at(-1)+'_C')});`,`if(!${key}){UE_LOG(LogHighwater,Error,TEXT("Missing ${key}")); return;}`,`if(Pins.Num()<${Object.keys(raw).length+19}) Pins.Emplace(${key});`);refs[n]=key}
+const industrial=require('./catalog.cjs').industrialProducts, newRefs={};
+function base(n,p){let key='Base'+n.replace(/\W/g,'');body.push(`UClass* ${key}=LoadClass<UObject>(nullptr,${t(p+'.'+p.split('/').at(-1)+'_C')});`,`if(!${key}){UE_LOG(LogHighwater,Error,TEXT("Missing ${key}")); return;}`,`if(Pins.Num()<${Object.keys(raw).length+26}) Pins.Emplace(${key});`);refs[n]=key}
 for(let [n,p] of Object.entries(raw))base(n,p.startsWith('/')?p:'/Game/FactoryGame/Resource/'+p);
 for(let key of ['ConstructorMk1','FoundryMk1','AssemblerMk1','ManufacturerMk1','OilRefinery','Blender']){
  let leaf=key;
@@ -21,26 +22,23 @@ for(let s of schematics.filter(s=>s.stock))base(s.id,s.stock.split('.')[0]);
 base('BuildGun','/Game/FactoryGame/Equipment/BuildGun/BP_BuildGun');
 base('WorkBench','/Game/FactoryGame/Buildable/-Shared/WorkBench/BP_WorkBenchComponent');
 body.push('GetMutableDefault<UHWBuildGroup>()->Icon(LoadObject<UTexture2D>(nullptr,TEXT("/Highwater/Works/I_Gantry.I_Gantry")));');
-function bill(obj){return list(Object.entries(obj).map(([k,a])=>{assert(refs[k]&&Number.isInteger(a)&&a>0,k);return `FItemAmount(${refs[k]},${a*(fluids.includes(k)?1000:1)})`}))}
+function bill(obj){return list(Object.entries(obj).map(([k,a])=>{assert(refs[k]&&Number.isInteger(a)&&a>0,k);return `FItemAmount(${newRefs[k]||refs[k]},${a*(fluids.includes(k)?1000:1)})`}))}
+for(const x of industrial){
+ const cls=type('UHWProduct'+x.id,'UHWStock');
+ const path=x.path+'.'+x.source;
+ body.push('{ UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,'+t(path)+'); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing '+x.source+'"));return;} '+def(cls)+'->Fabricate(Origin,'+t(x.title)+','+t(x.description)+','+t(x.art?'P_'+x.art:'')+'); Products.Add(Origin,'+cs(cls)+'); }');
+ for(const [k,p] of Object.entries(raw))if(p.split('/').at(-1)+'_C'===x.source)newRefs[k]=cs(cls);
+}
+for(const k of ['HandPick','MarlBreak','Directiron','Copper','ShaleBreak'])type('UHWMake'+k,'UHWPlan');
 const setupStart=body.length;
 for(let i of items){
  let c=i.n==='Cassiterite'?'UHWCassiterite':type('UHWPart'+i.id,i.source?'UHWSeam':'UHWStock');refs[i.n]=cs(c);
- const job=recipes.find(r=>!r.route&&Object.keys(r.o)[0]===i.n);
- const machines=[...new Set(recipes.filter(r=>!r.route&&r.o[i.n]).map(r=>r.station))];
- const feeds=[...new Set([...i.stockUses,...recipes.filter(r=>!r.route&&r.i[i.n]).flatMap(r=>Object.keys(r.o)).map(display)])];
- const order=phases.filter(p=>p.i[i.n]).map(p=>p.index);
- const research=schematics.filter(s=>s.i[i.n]).map(s=>s.title);
  if(i.source){
   body.push(def(c)+'->Setup('+[refs[i.host],t('P_'+i.id),t(i.title),t(i.note)].join(',')+');');
   continue;
  }
- const info=[machines.length?'Made in '+machines.join(' or ')+'.':'',
-  job&&job.hand?'Also available at the Craft Bench.':'',
-  job?'Standard output at 100% is '+Number((job.o[i.n]*60/job.s).toFixed(2))+(i.fluid?' m³':'')+' per minute.':'',
-  feeds.length?'Used to make '+feeds.slice(0,4).join(', ')+(feeds.length>4?' and more.':'.'):'',
-  order.length?'Space Elevator '+(order.length===1?'order ':'orders ')+order.join(', ')+'.':'',
-  i.id==='Surveystamp'?'Use a stamp with a drill jig and a bore log to punch three pattern cards. The drawing archive requires a separate hard drive.':research.length?'Research includes '+research.slice(0,2).join(' and ')+'.':''].filter(Boolean).join(' ');
- body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?'':[t('P_'+i.id),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
+ const info=i.description;
+ body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?t(info):[t(i.id==='CuRod'?'P_DrawnBars':'P_'+i.id),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
 }
 for(let [j,b] of buildings.entries()){
  let gen=b.ports[0]<0,a=type('AHWPlant'+b.id,b.base||(gen?'AHWGenerator':'AHWMachine'),true),u=type('UHWBuild'+b.id,'UHWBuilding'),p=type('UHWPlace'+b.id,'UHWPlan');
@@ -69,6 +67,9 @@ for(let offset=0;offset<setupLines.length;offset+=40){
 }
 out.push('#include "Foundations.inl"','#include "Dispatch.inl"');
 for(const i of items.filter(i=>i.source))body.push('SeamTypes.Add('+refs[i.host]+','+refs[i.n]+');');
+for(const [host,id] of Object.entries({'Coal':'Shale','Banded ore':'Siderite','Limestone':'Marl','Desc_IronIngot_C':'Iron','Desc_CopperIngot_C':'Copper'}))
+ body.push('Products.Add('+refs[host]+','+refs[id]+');');
+body.push('PatchProducts();');
 // Stage small groups of edits into one transaction. Separate functions
 // keep the optimizer's stack analysis bounded without weakening the checks.
 const stockLines=require('./stock-code.cjs')(stock,bill).split('\n');
@@ -82,8 +83,8 @@ for(let j=0;j<stock.length;j+=32){
  body.push(sub+'(StockChanges'+args.map(x=>','+x).join('')+');')
 }
 body.push(...stockLines.slice(-2));
-body.push('HWFieldStation();');
-const contracts=stock.filter(x=>x.kind==='schematic');
+body.push('PatchProducts();');
+const contracts=stock.filter(x=>x.kind==='schematic'&&x.grant);
 for(const x of contracts){
  const key='I_P_'+items.find(i=>i.n===x.icon).id;
  body.push('if(!HWContract('+[x.path,x.title,x.text,'/Highwater/Works/'+key+'.'+key].map(t).join(',')+')){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order '+x.id+'"));return;}');
@@ -127,7 +128,7 @@ void UHighwaterWorld::SelfCheck()
 {
  int32 Failures=CheckRadio();
  ${[...recipes.map(x=>'UHWMake'+x.id),...buildings.map(x=>'UHWPlace'+x.id)].map(n=>`if(${def(n)}->GetProducts().IsEmpty())++Failures;`).join('\n ')}
- ${[...items.map(i=>'P_'+i.id),...buildings.map(b=>b.id),'Outcrop','Span'].map(k=>`if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_${k}.SM_${k}")))++Failures;`).join('\n ')}
+ ${[...items.map(i=>i.id==='CuRod'?'P_DrawnBars':'P_'+i.id),...buildings.map(b=>b.id),'Outcrop','Span'].map(k=>`if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_${k}.SM_${k}")))++Failures;`).join('\n ')}
  UE_LOG(LogHighwater,Display,TEXT("HighwaterCheck orders=%d errors=%d"),Original.Num(), Failures);
 }`);
 for(let [ext,lines] of [['h',decl],['cpp',out]])fs.writeFileSync(path.join(dest,'WorksCatalog.'+ext),lines.join('\n')+'\n');
@@ -138,11 +139,11 @@ const paper=require('./Art/paper32.cjs');
 const frames=[];
 dataFile('WorksRoutes.inl',require('./catalog.cjs').ropeways.map(l=>list(l.jobs.map(id=>cs('UHWMake'+id)))+','));
 dataFile('WorksWeb.inl',Array.from({length:1001},(_,i)=>Math.round(paper.feed(i/1000)*32)+','));
-dataFile('WorksSolids.inl',items.filter(p=>!p.fluid).map(p=>refs[p.n]+','));
+dataFile('WorksSolids.inl',items.filter(p=>!p.fluid).map(p=>refs[p.n]+',').concat(industrial.filter(x=>!db.fluid(x.source)).map(x=>cs('UHWProduct'+x.id)+',')));
 dataFile('WorksMotion.inl',buildings.flatMap(b=>rigs[b.id].map(p=>{
  const x=tracks[p.name],offset=frames.length;
  // Each part declares its own exact recipe assignments in its artist module.
- if(p.recipes?.some(id=>!recipes.some(r=>r.id===id&&r.machine===b.n)))throw Error('Invalid recipe filter on '+p.name);
+ if(p.recipes?.some(id=>!recipes.some(r=>r.id===id&&r.machine===b.n)&&!require("./catalog.cjs").motionAliases.some(a=>a.to===b.id&&a.motion===id)))throw Error('Invalid recipe filter on '+p.name);
   for(const f of x.frames)frames.push('{'+f.join(',')+'},');
  return list([t(b.id),t(p.name),'FVector('+p.pivot.join(',')+')',p.mode,offset,x.frames.length,x.period,...x.timing,x.beat,p.hardware?"true":"false",t(p.recipes?.length?"|"+[...new Set([...p.recipes.map(id=>"HWMake"+id),...require("./catalog.cjs").motionAliases.filter(m=>m.to===b.id&&p.recipes.includes(m.motion)).map(m=>m.id)])].join("|")+"|":"")])+','
 })));
@@ -152,3 +153,4 @@ dataFile('WorksAccess.inl',buildings.flatMap(b=>{
  return ['if(FCString::Strcmp(Key,'+t(b.id)+')==0){',...plan.ladders.map((x,i)=>' Ladder(Owner,Frame,'+i+','+x.join(',')+');'),' Dock(Owner,Frame,FVector('+plan.point.join(',')+'));return;','}']
 }));
 dataFile('WorksVoice.inl',Object.entries(script).filter(([k])=>/^(Study|Family)/.test(k)).map(([k,r])=>list([t(k),t(r.join(' ')),audio[k].seconds.toFixed(4)+'f'])+','));
+

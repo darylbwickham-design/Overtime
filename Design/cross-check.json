@@ -12,7 +12,7 @@
     "stockConstruction": 526,
     "stockManufacturing": 47,
     "driveChanges": 50,
-    "highwaterRecipes": 457,
+    "highwaterRecipes": 452,
     "highwaterOnNativeMachines": 0,
     "highwaterBuildings": 32,
     "items": 244,
@@ -20,7 +20,7 @@
     "edges": {
       "local": 54,
       "external": 45,
-      "milestone": 36
+      "milestone": 37
     },
     "projectStudies": 28,
     "branches": 61,
@@ -3979,6 +3979,7 @@
         "Schematic_1-1_C",
         "Hub2",
         "Schematic_1-3_C",
+        "Hub11",
         "Schematic_1-2_C",
         "Hub1",
         "Petrology"
@@ -3994,6 +3995,7 @@
         "Hub3",
         "Schematic_2-2_C",
         "Schematic_3-2_C",
+        "Hub14",
         "Schematic_2-3_C",
         "Study01",
         "phase:1",
@@ -4008,8 +4010,10 @@
         "Schematic_3-4_C",
         "Hub4",
         "Schematic_3-1_C",
+        "Hub12",
         "Schematic_4-2_C",
         "Schematic_3-3_C",
+        "Hub13",
         "Brick",
         "PackFire",
         "Chain"
@@ -4044,6 +4048,7 @@
         "Exchange",
         "Glazing",
         "Schematic_5-4_C",
+        "Hub15",
         "Schematic_5-4-1_C",
         "Schematic_5-5_C",
         "Schematic_5-5-1_C",
@@ -4100,6 +4105,7 @@
         "Hub9",
         "Schematic_8-2-1_C",
         "Schematic_8-1_C",
+        "Hub16",
         "Schematic_7-4_C",
         "Trap",
         "Schematic_8-4_C",
@@ -4121,6 +4127,7 @@
         "Schematic_9-1-1_C",
         "Emission",
         "Schematic_9-2_C",
+        "Hub17",
         "Schematic_9-5_C",
         "Schematic_9-4_C",
         "Schematic_9-3_C",
@@ -4964,7 +4971,8 @@
       "id": "Petrology",
       "core": true,
       "parents": [
-        "Hub1"
+        "Hub1",
+        "Hub11"
       ],
       "tier": 1,
       "recipes": {
@@ -4994,7 +5002,7 @@
     },
     {
       "name": "Iron",
-      "source": "made:Directiron",
+      "source": "made:Recipe_IngotIron_C",
       "tier": 0,
       "optional": false
     },
@@ -5120,8 +5128,8 @@
     },
     {
       "name": "Copper",
-      "source": "made:Copper",
-      "tier": 3,
+      "source": "made:Recipe_IngotCopper_C",
+      "tier": 0,
       "optional": false
     },
     {
@@ -6877,7 +6885,7 @@
       "id": "Recipe_Concrete_C",
       "at": "Fitting table",
       "use": [
-        2,
+        1,
         0,
         1,
         0
@@ -10020,17 +10028,6 @@
       "ok": true
     },
     {
-      "id": "Directiron",
-      "at": "Hearth",
-      "use": [
-        1,
-        0,
-        1,
-        0
-      ],
-      "ok": true
-    },
-    {
       "id": "Leantin",
       "at": "Hearth",
       "use": [
@@ -10266,17 +10263,6 @@
       "at": "Fitting table",
       "use": [
         3,
-        0,
-        1,
-        0
-      ],
-      "ok": true
-    },
-    {
-      "id": "Copper",
-      "at": "Hearth",
-      "use": [
-        1,
         0,
         1,
         0
@@ -14673,40 +14659,7 @@
       "ok": true
     },
     {
-      "id": "HandPick",
-      "at": "Tool bench",
-      "use": [
-        1,
-        0,
-        1,
-        0
-      ],
-      "ok": true
-    },
-    {
       "id": "CopperBreak",
-      "at": "Breaker",
-      "use": [
-        1,
-        0,
-        1,
-        0
-      ],
-      "ok": true
-    },
-    {
-      "id": "MarlBreak",
-      "at": "Breaker",
-      "use": [
-        1,
-        0,
-        1,
-        0
-      ],
-      "ok": true
-    },
-    {
-      "id": "ShaleBreak",
       "at": "Breaker",
       "use": [
         1,
@@ -15127,12 +15080,6 @@
         "Hub0"
       ]
     },
-    "plan:Directiron": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
     "plan:Sheet": {
       "tier": 0,
       "from": [
@@ -15181,49 +15128,7 @@
         "Hub0"
       ]
     },
-    "plan:HandPick": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
     "plan:CopperBreak": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
-    "plan:MarlBreak": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
-    "plan:ShaleBreak": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
-    "plan:QuartzBreak": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
-    "plan:SulfurBreak": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
-    "plan:GoldBreak": {
-      "tier": 0,
-      "from": [
-        "Hub0"
-      ]
-    },
-    "plan:VioletBreak": {
       "tier": 0,
       "from": [
         "Hub0"
@@ -15285,18 +15190,18 @@
         "made:Crush"
       ]
     },
-    "made:HandPick": {
+    "made:Meal": {
       "tier": 0,
       "from": [
-        "plan:HandPick",
-        "Siderite",
+        "plan:Meal",
+        "Marl",
         "BP_WorkBenchComponent_C"
       ]
     },
-    "Desc_OreIron_C": {
+    "LimeMeal": {
       "tier": 0,
       "from": [
-        "made:HandPick"
+        "made:Meal"
       ]
     },
     "made:CopperBreak": {
@@ -15311,20 +15216,6 @@
       "tier": 0,
       "from": [
         "made:CopperBreak"
-      ]
-    },
-    "made:MarlBreak": {
-      "tier": 0,
-      "from": [
-        "plan:MarlBreak",
-        "Marl",
-        "BP_WorkBenchComponent_C"
-      ]
-    },
-    "Desc_Stone_C": {
-      "tier": 0,
-      "from": [
-        "made:MarlBreak"
       ]
     },
     "made:CutCore": {
@@ -15368,7 +15259,7 @@
         "BP_WorkBenchComponent_C"
       ]
     },
-    "Desc_IronIngot_C": {
+    "Iron": {
       "tier": 0,
       "from": [
         "made:Recipe_IngotIron_C"
@@ -15378,7 +15269,7 @@
       "tier": 0,
       "from": [
         "plan:Recipe_IronRod_C",
-        "Desc_IronIngot_C",
+        "Iron",
         "BP_WorkBenchComponent_C"
       ]
     },
@@ -15388,25 +15279,11 @@
         "made:Recipe_IronRod_C"
       ]
     },
-    "made:Directiron": {
-      "tier": 0,
-      "from": [
-        "plan:Directiron",
-        "Desc_IronIngot_C",
-        "BP_WorkBenchComponent_C"
-      ]
-    },
-    "Iron": {
-      "tier": 0,
-      "from": [
-        "made:Directiron"
-      ]
-    },
     "made:Sheet": {
       "tier": 0,
       "from": [
         "plan:Sheet",
-        "Desc_IronIngot_C",
+        "Iron",
         "BP_WorkBenchComponent_C"
       ]
     },
@@ -15420,7 +15297,7 @@
       "tier": 0,
       "from": [
         "plan:Channel",
-        "Desc_IronIngot_C",
+        "Iron",
         "BP_WorkBenchComponent_C"
       ]
     },
@@ -15476,7 +15353,7 @@
       "tier": 0,
       "from": [
         "plan:Rivets",
-        "Desc_IronIngot_C",
+        "Iron",
         "BP_WorkBenchComponent_C"
       ]
     },
@@ -15484,20 +15361,6 @@
       "tier": 0,
       "from": [
         "made:Rivets"
-      ]
-    },
-    "made:Meal": {
-      "tier": 0,
-      "from": [
-        "plan:Meal",
-        "Desc_Stone_C",
-        "BP_WorkBenchComponent_C"
-      ]
-    },
-    "LimeMeal": {
-      "tier": 0,
-      "from": [
-        "made:Meal"
       ]
     },
     "Schematic_Tutorial1_5_C": {
@@ -15586,7 +15449,7 @@
         "BP_WorkBenchComponent_C"
       ]
     },
-    "Desc_CopperIngot_C": {
+    "Copper": {
       "tier": 0,
       "from": [
         "made:Recipe_IngotCopper_C"
@@ -15642,7 +15505,7 @@
       "tier": 0,
       "from": [
         "plan:WireRod",
-        "Desc_CopperIngot_C",
+        "Copper",
         "BP_WorkBenchComponent_C"
       ]
     },
@@ -15775,7 +15638,6 @@
       "from": [
         "plan:Recipe_Concrete_C",
         "LimeMeal",
-        "Desc_Stone_C",
         "BP_WorkBenchComponent_C"
       ]
     },
@@ -15931,7 +15793,7 @@
       "tier": 0,
       "from": [
         "plan:Recipe_IronRod_C",
-        "Desc_IronIngot_C",
+        "Iron",
         "Tool bench",
         "Power connection"
       ]
@@ -16001,7 +15863,6 @@
       "from": [
         "plan:Recipe_Concrete_C",
         "LimeMeal",
-        "Desc_Stone_C",
         "Fitting table",
         "Power connection"
       ]
@@ -16125,20 +15986,11 @@
         "Power connection"
       ]
     },
-    "automated:Directiron": {
-      "tier": 0,
-      "from": [
-        "plan:Directiron",
-        "Desc_IronIngot_C",
-        "Hearth",
-        "Power connection"
-      ]
-    },
     "automated:Sheet": {
       "tier": 0,
       "from": [
         "plan:Sheet",
-        "Desc_IronIngot_C",
+        "Iron",
         "Roll stand",
         "Power connection"
       ]
@@ -16147,7 +15999,7 @@
       "tier": 0,
       "from": [
         "plan:Channel",
-        "Desc_IronIngot_C",
+        "Iron",
         "Roll stand",
         "Power connection"
       ]
@@ -16183,7 +16035,7 @@
       "tier": 0,
       "from": [
         "plan:Rivets",
-        "Desc_IronIngot_C",
+        "Iron",
         "Tool bench",
         "Power connection"
       ]
@@ -16192,7 +16044,7 @@
       "tier": 0,
       "from": [
         "plan:Meal",
-        "Desc_Stone_C",
+        "Marl",
         "Breaker",
         "Power connection"
       ]
@@ -16201,17 +16053,8 @@
       "tier": 0,
       "from": [
         "plan:WireRod",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Roll stand",
-        "Power connection"
-      ]
-    },
-    "automated:HandPick": {
-      "tier": 0,
-      "from": [
-        "plan:HandPick",
-        "Siderite",
-        "Tool bench",
         "Power connection"
       ]
     },
@@ -16220,15 +16063,6 @@
       "from": [
         "plan:CopperBreak",
         "Chalcopyrite",
-        "Breaker",
-        "Power connection"
-      ]
-    },
-    "automated:MarlBreak": {
-      "tier": 0,
-      "from": [
-        "plan:MarlBreak",
-        "Marl",
         "Breaker",
         "Power connection"
       ]
@@ -16246,9 +16080,9 @@
       "tier": 1,
       "from": [
         "Build_TradingPost_C",
-        "Desc_Cement_C",
+        "Sheet",
         "Channel",
-        "Desc_IronPlate_C",
+        "Desc_Cement_C",
         "Schematic_Tutorial5_C"
       ]
     },
@@ -16316,10 +16150,10 @@
       "tier": 1,
       "from": [
         "Build_TradingPost_C",
-        "Desc_IronScrew_C",
-        "Spindle",
-        "Desc_Cable_C",
         "Core",
+        "Spindle",
+        "CuRod",
+        "Rivets",
         "Schematic_Tutorial5_C"
       ]
     },
@@ -16341,13 +16175,19 @@
         "Schematic_1-3_C"
       ]
     },
+    "Hub11": {
+      "tier": 1,
+      "from": [
+        "Schematic_1-3_C"
+      ]
+    },
     "Schematic_1-2_C": {
       "tier": 1,
       "from": [
         "Build_TradingPost_C",
-        "Desc_IronPlate_C",
+        "Sheet",
         "Gear",
-        "Desc_Wire_C",
+        "CuRod",
         "Schematic_Tutorial5_C"
       ]
     },
@@ -16661,12 +16501,6 @@
         "Hub1"
       ]
     },
-    "plan:MountSection": {
-      "tier": 1,
-      "from": [
-        "Hub1"
-      ]
-    },
     "permit:Shaker": {
       "tier": 1,
       "from": [
@@ -16733,11 +16567,41 @@
         "Hub2"
       ]
     },
+    "plan:QuartzBreak": {
+      "tier": 1,
+      "from": [
+        "Hub11"
+      ]
+    },
+    "plan:SulfurBreak": {
+      "tier": 1,
+      "from": [
+        "Hub11"
+      ]
+    },
+    "plan:GoldBreak": {
+      "tier": 1,
+      "from": [
+        "Hub11"
+      ]
+    },
+    "plan:VioletBreak": {
+      "tier": 1,
+      "from": [
+        "Hub11"
+      ]
+    },
+    "plan:MountSection": {
+      "tier": 1,
+      "from": [
+        "Hub11"
+      ]
+    },
     "automated:Tube": {
       "tier": 1,
       "from": [
         "plan:Tube",
-        "Desc_IronIngot_C",
+        "Iron",
         "Roll stand",
         "Power connection"
       ]
@@ -16746,7 +16610,7 @@
       "tier": 1,
       "from": [
         "plan:Tube",
-        "Desc_IronIngot_C",
+        "Iron",
         "Roll stand",
         "Power connection"
       ]
@@ -16785,7 +16649,7 @@
       "tier": 1,
       "from": [
         "plan:Spring",
-        "Desc_IronIngot_C",
+        "Iron",
         "Tool bench",
         "Power connection"
       ]
@@ -16794,7 +16658,7 @@
       "tier": 1,
       "from": [
         "plan:Spring",
-        "Desc_IronIngot_C",
+        "Iron",
         "Tool bench",
         "Power connection"
       ]
@@ -16809,7 +16673,7 @@
       "tier": 1,
       "from": [
         "plan:Gauze",
-        "Desc_IronIngot_C",
+        "Iron",
         "Roll stand",
         "Power connection"
       ]
@@ -16818,7 +16682,7 @@
       "tier": 1,
       "from": [
         "plan:Gauze",
-        "Desc_IronIngot_C",
+        "Iron",
         "Roll stand",
         "Power connection"
       ]
@@ -17477,7 +17341,7 @@
       "from": [
         "plan:KilnFlux",
         "Grit",
-        "Desc_Stone_C",
+        "Marl",
         "Fitting table",
         "Power connection"
       ]
@@ -17487,7 +17351,7 @@
       "from": [
         "plan:KilnFlux",
         "Grit",
-        "Desc_Stone_C",
+        "Marl",
         "Fitting table",
         "Power connection"
       ]
@@ -17584,6 +17448,7 @@
       "from": [
         "Build_Mam_C",
         "Hub1",
+        "Hub11",
         "Section",
         "Chalcopyrite"
       ]
@@ -17728,10 +17593,10 @@
       "tier": 2,
       "from": [
         "Build_TradingPost_C",
-        "Desc_IronPlateReinforced_C",
+        "Trestle",
+        "Casing",
         "Flywheel",
-        "Spindle",
-        "Desc_Cable_C",
+        "Loom",
         "Schematic_Tutorial5_C"
       ]
     },
@@ -17815,6 +17680,12 @@
         "Schematic_3-2_C"
       ]
     },
+    "Hub14": {
+      "tier": 2,
+      "from": [
+        "Schematic_3-2_C"
+      ]
+    },
     "Schematic_2-3_C": {
       "tier": 2,
       "from": [
@@ -17874,7 +17745,7 @@
       "tier": 2,
       "from": [
         "plan:Recipe_CopperSheet_C",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Roll stand",
         "Power connection"
       ]
@@ -17883,7 +17754,7 @@
       "tier": 2,
       "from": [
         "plan:Recipe_CopperSheet_C",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Roll stand",
         "Power connection"
       ]
@@ -18136,6 +18007,36 @@
         "Gear",
         "Spring",
         "Lead"
+      ]
+    },
+    "plan:MineIron": {
+      "tier": 2,
+      "from": [
+        "Hub14"
+      ]
+    },
+    "plan:MineCopper": {
+      "tier": 2,
+      "from": [
+        "Hub14"
+      ]
+    },
+    "plan:MineStone": {
+      "tier": 2,
+      "from": [
+        "Hub14"
+      ]
+    },
+    "plan:MineCoal": {
+      "tier": 2,
+      "from": [
+        "Hub14"
+      ]
+    },
+    "permit:MineHead": {
+      "tier": 2,
+      "from": [
+        "Hub14"
       ]
     },
     "automated:Sumppack": {
@@ -18444,6 +18345,12 @@
         "Schematic_3-1_C"
       ]
     },
+    "Hub12": {
+      "tier": 3,
+      "from": [
+        "Schematic_3-1_C"
+      ]
+    },
     "Schematic_4-2_C": {
       "tier": 3,
       "from": [
@@ -18491,6 +18398,12 @@
       ]
     },
     "plan:Recipe_VehiclePath_Universal_C": {
+      "tier": 3,
+      "from": [
+        "Schematic_3-3_C"
+      ]
+    },
+    "Hub13": {
       "tier": 3,
       "from": [
         "Schematic_3-3_C"
@@ -18765,12 +18678,6 @@
         "Hub4"
       ]
     },
-    "plan:Copper": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
     "plan:Bronze": {
       "tier": 3,
       "from": [
@@ -18915,12 +18822,6 @@
         "Hub4"
       ]
     },
-    "plan:ScreenCoal": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
     "plan:BakeCoke": {
       "tier": 3,
       "from": [
@@ -18940,168 +18841,6 @@
       ]
     },
     "plan:Truss": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:MineIron": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:MineCopper": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:MineStone": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:MineCoal": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:CoalSteam": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:CokeSteam": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:ExpandSteam": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:RecoverWater": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:AshCement": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:CureAsh": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:CastPanel": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:RimTurn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:Strand": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftIronLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftIronReturn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftCopperLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftCopperReturn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftCoalLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftCoalReturn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftStoneLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftStoneReturn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftAshLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftAshReturn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftPanelsLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftPanelsReturn": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftSteelLoad": {
-      "tier": 3,
-      "from": [
-        "Hub4"
-      ]
-    },
-    "plan:LiftSteelReturn": {
       "tier": 3,
       "from": [
         "Hub4"
@@ -19155,28 +18894,166 @@
         "Hub4"
       ]
     },
-    "permit:MineHead": {
+    "plan:ScreenCoal": {
       "tier": 3,
       "from": [
-        "Hub4"
+        "Hub12"
+      ]
+    },
+    "plan:CoalSteam": {
+      "tier": 3,
+      "from": [
+        "Hub12"
+      ]
+    },
+    "plan:CokeSteam": {
+      "tier": 3,
+      "from": [
+        "Hub12"
+      ]
+    },
+    "plan:ExpandSteam": {
+      "tier": 3,
+      "from": [
+        "Hub12"
+      ]
+    },
+    "plan:RecoverWater": {
+      "tier": 3,
+      "from": [
+        "Hub12"
+      ]
+    },
+    "plan:AshCement": {
+      "tier": 3,
+      "from": [
+        "Hub12"
+      ]
+    },
+    "plan:CureAsh": {
+      "tier": 3,
+      "from": [
+        "Hub12"
+      ]
+    },
+    "plan:CastPanel": {
+      "tier": 3,
+      "from": [
+        "Hub12"
       ]
     },
     "permit:Boiler": {
       "tier": 3,
       "from": [
-        "Hub4"
+        "Hub12"
       ]
     },
     "permit:SteamTurbine": {
       "tier": 3,
       "from": [
-        "Hub4"
+        "Hub12"
+      ]
+    },
+    "plan:RimTurn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:Strand": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftIronLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftIronReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftCopperLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftCopperReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftCoalLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftCoalReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftStoneLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftStoneReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftAshLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftAshReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftPanelsLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftPanelsReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftSteelLoad": {
+      "tier": 3,
+      "from": [
+        "Hub13"
+      ]
+    },
+    "plan:LiftSteelReturn": {
+      "tier": 3,
+      "from": [
+        "Hub13"
       ]
     },
     "permit:Ropeway": {
       "tier": 3,
       "from": [
-        "Hub4"
+        "Hub13"
       ]
     },
     "Alloy pot": {
@@ -19279,35 +19156,11 @@
         "Power connection"
       ]
     },
-    "automated:Copper": {
-      "tier": 3,
-      "from": [
-        "plan:Copper",
-        "Desc_CopperIngot_C",
-        "Hearth",
-        "Power connection"
-      ]
-    },
-    "made:Copper": {
-      "tier": 3,
-      "from": [
-        "plan:Copper",
-        "Desc_CopperIngot_C",
-        "Hearth",
-        "Power connection"
-      ]
-    },
-    "Copper": {
-      "tier": 3,
-      "from": [
-        "made:Copper"
-      ]
-    },
     "automated:Bronze": {
       "tier": 3,
       "from": [
         "plan:Bronze",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Tin",
         "Alloy pot",
         "Power connection"
@@ -19317,7 +19170,7 @@
       "tier": 3,
       "from": [
         "plan:Bronze",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Tin",
         "Alloy pot",
         "Power connection"
@@ -19381,7 +19234,7 @@
       "tier": 3,
       "from": [
         "plan:Ribbon",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Roll stand",
         "Power connection"
       ]
@@ -19390,7 +19243,7 @@
       "tier": 3,
       "from": [
         "plan:Ribbon",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Roll stand",
         "Power connection"
       ]
@@ -19547,6 +19400,60 @@
         "Power connection"
       ]
     },
+    "automated:ScreenCoal": {
+      "tier": 3,
+      "from": [
+        "plan:ScreenCoal",
+        "Shale",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "made:ScreenCoal": {
+      "tier": 3,
+      "from": [
+        "plan:ScreenCoal",
+        "Shale",
+        "Shaker",
+        "Power connection"
+      ]
+    },
+    "CokingCoal": {
+      "tier": 3,
+      "from": [
+        "made:ScreenCoal"
+      ]
+    },
+    "CoalFines": {
+      "tier": 3,
+      "from": [
+        "made:ScreenCoal"
+      ]
+    },
+    "automated:BakeCoke": {
+      "tier": 3,
+      "from": [
+        "plan:BakeCoke",
+        "CokingCoal",
+        "Hearth",
+        "Power connection"
+      ]
+    },
+    "made:BakeCoke": {
+      "tier": 3,
+      "from": [
+        "plan:BakeCoke",
+        "CokingCoal",
+        "Hearth",
+        "Power connection"
+      ]
+    },
+    "Coke": {
+      "tier": 3,
+      "from": [
+        "made:BakeCoke"
+      ]
+    },
     "automated:FormCore": {
       "tier": 3,
       "from": [
@@ -19599,30 +19506,6 @@
       "tier": 3,
       "from": [
         "made:RimTurn"
-      ]
-    },
-    "automated:ShaleBreak": {
-      "tier": 3,
-      "from": [
-        "plan:ShaleBreak",
-        "Shale",
-        "Breaker",
-        "Power connection"
-      ]
-    },
-    "made:ShaleBreak": {
-      "tier": 3,
-      "from": [
-        "plan:ShaleBreak",
-        "Shale",
-        "Breaker",
-        "Power connection"
-      ]
-    },
-    "Desc_Coal_C": {
-      "tier": 3,
-      "from": [
-        "made:ShaleBreak"
       ]
     },
     "automated:SulfurBreak": {
@@ -19711,6 +19594,62 @@
         "Build_WaterPump_C"
       ]
     },
+    "automated:Recipe_IngotSteel_C": {
+      "tier": 3,
+      "from": [
+        "plan:Recipe_IngotSteel_C",
+        "Crush",
+        "Coke",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "made:Recipe_IngotSteel_C": {
+      "tier": 3,
+      "from": [
+        "plan:Recipe_IngotSteel_C",
+        "Crush",
+        "Coke",
+        "Alloy pot",
+        "Power connection"
+      ]
+    },
+    "Desc_SteelIngot_C": {
+      "tier": 3,
+      "from": [
+        "made:Recipe_IngotSteel_C"
+      ]
+    },
+    "Brick": {
+      "tier": 3,
+      "from": [
+        "Build_Mam_C",
+        "Hub4",
+        "Study04",
+        "Marl",
+        "Sump pack",
+        "Coke",
+        "Flux"
+      ]
+    },
+    "plan:Elutriate": {
+      "tier": 3,
+      "from": [
+        "Brick"
+      ]
+    },
+    "plan:PressBrick": {
+      "tier": 3,
+      "from": [
+        "Brick"
+      ]
+    },
+    "plan:FireBrick": {
+      "tier": 3,
+      "from": [
+        "Brick"
+      ]
+    },
     "SteamTurbine": {
       "tier": 3,
       "from": [
@@ -19758,116 +19697,6 @@
         "Cassiterite",
         "Shaker",
         "Power connection"
-      ]
-    },
-    "automated:ScreenCoal": {
-      "tier": 3,
-      "from": [
-        "plan:ScreenCoal",
-        "Desc_Coal_C",
-        "Shaker",
-        "Power connection"
-      ]
-    },
-    "made:ScreenCoal": {
-      "tier": 3,
-      "from": [
-        "plan:ScreenCoal",
-        "Desc_Coal_C",
-        "Shaker",
-        "Power connection"
-      ]
-    },
-    "CokingCoal": {
-      "tier": 3,
-      "from": [
-        "made:ScreenCoal"
-      ]
-    },
-    "CoalFines": {
-      "tier": 3,
-      "from": [
-        "made:ScreenCoal"
-      ]
-    },
-    "automated:BakeCoke": {
-      "tier": 3,
-      "from": [
-        "plan:BakeCoke",
-        "CokingCoal",
-        "Hearth",
-        "Power connection"
-      ]
-    },
-    "made:BakeCoke": {
-      "tier": 3,
-      "from": [
-        "plan:BakeCoke",
-        "CokingCoal",
-        "Hearth",
-        "Power connection"
-      ]
-    },
-    "Coke": {
-      "tier": 3,
-      "from": [
-        "made:BakeCoke"
-      ]
-    },
-    "automated:Recipe_IngotSteel_C": {
-      "tier": 3,
-      "from": [
-        "plan:Recipe_IngotSteel_C",
-        "Crush",
-        "Coke",
-        "Alloy pot",
-        "Power connection"
-      ]
-    },
-    "made:Recipe_IngotSteel_C": {
-      "tier": 3,
-      "from": [
-        "plan:Recipe_IngotSteel_C",
-        "Crush",
-        "Coke",
-        "Alloy pot",
-        "Power connection"
-      ]
-    },
-    "Desc_SteelIngot_C": {
-      "tier": 3,
-      "from": [
-        "made:Recipe_IngotSteel_C"
-      ]
-    },
-    "Brick": {
-      "tier": 3,
-      "from": [
-        "Build_Mam_C",
-        "Hub4",
-        "Study04",
-        "Desc_Stone_C",
-        "Sump pack",
-        "Coke",
-        "Flux"
-      ]
-    },
-    "plan:Elutriate": {
-      "tier": 3,
-      "from": [
-        "Brick"
-      ]
-    },
-    "plan:PressBrick": {
-      "tier": 3,
-      "from": [
-        "Brick"
-      ]
-    },
-    "plan:FireBrick": {
-      "tier": 3,
-      "from": [
-        "Brick"
       ]
     },
     "automated:CastPin": {
@@ -20157,7 +19986,7 @@
       "from": [
         "plan:OxideCement",
         "MillScale",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln",
         "Power connection"
       ]
@@ -20167,7 +19996,7 @@
       "from": [
         "plan:OxideCement",
         "MillScale",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln",
         "Power connection"
       ]
@@ -20248,7 +20077,7 @@
       "tier": 3,
       "from": [
         "plan:FiredConcrete",
-        "Desc_Stone_C",
+        "Marl",
         "CoalFines",
         "Kiln",
         "Power connection"
@@ -20258,7 +20087,7 @@
       "tier": 3,
       "from": [
         "plan:FiredConcrete",
-        "Desc_Stone_C",
+        "Marl",
         "CoalFines",
         "Kiln",
         "Power connection"
@@ -20392,7 +20221,7 @@
       "tier": 3,
       "from": [
         "plan:CoalSteam",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Boiler",
         "Power connection",
@@ -20403,7 +20232,7 @@
       "tier": 3,
       "from": [
         "plan:CoalSteam",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Boiler",
         "Power connection",
@@ -20499,7 +20328,7 @@
       "from": [
         "plan:AshCement",
         "FlyAsh",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln",
         "Power connection"
       ]
@@ -20509,7 +20338,7 @@
       "from": [
         "plan:AshCement",
         "FlyAsh",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln",
         "Power connection"
       ]
@@ -20549,7 +20378,7 @@
       "from": [
         "plan:CastPanel",
         "AshBinder",
-        "Desc_Stone_C",
+        "Marl",
         "Gauze",
         "Fitting table",
         "Power connection"
@@ -20560,7 +20389,7 @@
       "from": [
         "plan:CastPanel",
         "AshBinder",
-        "Desc_Stone_C",
+        "Marl",
         "Gauze",
         "Fitting table",
         "Power connection"
@@ -20576,7 +20405,7 @@
       "tier": 3,
       "from": [
         "plan:Elutriate",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_Water_C",
         "Wash deck",
         "Power connection",
@@ -20587,7 +20416,7 @@
       "tier": 3,
       "from": [
         "plan:Elutriate",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_Water_C",
         "Wash deck",
         "Power connection",
@@ -20730,7 +20559,7 @@
       "tier": 3,
       "from": [
         "Build_Mam_C",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Fabric_C",
         "Desc_SteelPipe_C",
         "Research_Mycelia_2_C"
@@ -21165,7 +20994,7 @@
       "from": [
         "plan:LiftAshLoad",
         "FlyAsh",
-        "Desc_Coal_C",
+        "Shale",
         "Ropeway",
         "Power connection"
       ]
@@ -21175,7 +21004,7 @@
       "from": [
         "plan:LiftAshLoad",
         "FlyAsh",
-        "Desc_Coal_C",
+        "Shale",
         "Ropeway",
         "Power connection"
       ]
@@ -21184,7 +21013,7 @@
       "tier": 3,
       "from": [
         "plan:LiftAshReturn",
-        "Desc_Coal_C",
+        "Shale",
         "FlyAsh",
         "Ropeway",
         "Power connection"
@@ -21194,7 +21023,7 @@
       "tier": 3,
       "from": [
         "plan:LiftAshReturn",
-        "Desc_Coal_C",
+        "Shale",
         "FlyAsh",
         "Ropeway",
         "Power connection"
@@ -21245,7 +21074,7 @@
       "from": [
         "plan:LiftSteelLoad",
         "StripCoil",
-        "Desc_Coal_C",
+        "Shale",
         "Ropeway",
         "Power connection"
       ]
@@ -21255,7 +21084,7 @@
       "from": [
         "plan:LiftSteelLoad",
         "StripCoil",
-        "Desc_Coal_C",
+        "Shale",
         "Ropeway",
         "Power connection"
       ]
@@ -21264,7 +21093,7 @@
       "tier": 3,
       "from": [
         "plan:LiftSteelReturn",
-        "Desc_Coal_C",
+        "Shale",
         "StripCoil",
         "Ropeway",
         "Power connection"
@@ -21274,7 +21103,7 @@
       "tier": 3,
       "from": [
         "plan:LiftSteelReturn",
-        "Desc_Coal_C",
+        "Shale",
         "StripCoil",
         "Ropeway",
         "Power connection"
@@ -23070,12 +22899,6 @@
         "Hub6"
       ]
     },
-    "permit:Filler": {
-      "tier": 5,
-      "from": [
-        "Hub6"
-      ]
-    },
     "permit:OilMill": {
       "tier": 5,
       "from": [
@@ -23149,16 +22972,6 @@
         "Liner"
       ]
     },
-    "Filler": {
-      "tier": 5,
-      "from": [
-        "permit:Filler",
-        "BP_BuildGun_C",
-        "Desc_SteelPlate_C",
-        "Check valve",
-        "Spindle"
-      ]
-    },
     "OilMill": {
       "tier": 5,
       "from": [
@@ -23174,8 +22987,8 @@
       "tier": 5,
       "from": [
         "plan:Clinker",
-        "Desc_Stone_C",
-        "Desc_Coal_C",
+        "Marl",
+        "Shale",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -23185,8 +22998,8 @@
       "tier": 5,
       "from": [
         "plan:Clinker",
-        "Desc_Stone_C",
-        "Desc_Coal_C",
+        "Marl",
+        "Shale",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -23208,8 +23021,8 @@
       "tier": 5,
       "from": [
         "plan:Gastopup",
-        "Desc_Stone_C",
-        "Desc_Coal_C",
+        "Marl",
+        "Shale",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -23219,8 +23032,8 @@
       "tier": 5,
       "from": [
         "plan:Gastopup",
-        "Desc_Stone_C",
-        "Desc_Coal_C",
+        "Marl",
+        "Shale",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -23231,7 +23044,7 @@
       "from": [
         "plan:Insulator",
         "Clinker",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Kiln",
         "Power connection",
@@ -23243,7 +23056,7 @@
       "from": [
         "plan:Insulator",
         "Clinker",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Kiln",
         "Power connection",
@@ -23346,7 +23159,7 @@
       "tier": 5,
       "from": [
         "plan:CarbonatedConcrete",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln gas",
         "Kiln",
         "Power connection",
@@ -23357,7 +23170,7 @@
       "tier": 5,
       "from": [
         "plan:CarbonatedConcrete",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln gas",
         "Kiln",
         "Power connection",
@@ -23368,7 +23181,7 @@
       "tier": 5,
       "from": [
         "plan:SaltRoast",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_Sulfur_C",
         "Kiln",
         "Power connection"
@@ -23378,7 +23191,7 @@
       "tier": 5,
       "from": [
         "plan:SaltRoast",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_Sulfur_C",
         "Kiln",
         "Power connection"
@@ -23726,7 +23539,7 @@
       "tier": 5,
       "from": [
         "plan:LimeBurn",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -23736,7 +23549,7 @@
       "tier": 5,
       "from": [
         "plan:LimeBurn",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -24371,7 +24184,7 @@
       "tier": 5,
       "from": [
         "plan:AlkaliConcrete",
-        "Desc_Stone_C",
+        "Marl",
         "Caustic",
         "Mixer",
         "Power connection",
@@ -24382,7 +24195,7 @@
       "tier": 5,
       "from": [
         "plan:AlkaliConcrete",
-        "Desc_Stone_C",
+        "Marl",
         "Caustic",
         "Mixer",
         "Power connection",
@@ -24966,7 +24779,7 @@
       "tier": 5,
       "from": [
         "plan:CokeClinker",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_PetroleumCoke_C",
         "Kiln",
         "Power connection",
@@ -24977,7 +24790,7 @@
       "tier": 5,
       "from": [
         "plan:CokeClinker",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_PetroleumCoke_C",
         "Kiln",
         "Power connection",
@@ -25008,7 +24821,7 @@
       "tier": 5,
       "from": [
         "plan:ClayForm",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_PetroleumCoke_C",
         "Kiln",
         "Power connection"
@@ -25018,7 +24831,7 @@
       "tier": 5,
       "from": [
         "plan:ClayForm",
-        "Desc_Stone_C",
+        "Marl",
         "Desc_PetroleumCoke_C",
         "Kiln",
         "Power connection"
@@ -25363,6 +25176,12 @@
         "Schematic_5-4_C"
       ]
     },
+    "Hub15": {
+      "tier": 5,
+      "from": [
+        "Schematic_5-4_C"
+      ]
+    },
     "Schematic_5-4-1_C": {
       "tier": 5,
       "from": [
@@ -25565,118 +25384,6 @@
         "Power connection"
       ]
     },
-    "automated:Recipe_PackagedWater_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_PackagedWater_C",
-        "Desc_Water_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_PackagedWater_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_PackagedWater_C",
-        "Desc_Water_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "Desc_PackagedWater_C": {
-      "tier": 5,
-      "from": [
-        "made:Recipe_PackagedWater_C"
-      ]
-    },
-    "automated:Recipe_PackagedCrudeOil_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_PackagedCrudeOil_C",
-        "Desc_LiquidOil_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_PackagedCrudeOil_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_PackagedCrudeOil_C",
-        "Desc_LiquidOil_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "Desc_PackagedOil_C": {
-      "tier": 5,
-      "from": [
-        "made:Recipe_PackagedCrudeOil_C"
-      ]
-    },
-    "automated:Recipe_Fuel_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_Fuel_C",
-        "Desc_LiquidFuel_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_Fuel_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_Fuel_C",
-        "Desc_LiquidFuel_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "Desc_Fuel_C": {
-      "tier": 5,
-      "from": [
-        "made:Recipe_Fuel_C"
-      ]
-    },
-    "automated:Recipe_PackagedOilResidue_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_PackagedOilResidue_C",
-        "Desc_HeavyOilResidue_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_PackagedOilResidue_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_PackagedOilResidue_C",
-        "Desc_HeavyOilResidue_C",
-        "Desc_FluidCanister_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "Desc_PackagedOilResidue_C": {
-      "tier": 5,
-      "from": [
-        "made:Recipe_PackagedOilResidue_C"
-      ]
-    },
     "automated:Recipe_LiquidBiofuel_C": {
       "tier": 5,
       "from": [
@@ -25703,86 +25410,6 @@
       "tier": 5,
       "from": [
         "made:Recipe_LiquidBiofuel_C"
-      ]
-    },
-    "automated:Recipe_UnpackageWater_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageWater_C",
-        "Desc_PackagedWater_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_UnpackageWater_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageWater_C",
-        "Desc_PackagedWater_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "automated:Recipe_UnpackageOil_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageOil_C",
-        "Desc_PackagedOil_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_UnpackageOil_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageOil_C",
-        "Desc_PackagedOil_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "automated:Recipe_UnpackageFuel_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageFuel_C",
-        "Desc_Fuel_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_UnpackageFuel_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageFuel_C",
-        "Desc_Fuel_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "automated:Recipe_UnpackageOilResidue_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageOilResidue_C",
-        "Desc_PackagedOilResidue_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_UnpackageOilResidue_C": {
-      "tier": 5,
-      "from": [
-        "plan:Recipe_UnpackageOilResidue_C",
-        "Desc_PackagedOilResidue_C",
-        "Filler",
-        "Power connection",
-        "Build_Pipeline_C"
       ]
     },
     "automated:Recipe_HighSpeedConnector_C": {
@@ -25967,6 +25594,22 @@
         "Feedthrough"
       ]
     },
+    "permit:Filler": {
+      "tier": 5,
+      "from": [
+        "Hub15"
+      ]
+    },
+    "Filler": {
+      "tier": 5,
+      "from": [
+        "permit:Filler",
+        "BP_BuildGun_C",
+        "Desc_SteelPlate_C",
+        "Check valve",
+        "Spindle"
+      ]
+    },
     "automated:Insert": {
       "tier": 5,
       "from": [
@@ -25995,6 +25638,118 @@
         "made:Insert"
       ]
     },
+    "automated:Recipe_PackagedWater_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_PackagedWater_C",
+        "Desc_Water_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_PackagedWater_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_PackagedWater_C",
+        "Desc_Water_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "Desc_PackagedWater_C": {
+      "tier": 5,
+      "from": [
+        "made:Recipe_PackagedWater_C"
+      ]
+    },
+    "automated:Recipe_PackagedCrudeOil_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_PackagedCrudeOil_C",
+        "Desc_LiquidOil_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_PackagedCrudeOil_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_PackagedCrudeOil_C",
+        "Desc_LiquidOil_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "Desc_PackagedOil_C": {
+      "tier": 5,
+      "from": [
+        "made:Recipe_PackagedCrudeOil_C"
+      ]
+    },
+    "automated:Recipe_Fuel_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_Fuel_C",
+        "Desc_LiquidFuel_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_Fuel_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_Fuel_C",
+        "Desc_LiquidFuel_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "Desc_Fuel_C": {
+      "tier": 5,
+      "from": [
+        "made:Recipe_Fuel_C"
+      ]
+    },
+    "automated:Recipe_PackagedOilResidue_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_PackagedOilResidue_C",
+        "Desc_HeavyOilResidue_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_PackagedOilResidue_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_PackagedOilResidue_C",
+        "Desc_HeavyOilResidue_C",
+        "Desc_FluidCanister_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "Desc_PackagedOilResidue_C": {
+      "tier": 5,
+      "from": [
+        "made:Recipe_PackagedOilResidue_C"
+      ]
+    },
     "automated:Recipe_PackagedBiofuel_C": {
       "tier": 5,
       "from": [
@@ -26021,6 +25776,86 @@
       "tier": 5,
       "from": [
         "made:Recipe_PackagedBiofuel_C"
+      ]
+    },
+    "automated:Recipe_UnpackageWater_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageWater_C",
+        "Desc_PackagedWater_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_UnpackageWater_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageWater_C",
+        "Desc_PackagedWater_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:Recipe_UnpackageOil_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageOil_C",
+        "Desc_PackagedOil_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_UnpackageOil_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageOil_C",
+        "Desc_PackagedOil_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:Recipe_UnpackageFuel_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageFuel_C",
+        "Desc_Fuel_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_UnpackageFuel_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageFuel_C",
+        "Desc_Fuel_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "automated:Recipe_UnpackageOilResidue_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageOilResidue_C",
+        "Desc_PackagedOilResidue_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_UnpackageOilResidue_C": {
+      "tier": 5,
+      "from": [
+        "plan:Recipe_UnpackageOilResidue_C",
+        "Desc_PackagedOilResidue_C",
+        "Filler",
+        "Power connection",
+        "Build_Pipeline_C"
       ]
     },
     "automated:Recipe_UnpackageBioFuel_C": {
@@ -26796,7 +26631,7 @@
       "tier": 6,
       "from": [
         "plan:Mineralpulp",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln gas",
         "Desc_Water_C",
         "Cylinder mill",
@@ -26808,7 +26643,7 @@
       "tier": 6,
       "from": [
         "plan:Mineralpulp",
-        "Desc_Stone_C",
+        "Marl",
         "Kiln gas",
         "Desc_Water_C",
         "Cylinder mill",
@@ -27548,7 +27383,7 @@
       "tier": 6,
       "from": [
         "plan:SolventKiln",
-        "Desc_Stone_C",
+        "Marl",
         "SpentSolvent",
         "Kiln",
         "Power connection",
@@ -27559,7 +27394,7 @@
       "tier": 6,
       "from": [
         "plan:SolventKiln",
-        "Desc_Stone_C",
+        "Marl",
         "SpentSolvent",
         "Kiln",
         "Power connection",
@@ -28565,12 +28400,6 @@
         "Hub8"
       ]
     },
-    "plan:GreenWash": {
-      "tier": 7,
-      "from": [
-        "Hub8"
-      ]
-    },
     "permit:Melttower": {
       "tier": 7,
       "from": [
@@ -29460,34 +29289,6 @@
         "made:BauxiteScreen"
       ]
     },
-    "automated:GreenWash": {
-      "tier": 7,
-      "from": [
-        "plan:GreenWash",
-        "Veinstone",
-        "Desc_Water_C",
-        "Wash deck",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:GreenWash": {
-      "tier": 7,
-      "from": [
-        "plan:GreenWash",
-        "Veinstone",
-        "Desc_Water_C",
-        "Wash deck",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "Desc_OreUranium_C": {
-      "tier": 7,
-      "from": [
-        "made:GreenWash"
-      ]
-    },
     "automated:Recipe_AluminaSolution_C": {
       "tier": 7,
       "from": [
@@ -29548,7 +29349,7 @@
       "tier": 7,
       "from": [
         "plan:Recipe_AluminumScrap_C",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_AluminaSolution_C",
         "Reactor",
         "Power connection",
@@ -29559,7 +29360,7 @@
       "tier": 7,
       "from": [
         "plan:Recipe_AluminumScrap_C",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_AluminaSolution_C",
         "Reactor",
         "Power connection",
@@ -29609,7 +29410,7 @@
       "from": [
         "plan:Recipe_AluminumSheet_C",
         "Desc_AluminumIngot_C",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Wet assembly",
         "Power connection"
       ]
@@ -29619,7 +29420,7 @@
       "from": [
         "plan:Recipe_AluminumSheet_C",
         "Desc_AluminumIngot_C",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Wet assembly",
         "Power connection"
       ]
@@ -30609,6 +30410,12 @@
         "Schematic_8-1_C"
       ]
     },
+    "Hub16": {
+      "tier": 8,
+      "from": [
+        "Schematic_8-1_C"
+      ]
+    },
     "Schematic_7-4_C": {
       "tier": 8,
       "from": [
@@ -30717,36 +30524,6 @@
         "made:Recipe_HeatSink_C"
       ]
     },
-    "automated:Recipe_UraniumCell_C": {
-      "tier": 8,
-      "from": [
-        "plan:Recipe_UraniumCell_C",
-        "Desc_OreUranium_C",
-        "Desc_Cement_C",
-        "Desc_SulfuricAcid_C",
-        "Reactor",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:Recipe_UraniumCell_C": {
-      "tier": 8,
-      "from": [
-        "plan:Recipe_UraniumCell_C",
-        "Desc_OreUranium_C",
-        "Desc_Cement_C",
-        "Desc_SulfuricAcid_C",
-        "Reactor",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "Desc_UraniumCell_C": {
-      "tier": 8,
-      "from": [
-        "made:Recipe_UraniumCell_C"
-      ]
-    },
     "automated:Recipe_ElectromagneticControlRod_C": {
       "tier": 8,
       "from": [
@@ -30771,34 +30548,6 @@
       "tier": 8,
       "from": [
         "made:Recipe_ElectromagneticControlRod_C"
-      ]
-    },
-    "automated:Recipe_NuclearFuelRod_C": {
-      "tier": 8,
-      "from": [
-        "plan:Recipe_NuclearFuelRod_C",
-        "Desc_UraniumCell_C",
-        "Desc_SteelPlateReinforced_C",
-        "Desc_ElectromagneticControlRod_C",
-        "Fitting table",
-        "Power connection"
-      ]
-    },
-    "made:Recipe_NuclearFuelRod_C": {
-      "tier": 8,
-      "from": [
-        "plan:Recipe_NuclearFuelRod_C",
-        "Desc_UraniumCell_C",
-        "Desc_SteelPlateReinforced_C",
-        "Desc_ElectromagneticControlRod_C",
-        "Fitting table",
-        "Power connection"
-      ]
-    },
-    "Desc_NuclearFuelRod_C": {
-      "tier": 8,
-      "from": [
-        "made:Recipe_NuclearFuelRod_C"
       ]
     },
     "made:Recipe_GeneratorNuclear_C": {
@@ -30989,6 +30738,12 @@
       "tier": 8,
       "from": [
         "Hub9"
+      ]
+    },
+    "plan:GreenWash": {
+      "tier": 8,
+      "from": [
+        "Hub16"
       ]
     },
     "High mast": {
@@ -31386,6 +31141,34 @@
         "Build_Pipeline_C"
       ]
     },
+    "automated:GreenWash": {
+      "tier": 8,
+      "from": [
+        "plan:GreenWash",
+        "Veinstone",
+        "Desc_Water_C",
+        "Wash deck",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:GreenWash": {
+      "tier": 8,
+      "from": [
+        "plan:GreenWash",
+        "Veinstone",
+        "Desc_Water_C",
+        "Wash deck",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "Desc_OreUranium_C": {
+      "tier": 8,
+      "from": [
+        "made:GreenWash"
+      ]
+    },
     "Desc_NitrogenGas_C": {
       "tier": 8,
       "from": [
@@ -31393,15 +31176,6 @@
         "Build_Pipeline_C",
         "Build_FrackingSmasher_C",
         "Build_FrackingExtractor_C"
-      ]
-    },
-    "Desc_NuclearWaste_C": {
-      "tier": 8,
-      "from": [
-        "Build_GeneratorNuclear_C",
-        "Desc_NuclearFuelRod_C",
-        "Desc_Water_C",
-        "Power connection"
       ]
     },
     "automated:Recipe_PackagedNitrogen_C": {
@@ -31514,6 +31288,64 @@
         "Filler",
         "Power connection",
         "Build_Pipeline_C"
+      ]
+    },
+    "automated:Recipe_UraniumCell_C": {
+      "tier": 8,
+      "from": [
+        "plan:Recipe_UraniumCell_C",
+        "Desc_OreUranium_C",
+        "Desc_Cement_C",
+        "Desc_SulfuricAcid_C",
+        "Reactor",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:Recipe_UraniumCell_C": {
+      "tier": 8,
+      "from": [
+        "plan:Recipe_UraniumCell_C",
+        "Desc_OreUranium_C",
+        "Desc_Cement_C",
+        "Desc_SulfuricAcid_C",
+        "Reactor",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "Desc_UraniumCell_C": {
+      "tier": 8,
+      "from": [
+        "made:Recipe_UraniumCell_C"
+      ]
+    },
+    "automated:Recipe_NuclearFuelRod_C": {
+      "tier": 8,
+      "from": [
+        "plan:Recipe_NuclearFuelRod_C",
+        "Desc_UraniumCell_C",
+        "Desc_SteelPlateReinforced_C",
+        "Desc_ElectromagneticControlRod_C",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "made:Recipe_NuclearFuelRod_C": {
+      "tier": 8,
+      "from": [
+        "plan:Recipe_NuclearFuelRod_C",
+        "Desc_UraniumCell_C",
+        "Desc_SteelPlateReinforced_C",
+        "Desc_ElectromagneticControlRod_C",
+        "Fitting table",
+        "Power connection"
+      ]
+    },
+    "Desc_NuclearFuelRod_C": {
+      "tier": 8,
+      "from": [
+        "made:Recipe_NuclearFuelRod_C"
       ]
     },
     "Trap": {
@@ -31644,6 +31476,15 @@
       "tier": 8,
       "from": [
         "Schematic_8-4_C"
+      ]
+    },
+    "Desc_NuclearWaste_C": {
+      "tier": 8,
+      "from": [
+        "Build_GeneratorNuclear_C",
+        "Desc_NuclearFuelRod_C",
+        "Desc_Water_C",
+        "Power connection"
       ]
     },
     "automated:Recipe_MotorTurbo_C": {
@@ -32091,7 +31932,7 @@
       "tier": 8,
       "from": [
         "plan:Recipe_CopperDust_C",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Breaker",
         "Power connection"
       ]
@@ -32100,7 +31941,7 @@
       "tier": 8,
       "from": [
         "plan:Recipe_CopperDust_C",
-        "Desc_CopperIngot_C",
+        "Copper",
         "Breaker",
         "Power connection"
       ]
@@ -32546,7 +32387,7 @@
       "from": [
         "plan:Recipe_Diamond_C",
         "GraphiteRod",
-        "Desc_Coal_C",
+        "Shale",
         "Accelerator",
         "Power connection"
       ]
@@ -32556,7 +32397,7 @@
       "from": [
         "plan:Recipe_Diamond_C",
         "GraphiteRod",
-        "Desc_Coal_C",
+        "Shale",
         "Accelerator",
         "Power connection"
       ]
@@ -32657,25 +32498,7 @@
         "Hub10"
       ]
     },
-    "plan:PrintedServo": {
-      "tier": 9,
-      "from": [
-        "Hub10"
-      ]
-    },
-    "plan:PrecisionDrive": {
-      "tier": 9,
-      "from": [
-        "Hub10"
-      ]
-    },
     "plan:ThermalFiller": {
-      "tier": 9,
-      "from": [
-        "Hub10"
-      ]
-    },
-    "plan:PhotoServo": {
       "tier": 9,
       "from": [
         "Hub10"
@@ -33114,54 +32937,6 @@
         "Build_Pipeline_C"
       ]
     },
-    "automated:PrintedServo": {
-      "tier": 9,
-      "from": [
-        "plan:PrintedServo",
-        "CleanWafer",
-        "Potting",
-        "Desc_CircuitBoard_C",
-        "Desc_CircuitBoardHighSpeed_C",
-        "Clean bench",
-        "Power connection"
-      ]
-    },
-    "made:PrintedServo": {
-      "tier": 9,
-      "from": [
-        "plan:PrintedServo",
-        "CleanWafer",
-        "Potting",
-        "Desc_CircuitBoard_C",
-        "Desc_CircuitBoardHighSpeed_C",
-        "Clean bench",
-        "Power connection"
-      ]
-    },
-    "automated:PrecisionDrive": {
-      "tier": 9,
-      "from": [
-        "plan:PrecisionDrive",
-        "Servo drive",
-        "Cold head",
-        "Desc_CoolingSystem_C",
-        "Desc_Motor_C",
-        "Gantry",
-        "Power connection"
-      ]
-    },
-    "made:PrecisionDrive": {
-      "tier": 9,
-      "from": [
-        "plan:PrecisionDrive",
-        "Servo drive",
-        "Cold head",
-        "Desc_CoolingSystem_C",
-        "Desc_Motor_C",
-        "Gantry",
-        "Power connection"
-      ]
-    },
     "automated:ThermalFiller": {
       "tier": 9,
       "from": [
@@ -33182,32 +32957,6 @@
         "Resin",
         "Creosote",
         "Mixer",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "automated:PhotoServo": {
-      "tier": 9,
-      "from": [
-        "plan:PhotoServo",
-        "EtchedPanel",
-        "CleanWafer",
-        "MaskFilm",
-        "Solvent",
-        "Wet assembly",
-        "Power connection",
-        "Build_Pipeline_C"
-      ]
-    },
-    "made:PhotoServo": {
-      "tier": 9,
-      "from": [
-        "plan:PhotoServo",
-        "EtchedPanel",
-        "CleanWafer",
-        "MaskFilm",
-        "Solvent",
-        "Wet assembly",
         "Power connection",
         "Build_Pipeline_C"
       ]
@@ -33339,7 +33088,7 @@
       "from": [
         "plan:Recipe_Iron_Limestone_C",
         "Desc_SAMIngot_C",
-        "Desc_Stone_C",
+        "Marl",
         "Transmuter",
         "Power connection"
       ]
@@ -33349,7 +33098,7 @@
       "from": [
         "plan:Recipe_Iron_Limestone_C",
         "Desc_SAMIngot_C",
-        "Desc_Stone_C",
+        "Marl",
         "Transmuter",
         "Power connection"
       ]
@@ -33359,7 +33108,7 @@
       "from": [
         "plan:Recipe_Coal_Iron_C",
         "Desc_SAMIngot_C",
-        "Desc_OreIron_C",
+        "Siderite",
         "Transmuter",
         "Power connection"
       ]
@@ -33369,7 +33118,7 @@
       "from": [
         "plan:Recipe_Coal_Iron_C",
         "Desc_SAMIngot_C",
-        "Desc_OreIron_C",
+        "Siderite",
         "Transmuter",
         "Power connection"
       ]
@@ -33379,7 +33128,7 @@
       "from": [
         "plan:Recipe_Coal_Limestone_C",
         "Desc_SAMIngot_C",
-        "Desc_Stone_C",
+        "Marl",
         "Transmuter",
         "Power connection"
       ]
@@ -33389,7 +33138,7 @@
       "from": [
         "plan:Recipe_Coal_Limestone_C",
         "Desc_SAMIngot_C",
-        "Desc_Stone_C",
+        "Marl",
         "Transmuter",
         "Power connection"
       ]
@@ -33399,7 +33148,7 @@
       "from": [
         "plan:Recipe_Sulfur_Coal_C",
         "Desc_SAMIngot_C",
-        "Desc_Coal_C",
+        "Shale",
         "Transmuter",
         "Power connection"
       ]
@@ -33409,7 +33158,7 @@
       "from": [
         "plan:Recipe_Sulfur_Coal_C",
         "Desc_SAMIngot_C",
-        "Desc_Coal_C",
+        "Shale",
         "Transmuter",
         "Power connection"
       ]
@@ -33419,7 +33168,7 @@
       "from": [
         "plan:Recipe_Sulfur_Iron_C",
         "Desc_SAMIngot_C",
-        "Desc_OreIron_C",
+        "Siderite",
         "Transmuter",
         "Power connection"
       ]
@@ -33429,7 +33178,7 @@
       "from": [
         "plan:Recipe_Sulfur_Iron_C",
         "Desc_SAMIngot_C",
-        "Desc_OreIron_C",
+        "Siderite",
         "Transmuter",
         "Power connection"
       ]
@@ -33459,7 +33208,7 @@
       "from": [
         "plan:Recipe_Quartz_Coal_C",
         "Desc_SAMIngot_C",
-        "Desc_Coal_C",
+        "Shale",
         "Transmuter",
         "Power connection"
       ]
@@ -33469,7 +33218,7 @@
       "from": [
         "plan:Recipe_Quartz_Coal_C",
         "Desc_SAMIngot_C",
-        "Desc_Coal_C",
+        "Shale",
         "Transmuter",
         "Power connection"
       ]
@@ -33811,7 +33560,7 @@
       "from": [
         "plan:Recipe_FicsiteIngot_Iron_C",
         "Desc_SAMIngot_C",
-        "Desc_IronIngot_C",
+        "Iron",
         "Transmuter",
         "Power connection"
       ]
@@ -33821,7 +33570,7 @@
       "from": [
         "plan:Recipe_FicsiteIngot_Iron_C",
         "Desc_SAMIngot_C",
-        "Desc_IronIngot_C",
+        "Iron",
         "Transmuter",
         "Power connection"
       ]
@@ -33954,6 +33703,12 @@
       ]
     },
     "plan:Recipe_SpaceElevatorPart_12_C": {
+      "tier": 9,
+      "from": [
+        "Schematic_9-2_C"
+      ]
+    },
+    "Hub17": {
       "tier": 9,
       "from": [
         "Schematic_9-2_C"
@@ -34199,6 +33954,98 @@
       "tier": 9,
       "from": [
         "made:Recipe_ConveyorLiftMk6_C"
+      ]
+    },
+    "plan:PrintedServo": {
+      "tier": 9,
+      "from": [
+        "Hub17"
+      ]
+    },
+    "plan:PrecisionDrive": {
+      "tier": 9,
+      "from": [
+        "Hub17"
+      ]
+    },
+    "plan:PhotoServo": {
+      "tier": 9,
+      "from": [
+        "Hub17"
+      ]
+    },
+    "automated:PrintedServo": {
+      "tier": 9,
+      "from": [
+        "plan:PrintedServo",
+        "CleanWafer",
+        "Potting",
+        "Desc_CircuitBoard_C",
+        "Desc_CircuitBoardHighSpeed_C",
+        "Clean bench",
+        "Power connection"
+      ]
+    },
+    "made:PrintedServo": {
+      "tier": 9,
+      "from": [
+        "plan:PrintedServo",
+        "CleanWafer",
+        "Potting",
+        "Desc_CircuitBoard_C",
+        "Desc_CircuitBoardHighSpeed_C",
+        "Clean bench",
+        "Power connection"
+      ]
+    },
+    "automated:PrecisionDrive": {
+      "tier": 9,
+      "from": [
+        "plan:PrecisionDrive",
+        "Servo drive",
+        "Cold head",
+        "Desc_CoolingSystem_C",
+        "Desc_Motor_C",
+        "Gantry",
+        "Power connection"
+      ]
+    },
+    "made:PrecisionDrive": {
+      "tier": 9,
+      "from": [
+        "plan:PrecisionDrive",
+        "Servo drive",
+        "Cold head",
+        "Desc_CoolingSystem_C",
+        "Desc_Motor_C",
+        "Gantry",
+        "Power connection"
+      ]
+    },
+    "automated:PhotoServo": {
+      "tier": 9,
+      "from": [
+        "plan:PhotoServo",
+        "EtchedPanel",
+        "CleanWafer",
+        "MaskFilm",
+        "Solvent",
+        "Wet assembly",
+        "Power connection",
+        "Build_Pipeline_C"
+      ]
+    },
+    "made:PhotoServo": {
+      "tier": 9,
+      "from": [
+        "plan:PhotoServo",
+        "EtchedPanel",
+        "CleanWafer",
+        "MaskFilm",
+        "Solvent",
+        "Wet assembly",
+        "Power connection",
+        "Build_Pipeline_C"
       ]
     },
     "Schematic_9-4_C": {
@@ -36264,7 +36111,7 @@
         "plan:Channelbed",
         "Channel",
         "Clinker",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Wet assembly",
         "Power connection",
@@ -36277,7 +36124,7 @@
         "plan:Channelbed",
         "Channel",
         "Clinker",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Wet assembly",
         "Power connection",
@@ -36342,7 +36189,7 @@
         "plan:Filledpressurebed",
         "Mineral filler",
         "Clinker",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Wet assembly",
         "Power connection",
@@ -36355,7 +36202,7 @@
         "plan:Filledpressurebed",
         "Mineral filler",
         "Clinker",
-        "Desc_Coal_C",
+        "Shale",
         "Desc_Water_C",
         "Wet assembly",
         "Power connection",
@@ -37086,7 +36933,7 @@
       "from": [
         "plan:Aircooledglass",
         "Desc_RawQuartz_C",
-        "Desc_Coal_C",
+        "Shale",
         "Kiln",
         "Power connection"
       ]
@@ -37096,7 +36943,7 @@
       "from": [
         "plan:Aircooledglass",
         "Desc_RawQuartz_C",
-        "Desc_Coal_C",
+        "Shale",
         "Kiln",
         "Power connection"
       ]

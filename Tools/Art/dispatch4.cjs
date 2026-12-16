@@ -146,21 +146,18 @@ function meal(){
  box(0,-8,55.3,6,4,4.6,3,.7)
 }
 function rod(){
- const r=25.4,q=2.18;
- const spiral=Array.from({length:217},(_,i)=>xy(T*i/36,r,3.2+i*4.47/36));
- sweep(spiral,q,10,10);
- cyl([0,0,16.6],23.75,25.1,18,Z,32,16.7,.8);
- for(const z of [4.4,9,13.6,18.2,22.8,27.4])ring([0,0,z],Z,17.8,2.17,10,32,7);
- for(const d of sides)ring([0,0,16.1+d*12.24],Z,21.6,2.19,18,32,8);
- around(4,a=>place(O,Z,a,()=>{
-  for(const z of [.65,32.35])box(21.6,0,z,15.1,4.4,1.3,1,.32);
-  for(const x of [14.65,28.55])box(x,0,16.5,1.28,4.4,32.9,1,.28);
-  box(29.3,0,17,1.3,6.5,8,3,.5);
-  box(29.91,0,17,1.3,4.9,3,4,.3);
-  box(21.5,0,33.2,7,5,.9,6,.24)
- }),T/8);
- box(0,-26.9,18,16,2,9,5,.5);
- plate([0,-28.03,18],X,Z,14,5,43)
+ // A strapped hexagonal stack of straight drawn bars, with sheared ends.
+ for(let j=0;j<3;j++)for(let i=0;i<5-j;i++){
+  const y=(i-(4-j)/2)*7.35,z=5.3+j*6.38;
+  cyl([0,y,z],3.64,78+((i+2*j)%3)*.55,10,X,24,0,.32);
+ }
+ for(const x of [-24,24]){
+  box(x,0,1,4.2,39,1.8,2,.23);
+  box(x,0,22.4,4.2,21,1.28,2,.18);
+  for(const d of sides)beam([x,d*19,1],[x,d*10,22.4],4.2,1.2,2);
+  box(x,0,23.45,5,6,1.2,4,.22);
+  for(const y of [-1.8,1.8])cyl([x,y,24.2],.55,.4,1,Z,10);
+ }
 }
 function stator(){
  // Laminated shell with eight individually insulated teeth and two return leads.

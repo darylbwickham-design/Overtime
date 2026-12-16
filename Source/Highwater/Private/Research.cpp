@@ -175,6 +175,6 @@ void UHighwaterWorld::AdaptPhase(int32 Number,const TCHAR* Title,const FBill& Bi
     Original.Add(Phase,TPair<FText,FBill>(Phase->mDisplayName,Phase->mCosts));
     PhaseAssets.Add(Phase);
     for(const auto& Item:Phase->mCosts)if(Item.ItemClass)PhaseAssets.AddUnique(Item.ItemClass.Get());
-    Phase->mDisplayName=FText::FromString(Title);
+    // Keep the localized phase name supplied by the game.
     Phase->mCosts=Bill;
 }

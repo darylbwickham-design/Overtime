@@ -1,8 +1,12 @@
 # Highwater
 
-A factory overhaul for Satisfactory. Mine siderite, recover cassiterite from the heavy sand and feed split streams into specialist machines. Highwater adds 32 buildables, 457 production recipes and 61 MAM studies. All five Space Elevator phases have a path that leaves hard drives unspent.
+**7.0.2 is a broken work in progress. Progression can stall. Use a throwaway save and expect to start over when the overhaul lands.**
 
-[Mod overview, screenshots and production film](https://lumi-con.com/highwater/) · [Download the Windows alpha](https://github.com/darylbwickham-design/Highwater/releases/tag/v7.0.0) · [Search the works register](https://lumi-con.com/highwater/register.html)
+[7.0.2 changes](CHANGELOG-702.md)
+
+A factory overhaul for Satisfactory. Mine siderite, recover cassiterite from the heavy sand and feed split streams into specialist machines. Highwater adds 32 buildables, over 400 production recipes and 61 MAM studies. All five Space Elevator phases have a path that leaves hard drives unspent.
+
+[Mod overview, screenshots and production film](https://lumi-con.com/highwater/) · [Older Windows alpha (7.0.0)](https://github.com/darylbwickham-design/Highwater/releases/tag/v7.0.0) · [Search the works register](https://lumi-con.com/highwater/register.html)
 
 [![Assembly gantry in the Grass Fields](docs/assembly-gantry.jpg)](https://lumi-con.com/highwater/#film)
 
