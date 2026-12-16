@@ -5878,7 +5878,7 @@
     },
     {
       "name": "Quicklime",
-      "source": "made:LimeBurn",
+      "source": "made:Gastopup",
       "tier": 5,
       "optional": false
     },
@@ -10396,7 +10396,7 @@
       "use": [
         2,
         0,
-        0,
+        1,
         1
       ],
       "ok": true
@@ -10999,7 +10999,7 @@
       "id": "Fillerrecovery",
       "at": "Mixer",
       "use": [
-        0,
+        1,
         2,
         1,
         0
@@ -11022,7 +11022,7 @@
       "at": "Kiln",
       "use": [
         1,
-        0,
+        1,
         0,
         1
       ],
@@ -11120,7 +11120,7 @@
       "id": "CarbonatedConcrete",
       "at": "Kiln",
       "use": [
-        1,
+        2,
         1,
         1,
         0
@@ -11835,7 +11835,7 @@
       "id": "BeltBush",
       "at": "Fitting table",
       "use": [
-        2,
+        3,
         0,
         1,
         0
@@ -11998,7 +11998,7 @@
     },
     {
       "id": "BlankRod",
-      "at": "Tool bench",
+      "at": "Hearth",
       "use": [
         1,
         0,
@@ -12011,7 +12011,7 @@
       "id": "Shim",
       "at": "Fitting table",
       "use": [
-        2,
+        1,
         0,
         1,
         0
@@ -12022,7 +12022,7 @@
       "id": "StackedPlate",
       "at": "Fitting table",
       "use": [
-        2,
+        3,
         0,
         1,
         0
@@ -14792,11 +14792,11 @@
     },
     {
       "id": "CleanCopper",
-      "at": "Wash deck",
+      "at": "Alloy pot",
       "use": [
-        1,
-        1,
         2,
+        0,
+        1,
         0
       ],
       "ok": true
@@ -17229,7 +17229,7 @@
       "from": [
         "plan:BlankRod",
         "SlugBlank",
-        "Tool bench",
+        "Hearth",
         "Power connection"
       ]
     },
@@ -17238,7 +17238,7 @@
       "from": [
         "plan:BlankRod",
         "SlugBlank",
-        "Tool bench",
+        "Hearth",
         "Power connection"
       ]
     },
@@ -17246,7 +17246,6 @@
       "tier": 1,
       "from": [
         "plan:Shim",
-        "SlugBlank",
         "Strap",
         "Fitting table",
         "Power connection"
@@ -17256,7 +17255,6 @@
       "tier": 1,
       "from": [
         "plan:Shim",
-        "SlugBlank",
         "Strap",
         "Fitting table",
         "Power connection"
@@ -17266,8 +17264,9 @@
       "tier": 1,
       "from": [
         "plan:StackedPlate",
+        "Desc_IronPlate_C",
         "Strap",
-        "SlugBlank",
+        "Rivets",
         "Fitting table",
         "Power connection"
       ]
@@ -17276,8 +17275,9 @@
       "tier": 1,
       "from": [
         "plan:StackedPlate",
+        "Desc_IronPlate_C",
         "Strap",
-        "SlugBlank",
+        "Rivets",
         "Fitting table",
         "Power connection"
       ]
@@ -18073,6 +18073,7 @@
         "plan:BeltBush",
         "Channel",
         "Desc_IronPlate_C",
+        "Rivets",
         "Fitting table",
         "Power connection"
       ]
@@ -18083,6 +18084,7 @@
         "plan:BeltBush",
         "Channel",
         "Desc_IronPlate_C",
+        "Rivets",
         "Fitting table",
         "Power connection"
       ]
@@ -19070,7 +19072,7 @@
       "tier": 3,
       "from": [
         "plan:Leantin",
-        "Crush",
+        "BlackSand",
         "Hearth",
         "Power connection"
       ]
@@ -19079,7 +19081,7 @@
       "tier": 3,
       "from": [
         "plan:Leantin",
-        "Crush",
+        "BlackSand",
         "Hearth",
         "Power connection"
       ]
@@ -20512,10 +20514,9 @@
       "from": [
         "plan:CleanCopper",
         "CopperMatte",
-        "Desc_Water_C",
-        "Wash deck",
-        "Power connection",
-        "Build_Pipeline_C"
+        "Flux",
+        "Alloy pot",
+        "Power connection"
       ]
     },
     "made:CleanCopper": {
@@ -20523,10 +20524,9 @@
       "from": [
         "plan:CleanCopper",
         "CopperMatte",
-        "Desc_Water_C",
-        "Wash deck",
-        "Power connection",
-        "Build_Pipeline_C"
+        "Flux",
+        "Alloy pot",
+        "Power connection"
       ]
     },
     "automated:FireLiner": {
@@ -23039,6 +23039,12 @@
         "Build_Pipeline_C"
       ]
     },
+    "Quicklime": {
+      "tier": 5,
+      "from": [
+        "made:Gastopup"
+      ]
+    },
     "automated:Insulator": {
       "tier": 5,
       "from": [
@@ -23159,7 +23165,8 @@
       "tier": 5,
       "from": [
         "plan:CarbonatedConcrete",
-        "Marl",
+        "LimeMeal",
+        "Quicklime",
         "Kiln gas",
         "Kiln",
         "Power connection",
@@ -23170,7 +23177,8 @@
       "tier": 5,
       "from": [
         "plan:CarbonatedConcrete",
-        "Marl",
+        "LimeMeal",
+        "Quicklime",
         "Kiln gas",
         "Kiln",
         "Power connection",
@@ -23553,12 +23561,6 @@
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
-      ]
-    },
-    "Quicklime": {
-      "tier": 5,
-      "from": [
-        "made:LimeBurn"
       ]
     },
     "automated:LiftQuartzLoad": {
@@ -23986,6 +23988,12 @@
         "Pitch",
         "Wet assembly",
         "Power connection"
+      ]
+    },
+    "Desc_CompactedCoal_C": {
+      "tier": 5,
+      "from": [
+        "made:PressFines"
       ]
     },
     "automated:PressCarbon": {
@@ -28796,7 +28804,7 @@
         "Escapement",
         "Desc_Cable_C",
         "Insulator",
-        "OpticalFlat",
+        "Desc_QuartzCrystal_C",
         "Clean bench",
         "Power connection"
       ]
@@ -28808,7 +28816,7 @@
         "Escapement",
         "Desc_Cable_C",
         "Insulator",
-        "OpticalFlat",
+        "Desc_QuartzCrystal_C",
         "Clean bench",
         "Power connection"
       ]
@@ -36017,7 +36025,7 @@
       "tier": 6,
       "from": [
         "plan:Ceramicbearing",
-        "Insulator",
+        "Porcelain",
         "Ribbon",
         "Fitting table",
         "Power connection"
@@ -36027,7 +36035,7 @@
       "tier": 6,
       "from": [
         "plan:Ceramicbearing",
-        "Insulator",
+        "Porcelain",
         "Ribbon",
         "Fitting table",
         "Power connection"
@@ -36159,6 +36167,7 @@
       "tier": 6,
       "from": [
         "plan:Fillerrecovery",
+        "Quicklime",
         "Kiln gas",
         "Desc_Water_C",
         "Mixer",
@@ -36170,6 +36179,7 @@
       "tier": 6,
       "from": [
         "plan:Fillerrecovery",
+        "Quicklime",
         "Kiln gas",
         "Desc_Water_C",
         "Mixer",
@@ -37085,7 +37095,8 @@
       "tier": 8,
       "from": [
         "plan:Mistcollection",
-        "Sight glass",
+        "FilterMedia",
+        "Coolant",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"
@@ -37095,7 +37106,8 @@
       "tier": 8,
       "from": [
         "plan:Mistcollection",
-        "Sight glass",
+        "FilterMedia",
+        "Coolant",
         "Kiln",
         "Power connection",
         "Build_Pipeline_C"

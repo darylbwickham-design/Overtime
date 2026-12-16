@@ -116,7 +116,6 @@
       "id": "Crush",
       "fluid": false,
       "uses": [
-        "Lean tin",
         "Gravity split"
       ],
       "makes": [
@@ -153,7 +152,8 @@
       ],
       "makes": [
         "Hearth",
-        "Casting wheel"
+        "Casting wheel",
+        "Hearth"
       ],
       "title": "Iron Billet",
       "stockUses": [
@@ -382,7 +382,7 @@
       "uses": [
         "Trestle",
         "Channel bed",
-        "Riveted Support",
+        "Gusseted Support",
         "Turbine Cartridge",
         "Returnable Pallet",
         "Lattice Girder",
@@ -902,7 +902,9 @@
         "Check valve",
         "Trip plate",
         "Folded casing",
+        "Gusseted Support",
         "Stamped Machine Casing",
+        "Strip-Reinforced Plate",
         "Returnable Pallet",
         "Lattice Girder",
         "Bundled Girder Fabrication",
@@ -1171,7 +1173,8 @@
         "Copper Rod"
       ],
       "makes": [
-        "Wash deck"
+        "Wash deck",
+        "Alloy pot"
       ],
       "title": "Blister Copper",
       "stockUses": [
@@ -1271,7 +1274,7 @@
         "Folded casing",
         "Seamed tube",
         "Contact spring",
-        "Ceramic bearing",
+        "Alternate: Ceramic Bearing",
         "Crush Washer",
         "Braided Gland Packing",
         "Wound Stator",
@@ -1351,7 +1354,7 @@
       "fluid": false,
       "uses": [
         "Governor",
-        "Regulated Crystal Oscillator"
+        "Regulated Quartz Resonator"
       ],
       "makes": [
         "Fitting table"
@@ -1465,7 +1468,7 @@
         "Mineral pulp",
         "Coolant",
         "Oil coolant",
-        "Filler recovery",
+        "Precipitated Mineral Filler",
         "Carbonated Concrete",
         "Sulfur Scrubbing"
       ],
@@ -1494,11 +1497,10 @@
       "fluid": false,
       "uses": [
         "Trip relay",
-        "Ceramic bearing",
         "Glazed switch",
         "Printed relay",
         "Insulated Stator",
-        "Regulated Crystal Oscillator"
+        "Regulated Quartz Resonator"
       ],
       "makes": [
         "Kiln",
@@ -1815,6 +1817,7 @@
       "fluid": true,
       "uses": [
         "Cold head",
+        "Atmospheric Water",
         "Brazed Heat Sink",
         "Cooled Battery",
         "Optical Polishing",
@@ -1859,7 +1862,6 @@
       "uses": [
         "Sight pack",
         "Framed prism",
-        "Mist collection",
         "Lens Preform"
       ],
       "makes": [
@@ -2248,7 +2250,7 @@
       "fluid": false,
       "uses": [
         "Cassiterite reduction",
-        "Sift Tin"
+        "Cassiterite Screening"
       ],
       "makes": [
         "Shaker"
@@ -2642,8 +2644,8 @@
       "fluid": false,
       "uses": [
         "Trestle",
-        "Shim Spring",
-        "Laminated Iron Plate",
+        "Flat Strip Spring",
+        "Strip-Reinforced Plate",
         "Wound Stator Core"
       ],
       "makes": [
@@ -2682,9 +2684,7 @@
       "fluid": false,
       "uses": [
         "Cold-Headed Rivets",
-        "Drawn Iron Rod",
-        "Shim Spring",
-        "Laminated Iron Plate"
+        "Punching Remelt"
       ],
       "makes": [
         "Shaker",
@@ -3049,7 +3049,6 @@
       "fluid": false,
       "uses": [
         "Prism",
-        "Regulated Crystal Oscillator",
         "Interferometer",
         "Optical Viewport",
         "Mirror Blank"
@@ -3619,6 +3618,8 @@
       "title": "Quicklime",
       "fluid": false,
       "uses": [
+        "Precipitated Mineral Filler",
+        "Carbonated Concrete",
         "Lens Blank",
         "Brine Electrolysis",
         "Copper Precipitation",
@@ -3626,6 +3627,7 @@
         "Gypsum Recovery"
       ],
       "makes": [
+        "Kiln",
         "Kiln"
       ],
       "stockUses": [],
@@ -3776,6 +3778,7 @@
       "title": "Filter Media",
       "fluid": false,
       "uses": [
+        "Atmospheric Water",
         "Solvent Reclamation",
         "Filtered Bauxite",
         "Sulfur Scrubbing",
@@ -4106,6 +4109,7 @@
         "Chalk Concrete"
       ],
       "uses": [
+        "Carbonated Concrete",
         "Steam Curing",
         "Brick Moulding",
         "Crushed Firebrick Concrete"
@@ -4538,6 +4542,7 @@
       "title": "Porcelain Shell",
       "fluid": false,
       "uses": [
+        "Alternate: Ceramic Bearing",
         "Porcelain Feedthrough"
       ],
       "makes": [
@@ -4985,9 +4990,8 @@
       "fluid": false,
       "uses": [
         "Clinker",
-        "Gas top-up",
+        "Coal-Fired Lime",
         "Mineral pulp",
-        "Carbonated Concrete",
         "Petroleum Coke Clinker",
         "Mineral Salts",
         "Dry Clinker",
@@ -5004,7 +5008,6 @@
         "Flux Granules"
       ],
       "makes": [
-        "Shaker",
         "MineHead",
         "MineHead",
         "Ropeway"
@@ -5066,7 +5069,7 @@
       "fluid": false,
       "uses": [
         "Clinker",
-        "Gas top-up",
+        "Coal-Fired Lime",
         "Insulator",
         "Channel bed",
         "Air-cooled glass",
@@ -5078,7 +5081,6 @@
         "Steel Coils - Receiving"
       ],
       "makes": [
-        "Wet assembly",
         "MineHead",
         "Ropeway",
         "Ropeway",
@@ -5207,6 +5209,7 @@
         "Shaker",
         "Shaker",
         "Shaker",
+        "Shaker",
         "Shaker"
       ],
       "stockUses": [],
@@ -5234,6 +5237,7 @@
       "fluid": false,
       "uses": [
         "Copper Matte",
+        "Copper Matte Converting",
         "Liner Firing",
         "Sulfur Recovery"
       ],
@@ -5249,11 +5253,11 @@
       "n": "BlackSand",
       "fluid": false,
       "uses": [
+        "Tin from Heavy Sand",
         "Tin Sand"
       ],
       "makes": [
         "Shaker",
-        "Wash deck",
         "Wash deck",
         "Shaker"
       ],
@@ -5266,7 +5270,7 @@
       "n": "CopperMatte",
       "fluid": false,
       "uses": [
-        "Matte Separation"
+        "Copper Matte Converting"
       ],
       "makes": [
         "Kiln"
@@ -5440,19 +5444,19 @@
       "station": "Ore Crusher"
     },
     {
-      "name": "Lean tin",
+      "name": "Tin from Heavy Sand",
       "id": "Leantin",
       "machine": "Hearth",
       "s": 8,
       "i": {
-        "Crush": 4
+        "BlackSand": 4
       },
       "o": {
         "Tin": 1
       },
       "gate": "Hub4",
       "hand": false,
-      "title": "Tin from Crushed Ore",
+      "title": "Tin from Heavy Sand",
       "station": "Smelting Furnace"
     },
     {
@@ -5998,7 +6002,7 @@
       "station": "Rotary Kiln"
     },
     {
-      "name": "Gas top-up",
+      "name": "Coal-Fired Lime",
       "id": "Gastopup",
       "machine": "Kiln",
       "s": 6,
@@ -6007,11 +6011,12 @@
         "Shale": 1
       },
       "o": {
-        "Kiln gas": 1
+        "Quicklime": 1,
+        "Kiln gas": 2
       },
       "gate": "Hub6",
       "hand": false,
-      "title": "Kiln Gas Recovery",
+      "title": "Coal-Fired Lime",
       "station": "Rotary Kiln"
     },
     {
@@ -6730,12 +6735,12 @@
       "station": "Alloy Furnace"
     },
     {
-      "name": "Ceramic bearing",
+      "name": "Alternate: Ceramic Bearing",
       "id": "Ceramicbearing",
       "machine": "Fitting table",
       "s": 8,
       "i": {
-        "Insulator": 1,
+        "Porcelain": 1,
         "Ribbon": 1
       },
       "o": {
@@ -6973,11 +6978,12 @@
       "station": "Smelting Furnace"
     },
     {
-      "name": "Filler recovery",
+      "name": "Precipitated Mineral Filler",
       "id": "Fillerrecovery",
       "machine": "Mixer",
       "s": 4,
       "i": {
+        "Quicklime": 1,
         "Kiln gas": 1,
         "Water": 2
       },
@@ -6986,7 +6992,7 @@
       },
       "gate": "Study05",
       "hand": false,
-      "title": "Filler Recovery",
+      "title": "Precipitated Mineral Filler",
       "station": "Industrial Mixer"
     },
     {
@@ -7009,12 +7015,13 @@
       "station": "Hydraulic Press"
     },
     {
-      "name": "Mist collection",
+      "name": "Atmospheric Water",
       "id": "Mistcollection",
       "machine": "Kiln",
       "s": 12,
       "i": {
-        "Sight glass": 1
+        "FilterMedia": 1,
+        "Coolant": 1
       },
       "o": {
         "Water": 24
@@ -7163,7 +7170,8 @@
       "machine": "Kiln",
       "s": 4,
       "i": {
-        "Marl": 4,
+        "LimeMeal": 3,
+        "Quicklime": 1,
         "Kiln gas": 1
       },
       "o": {
@@ -7436,15 +7444,15 @@
     },
     {
       "id": "RegulatedCrystal",
-      "name": "Regulated Crystal Oscillator",
-      "title": "Regulated Crystal Oscillator",
+      "name": "Regulated Quartz Resonator",
+      "title": "Regulated Quartz Resonator",
       "machine": "Clean bench",
       "s": 24,
       "i": {
         "Escapement": 1,
-        "Cable": 10,
+        "Desc_Cable_C": 10,
         "Insulator": 2,
-        "OpticalFlat": 2
+        "Desc_QuartzCrystal_C": 2
       },
       "o": {
         "Desc_CrystalOscillator_C": 1
@@ -8257,15 +8265,16 @@
     },
     {
       "id": "BeltBush",
-      "name": "Riveted Support",
-      "title": "Riveted Support",
+      "name": "Gusseted Support",
+      "title": "Gusseted Support",
       "machine": "Fitting table",
       "station": "Mechanical Assembler",
       "gate": "Hub3",
       "s": 10,
       "i": {
         "Channel": 2,
-        "Iron Plate": 4
+        "Iron Plate": 4,
+        "Rivets": 4
       },
       "o": {
         "Trestle": 1
@@ -8289,8 +8298,8 @@
     },
     {
       "id": "GauzeSieve",
-      "name": "Sift Tin",
-      "title": "Sift Tin",
+      "name": "Cassiterite Screening",
+      "title": "Cassiterite Screening",
       "machine": "Shaker",
       "station": "Ore Separator",
       "gate": "Hub4",
@@ -8300,7 +8309,7 @@
       },
       "o": {
         "Tin fines": 4,
-        "Marl": 1
+        "Grit": 1
       }
     },
     {
@@ -8493,30 +8502,29 @@
     },
     {
       "id": "BlankRod",
-      "name": "Drawn Iron Rod",
-      "title": "Drawn Iron Rod",
-      "machine": "Tool bench",
-      "station": "Machining Center",
+      "name": "Punching Remelt",
+      "title": "Punching Remelt",
+      "machine": "Hearth",
+      "station": "Smelting Furnace",
       "gate": "Hub1",
       "s": 4,
       "i": {
-        "SlugBlank": 2
+        "SlugBlank": 4
       },
       "o": {
-        "Iron Rod": 1
+        "Iron": 1
       }
     },
     {
       "id": "Shim",
-      "name": "Shim Spring",
-      "title": "Shim Spring",
+      "name": "Flat Strip Spring",
+      "title": "Flat Strip Spring",
       "machine": "Fitting table",
       "station": "Mechanical Assembler",
       "gate": "Hub2",
       "s": 6,
       "i": {
-        "SlugBlank": 1,
-        "Strap": 1
+        "Strap": 2
       },
       "o": {
         "Spring": 3
@@ -8524,24 +8532,25 @@
     },
     {
       "id": "StackedPlate",
-      "name": "Laminated Iron Plate",
-      "title": "Laminated Iron Plate",
+      "name": "Strip-Reinforced Plate",
+      "title": "Strip-Reinforced Plate",
       "machine": "Fitting table",
       "station": "Mechanical Assembler",
       "gate": "Hub1",
-      "s": 6,
+      "s": 12,
       "i": {
+        "Iron Plate": 2,
         "Strap": 2,
-        "SlugBlank": 1
+        "Rivets": 4
       },
       "o": {
-        "Iron Plate": 3
+        "Desc_IronPlateReinforced_C": 1
       }
     },
     {
       "id": "HotRoll",
-      "name": "Hot Rolling",
-      "title": "Hot Rolling",
+      "name": "Billet Descaling",
+      "title": "Billet Descaling",
       "machine": "Shaker",
       "station": "Ore Separator",
       "gate": "Hub4",
@@ -9340,7 +9349,7 @@
         "Pitch": 1
       },
       "o": {
-        "Shale": 5
+        "Desc_CompactedCoal_C": 3
       }
     },
     {
@@ -9944,7 +9953,7 @@
       "gate": "Hub7",
       "s": 16,
       "i": {
-        "Laminate": 2,
+        "Laminate": 3,
         "MaskFilm": 1,
         "Etchant": 4
       },
@@ -12765,21 +12774,20 @@
     },
     {
       "id": "CleanCopper",
-      "title": "Matte Separation",
-      "name": "Matte Separation",
+      "title": "Copper Matte Converting",
+      "name": "Copper Matte Converting",
       "gate": "Hub4",
       "s": 8,
       "i": {
         "CopperMatte": 6,
-        "Water": 8
+        "Flux": 1
       },
       "o": {
-        "Copper ore": 10,
-        "BlackSand": 1
+        "Copper": 10
       },
       "hand": false,
-      "machine": "Wash deck",
-      "station": "Ore Washer"
+      "machine": "Alloy pot",
+      "station": "Alloy Furnace"
     },
     {
       "id": "KilnFlux",
@@ -13875,7 +13883,7 @@
         "CuRod": 20
       },
       "parent": [],
-      "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Drawn Iron Rod.",
+      "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Punching Remelt.",
       "icon": "Gear",
       "recipes": [
         "Trestle",
@@ -13937,7 +13945,7 @@
         "Loom": 4
       },
       "parent": [],
-      "text": "Unlocks Pump Kit, Riveted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig.",
+      "text": "Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig.",
       "icon": "Jig",
       "recipes": [
         "Sumppack",
@@ -13964,7 +13972,7 @@
         "Jig": 3
       },
       "parent": [],
-      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Crushed Ore, Ore Separation, Tin Ingot.",
+      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Ore Separation, Tin Ingot.",
       "icon": "Liner",
       "recipes": [
         "Leantin",
@@ -14418,7 +14426,7 @@
       "text": "Show inlet and outlet stock on the inspector, including fluid quantities. Also requires Switchgear.",
       "icon": "Trip relay",
       "tree": 0,
-      "x": 3,
+      "x": 4,
       "y": 2,
       "recipes": [],
       "builds": [],
@@ -14457,10 +14465,10 @@
         "Hub7",
         "Exchange"
       ],
-      "text": "Process surplus kiln gas and water into a convenient stack of mineral filler.",
+      "text": "Quicklime binds carbon dioxide from kiln exhaust into a fine mineral filler.",
       "icon": "Manifold",
       "tree": 1,
-      "x": 3,
+      "x": 4,
       "y": 2,
       "recipes": [
         "Fillerrecovery",
@@ -14483,11 +14491,11 @@
         "Study05",
         "Trap"
       ],
-      "text": "Extract process water at a remote site from an atmospheric collector. Also requires Cold Traps.",
+      "text": "A chilled intake condenses atmospheric moisture. Filter media and coolant keep the intake working. Also requires Cold Traps.",
       "icon": "Cold head",
       "tree": 1,
-      "x": 3,
-      "y": 3,
+      "x": 5,
+      "y": 4,
       "recipes": [
         "Mistcollection"
       ],
@@ -14548,7 +14556,7 @@
       "text": "An Assembly Gantry can make and load idlers, junction boxes or lattice girders in a single pass. One Ore Separator keeps up. Return empty pallets on its second belt. Compressors travel four to a skid. Also requires Variable Speed Drives.",
       "icon": "Traction unit",
       "tree": 2,
-      "x": 3,
+      "x": 4,
       "y": 2,
       "recipes": [
         "PackCompressorskid",
@@ -14577,7 +14585,7 @@
       "text": "The inspector records the longest interruption while you watch a machine. Also requires Inventory Monitor.",
       "icon": "Sky rudder",
       "tree": 2,
-      "x": 3,
+      "x": 4,
       "y": 3,
       "recipes": [],
       "builds": [],
@@ -14631,7 +14639,7 @@
       "text": "Project research. Batch four inspection records per pass in the precision assembler. Also requires Vacuum Deposition.",
       "icon": "Sight pack",
       "tree": 3,
-      "x": 3,
+      "x": 4,
       "y": 2,
       "recipes": [
         "Parallelinspection",
@@ -14661,7 +14669,7 @@
       "icon": "Prism",
       "tree": 3,
       "x": 3,
-      "y": 3,
+      "y": 4,
       "recipes": [],
       "builds": [],
       "title": "Tin Prospecting"
@@ -14683,8 +14691,8 @@
       "text": "Feed awkward castings from a copper-rich sheet shop. Also requires Gauge Testing.",
       "icon": "Sheet",
       "tree": 4,
-      "x": 2,
-      "y": 1,
+      "x": 1,
+      "y": 2,
       "recipes": [
         "Foldedcasing",
         "Seamedtube",
@@ -14711,7 +14719,7 @@
       "icon": "Spring",
       "tree": 4,
       "x": 3,
-      "y": 1,
+      "y": 2,
       "recipes": [
         "Contactspring",
         "Platedcontacts",
@@ -14740,7 +14748,7 @@
       "icon": "Insulator",
       "tree": 4,
       "x": 2,
-      "y": 2,
+      "y": 3,
       "recipes": [
         "Ceramicbearing",
         "Glazedswitch"
@@ -14765,8 +14773,8 @@
       "text": "Use iron near the incline to shave copper and water freight. Also requires Palletized Freight.",
       "icon": "Motor",
       "tree": 4,
-      "x": 4,
-      "y": 1,
+      "x": 5,
+      "y": 2,
       "recipes": [
         "Channelbed",
         "Inertiamotor"
@@ -14792,7 +14800,7 @@
       "icon": "Sight glass",
       "tree": 4,
       "x": 5,
-      "y": 2,
+      "y": 3,
       "recipes": [
         "Aircooledglass",
         "Oilcoolant",
@@ -14818,8 +14826,8 @@
       "text": "Exchange quarry or bauxite demand for local thermal capacity. Also requires Vacuum Deposition.",
       "icon": "Prism",
       "tree": 4,
-      "x": 4,
-      "y": 3,
+      "x": 5,
+      "y": 4,
       "recipes": [
         "Framedprism",
         "Steelspar"
@@ -14845,7 +14853,7 @@
       "icon": "Survey roll",
       "tree": 4,
       "x": 3,
-      "y": 2,
+      "y": 3,
       "recipes": [
         "Feltwoundcage",
         "Printedrelay",
@@ -15056,7 +15064,7 @@
       "t": 0,
       "tree": 6,
       "x": 3,
-      "y": 2,
+      "y": 3,
       "parent": [
         "PackFire",
         "Mortar"
@@ -15082,7 +15090,7 @@
       "t": 0,
       "tree": 6,
       "x": 1,
-      "y": 2,
+      "y": 3,
       "parent": [
         "PackFire",
         "Exchange"
@@ -15108,7 +15116,7 @@
       "t": 0,
       "tree": 6,
       "x": 1,
-      "y": 3,
+      "y": 4,
       "parent": [
         "Glazing",
         "Study02"
@@ -15133,7 +15141,7 @@
       "t": 0,
       "tree": 6,
       "x": 2,
-      "y": 4,
+      "y": 5,
       "parent": [
         "Feedthrough",
         "Cycle3"
@@ -15158,7 +15166,7 @@
       "id": "Chain",
       "t": 0,
       "tree": 2,
-      "x": 2,
+      "x": 3,
       "y": 0,
       "parent": [
         "Hub4",
@@ -15243,7 +15251,7 @@
         "Test record": 10,
         "Governor": 4
       },
-      "icon": "Governor",
+      "icon": "Gauge",
       "text": "Build a governor and a service kit around a common stock of hardened pins. Also requires Load Testing.",
       "core": false,
       "recipes": [
@@ -15258,7 +15266,7 @@
       "id": "Exchange",
       "t": 0,
       "tree": 1,
-      "x": 2,
+      "x": 3,
       "y": 1,
       "parent": [
         "Hub6",
@@ -15311,8 +15319,8 @@
       "id": "TailWater",
       "t": 0,
       "tree": 1,
-      "x": 2,
-      "y": 3,
+      "x": 3,
+      "y": 4,
       "parent": [
         "Hub8",
         "PolishWater",
@@ -15465,7 +15473,7 @@
       "t": 0,
       "tree": 7,
       "x": 3,
-      "y": 3,
+      "y": 4,
       "parent": [
         "Winding",
         "Sequencing"
@@ -15490,8 +15498,8 @@
       "id": "Traction",
       "t": 0,
       "tree": 7,
-      "x": 3,
-      "y": 4,
+      "x": 2,
+      "y": 5,
       "parent": [
         "Switchgear",
         "Chain"
@@ -15517,7 +15525,7 @@
       "t": 0,
       "tree": 7,
       "x": 1,
-      "y": 3,
+      "y": 4,
       "parent": [
         "Winding",
         "Family7"
@@ -15542,7 +15550,7 @@
       "t": 0,
       "tree": 7,
       "x": 4,
-      "y": 4,
+      "y": 5,
       "parent": [
         "Switchgear",
         "Cycle3"
@@ -15691,7 +15699,7 @@
       "t": 0,
       "tree": 8,
       "x": 3,
-      "y": 3,
+      "y": 4,
       "parent": [
         "Trap",
         "OpticalTools",
@@ -15718,8 +15726,8 @@
       "id": "Emission",
       "t": 0,
       "tree": 8,
-      "x": 3,
-      "y": 4,
+      "x": 6,
+      "y": 0,
       "parent": [
         "Hub10",
         "Sampling"
@@ -15745,8 +15753,8 @@
       "id": "OpticalSort",
       "t": 0,
       "tree": 8,
-      "x": 4,
-      "y": 5,
+      "x": 6,
+      "y": 1,
       "parent": [
         "Emission",
         "Study12"
@@ -15772,8 +15780,8 @@
       "id": "Evaporation",
       "t": 0,
       "tree": 6,
-      "x": 1,
-      "y": 4,
+      "x": 0,
+      "y": 5,
       "parent": [
         "Feedthrough",
         "Window"
@@ -15826,8 +15834,8 @@
       "id": "Sampling",
       "t": 0,
       "tree": 3,
-      "x": 4,
-      "y": 3,
+      "x": 5,
+      "y": 4,
       "parent": [
         "Study11"
       ],
@@ -15851,8 +15859,8 @@
       "id": "Certification",
       "t": 0,
       "tree": 3,
-      "x": 4,
-      "y": 4,
+      "x": 5,
+      "y": 5,
       "parent": [
         "Sampling",
         "Emission"
@@ -15879,7 +15887,7 @@
       "t": 0,
       "tree": 5,
       "x": 1,
-      "y": 1,
+      "y": 2,
       "parent": [
         "Hub10",
         "Cycle1",
@@ -15912,7 +15920,7 @@
       "text": "Log a polished section against a copper witness sample. Bring the log to the drawing office or use it to qualify an instrument.",
       "icon": "Section",
       "tree": 3,
-      "x": 2,
+      "x": 3,
       "y": 0,
       "recipes": [
         "ReadCore"
@@ -34676,11 +34684,6 @@
       "motion": "Rivets"
     },
     {
-      "id": "HWMakeBlankRod",
-      "to": "Toolbench",
-      "motion": "Spindle"
-    },
-    {
       "id": "HWMakeOxideCement",
       "to": "Kiln",
       "motion": "Clinker"
@@ -35419,6 +35422,16 @@
       "id": "HWMakeCoreRead",
       "to": "Shaker",
       "motion": "Gravitysplit"
+    },
+    {
+      "id": "HWMakeBlankRod",
+      "to": "Hearth",
+      "motion": "Directiron"
+    },
+    {
+      "id": "HWMakeCleanCopper",
+      "to": "Alloypot",
+      "motion": "Bronze"
     }
   ],
   "processPlants": {
@@ -35696,7 +35709,7 @@
       },
       "grant": "Hub1",
       "icon": "Gear",
-      "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Drawn Iron Rod."
+      "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Punching Remelt."
     },
     {
       "kind": "schematic",
@@ -35726,7 +35739,7 @@
       },
       "grant": "Hub3",
       "icon": "Jig",
-      "text": "Unlocks Pump Kit, Riveted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
+      "text": "Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
     },
     {
       "kind": "schematic",
@@ -35798,7 +35811,7 @@
       },
       "grant": "Hub4",
       "icon": "Liner",
-      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Crushed Ore, Ore Separation, Tin Ingot."
+      "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Ore Separation, Tin Ingot."
     },
     {
       "kind": "schematic",
@@ -43633,6 +43646,7 @@
       "id": "PetroleumCoke",
       "source": "Desc_PetroleumCoke_C",
       "title": "Petroleum Coke Granules",
+      "art": "OT_PetroleumCoke",
       "path": "/Game/FactoryGame/Resource/Parts/PetroleumCoke/Desc_PetroleumCoke",
       "description": "Carbon-rich granules left after the heaviest oil fractions break down."
     },
@@ -43640,6 +43654,7 @@
       "id": "CompactedCoal",
       "source": "Desc_CompactedCoal_C",
       "title": "Coal Briquettes",
+      "art": "OT_CompactedCoal",
       "path": "/Game/FactoryGame/Resource/Parts/CompactedCoal/Desc_CompactedCoal",
       "description": "Densely pressed fuel with a high energy content per unit of volume."
     },
@@ -43647,6 +43662,7 @@
       "id": "HeavyOilResidue",
       "source": "Desc_HeavyOilResidue_C",
       "title": "Distillation Bottoms",
+      "art": "OT_HeavyOilResidue",
       "path": "/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_HeavyOilResidue",
       "description": "The heavy liquid fraction left at the bottom of a distillation column."
     },
@@ -43654,6 +43670,7 @@
       "id": "SulfuricAcid",
       "source": "Desc_SulfuricAcid_C",
       "title": "Process Sulfuric Acid",
+      "art": "OT_SulfuricAcid",
       "path": "/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_SulfuricAcid",
       "description": "A strong mineral acid that dissolves metal oxides and conducts ions in solution."
     },
@@ -43661,6 +43678,7 @@
       "id": "NitricAcid",
       "source": "Desc_NitricAcid_C",
       "title": "Process Nitric Acid",
+      "art": "OT_NitricAcid",
       "path": "/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_NitricAcid",
       "description": "An oxidising mineral acid that forms nitrate salts."
     },
@@ -43668,6 +43686,7 @@
       "id": "AluminaSolution",
       "source": "Desc_AluminaSolution_C",
       "title": "Aluminate Liquor",
+      "art": "OT_AluminaSolution",
       "path": "/Game/FactoryGame/Resource/Parts/Alumina/Desc_AluminaSolution",
       "description": "A concentrated alkaline solution carrying dissolved aluminium."
     },
@@ -43675,6 +43694,7 @@
       "id": "QuantumEnergy",
       "source": "Desc_QuantumEnergy_C",
       "title": "Excited Condensate",
+      "art": "OT_QuantumEnergy",
       "path": "/Game/FactoryGame/Resource/Parts/QuantumEnergy/Desc_QuantumEnergy",
       "description": "An energetic condensate that briefly holds particles in an excited state."
     },
@@ -43682,6 +43702,7 @@
       "id": "DarkEnergy",
       "source": "Desc_DarkEnergy_C",
       "title": "Dark Matter Suspension",
+      "art": "OT_DarkEnergy",
       "path": "/Game/FactoryGame/Resource/Parts/DarkEnergy/Desc_DarkEnergy",
       "description": "A suspension of dark matter held in a stable carrier fluid."
     },
@@ -43689,6 +43710,7 @@
       "id": "DissolvedSilica",
       "source": "Desc_DissolvedSilica_C",
       "title": "Silicate Liquor",
+      "art": "OT_DissolvedSilica",
       "path": "/Game/FactoryGame/Resource/Parts/DissolvedSilica/Desc_DissolvedSilica",
       "description": "A liquid containing soluble silicate compounds."
     },
@@ -43696,6 +43718,7 @@
       "id": "LiquidFuel",
       "source": "Desc_LiquidFuel_C",
       "title": "Distillate Fuel",
+      "art": "OT_LiquidFuel",
       "path": "/Game/FactoryGame/Resource/Parts/Fuel/Desc_LiquidFuel",
       "description": "A combustible blend of refined petroleum fractions."
     },
@@ -43703,6 +43726,7 @@
       "id": "PackagedNitrogenGas",
       "source": "Desc_PackagedNitrogenGas_C",
       "title": "Nitrogen Cylinder",
+      "art": "OT_PackagedNitrogenGas",
       "path": "/Game/FactoryGame/Resource/Parts/PackagedNitrogen/Desc_PackagedNitrogenGas",
       "description": "Compressed nitrogen held in a sealed pressure cylinder."
     },
@@ -43710,6 +43734,7 @@
       "id": "PackagedAlumina",
       "source": "Desc_PackagedAlumina_C",
       "title": "Aluminate Canister",
+      "art": "OT_PackagedAlumina",
       "path": "/Game/FactoryGame/Resource/Parts/Alumina/Desc_PackagedAlumina",
       "description": "A sealed container of alkaline aluminate liquor."
     },
@@ -43717,6 +43742,7 @@
       "id": "PackagedNitricAcid",
       "source": "Desc_PackagedNitricAcid_C",
       "title": "Nitric Acid Canister",
+      "art": "OT_PackagedNitricAcid",
       "path": "/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_PackagedNitricAcid",
       "description": "An acid-resistant container of nitric acid."
     },
@@ -43724,6 +43750,7 @@
       "id": "PackagedSulfuricAcid",
       "source": "Desc_PackagedSulfuricAcid_C",
       "title": "Sulfuric Acid Canister",
+      "art": "OT_PackagedSulfuricAcid",
       "path": "/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_PackagedSulfuricAcid",
       "description": "A sealed chemical canister filled with sulphuric acid."
     },
@@ -43731,6 +43758,7 @@
       "id": "PackagedOilResidue",
       "source": "Desc_PackagedOilResidue_C",
       "title": "Bottoms Canister",
+      "art": "OT_PackagedOilResidue",
       "path": "/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_PackagedOilResidue",
       "description": "A transport container filled with viscous distillation residue."
     },
@@ -43738,7 +43766,7 @@
       "id": "OreCopper",
       "source": "Desc_OreCopper_C",
       "title": "Crushed Chalcopyrite",
-      "art": "Chalcopyrite",
+      "art": "OT_OreCopper",
       "path": "/Game/FactoryGame/Resource/RawResources/OreCopper/Desc_OreCopper",
       "description": "Angular fragments of chalcopyrite with exposed copper-bearing grains."
     },
@@ -43746,7 +43774,7 @@
       "id": "RawQuartz",
       "source": "Desc_RawQuartz_C",
       "title": "Quartz Sand",
-      "art": "Grit",
+      "art": "OT_RawQuartz",
       "path": "/Game/FactoryGame/Resource/RawResources/RawQuartz/Desc_RawQuartz",
       "description": "Hard quartz grains graded to a fine, even sand."
     },
@@ -43754,7 +43782,7 @@
       "id": "OreGold",
       "source": "Desc_OreGold_C",
       "title": "Caterium Concentrate",
-      "art": "Auriferite",
+      "art": "OT_OreGold",
       "path": "/Game/FactoryGame/Resource/RawResources/OreGold/Desc_OreGold",
       "description": "A dense mineral fraction enriched in caterium from calaverite veins."
     },
@@ -43762,7 +43790,7 @@
       "id": "SAM",
       "source": "Desc_SAM_C",
       "title": "SAM Concentrate",
-      "art": "Breccia",
+      "art": "OT_SAM",
       "path": "/Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM",
       "description": "A concentrated fraction of the unusual material enclosed in local fluorite."
     },
@@ -43770,7 +43798,7 @@
       "id": "OreUranium",
       "source": "Desc_OreUranium_C",
       "title": "Uranium Concentrate",
-      "art": "Veinstone",
+      "art": "OT_OreUranium",
       "path": "/Game/FactoryGame/Resource/RawResources/OreUranium/Desc_OreUranium",
       "description": "A radioactive mineral concentrate separated from the lighter host rock."
     },
@@ -43778,7 +43806,7 @@
       "id": "Sulfur",
       "source": "Desc_Sulfur_C",
       "title": "Refined Sulfur",
-      "art": "Brimstone",
+      "art": "OT_Sulfur",
       "path": "/Game/FactoryGame/Resource/RawResources/Sulfur/Desc_Sulfur",
       "description": "Purified crystals of sulphur with most mineral inclusions removed."
     },
@@ -43786,7 +43814,7 @@
       "id": "OreBauxite",
       "source": "Desc_OreBauxite_C",
       "title": "Washed Laterite",
-      "art": "Laterite",
+      "art": "OT_OreBauxite",
       "path": "/Game/FactoryGame/Resource/RawResources/OreBauxite/Desc_OreBauxite",
       "description": "A washed fraction of laterite rich in aluminium hydroxides."
     },
@@ -43794,7 +43822,7 @@
       "id": "IronPlate",
       "source": "Desc_IronPlate_C",
       "title": "Cut Plate",
-      "art": "Strap",
+      "art": "OT_IronPlate",
       "path": "/Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate",
       "description": "Flat iron blanks cut to standard dimensions from rolled sheet."
     },
@@ -43802,6 +43830,7 @@
       "id": "IronRod",
       "source": "Desc_IronRod_C",
       "title": "Round Bar",
+      "art": "OT_IronRod",
       "path": "/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod",
       "description": "A solid iron bar with a circular cross section and a smooth drawn surface."
     },
@@ -43809,6 +43838,7 @@
       "id": "IronPlateReinforced",
       "source": "Desc_IronPlateReinforced_C",
       "title": "Riveted Plate",
+      "art": "OT_IronPlateReinforced",
       "path": "/Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced",
       "description": "Overlapping metal plates fastened together to distribute loads across the joint."
     },
@@ -43816,6 +43846,7 @@
       "id": "Wire",
       "source": "Desc_Wire_C",
       "title": "Drawn Copper Wire",
+      "art": "OT_Wire",
       "path": "/Game/FactoryGame/Resource/Parts/Wire/Desc_Wire",
       "description": "A slender copper conductor drawn through a series of progressively smaller dies."
     },
@@ -43823,6 +43854,7 @@
       "id": "Cable",
       "source": "Desc_Cable_C",
       "title": "Insulated Cable",
+      "art": "OT_Cable",
       "path": "/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable",
       "description": "A protective sheath surrounds a bundle of flexible conductors."
     },
@@ -43830,6 +43862,7 @@
       "id": "Cement",
       "source": "Desc_Cement_C",
       "title": "Chalk Concrete",
+      "art": "OT_Cement",
       "path": "/Game/FactoryGame/Resource/Parts/Cement/Desc_Cement",
       "description": "A dense construction mix based on finely ground chalk."
     },
@@ -43837,6 +43870,7 @@
       "id": "Rotor",
       "source": "Desc_Rotor_C",
       "title": "Cage Rotor",
+      "art": "OT_Rotor",
       "path": "/Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor",
       "description": "A rotating cage of conductors surrounding a central shaft."
     },
@@ -43844,6 +43878,7 @@
       "id": "IronScrew",
       "source": "Desc_IronScrew_C",
       "title": "Machine Screws",
+      "art": "OT_IronScrew",
       "path": "/Game/FactoryGame/Resource/Parts/IronScrew/Desc_IronScrew",
       "description": "Threaded iron fasteners that hold components together under tension."
     },
@@ -43851,7 +43886,7 @@
       "id": "SteelIngot",
       "source": "Desc_SteelIngot_C",
       "title": "Carbon Steel Billet",
-      "art": "Slab",
+      "art": "OT_SteelIngot",
       "path": "/Game/FactoryGame/Resource/Parts/SteelIngot/Desc_SteelIngot",
       "description": "Solid carbon steel stock cast to a regular section for further shaping."
     },
@@ -43859,20 +43894,23 @@
       "id": "SteelPlate",
       "source": "Desc_SteelPlate_C",
       "title": "Rolled Steel Beam",
+      "art": "OT_SteelPlate",
       "path": "/Game/FactoryGame/Resource/Parts/SteelPlate/Desc_SteelPlate",
       "description": "A structural steel member with a profile that resists bending under load."
     },
     {
       "id": "SteelPipe",
       "source": "Desc_SteelPipe_C",
-      "title": "Seamless Steel Pipe",
+      "title": "Steel Pipe",
+      "art": "OT_SteelPipe",
       "path": "/Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe",
-      "description": "A continuous steel tube with no longitudinal weld."
+      "description": "A rigid steel tube formed from strip or rolled from solid stock."
     },
     {
       "id": "ModularFrame",
       "source": "Desc_ModularFrame_C",
       "title": "Bolted Frame",
+      "art": "OT_ModularFrame",
       "path": "/Game/FactoryGame/Resource/Parts/ModularFrame/Desc_ModularFrame",
       "description": "A rigid framework with bolted joints and standard mounting points."
     },
@@ -43880,6 +43918,7 @@
       "id": "Silica",
       "source": "Desc_Silica_C",
       "title": "Silica Flour",
+      "art": "OT_Silica",
       "path": "/Game/FactoryGame/Resource/Parts/Silica/Desc_Silica",
       "description": "A fine powder of nearly pure silicon dioxide."
     },
@@ -43887,6 +43926,7 @@
       "id": "Plastic",
       "source": "Desc_Plastic_C",
       "title": "Moulding Stock",
+      "art": "OT_Plastic",
       "path": "/Game/FactoryGame/Resource/Parts/Plastic/Desc_Plastic",
       "description": "A heat-softening polymer that retains its shape after cooling."
     },
@@ -43894,6 +43934,7 @@
       "id": "CopperSheet",
       "source": "Desc_CopperSheet_C",
       "title": "Copper Plate",
+      "art": "OT_CopperSheet",
       "path": "/Game/FactoryGame/Resource/Parts/CopperSheet/Desc_CopperSheet",
       "description": "Flat copper plate with a broad surface for conducting heat or current."
     },
@@ -43901,6 +43942,7 @@
       "id": "CircuitBoard",
       "source": "Desc_CircuitBoard_C",
       "title": "Printed Circuit",
+      "art": "OT_CircuitBoard",
       "path": "/Game/FactoryGame/Resource/Parts/CircuitBoard/Desc_CircuitBoard",
       "description": "Copper tracks connect components across an insulating board."
     },
@@ -43908,6 +43950,7 @@
       "id": "Motor",
       "source": "Desc_Motor_C",
       "title": "Induction Motor",
+      "art": "OT_Motor",
       "path": "/Game/FactoryGame/Resource/Parts/Motor/Desc_Motor",
       "description": "A rotating magnetic field induces current in the rotor and turns the shaft."
     },
@@ -43915,6 +43958,7 @@
       "id": "SteelPlateReinforced",
       "source": "Desc_SteelPlateReinforced_C",
       "title": "Encased Girder",
+      "art": "OT_SteelPlateReinforced",
       "path": "/Game/FactoryGame/Resource/Parts/SteelPlateReinforced/Desc_SteelPlateReinforced",
       "description": "A steel girder surrounded by a rigid mineral casing."
     },
@@ -43922,6 +43966,7 @@
       "id": "Rubber",
       "source": "Desc_Rubber_C",
       "title": "Vulcanised Rubber",
+      "art": "OT_Rubber",
       "path": "/Game/FactoryGame/Resource/Parts/Rubber/Desc_Rubber",
       "description": "Crosslinked polymer chains let this material recover its shape after stretching."
     },
@@ -43929,6 +43974,7 @@
       "id": "PolymerResin",
       "source": "Desc_PolymerResin_C",
       "title": "Polymer Granules",
+      "art": "OT_PolymerResin",
       "path": "/Game/FactoryGame/Resource/Parts/PolymerResin/Desc_PolymerResin",
       "description": "Grains of synthetic resin with a consistent melting range."
     },
@@ -43936,6 +43982,7 @@
       "id": "HighSpeedWire",
       "source": "Desc_HighSpeedWire_C",
       "title": "Caterium Filament",
+      "art": "OT_HighSpeedWire",
       "path": "/Game/FactoryGame/Resource/Parts/HighSpeedWire/Desc_HighSpeedWire",
       "description": "A fine caterium conductor for compact electrical connections."
     },
@@ -43943,6 +43990,7 @@
       "id": "HighSpeedConnector",
       "source": "Desc_HighSpeedConnector_C",
       "title": "Signal Connector",
+      "art": "OT_HighSpeedConnector",
       "path": "/Game/FactoryGame/Resource/Parts/HighSpeedConnector/Desc_HighSpeedConnector",
       "description": "A shielded connector that limits interference between adjacent signal paths."
     },
@@ -43950,6 +43998,7 @@
       "id": "Stator",
       "source": "Desc_Stator_C",
       "title": "Motor Stator",
+      "art": "OT_Stator",
       "path": "/Game/FactoryGame/Resource/Parts/Stator/Desc_Stator",
       "description": "The fixed portion of a motor that surrounds the spinning rotor."
     },
@@ -43957,6 +44006,7 @@
       "id": "GoldIngot",
       "source": "Desc_GoldIngot_C",
       "title": "Refined Caterium",
+      "art": "OT_GoldIngot",
       "path": "/Game/FactoryGame/Resource/Parts/GoldIngot/Desc_GoldIngot",
       "description": "A cast bar of refined caterium with high electrical conductivity."
     },
@@ -43964,6 +44014,7 @@
       "id": "ModularFrameHeavy",
       "source": "Desc_ModularFrameHeavy_C",
       "title": "Braced Frame",
+      "art": "OT_ModularFrameHeavy",
       "path": "/Game/FactoryGame/Resource/Parts/ModularFrameHeavy/Desc_ModularFrameHeavy",
       "description": "Diagonal braces keep this rigid frame square under heavy loads."
     },
@@ -43971,6 +44022,7 @@
       "id": "CircuitBoardHighSpeed",
       "source": "Desc_CircuitBoardHighSpeed_C",
       "title": "Control Circuit",
+      "art": "OT_CircuitBoardHighSpeed",
       "path": "/Game/FactoryGame/Resource/Parts/CircuitBoardHighSpeed/Desc_CircuitBoardHighSpeed",
       "description": "A dense circuit board that coordinates multiple high-speed signals."
     },
@@ -43978,6 +44030,7 @@
       "id": "QuartzCrystal",
       "source": "Desc_QuartzCrystal_C",
       "title": "Cut Quartz",
+      "art": "OT_QuartzCrystal",
       "path": "/Game/FactoryGame/Resource/Parts/QuartzCrystal/Desc_QuartzCrystal",
       "description": "A clean quartz crystal with a stable natural vibration frequency."
     },
@@ -43985,6 +44038,7 @@
       "id": "CrystalOscillator",
       "source": "Desc_CrystalOscillator_C",
       "title": "Quartz Resonator",
+      "art": "OT_CrystalOscillator",
       "path": "/Game/FactoryGame/Resource/Parts/CrystalOscillator/Desc_CrystalOscillator",
       "description": "A quartz resonator provides a precise timing signal for electronic circuits."
     },
@@ -43992,34 +44046,39 @@
       "id": "ElectromagneticControlRod",
       "source": "Desc_ElectromagneticControlRod_C",
       "title": "Magnetic Control Assembly",
+      "art": "OT_ElectromagneticControlRod",
       "path": "/Game/FactoryGame/Resource/Parts/ElectromagneticControlRod/Desc_ElectromagneticControlRod",
       "description": "A magnetic control element that regulates field strength."
     },
     {
       "id": "AluminumPlateReinforced",
       "source": "Desc_AluminumPlateReinforced_C",
-      "title": "Aluminium Truss",
+      "title": "Finned Heat Sink",
+      "art": "OT_AluminumPlateReinforced",
       "path": "/Game/FactoryGame/Resource/Parts/AluminumPlateReinforced/Desc_AluminumPlateReinforced",
-      "description": "A lightweight aluminium structure stiffened by triangular bracing."
+      "description": "Thin aluminium fins conduct heat away from a broad contact plate."
     },
     {
       "id": "ModularFrameFused",
       "source": "Desc_ModularFrameFused_C",
       "title": "Welded Pressure Frame",
+      "art": "OT_ModularFrameFused",
       "path": "/Game/FactoryGame/Resource/Parts/ModularFrameFused/Desc_ModularFrameFused",
       "description": "A welded frame with continuous joints that distribute pressure loads."
     },
     {
       "id": "ModularFrameLightweight",
       "source": "Desc_ModularFrameLightweight_C",
-      "title": "Light Alloy Frame",
+      "title": "Radio Receiver",
+      "art": "OT_ModularFrameLightweight",
       "path": "/Game/FactoryGame/Resource/Parts/ModularFrameLightweight/Desc_ModularFrameLightweight",
-      "description": "A rigid alloy frame with a low mass for its size."
+      "description": "A shielded radio receiver with a crystal reference and a tuned aerial."
     },
     {
       "id": "PressureConversionCube",
       "source": "Desc_PressureConversionCube_C",
       "title": "Pressure Converter",
+      "art": "OT_PressureConversionCube",
       "path": "/Game/FactoryGame/Resource/Parts/PressureConversionCube/Desc_PressureConversionCube",
       "description": "A compact assembly that concentrates force within a reinforced enclosure."
     },
@@ -44027,6 +44086,7 @@
       "id": "CopperDust",
       "source": "Desc_CopperDust_C",
       "title": "Atomised Copper",
+      "art": "OT_CopperDust",
       "path": "/Game/FactoryGame/Resource/Parts/CopperDust/Desc_CopperDust",
       "description": "Fine particles of metallic copper with a large exposed surface."
     },
@@ -44034,6 +44094,7 @@
       "id": "GasTank",
       "source": "Desc_GasTank_C",
       "title": "Pressure Cylinder",
+      "art": "OT_GasTank",
       "path": "/Game/FactoryGame/Resource/Parts/GasTank/Desc_GasTank",
       "description": "A thick-walled cylinder with a sealed connection for compressed gas."
     },
@@ -44041,6 +44102,7 @@
       "id": "MotorLightweight",
       "source": "Desc_MotorLightweight_C",
       "title": "High Speed Motor",
+      "art": "OT_MotorLightweight",
       "path": "/Game/FactoryGame/Resource/Parts/MotorLightweight/Desc_MotorLightweight",
       "description": "A compact motor with a low-inertia rotor for rapid acceleration."
     },
@@ -44048,6 +44110,7 @@
       "id": "ComputerSuper",
       "source": "Desc_ComputerSuper_C",
       "title": "Process Mainframe",
+      "art": "OT_ComputerSuper",
       "path": "/Game/FactoryGame/Resource/Parts/ComputerSuper/Desc_ComputerSuper",
       "description": "A parallel computing system that coordinates several industrial processes at once."
     },
@@ -44055,6 +44118,7 @@
       "id": "CoolingSystem",
       "source": "Desc_CoolingSystem_C",
       "title": "Cooling Pack",
+      "art": "OT_CoolingSystem",
       "path": "/Game/FactoryGame/Resource/Parts/CoolingSystem/Desc_CoolingSystem",
       "description": "A closed assembly of pumps and heat exchangers that regulates operating temperature."
     },
@@ -44062,6 +44126,7 @@
       "id": "Diamond",
       "source": "Desc_Diamond_C",
       "title": "Industrial Diamond",
+      "art": "OT_Diamond",
       "path": "/Game/FactoryGame/Resource/Parts/Diamond/Desc_Diamond",
       "description": "A dense carbon crystal with exceptionally hard cutting faces."
     },
@@ -44069,6 +44134,7 @@
       "id": "TimeCrystal",
       "source": "Desc_TimeCrystal_C",
       "title": "Resonant Crystal",
+      "art": "OT_TimeCrystal",
       "path": "/Game/FactoryGame/Resource/Parts/TimeCrystal/Desc_TimeCrystal",
       "description": "A crystalline structure that repeats its internal state at regular intervals."
     },
@@ -44076,6 +44142,7 @@
       "id": "AluminumPlate",
       "source": "Desc_AluminumPlate_C",
       "title": "Aluminium Sheet",
+      "art": "OT_AluminumPlate",
       "path": "/Game/FactoryGame/Resource/Parts/AluminumPlate/Desc_AluminumPlate",
       "description": "A thin, corrosion-resistant sheet of aluminium."
     },
@@ -44083,6 +44150,7 @@
       "id": "SAMIngot",
       "source": "Desc_SAMIngot_C",
       "title": "Refined SAM",
+      "art": "OT_SAMIngot",
       "path": "/Game/FactoryGame/Resource/Parts/SAMIngot/Desc_SAMIngot",
       "description": "A compact mass of refined SAM that responds to changes in its surroundings."
     },
@@ -44090,6 +44158,7 @@
       "id": "SAMFluctuator",
       "source": "Desc_SAMFluctuator_C",
       "title": "Field Modulator",
+      "art": "OT_SAMFluctuator",
       "path": "/Game/FactoryGame/Resource/Parts/SAMFluctuator/Desc_SAMFluctuator",
       "description": "A control assembly that varies the field around a SAM core."
     },
@@ -44097,6 +44166,7 @@
       "id": "FicsiteIngot",
       "source": "Desc_FicsiteIngot_C",
       "title": "Field Alloy Billet",
+      "art": "OT_FicsiteIngot",
       "path": "/Game/FactoryGame/Resource/Parts/FicsiteIngot/Desc_FicsiteIngot",
       "description": "A cast billet of synthetic alloy formed through matter conversion."
     },
@@ -44104,6 +44174,7 @@
       "id": "FicsiteMesh",
       "source": "Desc_FicsiteMesh_C",
       "title": "Field Alloy Lattice",
+      "art": "OT_FicsiteMesh",
       "path": "/Game/FactoryGame/Resource/Parts/FicsiteMesh/Desc_FicsiteMesh",
       "description": "A fine lattice that distributes mechanical loads across a lightweight alloy structure."
     },
@@ -44111,6 +44182,7 @@
       "id": "AluminumIngot",
       "source": "Desc_AluminumIngot_C",
       "title": "Primary Aluminium",
+      "art": "OT_AluminumIngot",
       "path": "/Game/FactoryGame/Resource/Parts/AluminumIngot/Desc_AluminumIngot",
       "description": "Refined aluminium cast into solid stock before alloying or rolling."
     },
@@ -44118,6 +44190,7 @@
       "id": "DarkMatter",
       "source": "Desc_DarkMatter_C",
       "title": "Dark Matter Lattice",
+      "art": "OT_DarkMatter",
       "path": "/Game/FactoryGame/Resource/Parts/DarkMatter/Desc_DarkMatter",
       "description": "A stabilised lattice that holds dark matter in a compact form."
     },
@@ -44125,6 +44198,7 @@
       "id": "QuantumOscillator",
       "source": "Desc_QuantumOscillator_C",
       "title": "Phase Resonator",
+      "art": "OT_QuantumOscillator",
       "path": "/Game/FactoryGame/Resource/Parts/QuantumOscillator/Desc_QuantumOscillator",
       "description": "A precision resonator that synchronises changes in quantum state."
     },
@@ -44132,6 +44206,7 @@
       "id": "TemporalProcessor",
       "source": "Desc_TemporalProcessor_C",
       "title": "Timing Processor",
+      "art": "OT_TemporalProcessor",
       "path": "/Game/FactoryGame/Resource/Parts/TemporalProcessor/Desc_TemporalProcessor",
       "description": "A processor that coordinates calculations across tightly controlled time intervals."
     },
@@ -44139,6 +44214,7 @@
       "id": "AluminumCasing",
       "source": "Desc_AluminumCasing_C",
       "title": "Pressed Aluminium Shell",
+      "art": "OT_AluminumCasing",
       "path": "/Game/FactoryGame/Resource/Parts/AluminumCasing/Desc_AluminumCasing",
       "description": "A thin aluminium enclosure formed under pressure."
     },
@@ -44146,6 +44222,7 @@
       "id": "UraniumCell",
       "source": "Desc_UraniumCell_C",
       "title": "Sealed Uranium Cell",
+      "art": "OT_UraniumCell",
       "path": "/Game/FactoryGame/Resource/Parts/UraniumCell/Desc_UraniumCell",
       "description": "A sealed ceramic enclosure isolates radioactive uranium from its surroundings."
     },
@@ -44153,6 +44230,7 @@
       "id": "Computer",
       "source": "Desc_Computer_C",
       "title": "Process Computer",
+      "art": "OT_Computer",
       "path": "/Game/FactoryGame/Resource/Parts/Computer/Desc_Computer",
       "description": "A programmable controller that interprets signals and coordinates machinery."
     },
@@ -44160,6 +44238,7 @@
       "id": "AluminumScrap",
       "source": "Desc_AluminumScrap_C",
       "title": "Aluminium Granules",
+      "art": "OT_AluminumScrap",
       "path": "/Game/FactoryGame/Resource/Parts/AluminumScrap/Desc_AluminumScrap",
       "description": "Loose aluminium fragments with a large surface area for remelting."
     },
@@ -44167,6 +44246,7 @@
       "id": "FluidCanister",
       "source": "Desc_FluidCanister_C",
       "title": "Returnable Canister",
+      "art": "OT_FluidCanister",
       "path": "/Game/FactoryGame/Resource/Parts/FluidCanister/Desc_FluidCanister",
       "description": "A lightweight container with a resealable filling port."
     },
@@ -44174,6 +44254,7 @@
       "id": "Fabric",
       "source": "Desc_Fabric_C",
       "title": "Woven Cloth",
+      "art": "OT_Fabric",
       "path": "/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Fabric",
       "description": "Interlaced fibres form a flexible sheet that resists tearing."
     },
@@ -44181,6 +44262,7 @@
       "id": "SingularityCell",
       "source": "Desc_SingularityCell_C",
       "title": "Containment Cell",
+      "art": "OT_SingularityCell",
       "path": "/Game/FactoryGame/Resource/Parts/SingularityCell/Desc_SingularityCell",
       "description": "A compact containment field confines a microscopic singularity."
     },
@@ -44188,6 +44270,7 @@
       "id": "PlutoniumCell",
       "source": "Desc_PlutoniumCell_C",
       "title": "Sealed Plutonium Cell",
+      "art": "OT_PlutoniumCell",
       "path": "/Game/FactoryGame/Resource/Parts/PlutoniumCell/Desc_PlutoniumCell",
       "description": "A sealed enclosure holding radioactive plutonium pellets."
     },
@@ -44195,6 +44278,7 @@
       "id": "PlutoniumPellet",
       "source": "Desc_PlutoniumPellet_C",
       "title": "Sintered Pellet",
+      "art": "OT_PlutoniumPellet",
       "path": "/Game/FactoryGame/Resource/Parts/PlutoniumPellet/Desc_PlutoniumPellet",
       "description": "A dense pellet of plutonium-bearing material consolidated under heat."
     },
@@ -44202,6 +44286,7 @@
       "id": "NonFissibleUranium",
       "source": "Desc_NonFissibleUranium_C",
       "title": "Conditioned Uranium",
+      "art": "OT_NonFissibleUranium",
       "path": "/Game/FactoryGame/Resource/Parts/Non-FissibleUranium/Desc_NonFissibleUranium",
       "description": "A conditioned uranium residue that retains significant radioactivity."
     },
@@ -44209,6 +44294,7 @@
       "id": "Ficsonium",
       "source": "Desc_Ficsonium_C",
       "title": "Ficsonium Charge",
+      "art": "OT_Ficsonium",
       "path": "/Game/FactoryGame/Resource/Parts/Ficsonium/Desc_Ficsonium",
       "description": "An unstable synthetic material held in a confined charge."
     },
@@ -44216,6 +44302,7 @@
       "id": "SpaceElevatorPart_1",
       "source": "Desc_SpaceElevatorPart_1_C",
       "title": "Actuator Plate",
+      "art": "OT_SpaceElevatorPart_1",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_1",
       "description": "A rotor mounted on a reinforced plate provides a compact point of actuation."
     },
@@ -44223,6 +44310,7 @@
       "id": "SpaceElevatorPart_2",
       "source": "Desc_SpaceElevatorPart_2_C",
       "title": "Drive Frame",
+      "art": "OT_SpaceElevatorPart_2",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_2",
       "description": "A braced drive frame carries mechanical loads between mounting points."
     },
@@ -44230,6 +44318,7 @@
       "id": "SpaceElevatorPart_3",
       "source": "Desc_SpaceElevatorPart_3_C",
       "title": "Control Harness",
+      "art": "OT_SpaceElevatorPart_3",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_3",
       "description": "A prewired harness links switching contacts to stationary windings."
     },
@@ -44237,6 +44326,7 @@
       "id": "SpaceElevatorPart_4",
       "source": "Desc_SpaceElevatorPart_4_C",
       "title": "Adaptive Console",
+      "art": "OT_SpaceElevatorPart_4",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_4",
       "description": "A powered actuator assembly adjusts cable tension as loads change."
     },
@@ -44244,6 +44334,7 @@
       "id": "SpaceElevatorPart_5",
       "source": "Desc_SpaceElevatorPart_5_C",
       "title": "Flight Control Unit",
+      "art": "OT_SpaceElevatorPart_5",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_5",
       "description": "A protected control computer coordinates several independent flight systems."
     },
@@ -44251,6 +44342,7 @@
       "id": "SpaceElevatorPart_6",
       "source": "Desc_SpaceElevatorPart_6_C",
       "title": "Orbital Frame",
+      "art": "OT_SpaceElevatorPart_6",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_6",
       "description": "A rigid orbital support structure with integrated magnetic controls."
     },
@@ -44258,6 +44350,7 @@
       "id": "SpaceElevatorPart_7",
       "source": "Desc_SpaceElevatorPart_7_C",
       "title": "Field Generator",
+      "art": "OT_SpaceElevatorPart_7",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_7",
       "description": "A computer-regulated field generator maintains a stable operating envelope."
     },
@@ -44265,6 +44358,7 @@
       "id": "SpaceElevatorPart_8",
       "source": "Desc_SpaceElevatorPart_8_C",
       "title": "Turbine Module",
+      "art": "OT_SpaceElevatorPart_8",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_8",
       "description": "A high-speed drive module built around a pressure-resistant frame."
     },
@@ -44272,6 +44366,7 @@
       "id": "SpaceElevatorPart_9",
       "source": "Desc_SpaceElevatorPart_9_C",
       "title": "Propulsion Charge",
+      "art": "OT_SpaceElevatorPart_9",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_9",
       "description": "A compressed copper charge contained within a pressure converter."
     },
@@ -44279,6 +44374,7 @@
       "id": "SpaceElevatorPart_10",
       "source": "Desc_SpaceElevatorPart_10_C",
       "title": "Orbital Server",
+      "art": "OT_SpaceElevatorPart_10",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_10",
       "description": "A liquid-cooled orbital computing assembly supported by a lightweight lattice."
     },
@@ -44286,6 +44382,7 @@
       "id": "SpaceElevatorPart_11",
       "source": "Desc_SpaceElevatorPart_11_C",
       "title": "Power Router",
+      "art": "OT_SpaceElevatorPart_11",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_11",
       "description": "A synchronised power distribution unit that directs energy between orbital systems."
     },
@@ -44293,6 +44390,7 @@
       "id": "SpaceElevatorPart_12",
       "source": "Desc_SpaceElevatorPart_12_C",
       "title": "Warp Assembly",
+      "art": "OT_SpaceElevatorPart_12",
       "path": "/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_12",
       "description": "A field assembly that synchronises a resonator and timing processor around an excited core."
     }

@@ -323,7 +323,16 @@ for(const entry of research){
     else if(p.tree!==s.tree)edges.external++;
     else {
       edges.local++;
-      if(p.y+1!==s.y||Math.abs(p.x-s.x)>1)issue.push({badRoad:[id,s.id]});
+      // Follow each tile exactly as UHWTree::Layout does, including the final vertical entry.
+      let {x,y}=p;
+      const occupied=(a,b)=>data.schematics.some(n=>n.tree===s.tree&&n.x===a&&n.y===b&&n!==s);
+      let bad=p.y>=s.y;
+      while(x!==s.x){
+        y+=1-x%2;x+=Math.sign(s.x-x);
+        if(y>=s.y||occupied(x,y))bad=true;
+      }
+      while(++y<s.y)if(occupied(x,y))bad=true;
+      if(bad)issue.push({badRoad:[id,s.id]});
     }
   }
   if(entry.core){
@@ -392,3 +401,4 @@ if(require.main===module){
   if(!success) process.exitCode=1;
 }
 module.exports=report;
+

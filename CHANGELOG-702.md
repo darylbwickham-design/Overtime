@@ -6,7 +6,10 @@ Every Overtime item now has its own description. The new text describes material
 
 ### Changes since 7.0.0
 
-- Replaced inherited art for 85 factory goods, including round bar, concrete, steel pipe and copper plate. Existing stacks keep their original item IDs.
+- All 338 parts now have distinct model geometry and icons. Existing stacks keep their original item IDs.
+- Cut Plate comes from rolled sheet. Punched Strip and rivets now reinforce solid plates. Check existing lines that ran Laminated Iron Plate, Drawn Iron Rod or Matte Separation before reconnecting them.
+- Copper matte now feeds the Alloy Furnace. Iron punchings can be remelted in the Smelting Furnace. Coal briquettes no longer turn back into raw coal.
+- Corrected the heat sink and radio receiver, mineral filler, atmospheric water, etching, ceramics and other material routes.
 - Rearranged all nine Overtime MAM trees and routed their connectors along the staggered grid. Research costs and prerequisites are unchanged.
 
 - Craft Bench parts now use the game's standard categories.
@@ -18,4 +21,5 @@ Every Overtime item now has its own description. The new text describes material
 ### Compatibility
 
 Steam Windows client, game build 588266 and SML 3.12.1. Start a new world with the default resource layout. Keep worlds from 7.0.0 and earlier on their original releases. No save conversion is included.
+
 

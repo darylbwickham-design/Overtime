@@ -6,7 +6,7 @@ assert(proof.success&&proof.issues.length===0);
 assert.equal(steps.length,61);
 assert.equal(new Set(steps.map(s=>s.tree)).size,9);
 assert.equal(steps.filter(s=>s.core).length,28);
-assert.deepEqual(proof.stats.edges,{local:54,external:45,milestone:36});
+assert.deepEqual(proof.stats.edges,{local:54,external:45,milestone:37});
 assert.deepEqual(stock.map(p=>p.id),require('./Art/parts6.cjs').names);
 for(const p of stock){
  assert(p.makes.length&&p.uses.length,p.id+' has no industrial use or source');
@@ -40,7 +40,7 @@ function line(name,loads,net){
  assert.deepEqual(exposed,net,name);
  analyses.push({name,loads,net:exposed});
 }
-line('Brick works',{Elutriate:1,PressBrick:1,FireBrick:2},{Limestone:-60,Water:-80,Coke:-20,LimeMeal:10,Fireclay:40});
+line('Brick works',{Elutriate:1,PressBrick:1,FireBrick:2},{Marl:-60,Water:-80,Coke:-20,LimeMeal:10,Fireclay:40});
 line('Return firing cases',{SealCase:2,ShakeOut:1,Reline:1,PinLinks:2},
  {Spindle:-20,Steam:-20,Condensate:20,Clay:-10,CoalFines:-10,StripCoil:-20,Rivets:-80,LeafChain:40});
 line('Salt for the ceramics shop',{Soften:1,RechargeBed:1,Crystallise:1},
@@ -54,7 +54,7 @@ line('Winding shop',{RollFoil:1,CoatStock:1,SpiralWind:2,CloseCan:2},
 line('Vacuum coating',{ChargeChamber:2,ReleaseMirrors:1},
  {MirrorBlank:-30,Charge:-5,Getter:-5,Mirror:30});
 line('Siderite tailings',{ScreenIron:3,WindSand:3,PanTin:2},{Siderite:-180,Crush:210,Grit:50,Cassiterite:10});
-line('Copper matte',{RoastMatte:1,CleanCopper:1},{Chalcopyrite:-60,Flux:-15,Water:-60,'Copper ore':75,BlackSand:7.5});
+line('Copper matte',{RoastMatte:1,CleanCopper:1},{Chalcopyrite:-60,Flux:-22.5,Copper:75});
 line('Wiring loom',{CableEnds:1,TieLoom:1},{Cable:-20,Rivets:-20,Gauze:-40/3,Loom:40/3});
 // Empty-loop start and starvation test. All consumable inlets have enough for
 // four cycles. One missing return must stall after the first load.
@@ -77,3 +77,5 @@ for(const [load,unload,rebuild,carrier] of [['ChargeChamber','ReleaseMirrors',nu
 const out={studies:steps.length,project:steps.filter(s=>s.core).length,controls:proof.stats.edges,balances:analyses};
 fs.writeFileSync(path.resolve(__dirname,'../Design/research-lines.json'),JSON.stringify(out,null,2)+'\n');
 console.log(steps.length+' studies, '+analyses.length+' line balances, 3 unprimed, primed and blocked loops verified.');
+
+

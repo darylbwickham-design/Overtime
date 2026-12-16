@@ -4,7 +4,7 @@
   "controls": {
     "local": 54,
     "external": 45,
-    "milestone": 36
+    "milestone": 37
   },
   "balances": [
     {
@@ -15,7 +15,7 @@
         "FireBrick": 2
       },
       "net": {
-        "Limestone": -60,
+        "Marl": -60,
         "Water": -80,
         "LimeMeal": 10,
         "Coke": -20,
@@ -141,10 +141,8 @@
       },
       "net": {
         "Chalcopyrite": -60,
-        "Flux": -15,
-        "Water": -60,
-        "Copper ore": 75,
-        "BlackSand": 7.5
+        "Flux": -22.5,
+        "Copper": 75
       }
     },
     {

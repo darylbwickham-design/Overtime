@@ -34,7 +34,7 @@
     },
     "grant": "Hub1",
     "icon": "Gear",
-    "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Drawn Iron Rod."
+    "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Punching Remelt."
   },
   {
     "kind": "schematic",
@@ -64,7 +64,7 @@
     },
     "grant": "Hub3",
     "icon": "Jig",
-    "text": "Unlocks Pump Kit, Riveted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
+    "text": "Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
   },
   {
     "kind": "schematic",
@@ -136,7 +136,7 @@
     },
     "grant": "Hub4",
     "icon": "Liner",
-    "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Crushed Ore, Ore Separation, Tin Ingot."
+    "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Ore Separation, Tin Ingot."
   },
   {
     "kind": "schematic",

@@ -55,6 +55,7 @@ for(const [key,ids] of Object.entries({
  assert(refs[key],key);
  for(const id of ids.split(' ')){assert(!peers.has(id),id);peers.set(id,refs[key]);}
 }
+const partArt=id=>id==='CuRod'?'P_DrawnBars':(require('./distinct-stock.cjs').includes(id)?'P_OT_':'P_')+id;
 const setupStart=body.length;
 for(let i of items){
  let c=i.n==='Cassiterite'?'UHWCassiterite':type('UHWPart'+i.id,i.source?'UHWSeam':'UHWStock');refs[i.n]=cs(c);
@@ -65,7 +66,7 @@ for(let i of items){
  const info=i.description;
  const peer=peers.get(i.id)||(i.fluid?refs.Water:null);
  assert(peer,i.id);
- body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?peer+','+t(info):[peer,t(i.id==='CuRod'?'P_DrawnBars':'P_'+i.id),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
+ body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?peer+','+t(info):[peer,t(partArt(i.id)),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
 }
 for(let [j,b] of buildings.entries()){
  let gen=b.ports[0]<0,a=type('AHWPlant'+b.id,b.base||(gen?'AHWGenerator':'AHWMachine'),true),u=type('UHWBuild'+b.id,'UHWBuilding'),p=type('UHWPlace'+b.id,'UHWPlan');
@@ -79,7 +80,7 @@ for(let r of recipes){
 }
 for(let [j,s] of schematics.entries()){
  let p=type('UHW'+s.id,'UHWStep');
- let params=[t(s.title),t(s.text),s.t,t('P_'+items.find(x=>x.n===s.icon).id),bill(s.i),list(s.parent.map(k=>k.startsWith('Hub')?'Base'+k:cs('UHW'+k))),list([...s.recipes.map(k=>cs('UHWMake'+k)),...s.builds.map(k=>cs('UHWPlace'+k))]),j];
+ let params=[t(s.title),t(s.text),s.t,t(partArt(items.find(x=>x.n===s.icon).id)),bill(s.i),list(s.parent.map(k=>k.startsWith('Hub')?'Base'+k:cs('UHW'+k))),list([...s.recipes.map(k=>cs('UHWMake'+k)),...s.builds.map(k=>cs('UHWPlace'+k))]),j];
  body.push(`${def(p)}->Setup(${params.join(',')});`)
 }
 // Scope setup by family so MSVC can optimize even the full expanded catalog.
@@ -113,7 +114,7 @@ body.push(...stockLines.slice(-2));
 body.push('PatchProducts();');
 const contracts=stock.filter(x=>x.kind==='schematic'&&x.grant);
 for(const x of contracts){
- const key='I_P_'+items.find(i=>i.n===x.icon).id;
+ const key='I_'+partArt(items.find(i=>i.n===x.icon).id);
  body.push('if(!HWContract('+[x.path,x.title,x.text,'/Highwater/Works/'+key+'.'+key].map(t).join(',')+')){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order '+x.id+'"));return;}');
 }
 body.push('UE_LOG(LogHighwater,Display,TEXT("Highwater dispatch '+contracts.length+' contracts applied"));');
@@ -155,7 +156,7 @@ void UHighwaterWorld::SelfCheck()
 {
  int32 Failures=CheckRadio();
  ${[...recipes.map(x=>'UHWMake'+x.id),...buildings.map(x=>'UHWPlace'+x.id)].map(n=>`if(${def(n)}->GetProducts().IsEmpty())++Failures;`).join('\n ')}
- ${[...items.map(i=>i.id==='CuRod'?'P_DrawnBars':'P_'+i.id),...buildings.map(b=>b.id),'Outcrop','Span'].map(k=>`if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_${k}.SM_${k}")))++Failures;`).join('\n ')}
+ ${[...items.map(i=>partArt(i.id)),...industrial.map(i=>'P_'+i.art),...buildings.map(b=>b.id),'Outcrop','Span'].map(k=>`if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_${k}.SM_${k}")))++Failures;`).join('\n ')}
  UE_LOG(LogHighwater,Display,TEXT("HighwaterCheck orders=%d errors=%d"),Original.Num(), Failures);
 }`);
 for(let [ext,lines] of [['h',decl],['cpp',out]])fs.writeFileSync(path.join(dest,'WorksCatalog.'+ext),lines.join('\n')+'\n');
@@ -180,4 +181,7 @@ dataFile('WorksAccess.inl',buildings.flatMap(b=>{
  return ['if(FCString::Strcmp(Key,'+t(b.id)+')==0){',...plan.ladders.map((x,i)=>' Ladder(Owner,Frame,'+i+','+x.join(',')+');'),' Dock(Owner,Frame,FVector('+plan.point.join(',')+'));return;','}']
 }));
 dataFile('WorksVoice.inl',Object.entries(script).filter(([k])=>/^(Study|Family)/.test(k)).map(([k,r])=>list([t(k),t(r.join(' ')),audio[k].seconds.toFixed(4)+'f'])+','));
+
+
+
 

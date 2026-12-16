@@ -6,7 +6,7 @@ def cook_patch():
     folder=cooked/'FactoryGame/Mods/Highwater'
     data=folder/'Metadata'
     files=sorted(q for q in (folder/'Content/Works').glob('*') if q.suffix in ('.uasset','.ubulk','.uptnl'))
-    assert len([q for q in files if q.suffix=='.uasset'])==174
+    assert len([q for q in files if q.suffix=='.uasset'])==212
     out=work/'package'
     out.mkdir(exist_ok=True)
     prefix='HighwaterStockFactoryGame-Windows'
@@ -27,5 +27,6 @@ def cook_patch():
     with listing.open(encoding='utf-8-sig',newline='') as f:
         names={Path(row['Filename']).name for row in csv.DictReader(f,skipinitialspace=True)}
     assert all(q.name in names for q in files if q.suffix=='.uasset'),names
-    print('All 174 inventory assets present')
+    print('All 212 inventory assets present')
 cook_patch()
+

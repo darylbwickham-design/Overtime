@@ -278,7 +278,7 @@
     "IronScrew": "Threaded iron fasteners that hold components together under tension.",
     "SteelIngot": "Solid carbon steel stock cast to a regular section for further shaping.",
     "SteelPlate": "A structural steel member with a profile that resists bending under load.",
-    "SteelPipe": "A continuous steel tube with no longitudinal weld.",
+    "SteelPipe": "A rigid steel tube formed from strip or rolled from solid stock.",
     "ModularFrame": "A rigid framework with bolted joints and standard mounting points.",
     "Silica": "A fine powder of nearly pure silicon dioxide.",
     "Plastic": "A heat-softening polymer that retains its shape after cooling.",
@@ -297,9 +297,9 @@
     "QuartzCrystal": "A clean quartz crystal with a stable natural vibration frequency.",
     "CrystalOscillator": "A quartz resonator provides a precise timing signal for electronic circuits.",
     "ElectromagneticControlRod": "A magnetic control element that regulates field strength.",
-    "AluminumPlateReinforced": "A lightweight aluminium structure stiffened by triangular bracing.",
+    "AluminumPlateReinforced": "Thin aluminium fins conduct heat away from a broad contact plate.",
     "ModularFrameFused": "A welded frame with continuous joints that distribute pressure loads.",
-    "ModularFrameLightweight": "A rigid alloy frame with a low mass for its size.",
+    "ModularFrameLightweight": "A shielded radio receiver with a crystal reference and a tuned aerial.",
     "PressureConversionCube": "A compact assembly that concentrates force within a reinforced enclosure.",
     "CopperDust": "Fine particles of metallic copper with a large exposed surface.",
     "GasTank": "A thick-walled cylinder with a sealed connection for compressed gas.",
@@ -342,3 +342,4 @@
     "SpaceElevatorPart_12": "A field assembly that synchronises a resonator and timing processor around an excited core."
   }
 }
+

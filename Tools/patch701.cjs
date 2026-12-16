@@ -33,6 +33,7 @@ module.exports=d=>{
  get(stock,'Schematic_1-2_C').i={Sheet:40,Gear:8,CuRod:20};
  get(stock,'Schematic_1-3_C').i={Core:3,Spindle:10,CuRod:12,Rivets:24};
  get(stock,'Schematic_2-1_C').i={Trestle:6,Casing:6,Flywheel:8,Loom:4};
+ require('./recipe-review.cjs')(d);
  const move=(no,code,jobs,plants=[])=>{
    const x=get(stock,'Schematic_'+code+'_C');assert(!x.grant);x.grant='Hub'+no;
    schematics.push({id:x.grant,n:x.title,stock:x.path,t:Number(code[0]),i:x.i,icon:x.icon,title:x.title,text:x.text,parent:[],recipes:[],builds:[]});
@@ -61,5 +62,6 @@ module.exports=d=>{
   a.stockUses=stock.filter(x=>x.i?.[a.n]).map(x=>x.title);
  }
 };
+
 
 

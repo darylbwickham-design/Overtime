@@ -36,8 +36,8 @@ for(const x of d.redirects){
  const original=db.plans[x.id],patch=stock.find(t=>t.id===x.id)||{};
  const row={...original,...patch},t=row.s;
  const fix=obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,db.fluid(k)?v/1000:v]));
- const inputs=fix(row.i),outputs=fix(row.o);
- add('Transfers',row.title.replaceAll('Limestone','Chalk').replaceAll('Iron Ore','Siderite').replaceAll('Iron Ingot','Iron Billet'),x.station+'  /  '+(row.alternate?'Alternate':'Transferred recipe'),bill(inputs)+'   →   '+bill(outputs),number(t)+' seconds per batch');
+ const inputs=patch.i||fix(row.i),outputs=patch.o||fix(row.o);
+ add('Transfers',(x.id==='Recipe_IronPlate_C'?'Cut Plate':x.id==='Recipe_IronRod_C'?'Round Bar':row.title).replaceAll('Limestone','Chalk').replaceAll('Iron Ore','Siderite').replaceAll('Iron Ingot','Iron Billet'),x.station+'  /  '+(row.alternate?'Alternate':'Transferred recipe'),bill(inputs)+'   →   '+bill(outputs),number(t)+' seconds per batch');
 }
 for(const x of phases)add('Orders',x.n,'Space Elevator  /  Phase '+x.index,bill(x.i));
 for(const [id,p] of Object.entries(proof.proof))if(id.startsWith('phase:'))assert(p.tier<=9);
@@ -64,3 +64,4 @@ function render(){
 assert(!page.includes('undefined')&&!page.includes('NaN'));
 fs.writeFileSync(path.join(__dirname,'../Design/Overtime.html'),page);
 console.log('Works register',cards.length,'entries');
+
