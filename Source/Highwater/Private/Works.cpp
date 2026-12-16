@@ -149,24 +149,24 @@ UHWStockGroup::UHWStockGroup(){mDisplayName=FText::FromString(TEXT("Highwater"))
 UHWBuildGroup::UHWBuildGroup(){mDisplayName=FText::FromString(TEXT("Highwater"));mMenuPriority=12;}
 void UHWBuildGroup::Icon(UTexture2D* Texture){mCategoryIcon.SetResourceObject(Texture);mCategoryIcon.ImageSize=FVector2D(128,128);}
 UHWPlantGroup::UHWPlantGroup(){mDisplayName=FText::FromString(TEXT("Waterworks"));mMenuPriority=1;}
-void UHWStock::Setup(const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Fluid)
+void UHWStock::Setup(UClass* Peer,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Fluid)
 {
  mUseDisplayNameAndDescription=true;
  mDisplayName=FText::FromString(Title);mDescription=FText::FromString(Details);
  mForm=Fluid==2?EResourceForm::RF_GAS:Fluid?EResourceForm::RF_LIQUID:EResourceForm::RF_SOLID;
  mStackSize=Fluid?EStackSize::SS_FLUID:EStackSize::SS_BIG;
  UpdateCachedStackSize();
- mCategory=UHWStockGroup::StaticClass();mCanBeDiscarded=true;
+ mCategory=UFGItemDescriptor::GetCategory(Peer);mCanBeDiscarded=true;
  mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Key);
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
  mFluidColor=mGasColor=Fluid==2?FColor(198,177,141):FString(Key).Contains(TEXT("Coolant"))?FColor(38,215,184):FString(Key).Contains(TEXT("iron"))?FColor(246,80,15):FColor(218,175,65);
 }
-void UHWCassiterite::Setup(const TCHAR* Details)
+void UHWCassiterite::Setup(UClass* Peer,const TCHAR* Details)
 {
  mUseDisplayNameAndDescription=true;
  mDisplayName=FText::FromString(TEXT("Cassiterite"));
  mDescription=FText::FromString(Details);
- mForm=EResourceForm::RF_SOLID;mStackSize=EStackSize::SS_BIG;mCanBeDiscarded=true;mCategory=UHWStockGroup::StaticClass();
+ mForm=EResourceForm::RF_SOLID;mStackSize=EStackSize::SS_BIG;mCanBeDiscarded=true;mCategory=UFGItemDescriptor::GetCategory(Peer);
  UpdateCachedStackSize();
  mCompassTexture=mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_Cassiterite"));
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),TEXT("P_Cassiterite"));
@@ -185,7 +185,7 @@ void UHWSeam::Setup(UClass* ParentOre,const TCHAR* Key,const TCHAR* Title,const 
  }
  mUseDisplayNameAndDescription=true;
  mDisplayName=FText::FromString(Title);mDescription=FText::FromString(Details);
- mForm=EResourceForm::RF_SOLID;mStackSize=EStackSize::SS_BIG;mCanBeDiscarded=true;mCategory=UHWStockGroup::StaticClass();
+ mForm=EResourceForm::RF_SOLID;mStackSize=EStackSize::SS_BIG;mCanBeDiscarded=true;mCategory=UFGItemDescriptor::GetCategory(ParentOre);
  UpdateCachedStackSize();
  mCompassTexture=mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Key);
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
@@ -323,7 +323,7 @@ void UHWStock::Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details
  mUseDisplayNameAndDescription=true;
  mDisplayName=FText::FromString(Name);
  mDescription=FText::FromString(Details);
- mCategory=UHWStockGroup::StaticClass();
+ mCategory=UFGItemDescriptor::GetCategory(Original);
  if(*Art){
   mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Art);
   mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Art);

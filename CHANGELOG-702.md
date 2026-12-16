@@ -6,6 +6,7 @@ Every Highwater item now has its own description. The new text describes materia
 
 ### Changes since 7.0.0
 
+- Craft Bench parts now use the game's standard categories.
 - Smelt crushed siderite directly into iron billets. Grind chalk for concrete without a separate limestone step.
 - Copper rods now appear as strapped bundles of straight bars.
 - Ten mineral types have new surface materials.

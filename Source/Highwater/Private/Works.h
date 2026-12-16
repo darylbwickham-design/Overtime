@@ -78,7 +78,7 @@ class UHWStock : public UFGItemDescriptor
 {
  GENERATED_BODY()
 public:
- void Setup(const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Fluid);
+ void Setup(UClass* Peer,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Fluid);
  void Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details,const TCHAR* Art);
 };
 UCLASS()
@@ -86,7 +86,7 @@ class UHWCassiterite : public UFGResourceDescriptor
 {
  GENERATED_BODY()
 public:
- void Setup(const TCHAR* Details);
+ void Setup(UClass* Peer,const TCHAR* Details);
 };
 UCLASS(Abstract)
 class UHWSeam : public UFGResourceDescriptor

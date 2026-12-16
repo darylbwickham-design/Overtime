@@ -30,6 +30,31 @@ for(const x of industrial){
  for(const [k,p] of Object.entries(raw))if(p.split('/').at(-1)+'_C'===x.source)newRefs[k]=cs(cls);
 }
 for(const k of ['HandPick','MarlBreak','Directiron','Copper','ShaleBreak'])type('UHWMake'+k,'UHWPlan');
+// Borrow live vanilla categories so localisation and menu order follow the game.
+const peers=new Map();
+for(const [key,ids] of Object.entries({
+ 'Banded ore':'Crush Richiron Tinfines Cassiterite Redsand Grit Gangue BlackSand Clay CopperMatte',
+ Coal:'CokingCoal CoalFines',
+ Desc_CopperIngot_C:'Iron Tin Copper Bronze Aluminium Steel BearingSteel Slab',
+ 'Iron Plate':'Sheet Channel Tube Casing Gauze Rivets Trestle Drum Spring BearingBlank Strap SlugBlank StripCoil CopperFlake Girder Pallet CuRod DeckPanel HardenedPin LeafChain Foil Liner Section',
+ Desc_Rotor_C:'Spindle Gear Flywheel Checkvalve Liftpump Cablehoist Sumppack Bearingset Escapement Governor Poweredwinch Pressurebed Motor Valvechest Manifold Tripplate Compressor Tractionunit Sightpack Jacket Heatstack Coldhead Linecondenser Slewring Servodrive Slewframe FilterFrame RotorCore DriveShaft Axlebox Wheelset RotorStack Idler Turbine Sheave HaulRope HaulSkip Bushing Bellows BackingPump ColdTrap VacuumBench LoadedChamber',
+ Wire:'Coil Ribbon Contact Fieldcage CarbonBrush Magnet Armoured WoundFoil Lead Loom Core',
+ Desc_CircuitBoard_C:'Switchblock Triprelay Wafer Servoboard CellStack SpentCell ChargedCell Inverter EtchedPanel CleanWafer TapBox Capacitor Contactor Cubicle DrivePack Rack',
+ Desc_SpaceElevatorPart_1_C:'Trimvane Skyrudder Cloudlouvre Cloudengine Hoistcrate Compressorskid BeltLoad GridLoad TrussLoad',
+ Desc_Cement_C:'Mineralpulp Alumina Bleach Clinker Insulator Mineralfiller CeramicBed MineralSalt Refractory Quicklime Gypsum LimeMeal FlyAsh AshBinder Greenware Fireclay Saggar Zeolite WetZeolite SaltBlock Glaze Porcelain Crucible Flux',
+ Desc_Plastic_C:'Resin Seal Potting PackingRing Laminate MaskFilm FilterMedia Pellet Gum Varnish Dielectric',
+ Desc_Fabric_C:'Cardstock Felt Surveyroll PolishingPad SpentPad',
+ Desc_QuartzCrystal_C:'Sightglass Prism OpticalFlat LensBlank Viewport MirrorBlank Mirror',
+ Desc_AluminumScrap_C:'FilterCake CopperSludge MillScale Scrap Grindings Ferrite HotCase SpentCase',
+ Desc_PetroleumCoke_C:'Coke Pitch CarbonBlack CarbonBlock GraphiteRod ActivatedCarbon Catalyst SpentCatalyst Getter SpentGetter',
+ Desc_Filter_C:'LoadedFilter SpentFilter',
+ Desc_ModularFrame_C:'Die WornDie PressKit BearingTray EmptyTray ServiceKit GrindingWheel Broach LoadedBroach DullBroach Jig',
+ Desc_CrystalOscillator_C:'Gauge Interferometer Spectrometer',
+ 'Hard Drive':'Surveystamp Testrecord Charge Sample Assay Standard Log Pattern'
+})){
+ assert(refs[key],key);
+ for(const id of ids.split(' ')){assert(!peers.has(id),id);peers.set(id,refs[key]);}
+}
 const setupStart=body.length;
 for(let i of items){
  let c=i.n==='Cassiterite'?'UHWCassiterite':type('UHWPart'+i.id,i.source?'UHWSeam':'UHWStock');refs[i.n]=cs(c);
@@ -38,7 +63,9 @@ for(let i of items){
   continue;
  }
  const info=i.description;
- body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?t(info):[t(i.id==='CuRod'?'P_DrawnBars':'P_'+i.id),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
+ const peer=peers.get(i.id)||(i.fluid?refs.Water:null);
+ assert(peer,i.id);
+ body.push(def(c)+'->Setup('+(i.n==='Cassiterite'?peer+','+t(info):[peer,t(i.id==='CuRod'?'P_DrawnBars':'P_'+i.id),t(i.title),t(info),(i.n==='Kiln gas'||i.n==='Steam')?2:+i.fluid].join(','))+');')
 }
 for(let [j,b] of buildings.entries()){
  let gen=b.ports[0]<0,a=type('AHWPlant'+b.id,b.base||(gen?'AHWGenerator':'AHWMachine'),true),u=type('UHWBuild'+b.id,'UHWBuilding'),p=type('UHWPlace'+b.id,'UHWPlan');
