@@ -75,7 +75,7 @@ def package(owner, stage, dest):
             if suffix.endswith(".modules"):
                 file = dest / name
                 file.write_text(json.dumps({"BuildId": "SML", "Modules": {
-                    "Highwater": target + "-Highwater-Win64-Shipping.dll"}}, indent=2))
+                    "Highwater": target + "-Highwater-Win64-Shipping.dll"}}, indent=2), newline="\n")
             files[file] = "Binaries/Win64/" + name
     for ext in (".pak", ".utoc", ".ucas"):
         files[stage / (STEM + ext)] = "Content/Paks/Windows/" + STEM + ext
