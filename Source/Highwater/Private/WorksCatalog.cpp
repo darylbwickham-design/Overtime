@@ -6,22 +6,43 @@
 #include "FGSchematicManager.h"
 #include "Engine/World.h"
 #include "UObject/StrongObjectPtr.h"
-AHWPlantBreaker::AHWPlantBreaker(){ InitWorks(TEXT("Breaker"),TEXT("Ore Crusher"),TEXT("Crushes ore into smaller pieces for smelting and separation."),1600,800,1000,4,1,1,0,0); }
-AHWPlantHearth::AHWPlantHearth(){ InitWorks(TEXT("Hearth"),TEXT("Smelting Furnace"),TEXT("Smelts crushed siderite or iron concentrate into iron billets. Crushed chalcopyrite yields blister copper."),800,800,980,4,1,1,0,0); }
-AHWPlantRollstand::AHWPlantRollstand(){ InitWorks(TEXT("Rollstand"),TEXT("Rolling Mill"),TEXT("Rolls metal stock into sheets, channels and pipe. The rollers can also form polymer sheet."),1600,800,890,5,1,1,0,0); }
-AHWPlantToolbench::AHWPlantToolbench(){ InitWorks(TEXT("Toolbench"),TEXT("Machining Center"),TEXT("Cuts gears, pins and fasteners from metal blanks."),800,800,850,4,1,1,0,0); }
+UHWSectionPreparation::UHWSectionPreparation(){mDisplayName=FText::FromString(TEXT("Ore Preparation"));mMenuPriority=10;}
+UHWSectionSmelting::UHWSectionSmelting(){mDisplayName=FText::FromString(TEXT("Smelting"));mMenuPriority=11;}
+UHWSectionCasting::UHWSectionCasting(){mDisplayName=FText::FromString(TEXT("Converting and Casting"));mMenuPriority=12;}
+UHWSectionForming::UHWSectionForming(){mDisplayName=FText::FromString(TEXT("Rolling and Forging"));mMenuPriority=13;}
+UHWSectionMachineTools::UHWSectionMachineTools(){mDisplayName=FText::FromString(TEXT("Machining"));mMenuPriority=14;}
+UHWSectionAssembly::UHWSectionAssembly(){mDisplayName=FText::FromString(TEXT("Assembly"));mMenuPriority=15;}
+UHWSectionFieldTools::UHWSectionFieldTools(){mDisplayName=FText::FromString(TEXT("Workbenches and Field Equipment"));mMenuPriority=16;}
+UHWSectionTimber::UHWSectionTimber(){mDisplayName=FText::FromString(TEXT("Timber and Fibre"));mMenuPriority=17;}
+UHWSectionMinerals::UHWSectionMinerals(){mDisplayName=FText::FromString(TEXT("Minerals and Cement"));mMenuPriority=18;}
+UHWSectionGlass::UHWSectionGlass(){mDisplayName=FText::FromString(TEXT("Glassmaking"));mMenuPriority=19;}
+UHWSectionWater::UHWSectionWater(){mDisplayName=FText::FromString(TEXT("Water Treatment"));mMenuPriority=20;}
+UHWSectionSteam::UHWSectionSteam(){mDisplayName=FText::FromString(TEXT("Steam and Gases"));mMenuPriority=21;}
+UHWSectionOil::UHWSectionOil(){mDisplayName=FText::FromString(TEXT("Oil and Carbon"));mMenuPriority=22;}
+UHWSectionChemical::UHWSectionChemical(){mDisplayName=FText::FromString(TEXT("Chemical Processing"));mMenuPriority=23;}
+UHWSectionElectrical::UHWSectionElectrical(){mDisplayName=FText::FromString(TEXT("Electrical Components"));mMenuPriority=24;}
+UHWSectionElectronics::UHWSectionElectronics(){mDisplayName=FText::FromString(TEXT("Electronics"));mMenuPriority=25;}
+UHWSectionConstruction::UHWSectionConstruction(){mDisplayName=FText::FromString(TEXT("Construction and Freight"));mMenuPriority=26;}
+UHWSectionAdvanced::UHWSectionAdvanced(){mDisplayName=FText::FromString(TEXT("Advanced Physics"));mMenuPriority=27;}
+UHWSectionExtraction::UHWSectionExtraction(){mDisplayName=FText::FromString(TEXT("Extraction"));mMenuPriority=28;}
+UHWSectionGeneration::UHWSectionGeneration(){mDisplayName=FText::FromString(TEXT("Generation"));mMenuPriority=29;}
+UHWSectionWorkshop::UHWSectionWorkshop(){mDisplayName=FText::FromString(TEXT("Field Workshop"));mMenuPriority=1;}
+AHWPlantBreaker::AHWPlantBreaker(){ InitWorks(TEXT("Breaker"),TEXT("Ore Crusher"),TEXT("Crushes ore, chalk and spent refractory. A second belt carries fines or aggregate."),1600,1200,1000,4,1,2,0,0); mCanChangeProductionBoost=false; }
+AHWPlantHearth::AHWPlantHearth(){ InitWorks(TEXT("Hearth"),TEXT("Smelting Furnace"),TEXT("Smelts crushed ore and remelts scrap. Charcoal improves iron recovery, with slag discharged on a second belt. The furnace also carbonises sawn timber."),800,1200,980,4,2,2,0,0); mCanChangeProductionBoost=false; }
+AHWPlantRollstand::AHWPlantRollstand(){ InitWorks(TEXT("Rollstand"),TEXT("Rolling Mill"),TEXT("Rolls billets into sheet, bar and structural sections. A second belt collects offcuts and mill scale."),1600,1200,890,5,2,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantToolbench::AHWPlantToolbench(){ InitWorks(TEXT("Toolbench"),TEXT("Machining Center"),TEXT("Cuts gears, shafts, contacts and fasteners. A separate outlet collects swarf and trimmings."),800,1200,850,4,2,2,1,0); mCanChangeProductionBoost=false; }
 AHWPlantFittingtable::AHWPlantFittingtable(){ InitWorks(TEXT("Fittingtable"),TEXT("Mechanical Assembler"),TEXT("Brings parts from four conveyors together at a single assembly fixture. Output amplification is disabled to prevent duplicate returns."),1600,1600,1130,6,4,1,0,0); mCanChangeProductionBoost=false; }
-AHWPlantShaker::AHWPlantShaker(){ InitWorks(TEXT("Shaker"),TEXT("Ore Separator"),TEXT("Sorts crushed ore, scrap and mill scale into two separate conveyor streams. Output amplification is disabled to prevent duplicate returns."),1600,1600,930,9,1,2,0,0); mCanChangeProductionBoost=false; }
-AHWPlantAlloypot::AHWPlantAlloypot(){ InitWorks(TEXT("Alloypot"),TEXT("Alloy Furnace"),TEXT("Melts two solid ingredients together to produce alloys such as bronze."),1600,1600,1110,8,2,1,0,0); }
-AHWPlantKiln::AHWPlantKiln(){ InitWorks(TEXT("Kiln"),TEXT("Rotary Kiln"),TEXT("Fires cement and sinters ferrite in a rotating drum. Some batches also release kiln gas. Output amplification is disabled to prevent duplicate returns."),2400,1600,1580,14,2,1,1,1); mCanChangeProductionBoost=false; }
+AHWPlantShaker::AHWPlantShaker(){ InitWorks(TEXT("Shaker"),TEXT("Ore Separator"),TEXT("Sorts ore and salvaged parts. Three discharge belts keep crushed siderite, heavy sand and aggregate separate. Output amplification is disabled to prevent duplicate returns."),1600,1600,930,9,1,3,0,0); mCanChangeProductionBoost=false; }
+AHWPlantAlloypot::AHWPlantAlloypot(){ InitWorks(TEXT("Alloypot"),TEXT("Alloy Furnace"),TEXT("Melts and casts alloys in a tilting ladle. Slag or spent moulding sand leaves on a separate belt."),1600,1600,1110,8,3,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantKiln::AHWPlantKiln(){ InitWorks(TEXT("Kiln"),TEXT("Rotary Kiln"),TEXT("Calcines chalk, fires ceramics and sinters ferrite in a rotating drum. A pipe collects exhaust or condensate. Output amplification is disabled to prevent duplicate returns."),2400,2000,1580,14,3,2,2,1); mCanChangeProductionBoost=false; }
 AHWPlantGantry::AHWPlantGantry(){ InitWorks(TEXT("Gantry"),TEXT("Assembly Gantry"),TEXT("Lifts heavy components into position to assemble compressors, traction units and cloud engines. Output amplification is disabled to prevent duplicate returns."),3200,2400,1970,32,4,1,0,0); mCanChangeProductionBoost=false; }
 AHWPlantMelttower::AHWPlantMelttower(){ InitWorks(TEXT("Melttower"),TEXT("Induction Furnace"),TEXT("Melts iron concentrate and delivers molten iron to a continuous caster by pipe."),1600,1600,2150,22,1,0,0,1); }
 AHWPlantCastingwheel::AHWPlantCastingwheel(){ InitWorks(TEXT("Castingwheel"),TEXT("Continuous Caster"),TEXT("Cools a continuous stream of molten iron and cuts the solid metal into billets."),1600,1600,970,10,0,1,1,0); }
 AHWPlantStill::AHWPlantStill(){ InitWorks(TEXT("Still"),TEXT("Solvent Still"),TEXT("Distils prepared feedstocks into fuels and solvents and recovers residual solids. Output amplification is disabled to prevent duplicate returns."),2400,1600,1850,18,0,1,1,1); mCanChangeProductionBoost=false; }
-AHWPlantMixer::AHWPlantMixer(){ InitWorks(TEXT("Mixer"),TEXT("Industrial Mixer"),TEXT("Blends oil, kiln gas and water into coolant. Other batches recover mineral filler. Output amplification is disabled to prevent duplicate returns."),1600,1600,1170,12,2,1,3,1); mCanChangeProductionBoost=false; }
+AHWPlantMixer::AHWPlantMixer(){ InitWorks(TEXT("Mixer"),TEXT("Industrial Mixer"),TEXT("Blends graded aggregate into backfill and mixes mineral slurries, pulp and industrial fluids. Output amplification is disabled to prevent duplicate returns."),1600,2000,1170,12,3,1,3,1); mCanChangeProductionBoost=false; }
 AHWPlantCleanbench::AHWPlantCleanbench(){ InitWorks(TEXT("Cleanbench"),TEXT("Precision Assembler"),TEXT("Holds circuit boards, connectors and optical components in alignment during assembly."),1600,1600,1190,18,4,1,0,0); }
-AHWPlantWetassembly::AHWPlantWetassembly(){ InitWorks(TEXT("Wetassembly"),TEXT("Hydraulic Press"),TEXT("Presses components together under hydraulic load. Three conveyor inputs and a pipe supply the press. Output amplification is disabled to prevent duplicate returns."),2400,1600,1560,16,3,1,1,0); mCanChangeProductionBoost=false; }
-AHWPlantWashdeck::AHWPlantWashdeck(){ InitWorks(TEXT("Washdeck"),TEXT("Ore Washer"),TEXT("Washes ore and quenches loaded racks. The second conveyor carries racks, salts or tailings. Output amplification is disabled to prevent duplicate returns."),2400,2400,1210,24,1,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantWetassembly::AHWPlantWetassembly(){ InitWorks(TEXT("Wetassembly"),TEXT("Hydraulic Press"),TEXT("Presses components together under hydraulic load. Three conveyor inputs and a pipe supply the press. Output amplification is disabled to prevent duplicate returns."),2400,1600,1560,16,3,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantWashdeck::AHWPlantWashdeck(){ InitWorks(TEXT("Washdeck"),TEXT("Ore Washer"),TEXT("Washes ore, leaches ash and cleans filter cloth. A drain carries wastewater separately from recovered solids. Output amplification is disabled to prevent duplicate returns."),2400,2400,1210,24,1,2,1,1); mCanChangeProductionBoost=false; }
 AHWPlantCylindermill::AHWPlantCylindermill(){ InitWorks(TEXT("Cylindermill"),TEXT("Paper Mill"),TEXT("Processes mineral pulp into felt and card stock using water and kiln gas."),2400,1600,1130,10,1,1,2,0); }
 AHWPlantRidgeRotor::AHWPlantRidgeRotor(){ InitWorks(TEXT("RidgeRotor"),TEXT("Wind Turbine Mk.1"),TEXT("A compact wind turbine rated at 24 MW."),800,800,1680,24); }
 AHWPlantHighMast::AHWPlantHighMast(){ InitWorks(TEXT("HighMast"),TEXT("Wind Turbine Mk.2"),TEXT("A 150 MW wind turbine with a battery-backed governor."),1600,1600,2920,150); }
@@ -35,375 +56,732 @@ AHWPlantAccelerator::AHWPlantAccelerator(){ InitWorks(TEXT("Accelerator"),TEXT("
 AHWPlantTransmuter::AHWPlantTransmuter(){ InitWorks(TEXT("Transmuter"),TEXT("Matter Separator"),TEXT("Separates material in an alternating field. A dedicated pipe carries process fluid."),2400,1600,1750,250,2,1,1,1); }
 AHWPlantImprinter::AHWPlantImprinter(){ InitWorks(TEXT("Imprinter"),TEXT("Quantum Imprinter"),TEXT("Aligns successive layers in a field chamber. Each active chamber draws 1 GW."),2400,1600,1750,1000,3,1,1,1); }
 AHWPlantMineHead::AHWPlantMineHead(){ InitWorks(TEXT("MineHead"),TEXT("Mine Head"),TEXT("Extracts material from a matching seam within 24 m. Output depends on node purity. Requires tools, process fluid and two clear output belts."),2400,1600,1990,34,1,2,1,0); mCanChangeProductionBoost=false; }
-AHWPlantBoiler::AHWPlantBoiler(){ InitWorks(TEXT("Boiler"),TEXT("Water-Tube Boiler"),TEXT("Burns coal to turn water into steam. Fly ash leaves by conveyor. Recovered water can replace fresh feedwater. Output amplification is disabled to prevent duplicate returns."),2400,1600,1780,8,2,1,1,1); mCanChangeProductionBoost=false; }
+AHWPlantBoiler::AHWPlantBoiler(){ InitWorks(TEXT("Boiler"),TEXT("Water-Tube Boiler"),TEXT("Raises steam with solid, liquid or gaseous fuel. Separate pipes supply water and fuel. Ash leaves by conveyor. Output amplification is disabled to prevent duplicate returns."),2400,1600,1780,8,2,1,2,1); mCanChangeProductionBoost=false; }
 AHWPlantSteamTurbine::AHWPlantSteamTurbine(){ InitWorks(TEXT("SteamTurbine"),TEXT("Steam Turbine"),TEXT("Generates 150 MW from steam and cooling water. The condensate can be treated and returned to the boiler."),2400,1600,1310,0,0,0,2,1); mCanChangeProductionBoost=false; }
 AHWPlantRopeway::AHWPlantRopeway(){ InitWorks(TEXT("Ropeway"),TEXT("Ropeway Terminal"),TEXT("Carries freight between powered terminals 36 to 600 m apart. Set one end to send and the other to receive. Press Ctrl+J while aiming at each terminal to link them, or Ctrl+Shift+J to disconnect."),1600,1600,1690,12,1,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPMechanicalAssembler::AHWPlantDPMechanicalAssembler(){ InitWorks(TEXT("DPMechanicalAssembler"),TEXT("Assembly Line"),TEXT("Fits components into mechanical assemblies and forms flexible stock."),1600,2000,1100,4,5,2,1,1); mCanChangeProductionBoost=false; }
+AHWPlantDPBlastFurnace::AHWPlantDPBlastFurnace(){ InitWorks(TEXT("DPBlastFurnace"),TEXT("Blast Furnace"),TEXT("Reduces crushed siderite with coke and flux. The gas main carries fuel gas away from the iron and slag outlets."),1800,1600,2800,10,3,2,0,1); mCanChangeProductionBoost=false; }
+AHWPlantDPSteelConverter::AHWPlantDPSteelConverter(){ InitWorks(TEXT("DPSteelConverter"),TEXT("Steel Converter"),TEXT("Refines pig iron with oxygen. Lime binds impurities into the slag."),1600,1600,2200,8,2,3,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPForgingHammer::AHWPlantDPForgingHammer(){ InitWorks(TEXT("DPForgingHammer"),TEXT("Forging Hammer"),TEXT("Shapes hot billets into axles and wheel blanks under repeated blows."),1600,1600,1600,12,1,2,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPWheelLathe::AHWPlantDPWheelLathe(){ InitWorks(TEXT("DPWheelLathe"),TEXT("Wheel Lathe"),TEXT("Cuts the tread and flange on a forged railway wheel."),1600,1600,1100,8,1,2,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPMatteSmelter::AHWPlantDPMatteSmelter(){ InitWorks(TEXT("DPMatteSmelter"),TEXT("Matte Smelter"),TEXT("Concentrates copper into matte and collects sulfur-bearing offgas."),1600,1600,1800,8,2,2,0,1); mCanChangeProductionBoost=false; }
+AHWPlantDPCopperConverter::AHWPlantDPCopperConverter(){ InitWorks(TEXT("DPCopperConverter"),TEXT("Copper Converter"),TEXT("Blows air through copper matte to separate iron into slag."),1600,1600,1400,4,1,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPContinuousCaster::AHWPlantDPContinuousCaster(){ InitWorks(TEXT("DPContinuousCaster"),TEXT("Billet Caster"),TEXT("Refines and casts copper bars into billets. Trim returns to the remelt line."),1600,1600,1100,6,1,2,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPLimeSlaker::AHWPlantDPLimeSlaker(){ InitWorks(TEXT("DPLimeSlaker"),TEXT("Lime Slaker"),TEXT("Hydrates quicklime with a measured water charge."),1600,1600,1100,2,1,1,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPClinkerCooler::AHWPlantDPClinkerCooler(){ InitWorks(TEXT("DPClinkerCooler"),TEXT("Clinker Cooler"),TEXT("Draws air through hot clinker before grinding."),1600,1600,1100,2,1,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPCementMill::AHWPlantDPCementMill(){ InitWorks(TEXT("DPCementMill"),TEXT("Cement Mill"),TEXT("Grinds clinker and gypsum into cement, with an optional slag addition."),1600,1600,1100,8,3,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPPrecastBed::AHWPlantDPPrecastBed(){ InitWorks(TEXT("DPPrecastBed"),TEXT("Precast Bed"),TEXT("Holds reinforcement and concrete in position while each section cures."),1600,1600,1100,8,3,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPSlagGranulator::AHWPlantDPSlagGranulator(){ InitWorks(TEXT("DPSlagGranulator"),TEXT("Slag Granulator"),TEXT("Cools slag rapidly in water to produce a granular cement additive."),1600,1600,1100,2,1,1,1,1); mCanChangeProductionBoost=false; }
+AHWPlantDPTunnelKiln::AHWPlantDPTunnelKiln(){ InitWorks(TEXT("DPTunnelKiln"),TEXT("Tunnel Kiln"),TEXT("Fires shaped clay and refractory pieces in a continuous hot zone."),1600,1600,1100,4,4,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPGlassFurnace::AHWPlantDPGlassFurnace(){ InitWorks(TEXT("DPGlassFurnace"),TEXT("Glass Furnace"),TEXT("Melts silica and flux into a continuous glass stream. Broken glass can return to the charge."),1600,1600,1200,8,4,0,0,1); mCanChangeProductionBoost=false; }
+AHWPlantDPFloatBath::AHWPlantDPFloatBath(){ InitWorks(TEXT("DPFloatBath"),TEXT("Float Bath"),TEXT("Spreads molten glass into a flat ribbon on a liquid metal bath."),1600,1600,1100,3,0,0,1,1); mCanChangeProductionBoost=false; }
+AHWPlantDPAnnealingLehr::AHWPlantDPAnnealingLehr(){ InitWorks(TEXT("DPAnnealingLehr"),TEXT("Annealing Lehr"),TEXT("Cools the glass ribbon gradually to relieve stress before cutting."),1600,1600,1100,3,0,1,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPFibreBushing::AHWPlantDPFibreBushing(){ InitWorks(TEXT("DPFibreBushing"),TEXT("Fibre Bushing"),TEXT("Draws glass through fine openings into continuous strands."),1600,1600,1200,12,1,1,2,1); mCanChangeProductionBoost=false; }
+AHWPlantDPTimberSplitter::AHWPlantDPTimberSplitter(){ InitWorks(TEXT("DPTimberSplitter"),TEXT("Timber Splitter"),TEXT("Separates usable timber and plant fibre from collected vegetation. Seed stock leaves on a second belt."),1600,1600,1100,2,1,2,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPPropagationNursery::AHWPlantDPPropagationNursery(){ InitWorks(TEXT("DPPropagationNursery"),TEXT("Propagation Nursery"),TEXT("Grows timber and fibre crops with compost and water. Seed returns through a separate outlet."),1600,1600,1100,2,2,4,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPPaperMill::AHWPlantDPPaperMill(){ InitWorks(TEXT("DPPaperMill"),TEXT("Sheet Former"),TEXT("Forms pulp into sheet stock and applies insulating or mineral coatings."),1600,1600,1100,4,3,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPFilterPress::AHWPlantDPFilterPress(){ InitWorks(TEXT("DPFilterPress"),TEXT("Filter Press"),TEXT("Forces liquid through cloth and retains suspended solids in a compact cake."),1600,1600,1100,2,2,2,2,2); mCanChangeProductionBoost=false; }
+AHWPlantDPSettlingTank::AHWPlantDPSettlingTank(){ InitWorks(TEXT("DPSettlingTank"),TEXT("Clarifier"),TEXT("Separates suspended solids and immiscible liquids into individual streams."),1600,2000,1100,2,1,2,2,3); mCanChangeProductionBoost=false; }
+AHWPlantDPCokeOvenBattery::AHWPlantDPCokeOvenBattery(){ InitWorks(TEXT("DPCokeOvenBattery"),TEXT("Coke Oven Battery"),TEXT("Heats coal in sealed chambers. Gas, tar and fine coke leave separately."),1600,1600,1400,4,1,2,0,2); mCanChangeProductionBoost=false; }
+AHWPlantDPGasScrubber::AHWPlantDPGasScrubber(){ InitWorks(TEXT("DPGasScrubber"),TEXT("Gas Scrubber"),TEXT("Removes tar from fuel gas or captures sulfur compounds in a lime slurry."),1600,1600,1600,2,1,1,2,3); mCanChangeProductionBoost=false; }
+AHWPlantDPTarStill::AHWPlantDPTarStill(){ InitWorks(TEXT("DPTarStill"),TEXT("Tar Still"),TEXT("Separates coal tar into pitch, oils and chemical feedstocks."),1600,2000,1600,2,0,1,1,4); mCanChangeProductionBoost=false; }
+AHWPlantDPRecoveryBoiler::AHWPlantDPRecoveryBoiler(){ InitWorks(TEXT("DPRecoveryBoiler"),TEXT("Recovery Boiler"),TEXT("Recovers heat from byproducts and pulping chemicals from black liquor."),1600,1600,2000,2,0,1,2,2); mCanChangeProductionBoost=false; }
+AHWPlantDPProcessReactor::AHWPlantDPProcessReactor(){ InitWorks(TEXT("DPProcessReactor"),TEXT("Reaction Train"),TEXT("Controls temperature and mixing across several sealed reaction stages."),1600,2400,1200,12,2,2,4,5); mCanChangeProductionBoost=false; }
+AHWPlantDPAcidPlant::AHWPlantDPAcidPlant(){ InitWorks(TEXT("DPAcidPlant"),TEXT("Acid Plant"),TEXT("Converts sulfur-bearing offgas into a liquid acid stream."),1600,1600,2000,2,0,0,2,1); mCanChangeProductionBoost=false; }
+AHWPlantDPSolventStill::AHWPlantDPSolventStill(){ InitWorks(TEXT("DPSolventStill"),TEXT("Extraction Still"),TEXT("Separates volatile solvents from resins and used process liquids."),1600,1600,1400,2,1,2,2,2); mCanChangeProductionBoost=false; }
+AHWPlantDPFibreGrader::AHWPlantDPFibreGrader(){ InitWorks(TEXT("DPFibreGrader"),TEXT("Fibre Grader"),TEXT("Sorts plant fibre by length for paper, rope and filtration products."),1600,1600,1100,2,1,3,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPPulpDigester::AHWPlantDPPulpDigester(){ InitWorks(TEXT("DPPulpDigester"),TEXT("Pulp Digester"),TEXT("Separates wood fibres from the compounds that bind them together."),1600,1600,2000,3,1,1,2,1); mCanChangeProductionBoost=false; }
+AHWPlantDPFeedHeater::AHWPlantDPFeedHeater(){ InitWorks(TEXT("DPFeedHeater"),TEXT("Feedwater Evaporator"),TEXT("Uses steam to concentrate feedwater and dry saturated cartridges."),1600,1600,1200,2,1,1,2,2); mCanChangeProductionBoost=false; }
+AHWPlantDPFractionatingColumn::AHWPlantDPFractionatingColumn(){ InitWorks(TEXT("DPFractionatingColumn"),TEXT("Vacuum Column"),TEXT("Splits washed refinery residue into four fractions under reduced pressure."),1600,1600,2800,4,0,0,1,4); mCanChangeProductionBoost=false; }
+AHWPlantDPRubberCalender::AHWPlantDPRubberCalender(){ InitWorks(TEXT("DPRubberCalender"),TEXT("Rubber Calender"),TEXT("Works rubber into sheet stock and reincorporates clean trimmings."),1600,1600,1100,4,2,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPCoilWinder::AHWPlantDPCoilWinder(){ InitWorks(TEXT("DPCoilWinder"),TEXT("Coil Winder"),TEXT("Draws and winds conductors for coils and foil capacitors."),1600,1600,1100,8,3,2,1,0); mCanChangeProductionBoost=false; }
+AHWPlantDPPrecisionAssembler::AHWPlantDPPrecisionAssembler(){ InitWorks(TEXT("DPPrecisionAssembler"),TEXT("Electronics Line"),TEXT("Fits delicate electrical and mechanical components into instruments and controls."),1600,2000,1100,6,5,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPCalibrationBench::AHWPlantDPCalibrationBench(){ InitWorks(TEXT("DPCalibrationBench"),TEXT("Calibration Bench"),TEXT("Sets the operating range of process instruments and protective trips."),1600,1600,1100,2,4,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPEtchingLine::AHWPlantDPEtchingLine(){ InitWorks(TEXT("DPEtchingLine"),TEXT("Etching Line"),TEXT("Removes unmasked copper from circuit panels and collects the spent solution."),1600,1600,1100,6,1,1,2,1); mCanChangeProductionBoost=false; }
+AHWPlantDPElectrolyticRecoveryCell::AHWPlantDPElectrolyticRecoveryCell(){ InitWorks(TEXT("DPElectrolyticRecoveryCell"),TEXT("Electrolytic Recovery Cell"),TEXT("Recovers dissolved copper from used etchant."),1600,1600,1100,12,0,1,2,2); mCanChangeProductionBoost=false; }
+AHWPlantDPAirCompressor::AHWPlantDPAirCompressor(){ InitWorks(TEXT("DPAirCompressor"),TEXT("Air Compressor"),TEXT("Compresses filtered ambient air and dries it for pneumatic controls."),1600,1600,1100,8,1,1,1,1); mCanChangeProductionBoost=false; }
+AHWPlantDPAirCondenser::AHWPlantDPAirCondenser(){ InitWorks(TEXT("DPAirCondenser"),TEXT("Air Condenser"),TEXT("Condenses low-pressure steam using ambient air."),1600,1600,1100,2,0,0,1,1); mCanChangeProductionBoost=false; }
+AHWPlantDPSurfaceCondenser::AHWPlantDPSurfaceCondenser(){ InitWorks(TEXT("DPSurfaceCondenser"),TEXT("Surface Condenser"),TEXT("Transfers heat between separate steam and cooling-water circuits."),1600,1600,1100,8,0,0,2,2); mCanChangeProductionBoost=false; }
+AHWPlantDPCoolingTower::AHWPlantDPCoolingTower(){ InitWorks(TEXT("DPCoolingTower"),TEXT("Cooling Tower"),TEXT("Rejects heat to the atmosphere and bleeds off concentrated salts."),1600,1600,2400,2,0,0,1,2); mCanChangeProductionBoost=false; }
+AHWPlantDPPressureSwingSeparator::AHWPlantDPPressureSwingSeparator(){ InitWorks(TEXT("DPPressureSwingSeparator"),TEXT("Pressure Swing Separator"),TEXT("Separates compressed air into oxygen-rich and nitrogen-rich streams."),1600,1600,1400,8,0,0,1,2); mCanChangeProductionBoost=false; }
+AHWPlantDPWorkshopBench::AHWPlantDPWorkshopBench(){ InitWorks(TEXT("DPWorkshopBench"),TEXT("Workshop Bench"),TEXT("Makes small batches of wire and round bar, assembles survey instruments and packs filters and seed stock."),1600,1600,1100,8,3,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPTransportWorkshop::AHWPlantDPTransportWorkshop(){ InitWorks(TEXT("DPTransportWorkshop"),TEXT("Transport Workshop"),TEXT("Assembles road vehicles and trailers for freight orders."),1600,2000,1100,4,5,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantDPRailServiceDepot::AHWPlantDPRailServiceDepot(){ InitWorks(TEXT("DPRailServiceDepot"),TEXT("Rail Service Depot"),TEXT("Fits running gear to freight bodies and assembles track sections."),1800,2000,1200,8,5,1,0,0); mCanChangeProductionBoost=false; }
+AHWPlantFieldCrusher::AHWPlantFieldCrusher(){ InitWorks(TEXT("FieldCrusher"),TEXT("Sample Crusher"),TEXT("Hand-fed. Eight portable drives are shared across the world. Each stand holds one until dismantled. F6 opens the drive panel. No belts or grid connection."),168,156,140,0,0,0,0,0); mCanChangeProductionBoost=false; mManufacturingSpeed=0.75f; }
+AHWPlantFieldFurnace::AHWPlantFieldFurnace(){ InitWorks(TEXT("FieldFurnace"),TEXT("Crucible Furnace"),TEXT("Hand-fed. Eight portable drives are shared across the world. Each stand holds one until dismantled. F6 opens the drive panel. No belts or grid connection."),168,156,172,0,0,0,0,0); mCanChangeProductionBoost=false; mManufacturingSpeed=0.75f; }
+AHWPlantFieldPress::AHWPlantFieldPress(){ InitWorks(TEXT("FieldPress"),TEXT("Workshop Press"),TEXT("Hand-fed. Eight portable drives are shared across the world. Each stand holds one until dismantled. F6 opens the drive panel. No belts or grid connection."),168,156,164,0,0,0,0,0); mCanChangeProductionBoost=false; mManufacturingSpeed=0.75f; }
 static void HWSetupCatalogue0(UClass* BaseBandedore, UClass* BaseWater, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CopperIngot_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_Cement_C)
 {
- GetMutableDefault<UHWPartCrush>()->Setup(BaseBandedore,TEXT("P_Crush"),TEXT("Crushed Siderite"),TEXT("Crushed iron carbonate with scattered grains of cassiterite from the same vein."),0);
- GetMutableDefault<UHWPartIron>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Iron"),TEXT("Iron Billet"),TEXT("A solid length of iron stock with a uniform cross section for rolling or machining."),0);
- GetMutableDefault<UHWPartTin>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Tin"),TEXT("Tin Ingot"),TEXT("A soft, low-melting metal that gives bronze its hardness."),0);
- GetMutableDefault<UHWPartRichiron>()->Setup(BaseBandedore,TEXT("P_Richiron"),TEXT("Iron Concentrate"),TEXT("The iron-rich fraction of crushed siderite, separated from the lighter rock."),0);
- GetMutableDefault<UHWPartTinfines>()->Setup(BaseBandedore,TEXT("P_Tinfines"),TEXT("Tin Concentrate"),TEXT("A dense fraction of tin oxide grains separated from crushed rock or heavy sand."),0);
- GetMutableDefault<UHWPartLiquidiron>()->Setup(BaseWater,TEXT("P_Liquidiron"),TEXT("Molten Iron"),TEXT("A stream of iron hot enough to flow into a continuous casting mould."),1);
- GetMutableDefault<UHWPartSheet>()->Setup(BaseIronPlate,TEXT("P_Sheet"),TEXT("Rolled Sheet"),TEXT("Flat iron stock rolled to a consistent thickness."),0);
- GetMutableDefault<UHWPartChannel>()->Setup(BaseIronPlate,TEXT("P_Channel"),TEXT("Iron Channel"),TEXT("A folded iron section with raised edges that resist bending."),0);
- GetMutableDefault<UHWPartTube>()->Setup(BaseIronPlate,TEXT("P_Tube"),TEXT("Iron Tube"),TEXT("Hollow iron stock with a continuous bore for carrying fluid."),0);
- GetMutableDefault<UHWPartSpindle>()->Setup(BaseDesc_Rotor_C,TEXT("P_Spindle"),TEXT("Spindle"),TEXT("A turned shaft with stepped seats for bearings and rotating parts."),0);
- GetMutableDefault<UHWPartGear>()->Setup(BaseDesc_Rotor_C,TEXT("P_Gear"),TEXT("Gear"),TEXT("Precisely spaced teeth transfer torque between shafts."),0);
- GetMutableDefault<UHWPartFlywheel>()->Setup(BaseDesc_Rotor_C,TEXT("P_Flywheel"),TEXT("Flywheel"),TEXT("A heavy rim stores rotational energy between strokes of a machine."),0);
- GetMutableDefault<UHWPartCasing>()->Setup(BaseIronPlate,TEXT("P_Casing"),TEXT("Machine Casing"),TEXT("A rigid housing that holds moving parts in alignment and keeps grit out."),0);
- GetMutableDefault<UHWPartSpring>()->Setup(BaseIronPlate,TEXT("P_Spring"),TEXT("Spring"),TEXT("A coil of resilient metal that returns to its original length when unloaded."),0);
- GetMutableDefault<UHWPartGauze>()->Setup(BaseIronPlate,TEXT("P_Gauze"),TEXT("Wire Mesh"),TEXT("Interwoven wire forms a screen with evenly spaced openings."),0);
- GetMutableDefault<UHWPartRivets>()->Setup(BaseIronPlate,TEXT("P_Rivets"),TEXT("Rivets"),TEXT("Short metal pins that lock sheets together when their ends are flattened."),0);
- GetMutableDefault<UHWPartTrestle>()->Setup(BaseIronPlate,TEXT("P_Trestle"),TEXT("Support Frame"),TEXT("A braced support that spreads a machine's weight across its feet."),0);
- GetMutableDefault<UHWPartDrum>()->Setup(BaseIronPlate,TEXT("P_Drum"),TEXT("Cable Drum"),TEXT("A flanged reel that keeps successive layers of cable in place."),0);
- GetMutableDefault<UHWPartCheckvalve>()->Setup(BaseDesc_Rotor_C,TEXT("P_Checkvalve"),TEXT("Check Valve"),TEXT("A one-way valve that closes when the pressure across it reverses."),0);
- GetMutableDefault<UHWPartLiftpump>()->Setup(BaseDesc_Rotor_C,TEXT("P_Liftpump"),TEXT("Lift Pump"),TEXT("A pump that raises liquid against gravity."),0);
- GetMutableDefault<UHWPartCablehoist>()->Setup(BaseDesc_Rotor_C,TEXT("P_Cablehoist"),TEXT("Cable Hoist"),TEXT("A geared drum winds cable under tension to raise suspended loads."),0);
- GetMutableDefault<UHWPartSumppack>()->Setup(BaseDesc_Rotor_C,TEXT("P_Sumppack"),TEXT("Pump Kit"),TEXT("A compact pump assembly for draining low points in a plant."),0);
- GetMutableDefault<UHWPartCopper>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Copper"),TEXT("Blister Copper"),TEXT("Copper with a pitted surface left by escaping gas during smelting."),0);
- GetMutableDefault<UHWPartBronze>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Bronze"),TEXT("Bronze Ingot"),TEXT("A copper and tin alloy that resists wear on sliding surfaces."),0);
- GetMutableDefault<UHWPartBearingset>()->Setup(BaseDesc_Rotor_C,TEXT("P_Bearingset"),TEXT("Bearing Set"),TEXT("Matched bearing parts support a rotating shaft with little friction."),0);
- GetMutableDefault<UHWPartCoil>()->Setup(BaseWire,TEXT("P_Coil"),TEXT("Copper Coil"),TEXT("Closely wound copper turns produce a magnetic field when energised."),0);
- GetMutableDefault<UHWPartRibbon>()->Setup(BaseWire,TEXT("P_Ribbon"),TEXT("Copper Strip"),TEXT("A flat copper conductor with a broad contact surface."),0);
- GetMutableDefault<UHWPartContact>()->Setup(BaseWire,TEXT("P_Contact"),TEXT("Electrical Contact"),TEXT("A conductive face that carries current across a closed switch."),0);
- GetMutableDefault<UHWPartSwitchblock>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Switchblock"),TEXT("Switch Module"),TEXT("A bank of contacts operated by a common mechanism."),0);
- GetMutableDefault<UHWPartEscapement>()->Setup(BaseDesc_Rotor_C,TEXT("P_Escapement"),TEXT("Escapement"),TEXT("A toothed wheel and catch release motion one step at a time."),0);
- GetMutableDefault<UHWPartFieldcage>()->Setup(BaseWire,TEXT("P_Fieldcage"),TEXT("Field Winding"),TEXT("Stationary coils establish the magnetic field around a rotor."),0);
- GetMutableDefault<UHWPartGovernor>()->Setup(BaseDesc_Rotor_C,TEXT("P_Governor"),TEXT("Speed Governor"),TEXT("A mechanical regulator that responds to changes in shaft speed."),0);
- GetMutableDefault<UHWPartPoweredwinch>()->Setup(BaseDesc_Rotor_C,TEXT("P_Poweredwinch"),TEXT("Powered Winch"),TEXT("A motor-driven drum for pulling cable under sustained load."),0);
- GetMutableDefault<UHWPartClinker>()->Setup(BaseDesc_Cement_C,TEXT("P_Clinker"),TEXT("Clinker"),TEXT("Hard nodules formed as mineral feed partly fuses in a kiln."),0);
- GetMutableDefault<UHWPartKilngas>()->Setup(BaseWater,TEXT("P_Kilngas"),TEXT("Kiln Gas"),TEXT("Hot exhaust from the kiln carries gases released by heated minerals."),2);
- GetMutableDefault<UHWPartInsulator>()->Setup(BaseDesc_Cement_C,TEXT("P_Insulator"),TEXT("Ceramic Insulator"),TEXT("Fired ceramic separates live conductors from their supporting frame."),0);
- GetMutableDefault<UHWPartPressurebed>()->Setup(BaseDesc_Rotor_C,TEXT("P_Pressurebed"),TEXT("Pressure Plate"),TEXT("A rigid platen that distributes force over the face of a workpiece."),0);
- GetMutableDefault<UHWPartMotor>()->Setup(BaseDesc_Rotor_C,TEXT("P_Motor"),TEXT("Geared Motor"),TEXT("A motor and reduction gearbox deliver high torque at low shaft speed."),0);
- GetMutableDefault<UHWPartValvechest>()->Setup(BaseDesc_Rotor_C,TEXT("P_Valvechest"),TEXT("Valve Block"),TEXT("A machined block containing valve seats and internal fluid passages."),0);
- GetMutableDefault<UHWPartManifold>()->Setup(BaseDesc_Rotor_C,TEXT("P_Manifold"),TEXT("Manifold"),TEXT("A common chamber connects several fluid lines to a single supply."),0);
+ GetMutableDefault<UHWPartCrush>()->Setup(BaseBandedore,TEXT("P_V3_Crush"),TEXT("Crushed Siderite"),TEXT("Crushed iron carbonate with scattered grains of cassiterite from the same vein."),0);
+ GetMutableDefault<UHWPartIron>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Iron"),TEXT("Iron Billet"),TEXT("A solid length of iron stock with a uniform cross section for rolling or machining."),0);
+ GetMutableDefault<UHWPartTin>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Tin"),TEXT("Tin Ingot"),TEXT("A soft, low-melting metal that gives bronze its hardness."),0);
+ GetMutableDefault<UHWPartRichiron>()->Setup(BaseBandedore,TEXT("P_V3_Richiron"),TEXT("Iron Concentrate"),TEXT("The iron-rich fraction of crushed siderite, separated from the lighter rock."),0);
+ GetMutableDefault<UHWPartTinfines>()->Setup(BaseBandedore,TEXT("P_V3_Tinfines"),TEXT("Tin Concentrate"),TEXT("A dense fraction of tin oxide grains separated from crushed rock or heavy sand."),0);
+ GetMutableDefault<UHWPartLiquidiron>()->Setup(BaseWater,TEXT("P_V3_Liquidiron"),TEXT("Molten Iron"),TEXT("A stream of iron hot enough to flow into a continuous casting mould."),1);
+ GetMutableDefault<UHWPartSheet>()->Setup(BaseIronPlate,TEXT("P_V3_Sheet"),TEXT("Rolled Sheet"),TEXT("Flat iron stock rolled to a consistent thickness."),0);
+ GetMutableDefault<UHWPartChannel>()->Setup(BaseIronPlate,TEXT("P_V3_Channel"),TEXT("Iron Channel"),TEXT("A folded iron section with raised edges that resist bending."),0);
+ GetMutableDefault<UHWPartTube>()->Setup(BaseIronPlate,TEXT("P_V3_Tube"),TEXT("Iron Tube"),TEXT("Hollow iron stock with a continuous bore for carrying fluid."),0);
+ GetMutableDefault<UHWPartSpindle>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Spindle"),TEXT("Spindle"),TEXT("A turned shaft with stepped seats for bearings and rotating parts."),0);
+ GetMutableDefault<UHWPartGear>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Gear"),TEXT("Gear"),TEXT("Precisely spaced teeth transfer torque between shafts."),0);
+ GetMutableDefault<UHWPartFlywheel>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Flywheel"),TEXT("Flywheel"),TEXT("A heavy rim stores rotational energy between strokes of a machine."),0);
+ GetMutableDefault<UHWPartCasing>()->Setup(BaseIronPlate,TEXT("P_V3_Casing"),TEXT("Machine Casing"),TEXT("A rigid housing that holds moving parts in alignment and keeps grit out."),0);
+ GetMutableDefault<UHWPartSpring>()->Setup(BaseIronPlate,TEXT("P_V3_Spring"),TEXT("Spring"),TEXT("A coil of resilient metal that returns to its original length when unloaded."),0);
+ GetMutableDefault<UHWPartGauze>()->Setup(BaseIronPlate,TEXT("P_V3_Gauze"),TEXT("Wire Mesh"),TEXT("Interwoven wire forms a screen with evenly spaced openings."),0);
+ GetMutableDefault<UHWPartRivets>()->Setup(BaseIronPlate,TEXT("P_V3_Rivets"),TEXT("Rivets"),TEXT("Short metal pins that lock sheets together when their ends are flattened."),0);
+ GetMutableDefault<UHWPartTrestle>()->Setup(BaseIronPlate,TEXT("P_V3_Trestle"),TEXT("Support Frame"),TEXT("A braced support that spreads a machine's weight across its feet."),0);
+ GetMutableDefault<UHWPartDrum>()->Setup(BaseIronPlate,TEXT("P_V3_Drum"),TEXT("Cable Drum"),TEXT("A flanged reel that keeps successive layers of cable in place."),0);
+ GetMutableDefault<UHWPartCheckvalve>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Checkvalve"),TEXT("Check Valve"),TEXT("A one-way valve that closes when the pressure across it reverses."),0);
+ GetMutableDefault<UHWPartLiftpump>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Liftpump"),TEXT("Lift Pump"),TEXT("A pump that raises liquid against gravity."),0);
+ GetMutableDefault<UHWPartCablehoist>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Cablehoist"),TEXT("Cable Hoist"),TEXT("A geared drum winds cable under tension to raise suspended loads."),0);
+ GetMutableDefault<UHWPartSumppack>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Sumppack"),TEXT("Pump Kit"),TEXT("A compact pump assembly for draining low points in a plant."),0);
+ GetMutableDefault<UHWPartCopper>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Copper"),TEXT("Blister Copper"),TEXT("Copper with a pitted surface left by escaping gas during smelting."),0);
+ GetMutableDefault<UHWPartBronze>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Bronze"),TEXT("Bronze Ingot"),TEXT("A copper and tin alloy that resists wear on sliding surfaces."),0);
+ GetMutableDefault<UHWPartBearingset>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Bearingset"),TEXT("Bearing Set"),TEXT("Matched bearing parts support a rotating shaft with little friction."),0);
+ GetMutableDefault<UHWPartCoil>()->Setup(BaseWire,TEXT("P_V3_Coil"),TEXT("Copper Coil"),TEXT("Closely wound copper turns produce a magnetic field when energised."),0);
+ GetMutableDefault<UHWPartRibbon>()->Setup(BaseWire,TEXT("P_V3_Ribbon"),TEXT("Copper Strip"),TEXT("A flat copper conductor with a broad contact surface."),0);
+ GetMutableDefault<UHWPartContact>()->Setup(BaseWire,TEXT("P_V3_Contact"),TEXT("Electrical Contact"),TEXT("A conductive face that carries current across a closed switch."),0);
+ GetMutableDefault<UHWPartSwitchblock>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Switchblock"),TEXT("Switch Module"),TEXT("A bank of contacts operated by a common mechanism."),0);
+ GetMutableDefault<UHWPartEscapement>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Escapement"),TEXT("Escapement"),TEXT("A toothed wheel and catch release motion one step at a time."),0);
+ GetMutableDefault<UHWPartFieldcage>()->Setup(BaseWire,TEXT("P_V3_Fieldcage"),TEXT("Field Winding"),TEXT("Stationary coils establish the magnetic field around a rotor."),0);
+ GetMutableDefault<UHWPartGovernor>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Governor"),TEXT("Speed Governor"),TEXT("A mechanical regulator that responds to changes in shaft speed."),0);
+ GetMutableDefault<UHWPartPoweredwinch>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Poweredwinch"),TEXT("Powered Winch"),TEXT("A motor-driven drum for pulling cable under sustained load."),0);
+ GetMutableDefault<UHWPartClinker>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Clinker"),TEXT("Clinker"),TEXT("Hard nodules formed as mineral feed partly fuses in a kiln."),0);
+ GetMutableDefault<UHWPartKilngas>()->Setup(BaseWater,TEXT("P_V3_Kilngas"),TEXT("Kiln Gas"),TEXT("Hot exhaust from the kiln carries gases released by heated minerals."),2);
+ GetMutableDefault<UHWPartInsulator>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Insulator"),TEXT("Ceramic Insulator"),TEXT("Fired ceramic separates live conductors from their supporting frame."),0);
+ GetMutableDefault<UHWPartPressurebed>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Pressurebed"),TEXT("Pressure Plate"),TEXT("A rigid platen that distributes force over the face of a workpiece."),0);
+ GetMutableDefault<UHWPartMotor>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Motor"),TEXT("Geared Motor"),TEXT("A motor and reduction gearbox deliver high torque at low shaft speed."),0);
+ GetMutableDefault<UHWPartValvechest>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Valvechest"),TEXT("Valve Block"),TEXT("A machined block containing valve seats and internal fluid passages."),0);
+ GetMutableDefault<UHWPartManifold>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Manifold"),TEXT("Manifold"),TEXT("A common chamber connects several fluid lines to a single supply."),0);
 }
 static void HWSetupCatalogue40(UClass* BaseBandedore, UClass* BaseWater, UClass* BaseHardDrive, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CopperIngot_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_QuartzCrystal_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Plastic_C, UClass* BaseDesc_Fabric_C, UClass* BaseDesc_CrystalOscillator_C, UClass* BaseDesc_SpaceElevatorPart_1_C)
 {
- GetMutableDefault<UHWPartTripplate>()->Setup(BaseDesc_Rotor_C,TEXT("P_Tripplate"),TEXT("Pressure Switch"),TEXT("A pressure-sensitive element changes the state of an electrical contact."),0);
- GetMutableDefault<UHWPartTriprelay>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Triprelay"),TEXT("Safety Relay"),TEXT("A protective relay interrupts a control circuit when a fault is detected."),0);
- GetMutableDefault<UHWPartCompressor>()->Setup(BaseDesc_Rotor_C,TEXT("P_Compressor"),TEXT("Compressor"),TEXT("A driven compression stage raises the pressure of a gas."),0);
- GetMutableDefault<UHWPartTractionunit>()->Setup(BaseDesc_Rotor_C,TEXT("P_Tractionunit"),TEXT("Traction Unit"),TEXT("A drive assembly built to deliver high torque from a standing start."),0);
- GetMutableDefault<UHWPartMineralpulp>()->Setup(BaseDesc_Cement_C,TEXT("P_Mineralpulp"),TEXT("Mineral Pulp"),TEXT("A wet suspension of fine mineral particles that settles into a dense sheet."),0);
- GetMutableDefault<UHWPartCardstock>()->Setup(BaseDesc_Fabric_C,TEXT("P_Cardstock"),TEXT("Cardstock"),TEXT("A stiff, mineral-filled sheet that holds a clean crease."),0);
- GetMutableDefault<UHWPartFelt>()->Setup(BaseDesc_Fabric_C,TEXT("P_Felt"),TEXT("Felt"),TEXT("A porous mat that wicks moisture from a wet sheet under pressure."),0);
- GetMutableDefault<UHWPartSurveyroll>()->Setup(BaseDesc_Fabric_C,TEXT("P_Surveyroll"),TEXT("Survey Roll"),TEXT("A continuous strip of recording stock for long survey traces."),0);
- GetMutableDefault<UHWPartResin>()->Setup(BaseDesc_Plastic_C,TEXT("P_Resin"),TEXT("Resin"),TEXT("A sticky polymer binder that hardens around embedded parts."),0);
- GetMutableDefault<UHWPartLightoil>()->Setup(BaseWater,TEXT("P_Lightoil"),TEXT("Light Oil"),TEXT("A low-viscosity oil fraction rich in lighter hydrocarbons."),1);
- GetMutableDefault<UHWPartCoolant>()->Setup(BaseWater,TEXT("P_Coolant"),TEXT("Coolant"),TEXT("A circulating fluid that carries heat away from working surfaces."),1);
- GetMutableDefault<UHWPartSeal>()->Setup(BaseDesc_Plastic_C,TEXT("P_Seal"),TEXT("Rubber Seal"),TEXT("A flexible ring that closes the gap between mating parts."),0);
- GetMutableDefault<UHWPartSightglass>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_Sightglass"),TEXT("Sight Glass"),TEXT("A transparent window into a sealed fluid line."),0);
- GetMutableDefault<UHWPartSightpack>()->Setup(BaseDesc_Rotor_C,TEXT("P_Sightpack"),TEXT("Optical Sensor"),TEXT("A light-sensitive assembly that detects changes in a beam."),0);
- GetMutableDefault<UHWPartJacket>()->Setup(BaseDesc_Rotor_C,TEXT("P_Jacket"),TEXT("Cooling Jacket"),TEXT("A hollow sleeve that circulates coolant around a hot component."),0);
- GetMutableDefault<UHWPartHeatstack>()->Setup(BaseDesc_Rotor_C,TEXT("P_Heatstack"),TEXT("Heat Exchanger"),TEXT("Thin metal walls transfer heat between two separate fluid streams."),0);
- GetMutableDefault<UHWPartColdhead>()->Setup(BaseDesc_Rotor_C,TEXT("P_Coldhead"),TEXT("Cold Head"),TEXT("The cold end of a refrigeration assembly absorbs heat from its surroundings."),0);
- GetMutableDefault<UHWPartLinecondenser>()->Setup(BaseDesc_Rotor_C,TEXT("P_Linecondenser"),TEXT("Line Condenser"),TEXT("A cooled section of pipe that returns vapour to liquid form."),0);
- GetMutableDefault<UHWPartAlumina>()->Setup(BaseDesc_Cement_C,TEXT("P_Alumina"),TEXT("Alumina"),TEXT("A pale aluminium oxide powder refined from laterite."),0);
- GetMutableDefault<UHWPartRedsand>()->Setup(BaseBandedore,TEXT("P_Redsand"),TEXT("Red Sand"),TEXT("Iron oxides give this coarse refining residue its rusty colour."),0);
- GetMutableDefault<UHWPartAluminium>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Aluminium"),TEXT("Aluminium-Copper Alloy"),TEXT("Copper strengthens this aluminium alloy for light, load-bearing aircraft components."),0);
- GetMutableDefault<UHWPartSteel>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Steel"),TEXT("Tool Steel"),TEXT("Hard steel that holds a cutting edge under repeated loads."),0);
- GetMutableDefault<UHWPartSlewring>()->Setup(BaseDesc_Rotor_C,TEXT("P_Slewring"),TEXT("Slewing Ring"),TEXT("A large bearing that supports a rotating structure around an open centre."),0);
- GetMutableDefault<UHWPartWafer>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Wafer"),TEXT("Silicon Wafer"),TEXT("A thin slice of crystalline silicon with a flat working face."),0);
- GetMutableDefault<UHWPartPotting>()->Setup(BaseDesc_Plastic_C,TEXT("P_Potting"),TEXT("Potting Compound"),TEXT("An insulating compound that fills gaps around sensitive electronics."),0);
- GetMutableDefault<UHWPartServoboard>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Servoboard"),TEXT("Servo Board"),TEXT("A control board that compares commanded position with shaft feedback."),0);
- GetMutableDefault<UHWPartPrism>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_Prism"),TEXT("Prism"),TEXT("Angled optical faces bend light along a precise path."),0);
- GetMutableDefault<UHWPartServodrive>()->Setup(BaseDesc_Rotor_C,TEXT("P_Servodrive"),TEXT("Servo Drive"),TEXT("A feedback-controlled drive that holds a shaft at a commanded position."),0);
- GetMutableDefault<UHWPartSlewframe>()->Setup(BaseDesc_Rotor_C,TEXT("P_Slewframe"),TEXT("Rotating Frame"),TEXT("A load-bearing frame mounted on a wide circular bearing."),0);
- GetMutableDefault<UHWPartTrimvane>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_Trimvane"),TEXT("Trim Vane"),TEXT("A small adjustable blade that corrects the direction of airflow."),0);
- GetMutableDefault<UHWPartSkyrudder>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_Skyrudder"),TEXT("Control Fin"),TEXT("A movable surface that steers a vehicle by deflecting airflow."),0);
- GetMutableDefault<UHWPartCloudlouvre>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_Cloudlouvre"),TEXT("Intake Louver"),TEXT("A bank of angled blades that regulates air entering an engine."),0);
- GetMutableDefault<UHWPartCloudengine>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_Cloudengine"),TEXT("Cloud Engine"),TEXT("A propulsion assembly with adjustable intakes and independently controlled vanes."),0);
- GetMutableDefault<UHWPartSurveystamp>()->Setup(BaseHardDrive,TEXT("P_Surveystamp"),TEXT("Survey Stamp"),TEXT("An impression tool that marks a survey record as certified."),0);
+ GetMutableDefault<UHWPartTripplate>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Tripplate"),TEXT("Pressure Switch"),TEXT("A pressure-sensitive element changes the state of an electrical contact."),0);
+ GetMutableDefault<UHWPartTriprelay>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Triprelay"),TEXT("Safety Relay"),TEXT("A protective relay interrupts a control circuit when a fault is detected."),0);
+ GetMutableDefault<UHWPartCompressor>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Compressor"),TEXT("Compressor"),TEXT("A driven compression stage raises the pressure of a gas."),0);
+ GetMutableDefault<UHWPartTractionunit>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Tractionunit"),TEXT("Traction Unit"),TEXT("A drive assembly built to deliver high torque from a standing start."),0);
+ GetMutableDefault<UHWPartMineralpulp>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Mineralpulp"),TEXT("Mineral Pulp"),TEXT("A wet suspension of fine mineral particles that settles into a dense sheet."),0);
+ GetMutableDefault<UHWPartCardstock>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_Cardstock"),TEXT("Cardstock"),TEXT("A stiff, mineral-filled sheet that holds a clean crease."),0);
+ GetMutableDefault<UHWPartFelt>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_Felt"),TEXT("Felt"),TEXT("A porous mat that wicks moisture from a wet sheet under pressure."),0);
+ GetMutableDefault<UHWPartSurveyroll>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_Surveyroll"),TEXT("Survey Roll"),TEXT("A continuous strip of recording stock for long survey traces."),0);
+ GetMutableDefault<UHWPartResin>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Resin"),TEXT("Resin"),TEXT("A sticky polymer binder that hardens around embedded parts."),0);
+ GetMutableDefault<UHWPartLightoil>()->Setup(BaseWater,TEXT("P_V3_Lightoil"),TEXT("Light Oil"),TEXT("A low-viscosity oil fraction rich in lighter hydrocarbons."),1);
+ GetMutableDefault<UHWPartCoolant>()->Setup(BaseWater,TEXT("P_V3_Coolant"),TEXT("Coolant"),TEXT("A circulating fluid that carries heat away from working surfaces."),1);
+ GetMutableDefault<UHWPartSeal>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Seal"),TEXT("Rubber Seal"),TEXT("A flexible ring that closes the gap between mating parts."),0);
+ GetMutableDefault<UHWPartSightglass>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_Sightglass"),TEXT("Sight Glass"),TEXT("A transparent window into a sealed fluid line."),0);
+ GetMutableDefault<UHWPartSightpack>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Sightpack"),TEXT("Optical Sensor"),TEXT("A light-sensitive assembly that detects changes in a beam."),0);
+ GetMutableDefault<UHWPartJacket>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Jacket"),TEXT("Cooling Jacket"),TEXT("A hollow sleeve that circulates coolant around a hot component."),0);
+ GetMutableDefault<UHWPartHeatstack>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Heatstack"),TEXT("Heat Exchanger"),TEXT("Thin metal walls transfer heat between two separate fluid streams."),0);
+ GetMutableDefault<UHWPartColdhead>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Coldhead"),TEXT("Cold Head"),TEXT("The cold end of a refrigeration assembly absorbs heat from its surroundings."),0);
+ GetMutableDefault<UHWPartLinecondenser>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Linecondenser"),TEXT("Line Condenser"),TEXT("A cooled section of pipe that returns vapour to liquid form."),0);
+ GetMutableDefault<UHWPartAlumina>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Alumina"),TEXT("Alumina"),TEXT("A pale aluminium oxide powder refined from laterite."),0);
+ GetMutableDefault<UHWPartRedsand>()->Setup(BaseBandedore,TEXT("P_V3_Redsand"),TEXT("Red Sand"),TEXT("Iron oxides give this coarse refining residue its rusty colour."),0);
+ GetMutableDefault<UHWPartAluminium>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Aluminium"),TEXT("Aluminium-Copper Alloy"),TEXT("Copper strengthens this aluminium alloy for light, load-bearing aircraft components."),0);
+ GetMutableDefault<UHWPartSteel>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Steel"),TEXT("Tool Steel"),TEXT("Hard steel that holds a cutting edge under repeated loads."),0);
+ GetMutableDefault<UHWPartSlewring>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Slewring"),TEXT("Slewing Ring"),TEXT("A large bearing that supports a rotating structure around an open centre."),0);
+ GetMutableDefault<UHWPartWafer>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Wafer"),TEXT("Silicon Wafer"),TEXT("A thin slice of crystalline silicon with a flat working face."),0);
+ GetMutableDefault<UHWPartPotting>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Potting"),TEXT("Potting Compound"),TEXT("An insulating compound that fills gaps around sensitive electronics."),0);
+ GetMutableDefault<UHWPartServoboard>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Servoboard"),TEXT("Servo Board"),TEXT("A control board that compares commanded position with shaft feedback."),0);
+ GetMutableDefault<UHWPartPrism>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_Prism"),TEXT("Prism"),TEXT("Angled optical faces bend light along a precise path."),0);
+ GetMutableDefault<UHWPartServodrive>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Servodrive"),TEXT("Servo Drive"),TEXT("A feedback-controlled drive that holds a shaft at a commanded position."),0);
+ GetMutableDefault<UHWPartSlewframe>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Slewframe"),TEXT("Rotating Frame"),TEXT("A load-bearing frame mounted on a wide circular bearing."),0);
+ GetMutableDefault<UHWPartTrimvane>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_Trimvane"),TEXT("Trim Vane"),TEXT("A small adjustable blade that corrects the direction of airflow."),0);
+ GetMutableDefault<UHWPartSkyrudder>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_Skyrudder"),TEXT("Control Fin"),TEXT("A movable surface that steers a vehicle by deflecting airflow."),0);
+ GetMutableDefault<UHWPartCloudlouvre>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_Cloudlouvre"),TEXT("Intake Louver"),TEXT("A bank of angled blades that regulates air entering an engine."),0);
+ GetMutableDefault<UHWPartCloudengine>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_Cloudengine"),TEXT("Cloud Engine"),TEXT("A propulsion assembly with adjustable intakes and independently controlled vanes."),0);
+ GetMutableDefault<UHWPartSurveystamp>()->Setup(BaseHardDrive,TEXT("P_V3_Surveystamp"),TEXT("Survey Stamp"),TEXT("An impression tool that marks a survey record as certified."),0);
  GetMutableDefault<UHWCassiterite>()->Setup(BaseBandedore,TEXT("A dense tin oxide mineral that collects in the heavy fraction of washed sand."));
- GetMutableDefault<UHWPartMineralfiller>()->Setup(BaseDesc_Cement_C,TEXT("P_Mineralfiller"),TEXT("Mineral Filler"),TEXT("Fine mineral powder that fills voids between coarser particles."),0);
- GetMutableDefault<UHWPartHoistcrate>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_Hoistcrate"),TEXT("Hoist Crate"),TEXT("A reinforced shipping crate holding eight cable hoists."),0);
- GetMutableDefault<UHWPartCompressorskid>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_Compressorskid"),TEXT("Compressor Skid"),TEXT("Four compressors secured to a common transport frame."),0);
- GetMutableDefault<UHWPartGauge>()->Setup(BaseDesc_CrystalOscillator_C,TEXT("P_Gauge"),TEXT("Pressure Gauge"),TEXT("A dial instrument that displays pressure inside a sealed line."),0);
- GetMutableDefault<UHWPartTestrecord>()->Setup(BaseHardDrive,TEXT("P_Testrecord"),TEXT("Test Record"),TEXT("A permanent record of an instrument's response under test."),0);
+ GetMutableDefault<UHWPartMineralfiller>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Mineralfiller"),TEXT("Mineral Filler"),TEXT("Fine mineral powder that fills voids between coarser particles."),0);
+ GetMutableDefault<UHWPartHoistcrate>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_Hoistcrate"),TEXT("Hoist Crate"),TEXT("A reinforced shipping crate holding eight cable hoists."),0);
+ GetMutableDefault<UHWPartCompressorskid>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_Compressorskid"),TEXT("Compressor Skid"),TEXT("Four compressors secured to a common transport frame."),0);
+ GetMutableDefault<UHWPartGauge>()->Setup(BaseDesc_CrystalOscillator_C,TEXT("P_V3_Gauge"),TEXT("Pressure Gauge"),TEXT("A dial instrument that displays pressure inside a sealed line."),0);
+ GetMutableDefault<UHWPartTestrecord>()->Setup(BaseHardDrive,TEXT("P_V3_Testrecord"),TEXT("Test Record"),TEXT("A permanent record of an instrument's response under test."),0);
 }
 static void HWSetupCatalogue80(UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CopperIngot_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_QuartzCrystal_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Plastic_C, UClass* BaseDesc_Fabric_C, UClass* BaseDesc_Filter_C, UClass* BaseDesc_ModularFrame_C, UClass* BaseDesc_CrystalOscillator_C, UClass* BaseDesc_AluminumScrap_C)
 {
- GetMutableDefault<UHWPartDie>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_Die"),TEXT("Gear Die"),TEXT("A hardened tool with the inverse profile of a gear's teeth."),0);
- GetMutableDefault<UHWPartWornDie>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_WornDie"),TEXT("Worn Gear Die"),TEXT("Rounded tooth edges leave the die unable to hold its original tolerances."),0);
- GetMutableDefault<UHWPartPressKit>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_PressKit"),TEXT("Loaded Gear Die"),TEXT("A gear die charged with metal blanks for a pressing cycle."),0);
- GetMutableDefault<UHWPartBearingBlank>()->Setup(BaseIronPlate,TEXT("P_BearingBlank"),TEXT("Bearing Race"),TEXT("A precision ring with a track for rolling bearing elements."),0);
- GetMutableDefault<UHWPartBearingTray>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_BearingTray"),TEXT("Loaded Quench Rack"),TEXT("A rack of bearing races spaced for even cooling during quenching."),0);
- GetMutableDefault<UHWPartEmptyTray>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_EmptyTray"),TEXT("Quench Rack"),TEXT("An open rack that lets quenching fluid reach every side of a part."),0);
- GetMutableDefault<UHWPartFilterFrame>()->Setup(BaseDesc_Rotor_C,TEXT("P_FilterFrame"),TEXT("Filter Basket"),TEXT("A perforated carrier that supports filter media under pressure."),0);
- GetMutableDefault<UHWPartLoadedFilter>()->Setup(BaseDesc_Filter_C,TEXT("P_LoadedFilter"),TEXT("Loaded Filter Basket"),TEXT("A filter basket fitted with a fresh filtering layer."),0);
- GetMutableDefault<UHWPartFilterCake>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_FilterCake"),TEXT("Copper Filter Cake"),TEXT("A compact layer of copper-bearing solids left on a filter."),0);
- GetMutableDefault<UHWPartCeramicBed>()->Setup(BaseDesc_Cement_C,TEXT("P_CeramicBed"),TEXT("Porous Ceramic"),TEXT("A network of fine pores lets liquid pass while trapping particles."),0);
- GetMutableDefault<UHWPartCopperSludge>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_CopperSludge"),TEXT("Copper Sludge"),TEXT("A thick suspension of finely divided copper minerals."),0);
- GetMutableDefault<UHWPartMineralSalt>()->Setup(BaseDesc_Cement_C,TEXT("P_MineralSalt"),TEXT("Mineral Salts"),TEXT("Crystalline salts left behind as mineral solutions concentrate."),0);
- GetMutableDefault<UHWPartPackingRing>()->Setup(BaseDesc_Plastic_C,TEXT("P_PackingRing"),TEXT("Gland Packing"),TEXT("Compressible packing that seals around a moving shaft."),0);
- GetMutableDefault<UHWPartServiceKit>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_ServiceKit"),TEXT("Maintenance Kit"),TEXT("A matched set of replacement parts for routine machinery servicing."),0);
- GetMutableDefault<UHWPartCellStack>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_CellStack"),TEXT("Electrode Stack"),TEXT("Alternating electrode layers expose a large area to the electrolyte."),0);
- GetMutableDefault<UHWPartSpentCell>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_SpentCell"),TEXT("Discharged Cell"),TEXT("An intact cell with little usable charge remaining."),0);
- GetMutableDefault<UHWPartChargedCell>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_ChargedCell"),TEXT("Charged Cell"),TEXT("An electrochemical cell holding energy for discharge under load."),0);
- GetMutableDefault<UHWPartRotorCore>()->Setup(BaseDesc_Rotor_C,TEXT("P_RotorCore"),TEXT("Motor Armature"),TEXT("A rotating electrical assembly that carries the motor windings."),0);
- GetMutableDefault<UHWPartStrap>()->Setup(BaseIronPlate,TEXT("P_Strap"),TEXT("Punched Strip"),TEXT("A strip of sheet metal with regularly punched openings."),0);
- GetMutableDefault<UHWPartSlugBlank>()->Setup(BaseIronPlate,TEXT("P_SlugBlank"),TEXT("Iron Punchings"),TEXT("Small metal discs sheared from sheet by a punch."),0);
- GetMutableDefault<UHWPartSlab>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_Slab"),TEXT("Steel Slab"),TEXT("A broad rectangular steel casting with enough thickness for repeated rolling."),0);
- GetMutableDefault<UHWPartMillScale>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_MillScale"),TEXT("Mill Scale"),TEXT("Brittle iron oxide that flakes away from steel during hot rolling."),0);
- GetMutableDefault<UHWPartStripCoil>()->Setup(BaseIronPlate,TEXT("P_StripCoil"),TEXT("Steel Coil"),TEXT("A continuous length of rolled steel wound tightly for transport."),0);
- GetMutableDefault<UHWPartScrap>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_Scrap"),TEXT("Steel Offcuts"),TEXT("Short, irregular lengths of steel left after cutting stock to size."),0);
- GetMutableDefault<UHWPartGrindingWheel>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_GrindingWheel"),TEXT("Grinding Wheel"),TEXT("Bonded abrasive grains remove thin layers of metal as the wheel turns."),0);
- GetMutableDefault<UHWPartBroach>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_Broach"),TEXT("Spline Broach"),TEXT("A row of progressively taller cutting teeth forms internal splines."),0);
- GetMutableDefault<UHWPartLoadedBroach>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_LoadedBroach"),TEXT("Broaching Fixture"),TEXT("A broach and workpiece held on a common cutting axis."),0);
- GetMutableDefault<UHWPartDullBroach>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_OT_DullBroach"),TEXT("Worn Broach"),TEXT("Worn cutting edges can no longer produce clean spline grooves."),0);
- GetMutableDefault<UHWPartGrindings>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_Grindings"),TEXT("Grinding Swarf"),TEXT("Fine curls and particles of metal shed during grinding."),0);
- GetMutableDefault<UHWPartDriveShaft>()->Setup(BaseDesc_Rotor_C,TEXT("P_DriveShaft"),TEXT("Splined Shaft"),TEXT("Longitudinal ridges transmit torque while allowing axial movement."),0);
- GetMutableDefault<UHWPartAxlebox>()->Setup(BaseDesc_Rotor_C,TEXT("P_Axlebox"),TEXT("Axle Box"),TEXT("A bearing housing that transfers vehicle weight to an axle."),0);
- GetMutableDefault<UHWPartWheelset>()->Setup(BaseDesc_Rotor_C,TEXT("P_Wheelset"),TEXT("Wheelset"),TEXT("Two flanged wheels fixed to a common railway axle."),0);
- GetMutableDefault<UHWPartFerrite>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_Ferrite"),TEXT("Ferrite Powder"),TEXT("A magnetic ceramic powder rich in iron oxide."),0);
- GetMutableDefault<UHWPartMagnet>()->Setup(BaseWire,TEXT("P_Magnet"),TEXT("Permanent Magnet"),TEXT("A magnetised body that maintains its field without an external current."),0);
- GetMutableDefault<UHWPartRotorStack>()->Setup(BaseDesc_Rotor_C,TEXT("P_RotorStack"),TEXT("Magnetic Rotor"),TEXT("A balanced rotor with magnets arranged around its circumference."),0);
- GetMutableDefault<UHWPartPolishingPad>()->Setup(BaseDesc_Fabric_C,TEXT("P_PolishingPad"),TEXT("Polishing Pad"),TEXT("A compliant surface that distributes fine abrasive across an optical part."),0);
- GetMutableDefault<UHWPartSpentPad>()->Setup(BaseDesc_Fabric_C,TEXT("P_SpentPad"),TEXT("Loaded Lapping Plate"),TEXT("A lapping surface loaded with spent abrasive and glass particles."),0);
- GetMutableDefault<UHWPartOpticalFlat>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_OpticalFlat"),TEXT("Optical Flat"),TEXT("A polished reference plane for measuring tiny deviations in flatness."),0);
- GetMutableDefault<UHWPartLensBlank>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_LensBlank"),TEXT("Lens Blank"),TEXT("An unfinished piece of optical glass with material left for grinding."),0);
- GetMutableDefault<UHWPartInterferometer>()->Setup(BaseDesc_CrystalOscillator_C,TEXT("P_Interferometer"),TEXT("Interferometer"),TEXT("Overlapping light waves reveal minute differences in optical path length."),0);
+ GetMutableDefault<UHWPartDie>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_Die"),TEXT("Gear Die"),TEXT("A hardened tool with the inverse profile of a gear's teeth."),0);
+ GetMutableDefault<UHWPartWornDie>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_WornDie"),TEXT("Worn Gear Die"),TEXT("Rounded tooth edges leave the die unable to hold its original tolerances."),0);
+ GetMutableDefault<UHWPartPressKit>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_PressKit"),TEXT("Loaded Gear Die"),TEXT("A gear die charged with metal blanks for a pressing cycle."),0);
+ GetMutableDefault<UHWPartBearingBlank>()->Setup(BaseIronPlate,TEXT("P_V3_BearingBlank"),TEXT("Bearing Race"),TEXT("A precision ring with a track for rolling bearing elements."),0);
+ GetMutableDefault<UHWPartBearingTray>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_BearingTray"),TEXT("Loaded Quench Rack"),TEXT("A rack of bearing races spaced for even cooling during quenching."),0);
+ GetMutableDefault<UHWPartEmptyTray>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_EmptyTray"),TEXT("Quench Rack"),TEXT("An open rack that lets quenching fluid reach every side of a part."),0);
+ GetMutableDefault<UHWPartFilterFrame>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_FilterFrame"),TEXT("Filter Basket"),TEXT("A perforated carrier that supports filter media under pressure."),0);
+ GetMutableDefault<UHWPartLoadedFilter>()->Setup(BaseDesc_Filter_C,TEXT("P_V3_LoadedFilter"),TEXT("Loaded Filter Basket"),TEXT("A filter basket fitted with a fresh filtering layer."),0);
+ GetMutableDefault<UHWPartFilterCake>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_FilterCake"),TEXT("Copper Filter Cake"),TEXT("A compact layer of copper-bearing solids left on a filter."),0);
+ GetMutableDefault<UHWPartCeramicBed>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_CeramicBed"),TEXT("Porous Ceramic"),TEXT("A network of fine pores lets liquid pass while trapping particles."),0);
+ GetMutableDefault<UHWPartCopperSludge>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_CopperSludge"),TEXT("Copper Sludge"),TEXT("A thick suspension of finely divided copper minerals."),0);
+ GetMutableDefault<UHWPartMineralSalt>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_MineralSalt"),TEXT("Mineral Salts"),TEXT("Crystalline salts left behind as mineral solutions concentrate."),0);
+ GetMutableDefault<UHWPartPackingRing>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_PackingRing"),TEXT("Gland Packing"),TEXT("Compressible packing that seals around a moving shaft."),0);
+ GetMutableDefault<UHWPartServiceKit>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_ServiceKit"),TEXT("Maintenance Kit"),TEXT("A matched set of replacement parts for routine machinery servicing."),0);
+ GetMutableDefault<UHWPartCellStack>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_CellStack"),TEXT("Electrode Stack"),TEXT("Alternating electrode layers expose a large area to the electrolyte."),0);
+ GetMutableDefault<UHWPartSpentCell>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_SpentCell"),TEXT("Discharged Cell"),TEXT("An intact cell with little usable charge remaining."),0);
+ GetMutableDefault<UHWPartChargedCell>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_ChargedCell"),TEXT("Charged Cell"),TEXT("An electrochemical cell holding energy for discharge under load."),0);
+ GetMutableDefault<UHWPartRotorCore>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_RotorCore"),TEXT("Motor Armature"),TEXT("A rotating electrical assembly that carries the motor windings."),0);
+ GetMutableDefault<UHWPartStrap>()->Setup(BaseIronPlate,TEXT("P_V3_Strap"),TEXT("Punched Strip"),TEXT("A strip of sheet metal with regularly punched openings."),0);
+ GetMutableDefault<UHWPartSlugBlank>()->Setup(BaseIronPlate,TEXT("P_V3_SlugBlank"),TEXT("Iron Punchings"),TEXT("Small metal discs sheared from sheet by a punch."),0);
+ GetMutableDefault<UHWPartSlab>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_Slab"),TEXT("Steel Slab"),TEXT("A broad rectangular steel casting with enough thickness for repeated rolling."),0);
+ GetMutableDefault<UHWPartMillScale>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_MillScale"),TEXT("Mill Scale"),TEXT("Brittle iron oxide that flakes away from steel during hot rolling."),0);
+ GetMutableDefault<UHWPartStripCoil>()->Setup(BaseIronPlate,TEXT("P_V3_StripCoil"),TEXT("Steel Coil"),TEXT("A continuous length of rolled steel wound tightly for transport."),0);
+ GetMutableDefault<UHWPartScrap>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_Scrap"),TEXT("Steel Offcuts"),TEXT("Short, irregular lengths of steel left after cutting stock to size."),0);
+ GetMutableDefault<UHWPartGrindingWheel>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_GrindingWheel"),TEXT("Grinding Wheel"),TEXT("Bonded abrasive grains remove thin layers of metal as the wheel turns."),0);
+ GetMutableDefault<UHWPartBroach>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_Broach"),TEXT("Spline Broach"),TEXT("A row of progressively taller cutting teeth forms internal splines."),0);
+ GetMutableDefault<UHWPartLoadedBroach>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_LoadedBroach"),TEXT("Broaching Fixture"),TEXT("A broach and workpiece held on a common cutting axis."),0);
+ GetMutableDefault<UHWPartDullBroach>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DullBroach"),TEXT("Worn Broach"),TEXT("Worn cutting edges can no longer produce clean spline grooves."),0);
+ GetMutableDefault<UHWPartGrindings>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_Grindings"),TEXT("Grinding Swarf"),TEXT("Fine curls and particles of metal shed during grinding."),0);
+ GetMutableDefault<UHWPartDriveShaft>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DriveShaft"),TEXT("Splined Shaft"),TEXT("Longitudinal ridges transmit torque while allowing axial movement."),0);
+ GetMutableDefault<UHWPartAxlebox>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Axlebox"),TEXT("Axle Box"),TEXT("A bearing housing that transfers vehicle weight to an axle."),0);
+ GetMutableDefault<UHWPartWheelset>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Wheelset"),TEXT("Wheelset"),TEXT("Two flanged wheels fixed to a common railway axle."),0);
+ GetMutableDefault<UHWPartFerrite>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_Ferrite"),TEXT("Ferrite Powder"),TEXT("A magnetic ceramic powder rich in iron oxide."),0);
+ GetMutableDefault<UHWPartMagnet>()->Setup(BaseWire,TEXT("P_V3_Magnet"),TEXT("Permanent Magnet"),TEXT("A magnetised body that maintains its field without an external current."),0);
+ GetMutableDefault<UHWPartRotorStack>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_RotorStack"),TEXT("Magnetic Rotor"),TEXT("A balanced rotor with magnets arranged around its circumference."),0);
+ GetMutableDefault<UHWPartPolishingPad>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_PolishingPad"),TEXT("Polishing Pad"),TEXT("A compliant surface that distributes fine abrasive across an optical part."),0);
+ GetMutableDefault<UHWPartSpentPad>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_SpentPad"),TEXT("Loaded Lapping Plate"),TEXT("A lapping surface loaded with spent abrasive and glass particles."),0);
+ GetMutableDefault<UHWPartOpticalFlat>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_OpticalFlat"),TEXT("Optical Flat"),TEXT("A polished reference plane for measuring tiny deviations in flatness."),0);
+ GetMutableDefault<UHWPartLensBlank>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_LensBlank"),TEXT("Lens Blank"),TEXT("An unfinished piece of optical glass with material left for grinding."),0);
+ GetMutableDefault<UHWPartInterferometer>()->Setup(BaseDesc_CrystalOscillator_C,TEXT("P_V3_Interferometer"),TEXT("Interferometer"),TEXT("Overlapping light waves reveal minute differences in optical path length."),0);
 }
 static void HWSetupCatalogue120(UClass* BaseWater, UClass* BaseCoal, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_CopperIngot_C, UClass* BaseDesc_PetroleumCoke_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Plastic_C, UClass* BaseDesc_Filter_C)
 {
- GetMutableDefault<UHWPartInverter>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Inverter"),TEXT("Traction Inverter"),TEXT("An electronic drive that varies the frequency and voltage supplied to a traction motor."),0);
- GetMutableDefault<UHWPartBearingSteel>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_BearingSteel"),TEXT("Bearing Steel"),TEXT("Clean, hard steel that resists fatigue under repeated rolling contact."),0);
- GetMutableDefault<UHWPartEmulsion>()->Setup(BaseWater,TEXT("P_Emulsion"),TEXT("Cutting Fluid"),TEXT("A suspension of oil droplets in water that cools and lubricates a cutting edge."),1);
- GetMutableDefault<UHWPartSumpOil>()->Setup(BaseWater,TEXT("P_OT_SumpOil"),TEXT("Spent Cutting Fluid"),TEXT("Used cutting fluid carrying metal fines and degraded oil."),1);
- GetMutableDefault<UHWPartCokingCoal>()->Setup(BaseCoal,TEXT("P_CokingCoal"),TEXT("Sized Coal"),TEXT("Coal screened to a narrow size range for even heating in a coke oven."),0);
- GetMutableDefault<UHWPartCoalFines>()->Setup(BaseCoal,TEXT("P_CoalFines"),TEXT("Coal Fines"),TEXT("Small carbon-rich fragments that pass through the coal screen."),0);
- GetMutableDefault<UHWPartCoke>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_Coke"),TEXT("Foundry Coke"),TEXT("A porous, carbon-rich fuel that retains its shape in a hot furnace."),0);
- GetMutableDefault<UHWPartCoalTar>()->Setup(BaseWater,TEXT("P_CoalTar"),TEXT("Coal Tar"),TEXT("A dark, viscous condensate from heating coal in the absence of air."),1);
- GetMutableDefault<UHWPartCreosote>()->Setup(BaseWater,TEXT("P_Creosote"),TEXT("Creosote"),TEXT("A heavy aromatic oil fraction distilled from coal tar."),1);
- GetMutableDefault<UHWPartPitch>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_Pitch"),TEXT("Binder Pitch"),TEXT("A thick carbon-rich binder that holds fine particles together during forming."),0);
- GetMutableDefault<UHWPartCarbonBlack>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_CarbonBlack"),TEXT("Carbon Black"),TEXT("Very fine carbon particles with a large surface area."),0);
- GetMutableDefault<UHWPartCarbonBlock>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_CarbonBlock"),TEXT("Carbon Block"),TEXT("A dense mass of carbon pressed into a regular shape."),0);
- GetMutableDefault<UHWPartGraphiteRod>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_GraphiteRod"),TEXT("Graphite Electrode"),TEXT("A heat-resistant conductor that carries current into a furnace."),0);
- GetMutableDefault<UHWPartCarbonBrush>()->Setup(BaseWire,TEXT("P_CarbonBrush"),TEXT("Carbon Brush"),TEXT("A sliding electrical contact that wears gradually against a rotating surface."),0);
- GetMutableDefault<UHWPartRefractory>()->Setup(BaseDesc_Cement_C,TEXT("P_Refractory"),TEXT("Furnace Brick"),TEXT("A heat-resistant brick that protects the furnace shell."),0);
- GetMutableDefault<UHWPartActivatedCarbon>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_ActivatedCarbon"),TEXT("Activated Carbon"),TEXT("A highly porous carbon surface traps dissolved impurities."),0);
- GetMutableDefault<UHWPartCatalyst>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_Catalyst"),TEXT("Cracking Catalyst"),TEXT("A porous solid that helps split heavy hydrocarbons into lighter fractions."),0);
- GetMutableDefault<UHWPartSpentCatalyst>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_SpentCatalyst"),TEXT("Spent Catalyst"),TEXT("Carbon deposits obstruct the active surface of the catalyst."),0);
- GetMutableDefault<UHWPartSpentFilter>()->Setup(BaseDesc_Filter_C,TEXT("P_SpentFilter"),TEXT("Spent Carbon"),TEXT("Adsorbed contaminants occupy the pores of this carbon filter."),0);
- GetMutableDefault<UHWPartBrine>()->Setup(BaseWater,TEXT("P_Brine"),TEXT("Brine"),TEXT("Water with a high concentration of dissolved salts."),1);
- GetMutableDefault<UHWPartCaustic>()->Setup(BaseWater,TEXT("P_Caustic"),TEXT("Caustic Soda"),TEXT("A strong alkaline liquor that dissolves aluminium compounds in ore."),1);
- GetMutableDefault<UHWPartSolvent>()->Setup(BaseWater,TEXT("P_Solvent"),TEXT("Industrial Solvent"),TEXT("A liquid that dissolves oils and organic residues."),1);
- GetMutableDefault<UHWPartSpentSolvent>()->Setup(BaseWater,TEXT("P_SpentSolvent"),TEXT("Spent Solvent"),TEXT("Dissolved residues reduce the cleaning capacity of this solvent."),1);
- GetMutableDefault<UHWPartEtchant>()->Setup(BaseWater,TEXT("P_Etchant"),TEXT("Etching Solution"),TEXT("A reactive solution that removes exposed copper from a circuit panel."),1);
- GetMutableDefault<UHWPartSpentEtchant>()->Setup(BaseWater,TEXT("P_SpentEtchant"),TEXT("Spent Etchant"),TEXT("Copper dissolved from etched panels has depleted the active solution."),1);
- GetMutableDefault<UHWPartDigestLiquor>()->Setup(BaseWater,TEXT("P_DigestLiquor"),TEXT("Digestion Liquor"),TEXT("Hot alkaline liquor that extracts soluble aluminium compounds from laterite."),1);
- GetMutableDefault<UHWPartSpentLiquor>()->Setup(BaseWater,TEXT("P_OT_SpentLiquor"),TEXT("Spent Liquor"),TEXT("Residual process liquor left after aluminium recovery."),1);
- GetMutableDefault<UHWPartQuicklime>()->Setup(BaseDesc_Cement_C,TEXT("P_Quicklime"),TEXT("Quicklime"),TEXT("A reactive calcium oxide formed when chalk releases carbon dioxide under heat."),0);
- GetMutableDefault<UHWPartBleach>()->Setup(BaseDesc_Cement_C,TEXT("P_Bleach"),TEXT("Bleaching Powder"),TEXT("An oxidising powder that breaks down coloured impurities."),0);
- GetMutableDefault<UHWPartGypsum>()->Setup(BaseDesc_Cement_C,TEXT("P_Gypsum"),TEXT("Gypsum"),TEXT("A soft calcium sulphate mineral that contains water in its crystal structure."),0);
- GetMutableDefault<UHWPartCopperFlake>()->Setup(BaseIronPlate,TEXT("P_CopperFlake"),TEXT("Copper Flakes"),TEXT("Thin copper fragments recovered from a metal-bearing solution."),0);
- GetMutableDefault<UHWPartLaminate>()->Setup(BaseDesc_Plastic_C,TEXT("P_Laminate"),TEXT("Copper Clad Laminate"),TEXT("An insulating substrate bonded to a thin layer of copper."),0);
- GetMutableDefault<UHWPartEtchedPanel>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_EtchedPanel"),TEXT("Etched Panel"),TEXT("A circuit panel with narrow copper tracks separated by exposed insulation."),0);
- GetMutableDefault<UHWPartMaskFilm>()->Setup(BaseDesc_Plastic_C,TEXT("P_MaskFilm"),TEXT("Dry Film Resist"),TEXT("A light-sensitive film that protects selected areas of copper during etching."),0);
- GetMutableDefault<UHWPartCleanWafer>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_CleanWafer"),TEXT("Polished Wafer"),TEXT("A polished silicon surface free of particles that could spoil a circuit pattern."),0);
- GetMutableDefault<UHWPartFilterMedia>()->Setup(BaseDesc_Plastic_C,TEXT("P_FilterMedia"),TEXT("Filter Media"),TEXT("A permeable layer with fine passages that trap suspended solids."),0);
- GetMutableDefault<UHWPartDryCrude>()->Setup(BaseWater,TEXT("P_DryCrude"),TEXT("Settled Crude Oil"),TEXT("Crude oil separated from free water and settled sediment."),1);
- GetMutableDefault<UHWPartHotCrude>()->Setup(BaseWater,TEXT("P_HotCrude"),TEXT("Heated Crude Oil"),TEXT("Heated crude with lighter fractions beginning to vaporise."),1);
- GetMutableDefault<UHWPartNaphtha>()->Setup(BaseWater,TEXT("P_Naphtha"),TEXT("Naphtha"),TEXT("A volatile petroleum fraction rich in short-chain hydrocarbons."),1);
- GetMutableDefault<UHWPartPellet>()->Setup(BaseDesc_Plastic_C,TEXT("P_Pellet"),TEXT("Polymer Pellets"),TEXT("Small uniform grains of polymer that melt evenly during moulding."),0);
+ GetMutableDefault<UHWPartInverter>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Inverter"),TEXT("Traction Inverter"),TEXT("An electronic drive that varies the frequency and voltage supplied to a traction motor."),0);
+ GetMutableDefault<UHWPartBearingSteel>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_BearingSteel"),TEXT("Bearing Steel"),TEXT("Clean, hard steel that resists fatigue under repeated rolling contact."),0);
+ GetMutableDefault<UHWPartEmulsion>()->Setup(BaseWater,TEXT("P_V3_Emulsion"),TEXT("Cutting Fluid"),TEXT("A suspension of oil droplets in water that cools and lubricates a cutting edge."),1);
+ GetMutableDefault<UHWPartSumpOil>()->Setup(BaseWater,TEXT("P_V3_SumpOil"),TEXT("Spent Cutting Fluid"),TEXT("Used cutting fluid carrying metal fines and degraded oil."),1);
+ GetMutableDefault<UHWPartCokingCoal>()->Setup(BaseCoal,TEXT("P_V3_CokingCoal"),TEXT("Sized Coal"),TEXT("Coal screened to a narrow size range for even heating in a coke oven."),0);
+ GetMutableDefault<UHWPartCoalFines>()->Setup(BaseCoal,TEXT("P_V3_CoalFines"),TEXT("Coal Fines"),TEXT("Small carbon-rich fragments that pass through the coal screen."),0);
+ GetMutableDefault<UHWPartCoke>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_Coke"),TEXT("Foundry Coke"),TEXT("A porous, carbon-rich fuel that retains its shape in a hot furnace."),0);
+ GetMutableDefault<UHWPartCoalTar>()->Setup(BaseWater,TEXT("P_V3_CoalTar"),TEXT("Coal Tar"),TEXT("A dark, viscous condensate from heating coal in the absence of air."),1);
+ GetMutableDefault<UHWPartCreosote>()->Setup(BaseWater,TEXT("P_V3_Creosote"),TEXT("Creosote"),TEXT("A heavy aromatic oil fraction distilled from coal tar."),1);
+ GetMutableDefault<UHWPartPitch>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_Pitch"),TEXT("Binder Pitch"),TEXT("A thick carbon-rich binder that holds fine particles together during forming."),0);
+ GetMutableDefault<UHWPartCarbonBlack>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_CarbonBlack"),TEXT("Carbon Black"),TEXT("Very fine carbon particles with a large surface area."),0);
+ GetMutableDefault<UHWPartCarbonBlock>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_CarbonBlock"),TEXT("Carbon Block"),TEXT("A dense mass of carbon pressed into a regular shape."),0);
+ GetMutableDefault<UHWPartGraphiteRod>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_GraphiteRod"),TEXT("Graphite Electrode"),TEXT("A heat-resistant conductor that carries current into a furnace."),0);
+ GetMutableDefault<UHWPartCarbonBrush>()->Setup(BaseWire,TEXT("P_V3_CarbonBrush"),TEXT("Carbon Brush"),TEXT("A sliding electrical contact that wears gradually against a rotating surface."),0);
+ GetMutableDefault<UHWPartRefractory>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Refractory"),TEXT("Furnace Brick"),TEXT("A heat-resistant brick that protects the furnace shell."),0);
+ GetMutableDefault<UHWPartActivatedCarbon>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_ActivatedCarbon"),TEXT("Activated Carbon"),TEXT("A highly porous carbon surface traps dissolved impurities."),0);
+ GetMutableDefault<UHWPartCatalyst>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_Catalyst"),TEXT("Cracking Catalyst"),TEXT("A porous solid that helps split heavy hydrocarbons into lighter fractions."),0);
+ GetMutableDefault<UHWPartSpentCatalyst>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_SpentCatalyst"),TEXT("Spent Catalyst"),TEXT("Carbon deposits obstruct the active surface of the catalyst."),0);
+ GetMutableDefault<UHWPartSpentFilter>()->Setup(BaseDesc_Filter_C,TEXT("P_V3_SpentFilter"),TEXT("Spent Carbon"),TEXT("Adsorbed contaminants occupy the pores of this carbon filter."),0);
+ GetMutableDefault<UHWPartBrine>()->Setup(BaseWater,TEXT("P_V3_Brine"),TEXT("Brine"),TEXT("Water with a high concentration of dissolved salts."),1);
+ GetMutableDefault<UHWPartCaustic>()->Setup(BaseWater,TEXT("P_V3_Caustic"),TEXT("Caustic Soda"),TEXT("A strong alkaline liquor that dissolves aluminium compounds in ore."),1);
+ GetMutableDefault<UHWPartSolvent>()->Setup(BaseWater,TEXT("P_V3_Solvent"),TEXT("Industrial Solvent"),TEXT("A liquid that dissolves oils and organic residues."),1);
+ GetMutableDefault<UHWPartSpentSolvent>()->Setup(BaseWater,TEXT("P_V3_SpentSolvent"),TEXT("Spent Solvent"),TEXT("Dissolved residues reduce the cleaning capacity of this solvent."),1);
+ GetMutableDefault<UHWPartEtchant>()->Setup(BaseWater,TEXT("P_V3_Etchant"),TEXT("Etching Solution"),TEXT("A reactive solution that removes exposed copper from a circuit panel."),1);
+ GetMutableDefault<UHWPartSpentEtchant>()->Setup(BaseWater,TEXT("P_V3_SpentEtchant"),TEXT("Spent Etchant"),TEXT("Copper dissolved from etched panels has depleted the active solution."),1);
+ GetMutableDefault<UHWPartDigestLiquor>()->Setup(BaseWater,TEXT("P_V3_DigestLiquor"),TEXT("Digestion Liquor"),TEXT("Hot alkaline liquor that extracts soluble aluminium compounds from laterite."),1);
+ GetMutableDefault<UHWPartSpentLiquor>()->Setup(BaseWater,TEXT("P_V3_SpentLiquor"),TEXT("Spent Liquor"),TEXT("Residual process liquor left after aluminium recovery."),1);
+ GetMutableDefault<UHWPartQuicklime>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Quicklime"),TEXT("Quicklime"),TEXT("A reactive calcium oxide formed when chalk releases carbon dioxide under heat."),0);
+ GetMutableDefault<UHWPartBleach>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Bleach"),TEXT("Bleaching Powder"),TEXT("An oxidising powder that breaks down coloured impurities."),0);
+ GetMutableDefault<UHWPartGypsum>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Gypsum"),TEXT("Gypsum"),TEXT("A soft calcium sulphate mineral that contains water in its crystal structure."),0);
+ GetMutableDefault<UHWPartCopperFlake>()->Setup(BaseIronPlate,TEXT("P_V3_CopperFlake"),TEXT("Copper Flakes"),TEXT("Thin copper fragments recovered from a metal-bearing solution."),0);
+ GetMutableDefault<UHWPartLaminate>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Laminate"),TEXT("Copper Clad Laminate"),TEXT("An insulating substrate bonded to a thin layer of copper."),0);
+ GetMutableDefault<UHWPartEtchedPanel>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_EtchedPanel"),TEXT("Etched Panel"),TEXT("A circuit panel with narrow copper tracks separated by exposed insulation."),0);
+ GetMutableDefault<UHWPartMaskFilm>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_MaskFilm"),TEXT("Dry Film Resist"),TEXT("A light-sensitive film that protects selected areas of copper during etching."),0);
+ GetMutableDefault<UHWPartCleanWafer>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_CleanWafer"),TEXT("Polished Wafer"),TEXT("A polished silicon surface free of particles that could spoil a circuit pattern."),0);
+ GetMutableDefault<UHWPartFilterMedia>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_FilterMedia"),TEXT("Filter Media"),TEXT("A permeable layer with fine passages that trap suspended solids."),0);
+ GetMutableDefault<UHWPartDryCrude>()->Setup(BaseWater,TEXT("P_V3_DryCrude"),TEXT("Settled Crude Oil"),TEXT("Crude oil separated from free water and settled sediment."),1);
+ GetMutableDefault<UHWPartHotCrude>()->Setup(BaseWater,TEXT("P_V3_HotCrude"),TEXT("Heated Crude Oil"),TEXT("Heated crude with lighter fractions beginning to vaporise."),1);
+ GetMutableDefault<UHWPartNaphtha>()->Setup(BaseWater,TEXT("P_V3_Naphtha"),TEXT("Naphtha"),TEXT("A volatile petroleum fraction rich in short-chain hydrocarbons."),1);
+ GetMutableDefault<UHWPartPellet>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Pellet"),TEXT("Polymer Pellets"),TEXT("Small uniform grains of polymer that melt evenly during moulding."),0);
 }
 static void HWSetupCatalogue160(UClass* BaseBandedore, UClass* BaseWater, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Plastic_C, UClass* BaseDesc_AluminumScrap_C, UClass* BaseDesc_SpaceElevatorPart_1_C)
 {
- GetMutableDefault<UHWPartGum>()->Setup(BaseDesc_Plastic_C,TEXT("P_Gum"),TEXT("Uncured Rubber"),TEXT("Elastic polymer stock awaiting the crosslinks that give rubber its lasting shape."),0);
- GetMutableDefault<UHWPartIdler>()->Setup(BaseDesc_Rotor_C,TEXT("P_Idler"),TEXT("Conveyor Idler"),TEXT("A free-turning roller supports the conveyor belt between drive stations."),0);
- GetMutableDefault<UHWPartTapBox>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_TapBox"),TEXT("Cable Junction Box"),TEXT("An enclosed junction protects the connections where a cable branches."),0);
- GetMutableDefault<UHWPartGirder>()->Setup(BaseIronPlate,TEXT("P_Girder"),TEXT("Lattice Girder"),TEXT("A triangulated steel web gives a long beam stiffness with less weight."),0);
- GetMutableDefault<UHWPartPallet>()->Setup(BaseIronPlate,TEXT("P_Pallet"),TEXT("Returnable Pallet"),TEXT("A reusable freight platform with open channels for lifting forks."),0);
- GetMutableDefault<UHWPartBeltLoad>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_BeltLoad"),TEXT("Pallet of Idlers"),TEXT("A secured load of conveyor rollers ready for transport."),0);
- GetMutableDefault<UHWPartGridLoad>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_GridLoad"),TEXT("Electrical Pallet"),TEXT("A pallet of electrical fittings secured against movement in transit."),0);
- GetMutableDefault<UHWPartTrussLoad>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_TrussLoad"),TEXT("Bundled Girders"),TEXT("A strapped bundle of lattice girders with aligned lifting points."),0);
- GetMutableDefault<UHWPartLimeMeal>()->Setup(BaseDesc_Cement_C,TEXT("P_LimeMeal"),TEXT("Ground Chalk"),TEXT("Finely ground chalk with a consistent grain size for mixing."),0);
- GetMutableDefault<UHWPartCuRod>()->Setup(BaseIronPlate,TEXT("P_DrawnBars"),TEXT("Copper Rod"),TEXT("Straight lengths of drawn copper with a uniform round section."),0);
- GetMutableDefault<UHWPartArmoured>()->Setup(BaseWire,TEXT("P_Armoured"),TEXT("Wound Stator Core"),TEXT("Insulated windings surround the fixed magnetic core of a motor."),0);
- GetMutableDefault<UHWPartTurbine>()->Setup(BaseDesc_Rotor_C,TEXT("P_Turbine"),TEXT("Turbine Cartridge"),TEXT("A removable rotor and blade assembly that converts flowing steam into shaft power."),0);
- GetMutableDefault<UHWPartSteam>()->Setup(BaseWater,TEXT("P_Steam"),TEXT("Process Steam"),TEXT("Water vapour carrying heat and pressure through an industrial circuit."),2);
- GetMutableDefault<UHWPartCondensate>()->Setup(BaseWater,TEXT("P_OT_Condensate"),TEXT("Condensate"),TEXT("Liquid water recovered as steam cools and releases its heat."),1);
- GetMutableDefault<UHWPartFlyAsh>()->Setup(BaseDesc_Cement_C,TEXT("P_FlyAsh"),TEXT("Fly Ash"),TEXT("Fine mineral ash carried out of a combustion chamber by exhaust gas."),0);
- GetMutableDefault<UHWPartAshBinder>()->Setup(BaseDesc_Cement_C,TEXT("P_OT_AshBinder"),TEXT("Ash Binder"),TEXT("A cementitious blend that binds loose aggregate into a solid mass."),0);
- GetMutableDefault<UHWPartDeckPanel>()->Setup(BaseIronPlate,TEXT("P_DeckPanel"),TEXT("Precast Panel"),TEXT("A rigid slab cast to a standard span with a flat bearing surface."),0);
- GetMutableDefault<UHWPartSheave>()->Setup(BaseDesc_Rotor_C,TEXT("P_Sheave"),TEXT("Cable Sheave"),TEXT("A grooved pulley guides a loaded cable around a change of direction."),0);
- GetMutableDefault<UHWPartHaulRope>()->Setup(BaseDesc_Rotor_C,TEXT("P_HaulRope"),TEXT("Winding Rope"),TEXT("Twisted steel strands share the tension of a suspended load."),0);
- GetMutableDefault<UHWPartHaulSkip>()->Setup(BaseDesc_Rotor_C,TEXT("P_HaulSkip"),TEXT("Freight Skip"),TEXT("A suspended freight carrier with a reinforced lifting frame."),0);
- GetMutableDefault<UHWPartClay>()->Setup(BaseBandedore,TEXT("P_Clay"),TEXT("Washed Clay"),TEXT("Fine clay particles separated from sand and coarse grit by washing."),0);
- GetMutableDefault<UHWPartGreenware>()->Setup(BaseDesc_Cement_C,TEXT("P_Greenware"),TEXT("Green Brick"),TEXT("A shaped clay brick that has yet to harden in the kiln."),0);
- GetMutableDefault<UHWPartFireclay>()->Setup(BaseDesc_Cement_C,TEXT("P_Fireclay"),TEXT("Firebrick"),TEXT("A fired clay brick that withstands repeated heating and cooling."),0);
- GetMutableDefault<UHWPartSaggar>()->Setup(BaseDesc_Cement_C,TEXT("P_Saggar"),TEXT("Firing Case"),TEXT("A refractory container that shields its contents from direct kiln gases."),0);
- GetMutableDefault<UHWPartHotCase>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_HotCase"),TEXT("Sealed Pin Charge"),TEXT("A sealed case holds pins in contact with a carbon-rich packing during heating."),0);
- GetMutableDefault<UHWPartSpentCase>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_SpentCase"),TEXT("Spent Firing Case"),TEXT("A firing case containing depleted packing after heat treatment."),0);
- GetMutableDefault<UHWPartHardenedPin>()->Setup(BaseIronPlate,TEXT("P_HardenedPin"),TEXT("Hardened Pin"),TEXT("A wear-resistant outer layer protects the tougher metal at the centre of the pin."),0);
- GetMutableDefault<UHWPartLeafChain>()->Setup(BaseIronPlate,TEXT("P_LeafChain"),TEXT("Lifting Chain"),TEXT("Overlapping steel plates joined by pins carry heavy lifting loads."),0);
- GetMutableDefault<UHWPartZeolite>()->Setup(BaseDesc_Cement_C,TEXT("P_Zeolite"),TEXT("Ion Exchange Medium"),TEXT("A porous mineral that exchanges trapped ions with those dissolved in water."),0);
- GetMutableDefault<UHWPartWetZeolite>()->Setup(BaseDesc_Cement_C,TEXT("P_OT_WetZeolite"),TEXT("Exhausted Exchange Medium"),TEXT("Calcium and magnesium occupy the available exchange sites."),0);
- GetMutableDefault<UHWPartSoftWater>()->Setup(BaseWater,TEXT("P_SoftWater"),TEXT("Soft Water"),TEXT("Water with a low concentration of scale-forming minerals."),1);
- GetMutableDefault<UHWPartBitterWater>()->Setup(BaseWater,TEXT("P_BitterWater"),TEXT("Reject Brine"),TEXT("Concentrated waste brine carrying salts removed during water treatment."),1);
- GetMutableDefault<UHWPartSaltBlock>()->Setup(BaseDesc_Cement_C,TEXT("P_SaltBlock"),TEXT("Salt Cake"),TEXT("A compact mass of salts crystallised from concentrated brine."),0);
- GetMutableDefault<UHWPartGlaze>()->Setup(BaseDesc_Cement_C,TEXT("P_Glaze"),TEXT("Glaze Slip"),TEXT("A suspension of fine minerals that melts into a glassy ceramic coating."),1);
- GetMutableDefault<UHWPartPorcelain>()->Setup(BaseDesc_Cement_C,TEXT("P_Porcelain"),TEXT("Porcelain Shell"),TEXT("A dense fired ceramic shell with high electrical resistance."),0);
- GetMutableDefault<UHWPartBushing>()->Setup(BaseDesc_Rotor_C,TEXT("P_Bushing"),TEXT("Porcelain Feedthrough"),TEXT("An insulated passage that carries a conductor through a metal enclosure."),0);
- GetMutableDefault<UHWPartFoil>()->Setup(BaseIronPlate,TEXT("P_Foil"),TEXT("Copper Foil"),TEXT("A thin, flexible sheet of copper with a large conducting surface."),0);
- GetMutableDefault<UHWPartVarnish>()->Setup(BaseDesc_Plastic_C,TEXT("P_Varnish"),TEXT("Insulating Varnish"),TEXT("A liquid coating that cures into a thin electrical insulator."),1);
- GetMutableDefault<UHWPartDielectric>()->Setup(BaseDesc_Plastic_C,TEXT("P_OT_Dielectric"),TEXT("Dielectric Paper"),TEXT("Insulating paper separates adjacent layers of metal foil."),0);
- GetMutableDefault<UHWPartWoundFoil>()->Setup(BaseWire,TEXT("P_WoundFoil"),TEXT("Wound Element"),TEXT("Alternating layers of foil and insulating paper rolled into a compact cylinder."),0);
+ GetMutableDefault<UHWPartGum>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Gum"),TEXT("Uncured Rubber"),TEXT("Elastic polymer stock awaiting the crosslinks that give rubber its lasting shape."),0);
+ GetMutableDefault<UHWPartIdler>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Idler"),TEXT("Conveyor Idler"),TEXT("A free-turning roller supports the conveyor belt between drive stations."),0);
+ GetMutableDefault<UHWPartTapBox>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_TapBox"),TEXT("Cable Junction Box"),TEXT("An enclosed junction protects the connections where a cable branches."),0);
+ GetMutableDefault<UHWPartGirder>()->Setup(BaseIronPlate,TEXT("P_V3_Girder"),TEXT("Lattice Girder"),TEXT("A triangulated steel web gives a long beam stiffness with less weight."),0);
+ GetMutableDefault<UHWPartPallet>()->Setup(BaseIronPlate,TEXT("P_V3_Pallet"),TEXT("Returnable Pallet"),TEXT("A reusable freight platform with open channels for lifting forks."),0);
+ GetMutableDefault<UHWPartBeltLoad>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_BeltLoad"),TEXT("Pallet of Idlers"),TEXT("A secured load of conveyor rollers ready for transport."),0);
+ GetMutableDefault<UHWPartGridLoad>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_GridLoad"),TEXT("Electrical Pallet"),TEXT("A pallet of electrical fittings secured against movement in transit."),0);
+ GetMutableDefault<UHWPartTrussLoad>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_TrussLoad"),TEXT("Bundled Girders"),TEXT("A strapped bundle of lattice girders with aligned lifting points."),0);
+ GetMutableDefault<UHWPartLimeMeal>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_LimeMeal"),TEXT("Ground Chalk"),TEXT("Finely ground chalk with a consistent grain size for mixing."),0);
+ GetMutableDefault<UHWPartCuRod>()->Setup(BaseIronPlate,TEXT("P_V3_CuRod"),TEXT("Copper Rod"),TEXT("Straight lengths of drawn copper with a uniform round section."),0);
+ GetMutableDefault<UHWPartArmoured>()->Setup(BaseWire,TEXT("P_V3_Armoured"),TEXT("Wound Stator Core"),TEXT("Insulated windings surround the fixed magnetic core of a motor."),0);
+ GetMutableDefault<UHWPartTurbine>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Turbine"),TEXT("Turbine Cartridge"),TEXT("A removable rotor and blade assembly that converts flowing steam into shaft power."),0);
+ GetMutableDefault<UHWPartSteam>()->Setup(BaseWater,TEXT("P_V3_Steam"),TEXT("Process Steam"),TEXT("Water vapour carrying heat and pressure through an industrial circuit."),2);
+ GetMutableDefault<UHWPartCondensate>()->Setup(BaseWater,TEXT("P_V3_Condensate"),TEXT("Condensate"),TEXT("Liquid water recovered as steam cools and releases its heat."),1);
+ GetMutableDefault<UHWPartFlyAsh>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_FlyAsh"),TEXT("Fly Ash"),TEXT("Fine mineral ash carried out of a combustion chamber by exhaust gas."),0);
+ GetMutableDefault<UHWPartAshBinder>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_AshBinder"),TEXT("Ash Binder"),TEXT("A cementitious blend that binds loose aggregate into a solid mass."),0);
+ GetMutableDefault<UHWPartDeckPanel>()->Setup(BaseIronPlate,TEXT("P_V3_DeckPanel"),TEXT("Precast Panel"),TEXT("A rigid slab cast to a standard span with a flat bearing surface."),0);
+ GetMutableDefault<UHWPartSheave>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Sheave"),TEXT("Cable Sheave"),TEXT("A grooved pulley guides a loaded cable around a change of direction."),0);
+ GetMutableDefault<UHWPartHaulRope>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_HaulRope"),TEXT("Winding Rope"),TEXT("Twisted steel strands share the tension of a suspended load."),0);
+ GetMutableDefault<UHWPartHaulSkip>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_HaulSkip"),TEXT("Freight Skip"),TEXT("A suspended freight carrier with a reinforced lifting frame."),0);
+ GetMutableDefault<UHWPartClay>()->Setup(BaseBandedore,TEXT("P_V3_Clay"),TEXT("Washed Clay"),TEXT("Fine clay particles separated from sand and coarse grit by washing."),0);
+ GetMutableDefault<UHWPartGreenware>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Greenware"),TEXT("Green Brick"),TEXT("A shaped clay brick that has yet to harden in the kiln."),0);
+ GetMutableDefault<UHWPartFireclay>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Fireclay"),TEXT("Firebrick"),TEXT("A fired clay brick that withstands repeated heating and cooling."),0);
+ GetMutableDefault<UHWPartSaggar>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Saggar"),TEXT("Firing Case"),TEXT("A refractory container that shields its contents from direct kiln gases."),0);
+ GetMutableDefault<UHWPartHotCase>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_HotCase"),TEXT("Sealed Pin Charge"),TEXT("A sealed case holds pins in contact with a carbon-rich packing during heating."),0);
+ GetMutableDefault<UHWPartSpentCase>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_SpentCase"),TEXT("Spent Firing Case"),TEXT("A firing case containing depleted packing after heat treatment."),0);
+ GetMutableDefault<UHWPartHardenedPin>()->Setup(BaseIronPlate,TEXT("P_V3_HardenedPin"),TEXT("Hardened Pin"),TEXT("A wear-resistant outer layer protects the tougher metal at the centre of the pin."),0);
+ GetMutableDefault<UHWPartLeafChain>()->Setup(BaseIronPlate,TEXT("P_V3_LeafChain"),TEXT("Lifting Chain"),TEXT("Overlapping steel plates joined by pins carry heavy lifting loads."),0);
+ GetMutableDefault<UHWPartZeolite>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Zeolite"),TEXT("Ion Exchange Medium"),TEXT("A porous mineral that exchanges trapped ions with those dissolved in water."),0);
+ GetMutableDefault<UHWPartWetZeolite>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_WetZeolite"),TEXT("Exhausted Exchange Medium"),TEXT("Calcium and magnesium occupy the available exchange sites."),0);
+ GetMutableDefault<UHWPartSoftWater>()->Setup(BaseWater,TEXT("P_V3_SoftWater"),TEXT("Soft Water"),TEXT("Water with a low concentration of scale-forming minerals."),1);
+ GetMutableDefault<UHWPartBitterWater>()->Setup(BaseWater,TEXT("P_V3_BitterWater"),TEXT("Reject Brine"),TEXT("Concentrated waste brine carrying salts removed during water treatment."),1);
+ GetMutableDefault<UHWPartSaltBlock>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_SaltBlock"),TEXT("Salt Cake"),TEXT("A compact mass of salts crystallised from concentrated brine."),0);
+ GetMutableDefault<UHWPartGlaze>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Glaze"),TEXT("Glaze Slip"),TEXT("A suspension of fine minerals that melts into a glassy ceramic coating."),1);
+ GetMutableDefault<UHWPartPorcelain>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Porcelain"),TEXT("Porcelain Shell"),TEXT("A dense fired ceramic shell with high electrical resistance."),0);
+ GetMutableDefault<UHWPartBushing>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Bushing"),TEXT("Porcelain Feedthrough"),TEXT("An insulated passage that carries a conductor through a metal enclosure."),0);
+ GetMutableDefault<UHWPartFoil>()->Setup(BaseIronPlate,TEXT("P_V3_Foil"),TEXT("Copper Foil"),TEXT("A thin, flexible sheet of copper with a large conducting surface."),0);
+ GetMutableDefault<UHWPartVarnish>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Varnish"),TEXT("Insulating Varnish"),TEXT("A liquid coating that cures into a thin electrical insulator."),1);
+ GetMutableDefault<UHWPartDielectric>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_Dielectric"),TEXT("Dielectric Paper"),TEXT("Insulating paper separates adjacent layers of metal foil."),0);
+ GetMutableDefault<UHWPartWoundFoil>()->Setup(BaseWire,TEXT("P_V3_WoundFoil"),TEXT("Wound Element"),TEXT("Alternating layers of foil and insulating paper rolled into a compact cylinder."),0);
 }
 static void HWSetupCatalogue200(UClass* BaseBandedore, UClass* BaseCopperore, UClass* BaseCoal, UClass* BaseQuartz, UClass* BaseBauxite, UClass* BaseLimestone, UClass* BaseHardDrive, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_PetroleumCoke_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_QuartzCrystal_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_CrystalOscillator_C, UClass* BaseDesc_Sulfur_C, UClass* BaseDesc_OreGold_C, UClass* BaseDesc_SAM_C, UClass* BaseDesc_OreUranium_C)
 {
- GetMutableDefault<UHWPartCapacitor>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Capacitor"),TEXT("Power Capacitor"),TEXT("Conductive layers separated by insulation store electrical charge."),0);
- GetMutableDefault<UHWPartContactor>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Contactor"),TEXT("Line Contactor"),TEXT("An electromagnetic switch that controls a heavy electrical load."),0);
- GetMutableDefault<UHWPartCubicle>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Cubicle"),TEXT("Switchgear Cubicle"),TEXT("An enclosed bank of switches and protective devices for a power circuit."),0);
- GetMutableDefault<UHWPartDrivePack>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_DrivePack"),TEXT("Variable Speed Drive"),TEXT("A power controller that adjusts motor speed by varying the supply frequency."),0);
- GetMutableDefault<UHWPartBellows>()->Setup(BaseDesc_Rotor_C,TEXT("P_Bellows"),TEXT("Metal Bellows"),TEXT("Thin metal folds flex to accommodate movement while maintaining a sealed joint."),0);
- GetMutableDefault<UHWPartBackingPump>()->Setup(BaseDesc_Rotor_C,TEXT("P_BackingPump"),TEXT("Vacuum Pump"),TEXT("A pump that removes bulk gas from a chamber before high vacuum operation."),0);
- GetMutableDefault<UHWPartViewport>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_Viewport"),TEXT("Optical Viewport"),TEXT("A sealed optical window that withstands a pressure difference."),0);
- GetMutableDefault<UHWPartColdTrap>()->Setup(BaseDesc_Rotor_C,TEXT("P_ColdTrap"),TEXT("Cold Trap"),TEXT("A chilled surface captures vapours before they reach the vacuum pump."),0);
- GetMutableDefault<UHWPartVacuumBench>()->Setup(BaseDesc_Rotor_C,TEXT("P_VacuumBench"),TEXT("Vacuum Chamber"),TEXT("A sealed vessel with ports for evacuation, observation and process equipment."),0);
- GetMutableDefault<UHWPartMirrorBlank>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_MirrorBlank"),TEXT("Mirror Blank"),TEXT("A shaped optical substrate awaiting its reflective coating."),0);
- GetMutableDefault<UHWPartMirror>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_Mirror"),TEXT("First Surface Mirror"),TEXT("The reflective layer sits on the front face, avoiding a second reflection through glass."),0);
- GetMutableDefault<UHWPartSpectrometer>()->Setup(BaseDesc_CrystalOscillator_C,TEXT("P_Spectrometer"),TEXT("Optical Spectrometer"),TEXT("An optical instrument that separates light into its component wavelengths."),0);
- GetMutableDefault<UHWPartLoadedChamber>()->Setup(BaseDesc_Rotor_C,TEXT("P_LoadedChamber"),TEXT("Loaded Vacuum Chamber"),TEXT("A sealed vacuum chamber holding a prepared coating charge."),0);
- GetMutableDefault<UHWPartGetter>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_Getter"),TEXT("Getter Cartridge"),TEXT("A reactive cartridge that binds traces of gas inside a vacuum chamber."),0);
- GetMutableDefault<UHWPartSpentGetter>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_SpentGetter"),TEXT("Empty Getter Rack"),TEXT("An empty holder left after the active getter material is consumed."),0);
- GetMutableDefault<UHWPartCrucible>()->Setup(BaseDesc_Cement_C,TEXT("P_Crucible"),TEXT("Evaporation Crucible"),TEXT("A heat-resistant vessel that holds coating material as it vaporises."),0);
- GetMutableDefault<UHWPartCharge>()->Setup(BaseHardDrive,TEXT("P_Charge"),TEXT("Evaporation Charge"),TEXT("A measured quantity of coating material prepared for evaporation."),0);
- GetMutableDefault<UHWPartSample>()->Setup(BaseHardDrive,TEXT("P_Sample"),TEXT("Alloy Coupon"),TEXT("A small piece of alloy with a prepared face for composition testing."),0);
- GetMutableDefault<UHWPartAssay>()->Setup(BaseHardDrive,TEXT("P_Assay"),TEXT("Spectrum Record"),TEXT("A record of the wavelengths and intensities measured from a sample."),0);
- GetMutableDefault<UHWPartStandard>()->Setup(BaseHardDrive,TEXT("P_Standard"),TEXT("Calibration Standard"),TEXT("A reference sample of known composition for checking instrument accuracy."),0);
- GetMutableDefault<UHWPartSiderite>()->Setup(BaseBandedore,TEXT("P_Siderite"),TEXT("Siderite"),TEXT("A dense iron carbonate. Weathered surfaces develop a rusty brown coating."));
- GetMutableDefault<UHWPartChalcopyrite>()->Setup(BaseCopperore,TEXT("P_Chalcopyrite"),TEXT("Chalcopyrite"),TEXT("A brassy copper and iron sulphide with a characteristic metallic sheen."));
- GetMutableDefault<UHWPartMarl>()->Setup(BaseLimestone,TEXT("P_Marl"),TEXT("Chalk"),TEXT("A soft carbonate rock composed largely of fine calcite grains."));
- GetMutableDefault<UHWPartShale>()->Setup(BaseCoal,TEXT("P_Shale"),TEXT("Bituminous Coal"),TEXT("A dark sedimentary fuel with alternating dull and glossy bands."));
- GetMutableDefault<UHWPartQuartzite>()->Setup(BaseQuartz,TEXT("P_Quartzite"),TEXT("Quartzite"),TEXT("A hard rock composed of tightly interlocking quartz grains."));
- GetMutableDefault<UHWPartLaterite>()->Setup(BaseBauxite,TEXT("P_Laterite"),TEXT("Laterite"),TEXT("A deeply weathered, iron-stained deposit rich in aluminium minerals."));
- GetMutableDefault<UHWPartBrimstone>()->Setup(BaseDesc_Sulfur_C,TEXT("P_Brimstone"),TEXT("Native Sulfur"),TEXT("Bright yellow crystals of elemental sulphur embedded in the host rock."));
- GetMutableDefault<UHWPartAuriferite>()->Setup(BaseDesc_OreGold_C,TEXT("P_Auriferite"),TEXT("Calaverite"),TEXT("A gold telluride with fine inclusions of caterium in local deposits."));
- GetMutableDefault<UHWPartBreccia>()->Setup(BaseDesc_SAM_C,TEXT("P_Breccia"),TEXT("Fluorite"),TEXT("Purple fluorite crystals enclosing scattered pockets of SAM."));
- GetMutableDefault<UHWPartVeinstone>()->Setup(BaseDesc_OreUranium_C,TEXT("P_Veinstone"),TEXT("Uraninite"),TEXT("A dense, radioactive oxide mineral with a dark, pitch-like lustre."));
- GetMutableDefault<UHWPartGrit>()->Setup(BaseBandedore,TEXT("P_Grit"),TEXT("Silica Grit"),TEXT("Hard silica grains separated from softer mineral fragments."),0);
- GetMutableDefault<UHWPartGangue>()->Setup(BaseBandedore,TEXT("P_OT_Gangue"),TEXT("Screenings"),TEXT("Mixed rock fragments screened out of crushed ore."),0);
- GetMutableDefault<UHWPartFlux>()->Setup(BaseDesc_Cement_C,TEXT("P_OT_Flux"),TEXT("Kiln Flux"),TEXT("A mineral blend that helps impurities separate from molten metal as slag."),0);
- GetMutableDefault<UHWPartBlackSand>()->Setup(BaseBandedore,TEXT("P_OT_BlackSand"),TEXT("Heavy Sand"),TEXT("A dense sand containing grains of cassiterite and other heavy minerals."),0);
- GetMutableDefault<UHWPartCopperMatte>()->Setup(BaseBandedore,TEXT("P_CopperMatte"),TEXT("Copper Matte"),TEXT("A copper-rich sulphide mixture separated from the rocky portion of the ore."),0);
- GetMutableDefault<UHWPartLiner>()->Setup(BaseIronPlate,TEXT("P_Liner"),TEXT("Fired Liner"),TEXT("A replaceable fired ceramic lining that shields a vessel from heat and abrasion."),0);
- GetMutableDefault<UHWPartLead>()->Setup(BaseWire,TEXT("P_Lead"),TEXT("Insulated Lead"),TEXT("A short insulated conductor with crimped terminals."),0);
- GetMutableDefault<UHWPartLoom>()->Setup(BaseWire,TEXT("P_Loom"),TEXT("Wiring Loom"),TEXT("A bound set of insulated leads arranged to match fixed connection points."),0);
- GetMutableDefault<UHWPartRack>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_Rack"),TEXT("Relay Rack"),TEXT("A mounting frame that groups relays and their connections in one assembly."),0);
- GetMutableDefault<UHWPartCore>()->Setup(BaseWire,TEXT("P_Core"),TEXT("Core Sample"),TEXT("A cylindrical sample that preserves the sequence of rock layers in a bore."),0);
+ GetMutableDefault<UHWPartCapacitor>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Capacitor"),TEXT("Power Capacitor"),TEXT("Conductive layers separated by insulation store electrical charge."),0);
+ GetMutableDefault<UHWPartContactor>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Contactor"),TEXT("Line Contactor"),TEXT("An electromagnetic switch that controls a heavy electrical load."),0);
+ GetMutableDefault<UHWPartCubicle>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Cubicle"),TEXT("Switchgear Cubicle"),TEXT("An enclosed bank of switches and protective devices for a power circuit."),0);
+ GetMutableDefault<UHWPartDrivePack>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DrivePack"),TEXT("Variable Speed Drive"),TEXT("A power controller that adjusts motor speed by varying the supply frequency."),0);
+ GetMutableDefault<UHWPartBellows>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_Bellows"),TEXT("Metal Bellows"),TEXT("Thin metal folds flex to accommodate movement while maintaining a sealed joint."),0);
+ GetMutableDefault<UHWPartBackingPump>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_BackingPump"),TEXT("Vacuum Pump"),TEXT("A pump that removes bulk gas from a chamber before high vacuum operation."),0);
+ GetMutableDefault<UHWPartViewport>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_Viewport"),TEXT("Optical Viewport"),TEXT("A sealed optical window that withstands a pressure difference."),0);
+ GetMutableDefault<UHWPartColdTrap>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_ColdTrap"),TEXT("Cold Trap"),TEXT("A chilled surface captures vapours before they reach the vacuum pump."),0);
+ GetMutableDefault<UHWPartVacuumBench>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_VacuumBench"),TEXT("Vacuum Chamber"),TEXT("A sealed vessel with ports for evacuation, observation and process equipment."),0);
+ GetMutableDefault<UHWPartMirrorBlank>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_MirrorBlank"),TEXT("Mirror Blank"),TEXT("A shaped optical substrate awaiting its reflective coating."),0);
+ GetMutableDefault<UHWPartMirror>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_Mirror"),TEXT("First Surface Mirror"),TEXT("The reflective layer sits on the front face, avoiding a second reflection through glass."),0);
+ GetMutableDefault<UHWPartSpectrometer>()->Setup(BaseDesc_CrystalOscillator_C,TEXT("P_V3_Spectrometer"),TEXT("Optical Spectrometer"),TEXT("An optical instrument that separates light into its component wavelengths."),0);
+ GetMutableDefault<UHWPartLoadedChamber>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_LoadedChamber"),TEXT("Loaded Vacuum Chamber"),TEXT("A sealed vacuum chamber holding a prepared coating charge."),0);
+ GetMutableDefault<UHWPartGetter>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_Getter"),TEXT("Getter Cartridge"),TEXT("A reactive cartridge that binds traces of gas inside a vacuum chamber."),0);
+ GetMutableDefault<UHWPartSpentGetter>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_SpentGetter"),TEXT("Empty Getter Rack"),TEXT("An empty holder left after the active getter material is consumed."),0);
+ GetMutableDefault<UHWPartCrucible>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Crucible"),TEXT("Evaporation Crucible"),TEXT("A heat-resistant vessel that holds coating material as it vaporises."),0);
+ GetMutableDefault<UHWPartCharge>()->Setup(BaseHardDrive,TEXT("P_V3_Charge"),TEXT("Evaporation Charge"),TEXT("A measured quantity of coating material prepared for evaporation."),0);
+ GetMutableDefault<UHWPartSample>()->Setup(BaseHardDrive,TEXT("P_V3_Sample"),TEXT("Alloy Coupon"),TEXT("A small piece of alloy with a prepared face for composition testing."),0);
+ GetMutableDefault<UHWPartAssay>()->Setup(BaseHardDrive,TEXT("P_V3_Assay"),TEXT("Spectrum Record"),TEXT("A record of the wavelengths and intensities measured from a sample."),0);
+ GetMutableDefault<UHWPartStandard>()->Setup(BaseHardDrive,TEXT("P_V3_Standard"),TEXT("Calibration Standard"),TEXT("A reference sample of known composition for checking instrument accuracy."),0);
+ GetMutableDefault<UHWPartSiderite>()->Setup(BaseBandedore,TEXT("P_V3_Siderite"),TEXT("Siderite"),TEXT("A dense iron carbonate. Weathered surfaces develop a rusty brown coating."));
+ GetMutableDefault<UHWPartChalcopyrite>()->Setup(BaseCopperore,TEXT("P_V3_Chalcopyrite"),TEXT("Chalcopyrite"),TEXT("A brassy copper and iron sulphide with a characteristic metallic sheen."));
+ GetMutableDefault<UHWPartMarl>()->Setup(BaseLimestone,TEXT("P_V3_Marl"),TEXT("Chalk"),TEXT("A soft carbonate rock composed largely of fine calcite grains."));
+ GetMutableDefault<UHWPartShale>()->Setup(BaseCoal,TEXT("P_V3_Shale"),TEXT("Bituminous Coal"),TEXT("A dark sedimentary fuel with alternating dull and glossy bands."));
+ GetMutableDefault<UHWPartQuartzite>()->Setup(BaseQuartz,TEXT("P_V3_Quartzite"),TEXT("Quartzite"),TEXT("A hard rock composed of tightly interlocking quartz grains."));
+ GetMutableDefault<UHWPartLaterite>()->Setup(BaseBauxite,TEXT("P_V3_Laterite"),TEXT("Laterite"),TEXT("A deeply weathered, iron-stained deposit rich in aluminium minerals."));
+ GetMutableDefault<UHWPartBrimstone>()->Setup(BaseDesc_Sulfur_C,TEXT("P_V3_Brimstone"),TEXT("Native Sulfur"),TEXT("Bright yellow crystals of elemental sulphur embedded in the host rock."));
+ GetMutableDefault<UHWPartAuriferite>()->Setup(BaseDesc_OreGold_C,TEXT("P_V3_Auriferite"),TEXT("Calaverite"),TEXT("A gold telluride with fine inclusions of caterium in local deposits."));
+ GetMutableDefault<UHWPartBreccia>()->Setup(BaseDesc_SAM_C,TEXT("P_V3_Breccia"),TEXT("Fluorite"),TEXT("Purple fluorite crystals enclosing scattered pockets of SAM."));
+ GetMutableDefault<UHWPartVeinstone>()->Setup(BaseDesc_OreUranium_C,TEXT("P_V3_Veinstone"),TEXT("Uraninite"),TEXT("A dense, radioactive oxide mineral with a dark, pitch-like lustre."));
+ GetMutableDefault<UHWPartGrit>()->Setup(BaseBandedore,TEXT("P_V3_Grit"),TEXT("Silica Grit"),TEXT("Hard silica grains separated from softer mineral fragments."),0);
+ GetMutableDefault<UHWPartGangue>()->Setup(BaseBandedore,TEXT("P_V3_Gangue"),TEXT("Screenings"),TEXT("Mixed rock fragments screened out of crushed ore."),0);
+ GetMutableDefault<UHWPartFlux>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_Flux"),TEXT("Kiln Flux"),TEXT("A mineral blend that helps impurities separate from molten metal as slag."),0);
+ GetMutableDefault<UHWPartBlackSand>()->Setup(BaseBandedore,TEXT("P_V3_BlackSand"),TEXT("Heavy Sand"),TEXT("A dense sand containing grains of cassiterite and other heavy minerals."),0);
+ GetMutableDefault<UHWPartCopperMatte>()->Setup(BaseBandedore,TEXT("P_V3_CopperMatte"),TEXT("Copper Matte"),TEXT("A copper-rich sulphide mixture separated from the rocky portion of the ore."),0);
+ GetMutableDefault<UHWPartLiner>()->Setup(BaseIronPlate,TEXT("P_V3_Liner"),TEXT("Fired Liner"),TEXT("A replaceable fired ceramic lining that shields a vessel from heat and abrasion."),0);
+ GetMutableDefault<UHWPartLead>()->Setup(BaseWire,TEXT("P_V3_Lead"),TEXT("Insulated Lead"),TEXT("A short insulated conductor with crimped terminals."),0);
+ GetMutableDefault<UHWPartLoom>()->Setup(BaseWire,TEXT("P_V3_Loom"),TEXT("Wiring Loom"),TEXT("A bound set of insulated leads arranged to match fixed connection points."),0);
+ GetMutableDefault<UHWPartRack>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_Rack"),TEXT("Relay Rack"),TEXT("A mounting frame that groups relays and their connections in one assembly."),0);
+ GetMutableDefault<UHWPartCore>()->Setup(BaseWire,TEXT("P_V3_Core"),TEXT("Core Sample"),TEXT("A cylindrical sample that preserves the sequence of rock layers in a bore."),0);
 }
-static void HWSetupCatalogue240(UClass* BaseWater, UClass* BaseHardDrive, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_CopperIngot_C, UClass* BaseDesc_ModularFrame_C, UClass* BaseDesc_AluminumScrap_C, UClass* BaseBuildGun)
+static void HWSetupCatalogue240(UClass* BaseWater, UClass* BaseHardDrive, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CopperIngot_C, UClass* BaseDesc_PetroleumCoke_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_ModularFrame_C, UClass* BaseDesc_AluminumScrap_C)
 {
- GetMutableDefault<UHWPartSection>()->Setup(BaseIronPlate,TEXT("P_Section"),TEXT("Polished Section"),TEXT("A slice of rock polished to expose the boundaries between mineral grains."),0);
- GetMutableDefault<UHWPartLog>()->Setup(BaseHardDrive,TEXT("P_Log"),TEXT("Bore Log"),TEXT("A depth-by-depth record of the rock and mineral layers encountered during drilling."),0);
- GetMutableDefault<UHWPartPattern>()->Setup(BaseHardDrive,TEXT("P_Pattern"),TEXT("Pattern Card"),TEXT("A punched card encoding the sequence of operations for a machine tool."),0);
- GetMutableDefault<UHWPartJig>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_Jig"),TEXT("Drill Jig"),TEXT("A rigid guide that locates a drill over the same points on successive workpieces."),0);
- GetMutableDefault<UHWPartCuTube>()->Setup(BaseIronPlate,TEXT("P_OT_CuTube"),TEXT("Drawn Copper Tube"),TEXT("A hollow copper section drawn to a uniform wall thickness for heat exchangers and cooling circuits."),0);
- GetMutableDefault<UHWPartCuMesh>()->Setup(BaseWire,TEXT("P_OT_CuMesh"),TEXT("Copper Mesh"),TEXT("Fine copper wires woven into a flexible screen that conducts electricity across the weave."),0);
- GetMutableDefault<UHWPartSolderWire>()->Setup(BaseWire,TEXT("P_OT_SolderWire"),TEXT("Tin-Copper Solder"),TEXT("A tin-rich joining alloy that melts below the temperature of the copper contacts it joins."),0);
- GetMutableDefault<UHWPartCuTrim>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_OT_CuTrim"),TEXT("Copper Trimmings"),TEXT("Clean edges and webs left after copper strip passes through a stamping die."),0);
- GetMutableDefault<UHWPartConverterTap>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_OT_ConverterTap"),TEXT("Converter Casting"),TEXT("A cooled copper casting with a brittle layer of iron-rich slag on its upper face."),0);
- GetMutableDefault<UHWPartCuSlag>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_OT_CuSlag"),TEXT("Copper Smelter Slag"),TEXT("Iron and silica form a dense, glassy solid with small inclusions of copper."),0);
- GetMutableDefault<UHWPartSmelterGas>()->Setup(BaseWater,TEXT("P_OT_SmelterGas"),TEXT("Smelter Gas"),TEXT("A sulphur dioxide-rich gas collected as air oxidises the sulphides in copper matte."),2);
- GetMutableDefault<UHWPartCuAnode>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_OT_CuAnode"),TEXT("Copper Anode"),TEXT("A thick plate cast from fire-refined copper. Its two lugs hang from the bars of a refining cell."),0);
- GetMutableDefault<UHWPartCuCathode>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_OT_CuCathode"),TEXT("Copper Cathode"),TEXT("A dense sheet of high-purity copper deposited on a starter plate by electrolysis."),0);
- GetMutableDefault<UHWPartCuResidue>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_OT_CuResidue"),TEXT("Anode Slime"),TEXT("Fine insoluble particles that settle beneath the anodes during copper refining."),0);
- GetMutableDefault<UHWPartCuHarvest>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_OT_CuHarvest"),TEXT("Cathode Rack"),TEXT("A lifted set of plated cathodes with a removable tray of sediment below the plates."),0);
- GetMutableDefault<UHWBuildBreaker>()->Setup(AHWPlantBreaker::StaticClass(),TEXT("Breaker"),TEXT("Ore Crusher"),TEXT("Crushes ore into smaller pieces for smelting and separation."),0);
+ GetMutableDefault<UHWPartSection>()->Setup(BaseIronPlate,TEXT("P_V3_Section"),TEXT("Polished Section"),TEXT("A slice of rock polished to expose the boundaries between mineral grains."),0);
+ GetMutableDefault<UHWPartLog>()->Setup(BaseHardDrive,TEXT("P_V3_Log"),TEXT("Bore Log"),TEXT("A depth-by-depth record of the rock and mineral layers encountered during drilling."),0);
+ GetMutableDefault<UHWPartPattern>()->Setup(BaseHardDrive,TEXT("P_V3_Pattern"),TEXT("Pattern Card"),TEXT("A punched card encoding the sequence of operations for a machine tool."),0);
+ GetMutableDefault<UHWPartJig>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_Jig"),TEXT("Drill Jig"),TEXT("A rigid guide that locates a drill over the same points on successive workpieces."),0);
+ GetMutableDefault<UHWPartCuTube>()->Setup(BaseIronPlate,TEXT("P_V3_CuTube"),TEXT("Drawn Copper Tube"),TEXT("A hollow copper section drawn to a uniform wall thickness for heat exchangers and cooling circuits."),0);
+ GetMutableDefault<UHWPartCuMesh>()->Setup(BaseWire,TEXT("P_V3_CuMesh"),TEXT("Copper Mesh"),TEXT("Fine copper wires woven into a flexible screen that conducts electricity across the weave."),0);
+ GetMutableDefault<UHWPartSolderWire>()->Setup(BaseWire,TEXT("P_V3_SolderWire"),TEXT("Tin-Copper Solder"),TEXT("A tin-rich joining alloy that melts below the temperature of the copper contacts it joins."),0);
+ GetMutableDefault<UHWPartCuTrim>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_CuTrim"),TEXT("Copper Trimmings"),TEXT("Clean edges and webs left after copper strip passes through a stamping die."),0);
+ GetMutableDefault<UHWPartConverterTap>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_ConverterTap"),TEXT("Converter Casting"),TEXT("A cooled copper casting with a brittle layer of iron-rich slag on its upper face."),0);
+ GetMutableDefault<UHWPartCuSlag>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_CuSlag"),TEXT("Copper Smelter Slag"),TEXT("Iron and silica form a dense, glassy solid with small inclusions of copper."),0);
+ GetMutableDefault<UHWPartSmelterGas>()->Setup(BaseWater,TEXT("P_V3_SmelterGas"),TEXT("Smelter Gas"),TEXT("A sulphur dioxide-rich gas collected as air oxidises the sulphides in copper matte."),2);
+ GetMutableDefault<UHWPartCuAnode>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_CuAnode"),TEXT("Copper Anode"),TEXT("A thick plate cast from fire-refined copper. Its two lugs hang from the bars of a refining cell."),0);
+ GetMutableDefault<UHWPartCuCathode>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_CuCathode"),TEXT("Copper Cathode"),TEXT("A dense sheet of high-purity copper deposited on a starter plate by electrolysis."),0);
+ GetMutableDefault<UHWPartCuResidue>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_CuResidue"),TEXT("Anode Slime"),TEXT("Fine insoluble particles that settle beneath the anodes during copper refining."),0);
+ GetMutableDefault<UHWPartCuHarvest>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_CuHarvest"),TEXT("Cathode Rack"),TEXT("A lifted set of plated cathodes with a removable tray of sediment below the plates."),0);
+ GetMutableDefault<UHWPartDPCharcoal>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_DPCharcoal"),TEXT("Charcoal"),TEXT("Porous carbon left after the volatile compounds in wood have burned off."),0);
+ GetMutableDefault<UHWPartDPFurnaceSlag>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPFurnaceSlag"),TEXT("Furnace Slag"),TEXT("A brittle crust of flux and unwanted minerals skimmed from a melt."),0);
+ GetMutableDefault<UHWPartDPIronScrap>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPIronScrap"),TEXT("Iron Offcuts"),TEXT("The curled edges and short ends left by the rolling mill."),0);
+ GetMutableDefault<UHWPartDPFoundrySand>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPFoundrySand"),TEXT("Foundry Sand"),TEXT("Fine grains that hold a mould together while hot metal fills the cavity."),0);
+ GetMutableDefault<UHWPartDPSpentFoundrySand>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPSpentFoundrySand"),TEXT("Spent Foundry Sand"),TEXT("Broken mould sand mixed with binder and fragments of scale."),0);
+ GetMutableDefault<UHWPartDPRebar>()->Setup(BaseIronPlate,TEXT("P_V3_DPRebar"),TEXT("Rebar"),TEXT("Ribbed bar that grips the concrete around it under tension."),0);
+ GetMutableDefault<UHWPartDPAggregate>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPAggregate"),TEXT("Aggregate"),TEXT("Graded stone that forms the load-bearing skeleton of a concrete mix."),0);
+ GetMutableDefault<UHWPartDPSteelPlate>()->Setup(BaseIronPlate,TEXT("P_V3_DPSteelPlate"),TEXT("Heavy Steel Plate"),TEXT("Thick flat stock for shells and heavily loaded fabrications."),0);
+ GetMutableDefault<UHWPartDPPigIron>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_DPPigIron"),TEXT("Pig Iron"),TEXT("Carbon-rich iron tapped from a blast furnace."),0);
+ GetMutableDefault<UHWPartDPCoalGas>()->Setup(BaseWater,TEXT("P_V3_DPCoalGas"),TEXT("Coal Gas"),TEXT("A fuel gas stripped of most of its tar and suspended dust."),2);
+ GetMutableDefault<UHWPartDPCompressedAir>()->Setup(BaseWater,TEXT("P_V3_DPCompressedAir"),TEXT("Compressed Air"),TEXT("Pressurised air for converter lances and pneumatic equipment."),2);
+ GetMutableDefault<UHWPartDPOxygen>()->Setup(BaseWater,TEXT("P_V3_DPOxygen"),TEXT("Oxygen"),TEXT("The oxygen-rich fraction from air separation."),2);
+ GetMutableDefault<UHWPartDPRail>()->Setup(BaseIronPlate,TEXT("P_V3_DPRail"),TEXT("Rail"),TEXT("A rolled steel section with a wide foot and a hardened running surface."),0);
+ GetMutableDefault<UHWPartDPAxle>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPAxle"),TEXT("Axle"),TEXT("A forged shaft with machined seats for two railway wheels."),0);
+ GetMutableDefault<UHWPartDPWheelBlank>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPWheelBlank"),TEXT("Wheel Blank"),TEXT("An unfinished forging with extra material around the rim."),0);
+ GetMutableDefault<UHWPartDPRailwayWheel>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPRailwayWheel"),TEXT("Railway Wheel"),TEXT("A flanged wheel with a tapered tread that centres the wheelset on the track."),0);
+ GetMutableDefault<UHWPartDPLubricatingOil>()->Setup(BaseWater,TEXT("P_V3_DPLubricatingOil"),TEXT("Lubricating Oil"),TEXT("An oil film separates moving surfaces and carries heat away from bearings."),1);
+ GetMutableDefault<UHWPartDPBlisterCopper>()->Setup(BaseDesc_CopperIngot_C,TEXT("P_V3_DPBlisterCopper"),TEXT("Converter Copper Bars"),TEXT("Rough copper cast from a converter tap. Small gas pockets mark the surface."),0);
+ GetMutableDefault<UHWPartDPEnamelledWire>()->Setup(BaseWire,TEXT("P_V3_DPEnamelledWire"),TEXT("Enamelled Wire"),TEXT("A thin insulating film keeps adjacent turns of copper from shorting."),0);
+ GetMutableDefault<UHWPartDPBearingShell>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPBearingShell"),TEXT("Bearing Shell"),TEXT("A curved bronze liner that takes the wear inside a bearing housing."),0);
+ GetMutableDefault<UHWPartDPBronzeSwarf>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPBronzeSwarf"),TEXT("Bronze Swarf"),TEXT("Short bronze curls cut from the bore of a bearing."),0);
+ GetMutableDefault<UHWPartDPWornBearing>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPWornBearing"),TEXT("Worn Bearing"),TEXT("A scored bearing with enough sound metal left for a new lining."),0);
+ GetMutableDefault<UHWPartDPHydratedLime>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPHydratedLime"),TEXT("Hydrated Lime"),TEXT("A fine alkaline powder formed when quicklime takes up water."),0);
+ GetMutableDefault<UHWPartDPRawMeal>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPRawMeal"),TEXT("Raw Meal"),TEXT("Ground mineral feed blended to a consistent composition for the kiln."),0);
+ GetMutableDefault<UHWPartDPHotClinker>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPHotClinker"),TEXT("Hot Clinker"),TEXT("Dense nodules discharged from the hot end of a cement kiln."),0);
+}
+static void HWSetupCatalogue280(UClass* BaseWater, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_PetroleumCoke_C, UClass* BaseDesc_QuartzCrystal_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Fabric_C, UClass* BaseDesc_Filter_C, UClass* BaseDesc_ModularFrame_C, UClass* BaseDesc_AluminumScrap_C, UClass* BaseDesc_Wood_C)
+{
+ GetMutableDefault<UHWPartDPCement>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPCement"),TEXT("Cement"),TEXT("A powdered binder that sets when mixed with water."),0);
+ GetMutableDefault<UHWPartDPGranulatedSlag>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPGranulatedSlag"),TEXT("Granulated Slag"),TEXT("Rapid cooling gives the slag a glassy structure suitable for grinding."),0);
+ GetMutableDefault<UHWPartDPPrecastSection>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPPrecastSection"),TEXT("Precast Section"),TEXT("A reinforced concrete member cured before it leaves the casting bed."),0);
+ GetMutableDefault<UHWPartDPWasteWater>()->Setup(BaseWater,TEXT("P_V3_DPWasteWater"),TEXT("Waste Water"),TEXT("Process discharge carrying suspended fines and dissolved salts."),1);
+ GetMutableDefault<UHWPartDPBackfill>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPBackfill"),TEXT("Backfill"),TEXT("Graded fines and coarse stone for filling excavations."),0);
+ GetMutableDefault<UHWPartDPSulfur>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPSulfur"),TEXT("Crushed Native Sulfur"),TEXT("A yellow mineral feed separated from native sulfur deposits."),0);
+ GetMutableDefault<UHWPartDPPreparedClay>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPPreparedClay"),TEXT("Prepared Clay"),TEXT("Screened clay with an even moisture content."),0);
+ GetMutableDefault<UHWPartDPCeramic>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPCeramic"),TEXT("Fired Ceramic"),TEXT("A hard, heat-resistant body formed by firing prepared clay."),0);
+ GetMutableDefault<UHWPartDPPorcelainBody>()->Setup(BaseIronPlate,TEXT("P_V3_DPPorcelainBody"),TEXT("Porcelain Body"),TEXT("A fine ceramic blend for dense electrical insulators."),0);
+ GetMutableDefault<UHWPartDPCeramicPipe>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPCeramicPipe"),TEXT("Vitrified Pipe"),TEXT("A fired pipe with a smooth, corrosion-resistant bore."),0);
+ GetMutableDefault<UHWPartDPSpentRefractory>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPSpentRefractory"),TEXT("Spent Refractory"),TEXT("Worn pieces of furnace lining with a layer of fused slag."),0);
+ GetMutableDefault<UHWPartDPGrog>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPGrog"),TEXT("Grog"),TEXT("Crushed fired ceramic that limits shrinkage in fresh refractory mixes."),0);
+ GetMutableDefault<UHWPartDPGlass>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_DPGlass"),TEXT("Annealed Glass"),TEXT("A flat sheet cooled slowly enough to relieve internal stress."),0);
+ GetMutableDefault<UHWPartDPPotash>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPPotash"),TEXT("Potash"),TEXT("Soluble potassium salts recovered from wood ash."),0);
+ GetMutableDefault<UHWPartDPMoltenGlass>()->Setup(BaseWater,TEXT("P_V3_DPMoltenGlass"),TEXT("Molten Glass"),TEXT("A viscous glass melt ready for forming."),1);
+ GetMutableDefault<UHWPartDPHotGlass>()->Setup(BaseWater,TEXT("P_V3_DPHotGlass"),TEXT("Float Glass Ribbon"),TEXT("A continuous ribbon of hot glass leaving the float bath."),1);
+ GetMutableDefault<UHWPartDPGlassTube>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_DPGlassTube"),TEXT("Glass Tube"),TEXT("Hollow glass stock for instrument windows and sight gauges."),0);
+ GetMutableDefault<UHWPartDPCullet>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPCullet"),TEXT("Cullet"),TEXT("Clean glass fragments that melt back into the furnace charge."),0);
+ GetMutableDefault<UHWPartDPProcessWater>()->Setup(BaseWater,TEXT("P_V3_DPProcessWater"),TEXT("Process Water"),TEXT("Filtered water for washing, cooling and chemical processing."),1);
+ GetMutableDefault<UHWPartDPGlassFibre>()->Setup(BaseDesc_QuartzCrystal_C,TEXT("P_V3_DPGlassFibre"),TEXT("Glass Fibre"),TEXT("Fine strands drawn from a glass melt under tension."),0);
+ GetMutableDefault<UHWPartDPPreciousConcentrate>()->Setup(BaseIronPlate,TEXT("P_V3_DPPreciousConcentrate"),TEXT("Gold Concentrate"),TEXT("The heavy, gold-bearing fraction separated from crushed ore."),0);
+ GetMutableDefault<UHWPartDPSteelWire>()->Setup(BaseWire,TEXT("P_V3_DPSteelWire"),TEXT("Steel Wire"),TEXT("High-tensile steel strand for ropes and reinforcement."),0);
+ GetMutableDefault<UHWPartDPPressureShell>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPPressureShell"),TEXT("Pressure Shell"),TEXT("A formed steel casing that contains the working fluid under pressure."),0);
+ GetMutableDefault<UHWPartDPWood>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPWood"),TEXT("Sawn Timber"),TEXT("Straight lengths of timber trimmed for further processing."),0);
+ GetMutableDefault<UHWPartDPTreeSeed>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPTreeSeed"),TEXT("Tree Seed"),TEXT("A seed selected from a stand of mature timber."),0);
+ GetMutableDefault<UHWPartDPFibre>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPFibre"),TEXT("Plant Fibre"),TEXT("A bundle of plant stems stripped of loose leaves and dirt."),0);
+ GetMutableDefault<UHWPartDPFibreSeed>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPFibreSeed"),TEXT("Fibre Seed"),TEXT("Seed stock for crops grown for their long stems."),0);
+ GetMutableDefault<UHWPartDPAsh>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPAsh"),TEXT("Ash"),TEXT("The mineral fraction left after a fuel has burned."),0);
+ GetMutableDefault<UHWPartDPCoal>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_DPCoal"),TEXT("Stoker Coal"),TEXT("Graded pieces of coal small enough for a continuous feed."),0);
+ GetMutableDefault<UHWPartDPBark>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPBark"),TEXT("Bark"),TEXT("The fibrous outer layer removed from harvested timber."),0);
+ GetMutableDefault<UHWPartDPCompost>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPCompost"),TEXT("Compost"),TEXT("A moist growing medium rich in decomposed plant matter."),0);
+ GetMutableDefault<UHWPartDPGreenWaste>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPGreenWaste"),TEXT("Green Waste"),TEXT("Fresh stems and leaves left after the useful crop has been separated."),0);
+ GetMutableDefault<UHWPartDPOilSeed>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPOilSeed"),TEXT("Oil Seed"),TEXT("Small kernels with a high proportion of extractable oil."),0);
+ GetMutableDefault<UHWPartDPVegetableOil>()->Setup(BaseWater,TEXT("P_V3_DPVegetableOil"),TEXT("Vegetable Oil"),TEXT("Oil pressed from seed kernels and separated from the meal."),1);
+ GetMutableDefault<UHWPartDPSeedMeal>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPSeedMeal"),TEXT("Seed Meal"),TEXT("The compacted solids left in the press after oil extraction."),0);
+ GetMutableDefault<UHWPartDPFilterCloth>()->Setup(BaseDesc_Filter_C,TEXT("P_V3_DPFilterCloth"),TEXT("Filter Cloth"),TEXT("Closely woven fabric that traps fine particles as water passes through."),0);
+ GetMutableDefault<UHWPartDPClothScrap>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPClothScrap"),TEXT("Cloth Scrap"),TEXT("Narrow strips trimmed from the edges of a woven roll."),0);
+ GetMutableDefault<UHWPartDPPulp>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPPulp"),TEXT("Pulp"),TEXT("A wet mat of separated fibres ready for sheet forming."),0);
+ GetMutableDefault<UHWPartDPWaterSludge>()->Setup(BaseWater,TEXT("P_V3_DPWaterSludge"),TEXT("Water Sludge"),TEXT("A suspension of silt and organic matter from water filtration."),1);
+ GetMutableDefault<UHWPartDPSpentFilterCloth>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPSpentFilterCloth"),TEXT("Spent Filter Cloth"),TEXT("A loaded filter with sediment lodged between the threads."),0);
+}
+static void HWSetupCatalogue320(UClass* BaseWater, UClass* BaseIronPlate, UClass* BaseDesc_PetroleumCoke_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Fabric_C, UClass* BaseDesc_AluminumScrap_C, UClass* BaseDesc_Wood_C)
+{
+ GetMutableDefault<UHWPartDPContaminatedCloth>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPContaminatedCloth"),TEXT("Contaminated Cloth"),TEXT("A heavily stained filter that retained fines after the first wash."),0);
+ GetMutableDefault<UHWPartDPMineralSludge>()->Setup(BaseWater,TEXT("P_V3_DPMineralSludge"),TEXT("Mineral Sludge"),TEXT("Dense mineral fines suspended in a small volume of water."),1);
+ GetMutableDefault<UHWPartDPRawCoalGas>()->Setup(BaseWater,TEXT("P_V3_DPRawCoalGas"),TEXT("Raw Coal Gas"),TEXT("Gas from the coke ovens carrying tar droplets and dust."),2);
+ GetMutableDefault<UHWPartDPCokeFines>()->Setup(BaseDesc_PetroleumCoke_C,TEXT("P_V3_DPCokeFines"),TEXT("Coke Fines"),TEXT("Carbon-rich particles screened out of the coke charge."),0);
+ GetMutableDefault<UHWPartDPPhenol>()->Setup(BaseWater,TEXT("P_V3_DPPhenol"),TEXT("Phenol"),TEXT("A coal tar fraction used in industrial resins."),1);
+ GetMutableDefault<UHWPartDPHeavyOil>()->Setup(BaseWater,TEXT("P_V3_DPHeavyOil"),TEXT("Heavy Oil"),TEXT("A slow-flowing residue from the lower end of the distillation column."),1);
+ GetMutableDefault<UHWPartDPTreatedTimber>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPTreatedTimber"),TEXT("Treated Timber"),TEXT("Timber impregnated with preservative for outdoor service."),0);
+ GetMutableDefault<UHWPartDPWaterproofSheet>()->Setup(BaseIronPlate,TEXT("P_V3_DPWaterproofSheet"),TEXT("Waterproof Sheet"),TEXT("A flexible sheet sealed against rain and surface moisture."),0);
+ GetMutableDefault<UHWPartDPLiquidFuel>()->Setup(BaseWater,TEXT("P_V3_DPLiquidFuel"),TEXT("Blended Distillate"),TEXT("A blend of light and middle distillates with a consistent burn rate."),1);
+ GetMutableDefault<UHWPartDPGypsumBoard>()->Setup(BaseIronPlate,TEXT("P_V3_DPGypsumBoard"),TEXT("Gypsum Board"),TEXT("A gypsum core faced with paper for interior partitions."),0);
+ GetMutableDefault<UHWPartDPMetalSludge>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPMetalSludge"),TEXT("Metal Sludge"),TEXT("Wet solids carrying metal compounds from liquid treatment."),0);
+ GetMutableDefault<UHWPartDPTurpentine>()->Setup(BaseWater,TEXT("P_V3_DPTurpentine"),TEXT("Turpentine"),TEXT("A volatile solvent fraction recovered from wood resin."),1);
+ GetMutableDefault<UHWPartDPLongFibre>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPLongFibre"),TEXT("Long Fibre"),TEXT("Long strands that give rope and filter fabric their strength."),0);
+ GetMutableDefault<UHWPartDPShortFibre>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPShortFibre"),TEXT("Short Fibre"),TEXT("Short fibres that form a smooth, even layer in paper pulp."),0);
+ GetMutableDefault<UHWPartDPInsulationPaper>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPInsulationPaper"),TEXT("Insulation Paper"),TEXT("Dense, dry paper that separates the layers of a winding."),0);
+ GetMutableDefault<UHWPartDPCoatedPaper>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPCoatedPaper"),TEXT("Coated Paper"),TEXT("A sealed mineral coating gives the sheet a smooth printing surface."),0);
+ GetMutableDefault<UHWPartDPRope>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPRope"),TEXT("Rope"),TEXT("Plant fibres twisted into strands and laid together under tension."),0);
+ GetMutableDefault<UHWPartDPConcentratedBrine>()->Setup(BaseWater,TEXT("P_V3_DPConcentratedBrine"),TEXT("Concentrated Brine"),TEXT("A salt solution concentrated ahead of crystallisation."),1);
+ GetMutableDefault<UHWPartDPSalt>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPSalt"),TEXT("Salt"),TEXT("Crystals separated from concentrated brine."),0);
+ GetMutableDefault<UHWPartDPMotherLiquor>()->Setup(BaseWater,TEXT("P_V3_DPMotherLiquor"),TEXT("Mother Liquor"),TEXT("The remaining liquid after salt crystals have been removed."),1);
+ GetMutableDefault<UHWPartDPWoodChip>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPWoodChip"),TEXT("Wood Chip"),TEXT("Small, evenly cut pieces of timber for the pulp digester."),0);
+ GetMutableDefault<UHWPartDPWhiteLiquor>()->Setup(BaseWater,TEXT("P_V3_DPWhiteLiquor"),TEXT("White Liquor"),TEXT("Fresh alkaline cooking liquor for breaking down wood chips."),1);
+ GetMutableDefault<UHWPartDPBlackLiquor>()->Setup(BaseWater,TEXT("P_V3_DPBlackLiquor"),TEXT("Black Liquor"),TEXT("Spent cooking liquor containing dissolved wood compounds."),1);
+ GetMutableDefault<UHWPartDPGreenLiquor>()->Setup(BaseWater,TEXT("P_V3_DPGreenLiquor"),TEXT("Green Liquor"),TEXT("A solution of recovered pulping salts awaiting treatment with lime."),1);
+ GetMutableDefault<UHWPartDPLimeMud>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPLimeMud"),TEXT("Lime Mud"),TEXT("A wet calcium-rich residue from the pulp recovery circuit."),0);
+ GetMutableDefault<UHWPartDPDeminWater>()->Setup(BaseWater,TEXT("P_V3_DPDeminWater"),TEXT("Demineralised Water"),TEXT("Water stripped of salts that would otherwise form scale inside a boiler."),1);
+ GetMutableDefault<UHWPartDPMineralScale>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPMineralScale"),TEXT("Mineral Scale"),TEXT("Hard deposits removed from heated water circuits."),0);
+ GetMutableDefault<UHWPartDPDesaltedCrude>()->Setup(BaseWater,TEXT("P_V3_DPDesaltedCrude"),TEXT("Washed Residue"),TEXT("A heavy refinery cut washed to remove salts before vacuum separation."),1);
+ GetMutableDefault<UHWPartDPOilyWater>()->Setup(BaseWater,TEXT("P_V3_DPOilyWater"),TEXT("Oily Water"),TEXT("A mixture of wash water and entrained hydrocarbons."),1);
+ GetMutableDefault<UHWPartDPNaphtha>()->Setup(BaseWater,TEXT("P_V3_DPNaphtha"),TEXT("Cracker Feed"),TEXT("A light hydrocarbon cut reserved for the cracking furnaces."),1);
+ GetMutableDefault<UHWPartDPMiddleOil>()->Setup(BaseWater,TEXT("P_V3_DPMiddleOil"),TEXT("Middle Oil"),TEXT("A middle distillate suitable for blending into engine fuel."),1);
+ GetMutableDefault<UHWPartDPRefineryGas>()->Setup(BaseWater,TEXT("P_V3_DPRefineryGas"),TEXT("Refinery Gas"),TEXT("Light gases recovered from petroleum processing."),2);
+ GetMutableDefault<UHWPartDPHydrogen>()->Setup(BaseWater,TEXT("P_V3_DPHydrogen"),TEXT("Hydrogen"),TEXT("The light gas fraction recovered during brine electrolysis."),2);
+ GetMutableDefault<UHWPartDPDiesel>()->Setup(BaseWater,TEXT("P_V3_DPDiesel"),TEXT("Diesel"),TEXT("A middle distillate for compression-ignition engines."),1);
+ GetMutableDefault<UHWPartDPEthylene>()->Setup(BaseWater,TEXT("P_V3_DPEthylene"),TEXT("Ethylene"),TEXT("A light hydrocarbon feedstock for polymer production."),2);
+ GetMutableDefault<UHWPartDPPropylene>()->Setup(BaseWater,TEXT("P_V3_DPPropylene"),TEXT("Propylene"),TEXT("A three-carbon building block for plastics and resins."),2);
+ GetMutableDefault<UHWPartDPButadiene>()->Setup(BaseWater,TEXT("P_V3_DPButadiene"),TEXT("Butadiene"),TEXT("A flexible polymer feedstock for synthetic rubber."),1);
+ GetMutableDefault<UHWPartDPChlorine>()->Setup(BaseWater,TEXT("P_V3_DPChlorine"),TEXT("Chlorine"),TEXT("The gas released at the anode during brine electrolysis."),2);
+ GetMutableDefault<UHWPartDPTreatmentReagent>()->Setup(BaseWater,TEXT("P_V3_DPTreatmentReagent"),TEXT("Treatment Reagent"),TEXT("A solution for treating process water before reuse."),1);
+ GetMutableDefault<UHWPartDPHazardousResidue>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPHazardousResidue"),TEXT("Hazardous Residue"),TEXT("Concentrated waste kept separate from ordinary plant drainage."),0);
+}
+static void HWSetupCatalogue360(UClass* BaseWater, UClass* BaseIronPlate, UClass* BaseWire, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Plastic_C, UClass* BaseDesc_Fabric_C, UClass* BaseDesc_Filter_C, UClass* BaseDesc_ModularFrame_C, UClass* BaseDesc_AluminumScrap_C, UClass* BaseDesc_SpaceElevatorPart_1_C)
+{
+ GetMutableDefault<UHWPartDPSodaAsh>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPSodaAsh"),TEXT("Soda Ash"),TEXT("A soluble carbonate that lowers the melting temperature of a glass batch."),0);
+ GetMutableDefault<UHWPartDPCalciumChloride>()->Setup(BaseIronPlate,TEXT("P_V3_DPCalciumChloride"),TEXT("Calcium Chloride"),TEXT("A salt that readily absorbs moisture from the surrounding air."),0);
+ GetMutableDefault<UHWPartDPDesiccantCartridge>()->Setup(BaseDesc_Filter_C,TEXT("P_V3_DPDesiccantCartridge"),TEXT("Desiccant Cartridge"),TEXT("A replaceable bed of drying material for compressed air."),0);
+ GetMutableDefault<UHWPartDPWetDesiccant>()->Setup(BaseDesc_Filter_C,TEXT("P_V3_DPWetDesiccant"),TEXT("Wet Desiccant"),TEXT("A saturated cartridge with little remaining capacity to absorb moisture."),0);
+ GetMutableDefault<UHWPartDPDustSuppressant>()->Setup(BaseIronPlate,TEXT("P_V3_DPDustSuppressant"),TEXT("Dust Suppressant"),TEXT("A moisture-retaining compound for unsealed haul roads."),0);
+ GetMutableDefault<UHWPartDPEpoxy>()->Setup(BaseWater,TEXT("P_V3_DPEpoxy"),TEXT("Epoxy"),TEXT("A resin that bonds glass cloth to copper foil in layered boards."),1);
+ GetMutableDefault<UHWPartDPRubberScrap>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPRubberScrap"),TEXT("Rubber Trimmings"),TEXT("Clean offcuts from rubber sheet and seal production."),0);
+ GetMutableDefault<UHWPartDPDirtyLubricatingOil>()->Setup(BaseWater,TEXT("P_V3_DPDirtyLubricatingOil"),TEXT("Dirty Lubricating Oil"),TEXT("Oil carrying fine metal particles from bearings and gear teeth."),1);
+ GetMutableDefault<UHWPartDPSurveyCompass>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPSurveyCompass"),TEXT("Survey Compass"),TEXT("A damped magnetic needle in a calibrated housing."),0);
+ GetMutableDefault<UHWPartDPRelayPanel>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPRelayPanel"),TEXT("Relay Panel"),TEXT("A bank of relays with a common supply and numbered terminals."),0);
+ GetMutableDefault<UHWPartDPThermostat>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPThermostat"),TEXT("Thermostat"),TEXT("A temperature-operated switch with a fixed response threshold."),0);
+ GetMutableDefault<UHWPartDPInsulatedCoil>()->Setup(BaseWire,TEXT("P_V3_DPInsulatedCoil"),TEXT("Insulated Coil"),TEXT("A wound conductor separated from its core by a dielectric layer."),0);
+ GetMutableDefault<UHWPartDPProcessInstrument>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPProcessInstrument"),TEXT("Process Instrument"),TEXT("A calibrated gauge assembly for monitoring plant conditions."),0);
+ GetMutableDefault<UHWPartDPCircuitBreaker>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPCircuitBreaker"),TEXT("Circuit Breaker"),TEXT("A resettable switch that interrupts an overloaded circuit."),0);
+ GetMutableDefault<UHWPartDPSwitchPanel>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPSwitchPanel"),TEXT("Switch Panel"),TEXT("An enclosed group of breakers, relays and insulated busbars."),0);
+ GetMutableDefault<UHWPartDPAlternator>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPAlternator"),TEXT("Alternator"),TEXT("A rotating magnetic field induces alternating current in stationary windings."),0);
+ GetMutableDefault<UHWPartDPFreightInterlock>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPFreightInterlock"),TEXT("Freight Interlock"),TEXT("A relay assembly that prevents conflicting movements during loading."),0);
+ GetMutableDefault<UHWPartDPCladPanel>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPCladPanel"),TEXT("Clad Panel"),TEXT("A copper skin bonded to an insulating board."),0);
+ GetMutableDefault<UHWPartDPEtchantWaste>()->Setup(BaseWater,TEXT("P_V3_DPEtchantWaste"),TEXT("Etchant Waste"),TEXT("Used etching solution carrying dissolved copper."),1);
+ GetMutableDefault<UHWPartDPSpentRinse>()->Setup(BaseWater,TEXT("P_V3_DPSpentRinse"),TEXT("Spent Rinse"),TEXT("Dilute wash water collected after panel etching."),1);
+ GetMutableDefault<UHWPartDPEtchSludge>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPEtchSludge"),TEXT("Etch Sludge"),TEXT("Fine solids separated from the rinse stream."),0);
+ GetMutableDefault<UHWPartDPStabilisedEtchResidue>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPStabilisedEtchResidue"),TEXT("Stabilised Etch Residue"),TEXT("A bound cake of fine solids from the etching line."),0);
+ GetMutableDefault<UHWPartDPResistor>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPResistor"),TEXT("Resistor"),TEXT("A component with a controlled resistance to current flow."),0);
+ GetMutableDefault<UHWPartDPPaperCapacitor>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPPaperCapacitor"),TEXT("Paper Capacitor"),TEXT("Thin metal foils wound around layers of insulating paper."),0);
+ GetMutableDefault<UHWPartDPTensionMember>()->Setup(BaseIronPlate,TEXT("P_V3_DPTensionMember"),TEXT("Tension Member"),TEXT("A reinforced member that carries a suspended load."),0);
+ GetMutableDefault<UHWPartDPHandlingFrame>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPHandlingFrame"),TEXT("Handling Frame"),TEXT("A rigid frame with mounting points for hoist gear."),0);
+ GetMutableDefault<UHWPartDPHoistAssembly>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPHoistAssembly"),TEXT("Hoist Assembly"),TEXT("A geared lifting drum mounted in a load-bearing frame."),0);
+ GetMutableDefault<UHWPartDPLoadHandlingModule>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPLoadHandlingModule"),TEXT("Load Handling Module"),TEXT("A complete lifting unit with controls and a freight interlock."),0);
+ GetMutableDefault<UHWPartDPThermalSkid>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPThermalSkid"),TEXT("Thermal Skid"),TEXT("A pressure vessel and heat exchange circuit mounted on a common base."),0);
+ GetMutableDefault<UHWPartDPAutomatedLoadModule>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPAutomatedLoadModule"),TEXT("Automated Load Module"),TEXT("A powered hoist with electronic controls and a dedicated cooling circuit."),0);
+ GetMutableDefault<UHWPartDPExhaustSteam>()->Setup(BaseWater,TEXT("P_V3_DPExhaustSteam"),TEXT("Exhaust Steam"),TEXT("Low-pressure steam leaving the heating circuit."),2);
+ GetMutableDefault<UHWPartDPWarmCoolingWater>()->Setup(BaseWater,TEXT("P_V3_DPWarmCoolingWater"),TEXT("Warm Cooling Water"),TEXT("Water carrying heat away from a condenser."),1);
+ GetMutableDefault<UHWPartDPCoolingBlowdown>()->Setup(BaseWater,TEXT("P_V3_DPCoolingBlowdown"),TEXT("Cooling Blowdown"),TEXT("A small discharge that carries accumulated salts out of the cooling circuit."),1);
+ GetMutableDefault<UHWPartDPNitrogen>()->Setup(BaseWater,TEXT("P_V3_DPNitrogen"),TEXT("Nitrogen"),TEXT("The nitrogen-rich fraction of separated air."),2);
+ GetMutableDefault<UHWPartDPDryInstrumentAir>()->Setup(BaseWater,TEXT("P_V3_DPDryInstrumentAir"),TEXT("Dry Instrument Air"),TEXT("Compressed air with a low moisture content for pneumatic controls."),2);
+ GetMutableDefault<UHWPartDPHose>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_DPHose"),TEXT("Hose"),TEXT("A flexible line with reinforced walls and crimped end fittings."),0);
+ GetMutableDefault<UHWPartDPCargoFrame>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPCargoFrame"),TEXT("Cargo Frame"),TEXT("A steel frame that transfers the load from a freight body to its chassis."),0);
+ GetMutableDefault<UHWPartDPEmptyDrum>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPEmptyDrum"),TEXT("Empty Drum"),TEXT("A sealed steel container with a removable filling plug."),0);
+ GetMutableDefault<UHWPartDPAcidDrum>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPAcidDrum"),TEXT("Acid Drum"),TEXT("A filled transport drum with a corrosion-resistant lining."),0);
+ GetMutableDefault<UHWPartDPRopewayCarrier>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPRopewayCarrier"),TEXT("Ropeway Carrier"),TEXT("A suspended cargo cradle with a grip for the moving rope."),0);
+}
+static void HWSetupCatalogue400(UClass* BaseWater, UClass* BaseIronPlate, UClass* BaseDesc_Rotor_C, UClass* BaseDesc_CircuitBoard_C, UClass* BaseDesc_Cement_C, UClass* BaseDesc_Plastic_C, UClass* BaseDesc_Fabric_C, UClass* BaseDesc_Filter_C, UClass* BaseDesc_ModularFrame_C, UClass* BaseDesc_AluminumScrap_C, UClass* BaseDesc_SpaceElevatorPart_1_C, UClass* BaseDesc_Wood_C, UClass* BaseBuildGun)
+{
+ GetMutableDefault<UHWPartDPTire>()->Setup(BaseDesc_Plastic_C,TEXT("P_V3_DPTire"),TEXT("Tyre"),TEXT("A resilient rubber casing that spreads the load across the road."),0);
+ GetMutableDefault<UHWPartDPBeltSection>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPBeltSection"),TEXT("Belt Section"),TEXT("A short conveyor run with a reinforced carrying surface."),0);
+ GetMutableDefault<UHWPartDPIndustrialBeltSection>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPIndustrialBeltSection"),TEXT("Industrial Belt Section"),TEXT("A steel-reinforced belt section for heavy bulk cargo."),0);
+ GetMutableDefault<UHWPartDPPipeSection>()->Setup(BaseIronPlate,TEXT("P_V3_DPPipeSection"),TEXT("Pipe Section"),TEXT("A prefabricated pipe length with matching couplings."),0);
+ GetMutableDefault<UHWPartDPRailPanel>()->Setup(BaseDesc_CircuitBoard_C,TEXT("P_V3_DPRailPanel"),TEXT("Rail Panel"),TEXT("A pair of rails fixed at a common gauge."),0);
+ GetMutableDefault<UHWPartDPDieselEngine>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPDieselEngine"),TEXT("Diesel Engine"),TEXT("A compression-ignition engine assembled for freight service."),0);
+ GetMutableDefault<UHWPartDPGearbox>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPGearbox"),TEXT("Gearbox"),TEXT("Enclosed gear pairs that trade shaft speed for torque."),0);
+ GetMutableDefault<UHWPartDPFreightTruck>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPFreightTruck"),TEXT("Freight Truck"),TEXT("A heavy road vehicle prepared for shipment to a freight terminal."),0);
+ GetMutableDefault<UHWPartDPSmallEngine>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPSmallEngine"),TEXT("Small Engine"),TEXT("A compact power unit for workshop vehicles."),0);
+ GetMutableDefault<UHWPartDPHaulTractor>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPHaulTractor"),TEXT("Haul Tractor"),TEXT("A short-wheelbase towing unit for moving loaded trailers."),0);
+ GetMutableDefault<UHWPartDPCargoDeck>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPCargoDeck"),TEXT("Cargo Deck"),TEXT("A reinforced platform that distributes freight across a trailer chassis."),0);
+ GetMutableDefault<UHWPartDPRoadWheel>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPRoadWheel"),TEXT("Road Wheel"),TEXT("A hub and rim assembly for a loaded road vehicle."),0);
+ GetMutableDefault<UHWPartDPCargoTrailer>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPCargoTrailer"),TEXT("Cargo Trailer"),TEXT("A detachable load platform with a drawbar and running gear."),0);
+ GetMutableDefault<UHWPartDPSteamLocomotive>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPSteamLocomotive"),TEXT("Steam Locomotive"),TEXT("A rail traction unit with a pressure vessel and coupled drive."),0);
+ GetMutableDefault<UHWPartDPHopperWagon>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPHopperWagon"),TEXT("Hopper Wagon"),TEXT("A bulk freight body with sloped floors and bottom discharge doors."),0);
+ GetMutableDefault<UHWPartDPTankWagon>()->Setup(BaseDesc_SpaceElevatorPart_1_C,TEXT("P_V3_DPTankWagon"),TEXT("Tank Wagon"),TEXT("A pressure shell secured to a wheeled freight chassis."),0);
+ GetMutableDefault<UHWPartDPStructuralKit>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPStructuralKit"),TEXT("Structural Kit"),TEXT("A matched set of load-bearing members and fasteners."),0);
+ GetMutableDefault<UHWPartDPPrecastKit>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPPrecastKit"),TEXT("Precast Kit"),TEXT("Cured concrete members bundled for a single installation."),0);
+ GetMutableDefault<UHWPartDPUtilityKit>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPUtilityKit"),TEXT("Utility Kit"),TEXT("Pipework and fittings for a site service connection."),0);
+ GetMutableDefault<UHWPartDPSiteHoist>()->Setup(BaseDesc_Rotor_C,TEXT("P_V3_DPSiteHoist"),TEXT("Site Hoist"),TEXT("A compact lifting rig for positioning heavy plant during construction."),0);
+ GetMutableDefault<UHWPartDPSurveyTool>()->Setup(BaseDesc_ModularFrame_C,TEXT("P_V3_DPSurveyTool"),TEXT("Survey Tool"),TEXT("A sighting instrument for setting out levels and alignments."),0);
+ GetMutableDefault<UHWPartDPProtectiveClothing>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPProtectiveClothing"),TEXT("Protective Clothing"),TEXT("A set of reinforced garments for industrial site work."),0);
+ GetMutableDefault<UHWPartDPAirFilter>()->Setup(BaseDesc_Filter_C,TEXT("P_V3_DPAirFilter"),TEXT("Air Filter"),TEXT("A replaceable filter that traps airborne particles and vapours."),0);
+ GetMutableDefault<UHWPartDPRoadbedFill>()->Setup(BaseDesc_Cement_C,TEXT("P_V3_DPRoadbedFill"),TEXT("Roadbed Fill"),TEXT("A compactable mix that spreads wheel loads into the ground."),0);
+ GetMutableDefault<UHWPartDPSeedPacket>()->Setup(BaseDesc_Wood_C,TEXT("P_V3_DPSeedPacket"),TEXT("Tree Seed Packet"),TEXT("A sealed batch of tree seed for a new nursery bed."),0);
+ GetMutableDefault<UHWPartDPFibreSeedPacket>()->Setup(BaseDesc_Fabric_C,TEXT("P_V3_DPFibreSeedPacket"),TEXT("Fibre Seed Packet"),TEXT("A sealed batch of fibre crop seed for propagation."),0);
+ GetMutableDefault<UHWPartDPCarbonDioxide>()->Setup(BaseWater,TEXT("P_V3_DPCarbonDioxide"),TEXT("Carbon Dioxide"),TEXT("A dense gas released during carbonate processing."),2);
+ GetMutableDefault<UHWPartDPInertResidue>()->Setup(BaseDesc_AluminumScrap_C,TEXT("P_V3_DPInertResidue"),TEXT("Filter Press Residue"),TEXT("A compact solid left after liquid has been removed or bound."),0);
+ GetMutableDefault<UHWPartMixedSulphides>()->Setup(BaseIronPlate,TEXT("P_V3_MixedSulphides"),TEXT("Vein Concentrate"),TEXT("Dense, intergrown sulphide grains from quartz veins. Pale galena cubes sit in darker sphalerite."),0);
+ GetMutableDefault<UHWPartGalena>()->Setup(BaseIronPlate,TEXT("P_V3_Galena"),TEXT("Argentiferous Galena"),TEXT("A silver-bearing lead sulphide with bright, stepped cleavage faces."),0);
+ GetMutableDefault<UHWPartSphalerite>()->Setup(BaseIronPlate,TEXT("P_V3_Sphalerite"),TEXT("Sphalerite"),TEXT("Brown, resinous crystals of zinc sulphide, separated by density."),0);
+ GetMutableDefault<UHWPartLeadMetal>()->Setup(BaseIronPlate,TEXT("P_V3_LeadMetal"),TEXT("Lead Pig"),TEXT("A heavy, soft casting with recessed lifting lugs. Its density makes compact ballast possible."),0);
+ GetMutableDefault<UHWPartZincMetal>()->Setup(BaseIronPlate,TEXT("P_V3_ZincMetal"),TEXT("Zinc Slab"),TEXT("A shallow cast slab with a frosted surface. The zinc forms a sacrificial coating on exposed steel."),0);
+ GetMutableDefault<UHWPartSilverMetal>()->Setup(BaseIronPlate,TEXT("P_V3_SilverMetal"),TEXT("Fine Silver"),TEXT("Small silver bars with high electrical conductivity and a reflective polished surface."),0);
+ GetMutableDefault<UHWPartBrassStock>()->Setup(BaseIronPlate,TEXT("P_V3_BrassStock"),TEXT("Brass Hex Bar"),TEXT("Copper and zinc alloy drawn into hexagonal stock for valve bodies and turned fittings."),0);
+ GetMutableDefault<UHWPartHoistBallast>()->Setup(BaseIronPlate,TEXT("P_V3_HoistBallast"),TEXT("Counterweight"),TEXT("Cast lead enclosed in a bolted steel shoe. The mounting eyes take the load of a hoist return cable."),0);
+ GetMutableDefault<UHWPartLeadApron>()->Setup(BaseIronPlate,TEXT("P_V3_LeadApron"),TEXT("Shielding Sheet"),TEXT("A lead layer enclosed between folded steel skins. Overlapping edges cover the seam between panels."),0);
+ GetMutableDefault<UHWPartInspectedSet>()->Setup(BaseIronPlate,TEXT("P_V3_InspectedSet"),TEXT("Matched Bearings"),TEXT("Two measured races and a roller cage secured in a sealed transport cradle."),0);
+ GetMutableDefault<UHWBuildBreaker>()->Setup(AHWPlantBreaker::StaticClass(),TEXT("Breaker"),TEXT("Ore Crusher"),TEXT("Crushes ore, chalk and spent refractory. A second belt carries fines or aggregate."),0,UHWSectionPreparation::StaticClass(),false);
  GetMutableDefault<UHWPlaceBreaker>()->Setup(TEXT("Ore Crusher"),{FItemAmount(UHWProductIronRod::StaticClass(),4), FItemAmount(UHWProductIronPlate::StaticClass(),4)},{FItemAmount(UHWBuildBreaker::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildHearth>()->Setup(AHWPlantHearth::StaticClass(),TEXT("Hearth"),TEXT("Smelting Furnace"),TEXT("Smelts crushed siderite or iron concentrate into iron billets. Crushed chalcopyrite yields blister copper."),1);
+}
+static void HWSetupCatalogue440(UClass* BaseDesc_Battery_C, UClass* BaseBuildGun)
+{
+ GetMutableDefault<UHWBuildHearth>()->Setup(AHWPlantHearth::StaticClass(),TEXT("Hearth"),TEXT("Smelting Furnace"),TEXT("Smelts crushed ore and remelts scrap. Charcoal improves iron recovery, with slag discharged on a second belt. The furnace also carbonises sawn timber."),1,UHWSectionSmelting::StaticClass(),false);
  GetMutableDefault<UHWPlaceHearth>()->Setup(TEXT("Smelting Furnace"),{FItemAmount(UHWProductIronPlate::StaticClass(),6), FItemAmount(UHWPartChannel::StaticClass(),2)},{FItemAmount(UHWBuildHearth::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildRollstand>()->Setup(AHWPlantRollstand::StaticClass(),TEXT("Rollstand"),TEXT("Rolling Mill"),TEXT("Rolls metal stock into sheets, channels and pipe. The rollers can also form polymer sheet."),2);
+ GetMutableDefault<UHWBuildRollstand>()->Setup(AHWPlantRollstand::StaticClass(),TEXT("Rollstand"),TEXT("Rolling Mill"),TEXT("Rolls billets into sheet, bar and structural sections. A second belt collects offcuts and mill scale."),2,UHWSectionForming::StaticClass(),false);
  GetMutableDefault<UHWPlaceRollstand>()->Setup(TEXT("Rolling Mill"),{FItemAmount(UHWProductIronRod::StaticClass(),6), FItemAmount(UHWProductIronPlate::StaticClass(),4)},{FItemAmount(UHWBuildRollstand::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildToolbench>()->Setup(AHWPlantToolbench::StaticClass(),TEXT("Toolbench"),TEXT("Machining Center"),TEXT("Cuts gears, pins and fasteners from metal blanks."),3);
+ GetMutableDefault<UHWBuildToolbench>()->Setup(AHWPlantToolbench::StaticClass(),TEXT("Toolbench"),TEXT("Machining Center"),TEXT("Cuts gears, shafts, contacts and fasteners. A separate outlet collects swarf and trimmings."),3,UHWSectionMachineTools::StaticClass(),false);
  GetMutableDefault<UHWPlaceToolbench>()->Setup(TEXT("Machining Center"),{FItemAmount(UHWProductIronPlate::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),2)},{FItemAmount(UHWBuildToolbench::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildFittingtable>()->Setup(AHWPlantFittingtable::StaticClass(),TEXT("Fittingtable"),TEXT("Mechanical Assembler"),TEXT("Brings parts from four conveyors together at a single assembly fixture. Output amplification is disabled to prevent duplicate returns."),4);
+ GetMutableDefault<UHWBuildFittingtable>()->Setup(AHWPlantFittingtable::StaticClass(),TEXT("Fittingtable"),TEXT("Mechanical Assembler"),TEXT("Brings parts from four conveyors together at a single assembly fixture. Output amplification is disabled to prevent duplicate returns."),4,UHWSectionAssembly::StaticClass(),false);
  GetMutableDefault<UHWPlaceFittingtable>()->Setup(TEXT("Mechanical Assembler"),{FItemAmount(UHWPartChannel::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),4), FItemAmount(UHWPartRivets::StaticClass(),12)},{FItemAmount(UHWBuildFittingtable::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildShaker>()->Setup(AHWPlantShaker::StaticClass(),TEXT("Shaker"),TEXT("Ore Separator"),TEXT("Sorts crushed ore, scrap and mill scale into two separate conveyor streams. Output amplification is disabled to prevent duplicate returns."),5);
+ GetMutableDefault<UHWBuildShaker>()->Setup(AHWPlantShaker::StaticClass(),TEXT("Shaker"),TEXT("Ore Separator"),TEXT("Sorts ore and salvaged parts. Three discharge belts keep crushed siderite, heavy sand and aggregate separate. Output amplification is disabled to prevent duplicate returns."),5,UHWSectionPreparation::StaticClass(),false);
  GetMutableDefault<UHWPlaceShaker>()->Setup(TEXT("Ore Separator"),{FItemAmount(UHWPartChannel::StaticClass(),4), FItemAmount(UHWPartDrum::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),4)},{FItemAmount(UHWBuildShaker::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildAlloypot>()->Setup(AHWPlantAlloypot::StaticClass(),TEXT("Alloypot"),TEXT("Alloy Furnace"),TEXT("Melts two solid ingredients together to produce alloys such as bronze."),6);
+ GetMutableDefault<UHWBuildAlloypot>()->Setup(AHWPlantAlloypot::StaticClass(),TEXT("Alloypot"),TEXT("Alloy Furnace"),TEXT("Melts and casts alloys in a tilting ladle. Slag or spent moulding sand leaves on a separate belt."),6,UHWSectionSmelting::StaticClass(),false);
  GetMutableDefault<UHWPlaceAlloypot>()->Setup(TEXT("Alloy Furnace"),{FItemAmount(UHWPartCasing::StaticClass(),2), FItemAmount(UHWPartTube::StaticClass(),4), FItemAmount(UHWPartLiftpump::StaticClass(),1)},{FItemAmount(UHWBuildAlloypot::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildKiln>()->Setup(AHWPlantKiln::StaticClass(),TEXT("Kiln"),TEXT("Rotary Kiln"),TEXT("Fires cement and sinters ferrite in a rotating drum. Some batches also release kiln gas. Output amplification is disabled to prevent duplicate returns."),7);
- GetMutableDefault<UHWPlaceKiln>()->Setup(TEXT("Rotary Kiln"),{FItemAmount(UHWProductSteelPipe::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),20), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartLiftpump::StaticClass(),1)},{FItemAmount(UHWBuildKiln::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildGantry>()->Setup(AHWPlantGantry::StaticClass(),TEXT("Gantry"),TEXT("Assembly Gantry"),TEXT("Lifts heavy components into position to assemble compressors, traction units and cloud engines. Output amplification is disabled to prevent duplicate returns."),8);
- GetMutableDefault<UHWPlaceGantry>()->Setup(TEXT("Assembly Gantry"),{FItemAmount(UHWPartPoweredwinch::StaticClass(),2), FItemAmount(UHWPartTrestle::StaticClass(),8), FItemAmount(UHWPartTripplate::StaticClass(),2), FItemAmount(UHWProductSteelPlateReinforced::StaticClass(),8), FItemAmount(UHWPartLoom::StaticClass(),4)},{FItemAmount(UHWBuildGantry::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildMelttower>()->Setup(AHWPlantMelttower::StaticClass(),TEXT("Melttower"),TEXT("Induction Furnace"),TEXT("Melts iron concentrate and delivers molten iron to a continuous caster by pipe."),9);
+ GetMutableDefault<UHWBuildKiln>()->Setup(AHWPlantKiln::StaticClass(),TEXT("Kiln"),TEXT("Rotary Kiln"),TEXT("Calcines chalk, fires ceramics and sinters ferrite in a rotating drum. A pipe collects exhaust or condensate. Output amplification is disabled to prevent duplicate returns."),7,UHWSectionMinerals::StaticClass(),false);
+ GetMutableDefault<UHWPlaceKiln>()->Setup(TEXT("Rotary Kiln"),{FItemAmount(UHWPartSheet::StaticClass(),16), FItemAmount(UHWProductIronRod::StaticClass(),7), FItemAmount(UHWPartMarl::StaticClass(),20), FItemAmount(UHWProductWire::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),10)},{FItemAmount(UHWBuildKiln::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildGantry>()->Setup(AHWPlantGantry::StaticClass(),TEXT("Gantry"),TEXT("Assembly Gantry"),TEXT("Lifts heavy components into position to assemble compressors, traction units and cloud engines. Output amplification is disabled to prevent duplicate returns."),8,UHWSectionAssembly::StaticClass(),false);
+ GetMutableDefault<UHWPlaceGantry>()->Setup(TEXT("Assembly Gantry"),{FItemAmount(UHWPartGirder::StaticClass(),96), FItemAmount(UHWPartGear::StaticClass(),20), FItemAmount(UHWPartBearingset::StaticClass(),15), FItemAmount(UHWProductCement::StaticClass(),108), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildGantry::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildMelttower>()->Setup(AHWPlantMelttower::StaticClass(),TEXT("Melttower"),TEXT("Induction Furnace"),TEXT("Melts iron concentrate and delivers molten iron to a continuous caster by pipe."),9,UHWSectionSmelting::StaticClass(),false);
  GetMutableDefault<UHWPlaceMelttower>()->Setup(TEXT("Induction Furnace"),{FItemAmount(UHWPartCompressor::StaticClass(),3), FItemAmount(UHWPartInsulator::StaticClass(),12)},{FItemAmount(UHWBuildMelttower::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildCastingwheel>()->Setup(AHWPlantCastingwheel::StaticClass(),TEXT("Castingwheel"),TEXT("Continuous Caster"),TEXT("Cools a continuous stream of molten iron and cuts the solid metal into billets."),10);
+ GetMutableDefault<UHWBuildCastingwheel>()->Setup(AHWPlantCastingwheel::StaticClass(),TEXT("Castingwheel"),TEXT("Continuous Caster"),TEXT("Cools a continuous stream of molten iron and cuts the solid metal into billets."),10,UHWSectionCasting::StaticClass(),false);
  GetMutableDefault<UHWPlaceCastingwheel>()->Setup(TEXT("Continuous Caster"),{FItemAmount(UHWPartPressurebed::StaticClass(),6), FItemAmount(UHWPartMotor::StaticClass(),4)},{FItemAmount(UHWBuildCastingwheel::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildStill>()->Setup(AHWPlantStill::StaticClass(),TEXT("Still"),TEXT("Solvent Still"),TEXT("Distils prepared feedstocks into fuels and solvents and recovers residual solids. Output amplification is disabled to prevent duplicate returns."),11);
+ GetMutableDefault<UHWBuildStill>()->Setup(AHWPlantStill::StaticClass(),TEXT("Still"),TEXT("Solvent Still"),TEXT("Distils prepared feedstocks into fuels and solvents and recovers residual solids. Output amplification is disabled to prevent duplicate returns."),11,UHWSectionChemical::StaticClass(),false);
  GetMutableDefault<UHWPlaceStill>()->Setup(TEXT("Solvent Still"),{FItemAmount(UHWProductSteelPipe::StaticClass(),18), FItemAmount(UHWPartPoweredwinch::StaticClass(),1), FItemAmount(UHWPartValvechest::StaticClass(),2), FItemAmount(UHWProductSteelPlateReinforced::StaticClass(),4)},{FItemAmount(UHWBuildStill::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildMixer>()->Setup(AHWPlantMixer::StaticClass(),TEXT("Mixer"),TEXT("Industrial Mixer"),TEXT("Blends oil, kiln gas and water into coolant. Other batches recover mineral filler. Output amplification is disabled to prevent duplicate returns."),12);
-}
-static void HWSetupCatalogue280(UClass* BaseDesc_Battery_C, UClass* BaseBuildGun, UClass* BaseWorkBench)
-{
- GetMutableDefault<UHWPlaceMixer>()->Setup(TEXT("Industrial Mixer"),{FItemAmount(UHWPartMotor::StaticClass(),3), FItemAmount(UHWPartCheckvalve::StaticClass(),8)},{FItemAmount(UHWBuildMixer::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildCleanbench>()->Setup(AHWPlantCleanbench::StaticClass(),TEXT("Cleanbench"),TEXT("Precision Assembler"),TEXT("Holds circuit boards, connectors and optical components in alignment during assembly."),13);
+ GetMutableDefault<UHWBuildMixer>()->Setup(AHWPlantMixer::StaticClass(),TEXT("Mixer"),TEXT("Industrial Mixer"),TEXT("Blends graded aggregate into backfill and mixes mineral slurries, pulp and industrial fluids. Output amplification is disabled to prevent duplicate returns."),12,UHWSectionChemical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceMixer>()->Setup(TEXT("Industrial Mixer"),{FItemAmount(UHWPartSheet::StaticClass(),10), FItemAmount(UHWProductIronRod::StaticClass(),5), FItemAmount(UHWProductCement::StaticClass(),7), FItemAmount(UHWPartSpindle::StaticClass(),2)},{FItemAmount(UHWBuildMixer::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildCleanbench>()->Setup(AHWPlantCleanbench::StaticClass(),TEXT("Cleanbench"),TEXT("Precision Assembler"),TEXT("Holds circuit boards, connectors and optical components in alignment during assembly."),13,UHWSectionElectronics::StaticClass(),false);
  GetMutableDefault<UHWPlaceCleanbench>()->Setup(TEXT("Precision Assembler"),{FItemAmount(UHWProductSteelPipe::StaticClass(),6), FItemAmount(UHWPartGovernor::StaticClass(),1), FItemAmount(UHWPartInsulator::StaticClass(),4), FItemAmount(UHWPartSwitchblock::StaticClass(),6)},{FItemAmount(UHWBuildCleanbench::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildWetassembly>()->Setup(AHWPlantWetassembly::StaticClass(),TEXT("Wetassembly"),TEXT("Hydraulic Press"),TEXT("Presses components together under hydraulic load. Three conveyor inputs and a pipe supply the press. Output amplification is disabled to prevent duplicate returns."),14);
- GetMutableDefault<UHWPlaceWetassembly>()->Setup(TEXT("Hydraulic Press"),{FItemAmount(UHWPartMotor::StaticClass(),2), FItemAmount(UHWPartManifold::StaticClass(),4)},{FItemAmount(UHWBuildWetassembly::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildWashdeck>()->Setup(AHWPlantWashdeck::StaticClass(),TEXT("Washdeck"),TEXT("Ore Washer"),TEXT("Washes ore and quenches loaded racks. The second conveyor carries racks, salts or tailings. Output amplification is disabled to prevent duplicate returns."),15);
+ GetMutableDefault<UHWBuildWetassembly>()->Setup(AHWPlantWetassembly::StaticClass(),TEXT("Wetassembly"),TEXT("Hydraulic Press"),TEXT("Presses components together under hydraulic load. Three conveyor inputs and a pipe supply the press. Output amplification is disabled to prevent duplicate returns."),14,UHWSectionForming::StaticClass(),false);
+ GetMutableDefault<UHWPlaceWetassembly>()->Setup(TEXT("Hydraulic Press"),{FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWPartGear::StaticClass(),5), FItemAmount(UHWPartCuTube::StaticClass(),8), FItemAmount(UHWPartRivets::StaticClass(),22)},{FItemAmount(UHWBuildWetassembly::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildWashdeck>()->Setup(AHWPlantWashdeck::StaticClass(),TEXT("Washdeck"),TEXT("Ore Washer"),TEXT("Washes ore, leaches ash and cleans filter cloth. A drain carries wastewater separately from recovered solids. Output amplification is disabled to prevent duplicate returns."),15,UHWSectionPreparation::StaticClass(),false);
  GetMutableDefault<UHWPlaceWashdeck>()->Setup(TEXT("Ore Washer"),{FItemAmount(UHWProductSteelPlate::StaticClass(),8), FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWProductModularFrame::StaticClass(),4)},{FItemAmount(UHWBuildWashdeck::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildCylindermill>()->Setup(AHWPlantCylindermill::StaticClass(),TEXT("Cylindermill"),TEXT("Paper Mill"),TEXT("Processes mineral pulp into felt and card stock using water and kiln gas."),16);
+ GetMutableDefault<UHWBuildCylindermill>()->Setup(AHWPlantCylindermill::StaticClass(),TEXT("Cylindermill"),TEXT("Paper Mill"),TEXT("Processes mineral pulp into felt and card stock using water and kiln gas."),16,UHWSectionTimber::StaticClass(),false);
  GetMutableDefault<UHWPlaceCylindermill>()->Setup(TEXT("Paper Mill"),{FItemAmount(UHWPartMotor::StaticClass(),3), FItemAmount(UHWPartManifold::StaticClass(),2), FItemAmount(UHWPartGauze::StaticClass(),6)},{FItemAmount(UHWBuildCylindermill::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildRidgeRotor>()->Setup(AHWPlantRidgeRotor::StaticClass(),TEXT("RidgeRotor"),TEXT("Wind Turbine Mk.1"),TEXT("A compact wind turbine rated at 24 MW."),17);
+ GetMutableDefault<UHWBuildRidgeRotor>()->Setup(AHWPlantRidgeRotor::StaticClass(),TEXT("RidgeRotor"),TEXT("Wind Turbine Mk.1"),TEXT("A compact wind turbine rated at 24 MW."),17,UHWSectionGeneration::StaticClass(),true);
  GetMutableDefault<UHWPlaceRidgeRotor>()->Setup(TEXT("Wind Turbine Mk.1"),{FItemAmount(UHWProductMotor::StaticClass(),6), FItemAmount(UHWPartGovernor::StaticClass(),2), FItemAmount(UHWProductSteelPlate::StaticClass(),20), FItemAmount(UHWProductCable::StaticClass(),24)},{FItemAmount(UHWBuildRidgeRotor::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildHighMast>()->Setup(AHWPlantHighMast::StaticClass(),TEXT("HighMast"),TEXT("Wind Turbine Mk.2"),TEXT("A 150 MW wind turbine with a battery-backed governor."),18);
+ GetMutableDefault<UHWBuildHighMast>()->Setup(AHWPlantHighMast::StaticClass(),TEXT("HighMast"),TEXT("Wind Turbine Mk.2"),TEXT("A 150 MW wind turbine with a battery-backed governor."),18,UHWSectionGeneration::StaticClass(),true);
  GetMutableDefault<UHWPlaceHighMast>()->Setup(TEXT("Wind Turbine Mk.2"),{FItemAmount(UHWProductComputer::StaticClass(),6), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),10), FItemAmount(BaseDesc_Battery_C,16), FItemAmount(UHWPartPoweredwinch::StaticClass(),6), FItemAmount(UHWPartCubicle::StaticClass(),2), FItemAmount(UHWPartLoom::StaticClass(),8)},{FItemAmount(UHWBuildHighMast::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildSettler>()->Setup(AHWPlantSettler::StaticClass(),TEXT("Settler"),TEXT("Settling Tank"),TEXT("Separates water from crude oil. Both outlets must drain before the next batch can settle."),19);
+ GetMutableDefault<UHWBuildSettler>()->Setup(AHWPlantSettler::StaticClass(),TEXT("Settler"),TEXT("Settling Tank"),TEXT("Separates water from crude oil. Both outlets must drain before the next batch can settle."),19,UHWSectionWater::StaticClass(),false);
  GetMutableDefault<UHWPlaceSettler>()->Setup(TEXT("Settling Tank"),{FItemAmount(UHWPartSheet::StaticClass(),24), FItemAmount(UHWPartTube::StaticClass(),8), FItemAmount(UHWPartCheckvalve::StaticClass(),4)},{FItemAmount(UHWBuildSettler::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildPreheater>()->Setup(AHWPlantPreheater::StaticClass(),TEXT("Preheater"),TEXT("Feed Heater"),TEXT("Heats oil before fractionation. Heat recovery reduces the demand for fresh water."),20);
+ GetMutableDefault<UHWBuildPreheater>()->Setup(AHWPlantPreheater::StaticClass(),TEXT("Preheater"),TEXT("Feed Heater"),TEXT("Heats oil before fractionation. Heat recovery reduces the demand for fresh water."),20,UHWSectionOil::StaticClass(),false);
  GetMutableDefault<UHWPlacePreheater>()->Setup(TEXT("Feed Heater"),{FItemAmount(UHWProductSteelPipe::StaticClass(),16), FItemAmount(UHWPartSheet::StaticClass(),12), FItemAmount(UHWProductCopperSheet::StaticClass(),8), FItemAmount(UHWPartFireclay::StaticClass(),8)},{FItemAmount(UHWBuildPreheater::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildFractionator>()->Setup(AHWPlantFractionator::StaticClass(),TEXT("Fractionator"),TEXT("Fractionating Column"),TEXT("Separates heated oil into naphtha and heavy oil residue. Each fraction leaves through its own pipe."),21);
- GetMutableDefault<UHWPlaceFractionator>()->Setup(TEXT("Fractionating Column"),{FItemAmount(UHWProductSteelPipe::StaticClass(),24), FItemAmount(UHWProductModularFrame::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartCheckvalve::StaticClass(),6), FItemAmount(UHWPartLiner::StaticClass(),6)},{FItemAmount(UHWBuildFractionator::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildReactor>()->Setup(AHWPlantReactor::StaticClass(),TEXT("Reactor"),TEXT("Process Reactor"),TEXT("Controls the temperature of a stirred batch to produce polymers or recover process chemicals. Output amplification is disabled to prevent duplicate returns."),22);
- GetMutableDefault<UHWPlaceReactor>()->Setup(TEXT("Process Reactor"),{FItemAmount(UHWPartCasing::StaticClass(),6), FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWProductRotor::StaticClass(),4), FItemAmount(UHWPartCheckvalve::StaticClass(),4), FItemAmount(UHWPartLiner::StaticClass(),4)},{FItemAmount(UHWBuildReactor::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildFiller>()->Setup(AHWPlantFiller::StaticClass(),TEXT("Filler"),TEXT("Filling Station"),TEXT("Fills and empties containers of liquid or gas. Empty containers leave by conveyor. Output amplification is disabled to prevent duplicate returns."),23);
- GetMutableDefault<UHWPlaceFiller>()->Setup(TEXT("Filling Station"),{FItemAmount(UHWProductSteelPlate::StaticClass(),6), FItemAmount(UHWPartCheckvalve::StaticClass(),2), FItemAmount(UHWPartSpindle::StaticClass(),4)},{FItemAmount(UHWBuildFiller::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildOilMill>()->Setup(AHWPlantOilMill::StaticClass(),TEXT("OilMill"),TEXT("Wet Machining Center"),TEXT("Machines parts under a stream of cutting fluid. Used fluid leaves through a separate outlet for recovery. Output amplification is disabled to prevent duplicate returns."),24);
- GetMutableDefault<UHWPlaceOilMill>()->Setup(TEXT("Wet Machining Center"),{FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartTrestle::StaticClass(),4), FItemAmount(UHWProductSteelPipe::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),2)},{FItemAmount(UHWBuildOilMill::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildAccelerator>()->Setup(AHWPlantAccelerator::StaticClass(),TEXT("Accelerator"),TEXT("Induction Ring"),TEXT("Circulates a charge through a ring of electromagnets. Draws 500 MW while operating."),25);
- GetMutableDefault<UHWPlaceAccelerator>()->Setup(TEXT("Induction Ring"),{FItemAmount(UHWProductModularFrameHeavy::StaticClass(),8), FItemAmount(UHWProductComputer::StaticClass(),12), FItemAmount(UHWProductMotor::StaticClass(),16), FItemAmount(UHWPartCoil::StaticClass(),20), FItemAmount(UHWPartDrivePack::StaticClass(),4), FItemAmount(UHWPartRack::StaticClass(),3)},{FItemAmount(UHWBuildAccelerator::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildTransmuter>()->Setup(AHWPlantTransmuter::StaticClass(),TEXT("Transmuter"),TEXT("Matter Separator"),TEXT("Separates material in an alternating field. A dedicated pipe carries process fluid."),26);
- GetMutableDefault<UHWPlaceTransmuter>()->Setup(TEXT("Matter Separator"),{FItemAmount(UHWProductModularFrameFused::StaticClass(),5), FItemAmount(UHWProductComputerSuper::StaticClass(),6), FItemAmount(UHWPartCoil::StaticClass(),20), FItemAmount(UHWPartColdhead::StaticClass(),4), FItemAmount(UHWPartVacuumBench::StaticClass(),1), FItemAmount(UHWPartRack::StaticClass(),4)},{FItemAmount(UHWBuildTransmuter::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildImprinter>()->Setup(AHWPlantImprinter::StaticClass(),TEXT("Imprinter"),TEXT("Quantum Imprinter"),TEXT("Aligns successive layers in a field chamber. Each active chamber draws 1 GW."),27);
- GetMutableDefault<UHWPlaceImprinter>()->Setup(TEXT("Quantum Imprinter"),{FItemAmount(UHWProductModularFrameFused::StaticClass(),8), FItemAmount(UHWProductComputerSuper::StaticClass(),10), FItemAmount(UHWPartColdhead::StaticClass(),8), FItemAmount(UHWPartServoboard::StaticClass(),4), FItemAmount(UHWPartMirror::StaticClass(),4), FItemAmount(UHWPartRack::StaticClass(),6)},{FItemAmount(UHWBuildImprinter::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildMineHead>()->Setup(AHWPlantMineHead::StaticClass(),TEXT("MineHead"),TEXT("Mine Head"),TEXT("Extracts material from a matching seam within 24 m. Output depends on node purity. Requires tools, process fluid and two clear output belts."),28);
- GetMutableDefault<UHWPlaceMineHead>()->Setup(TEXT("Mine Head"),{FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWProductSteelPlate::StaticClass(),6), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartJig::StaticClass(),2)},{FItemAmount(UHWBuildMineHead::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildBoiler>()->Setup(AHWPlantBoiler::StaticClass(),TEXT("Boiler"),TEXT("Water-Tube Boiler"),TEXT("Burns coal to turn water into steam. Fly ash leaves by conveyor. Recovered water can replace fresh feedwater. Output amplification is disabled to prevent duplicate returns."),29);
- GetMutableDefault<UHWPlaceBoiler>()->Setup(TEXT("Water-Tube Boiler"),{FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWProductSteelPlate::StaticClass(),6), FItemAmount(UHWPartCasing::StaticClass(),4), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartCheckvalve::StaticClass(),2)},{FItemAmount(UHWBuildBoiler::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildSteamTurbine>()->Setup(AHWPlantSteamTurbine::StaticClass(),TEXT("SteamTurbine"),TEXT("Steam Turbine"),TEXT("Generates 150 MW from steam and cooling water. The condensate can be treated and returned to the boiler."),30);
- GetMutableDefault<UHWPlaceSteamTurbine>()->Setup(TEXT("Steam Turbine"),{FItemAmount(UHWPartTurbine::StaticClass(),2), FItemAmount(UHWPartTube::StaticClass(),8), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartCoil::StaticClass(),8), FItemAmount(UHWPartTapBox::StaticClass(),4), FItemAmount(UHWPartLoom::StaticClass(),2)},{FItemAmount(UHWBuildSteamTurbine::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWBuildRopeway>()->Setup(AHWPlantRopeway::StaticClass(),TEXT("Ropeway"),TEXT("Ropeway Terminal"),TEXT("Carries freight between powered terminals 36 to 600 m apart. Set one end to send and the other to receive. Press Ctrl+J while aiming at each terminal to link them, or Ctrl+Shift+J to disconnect."),31);
- GetMutableDefault<UHWPlaceRopeway>()->Setup(TEXT("Ropeway Terminal"),{FItemAmount(UHWPartSheave::StaticClass(),4), FItemAmount(UHWPartHaulRope::StaticClass(),8), FItemAmount(UHWPartHaulSkip::StaticClass(),1), FItemAmount(UHWPartGirder::StaticClass(),6), FItemAmount(UHWPartCablehoist::StaticClass(),2)},{FItemAmount(UHWBuildRopeway::StaticClass(),1)},1,BaseBuildGun);
- GetMutableDefault<UHWMakeCrush>()->Setup(TEXT("Crushed Siderite"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{FItemAmount(UHWPartCrush::StaticClass(),4)},4.0f,AHWPlantBreaker::StaticClass(),BaseWorkBench);
 }
-static void HWSetupCatalogue320(UClass* BaseWater, UClass* BaseWorkBench)
+static void HWSetupCatalogue480(UClass* BaseBuildGun)
 {
+ GetMutableDefault<UHWBuildFractionator>()->Setup(AHWPlantFractionator::StaticClass(),TEXT("Fractionator"),TEXT("Fractionating Column"),TEXT("Separates heated oil into naphtha and heavy oil residue. Each fraction leaves through its own pipe."),21,UHWSectionOil::StaticClass(),false);
+ GetMutableDefault<UHWPlaceFractionator>()->Setup(TEXT("Fractionating Column"),{FItemAmount(UHWProductSteelPipe::StaticClass(),24), FItemAmount(UHWProductModularFrame::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartCheckvalve::StaticClass(),6), FItemAmount(UHWPartLiner::StaticClass(),6)},{FItemAmount(UHWBuildFractionator::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildReactor>()->Setup(AHWPlantReactor::StaticClass(),TEXT("Reactor"),TEXT("Process Reactor"),TEXT("Controls the temperature of a stirred batch to produce polymers or recover process chemicals. Output amplification is disabled to prevent duplicate returns."),22,UHWSectionChemical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceReactor>()->Setup(TEXT("Process Reactor"),{FItemAmount(UHWPartCasing::StaticClass(),6), FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWProductRotor::StaticClass(),4), FItemAmount(UHWPartCheckvalve::StaticClass(),4), FItemAmount(UHWPartLiner::StaticClass(),4)},{FItemAmount(UHWBuildReactor::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildFiller>()->Setup(AHWPlantFiller::StaticClass(),TEXT("Filler"),TEXT("Filling Station"),TEXT("Fills and empties containers of liquid or gas. Empty containers leave by conveyor. Output amplification is disabled to prevent duplicate returns."),23,UHWSectionChemical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceFiller>()->Setup(TEXT("Filling Station"),{FItemAmount(UHWProductSteelPlate::StaticClass(),6), FItemAmount(UHWPartCheckvalve::StaticClass(),2), FItemAmount(UHWPartSpindle::StaticClass(),4)},{FItemAmount(UHWBuildFiller::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildOilMill>()->Setup(AHWPlantOilMill::StaticClass(),TEXT("OilMill"),TEXT("Wet Machining Center"),TEXT("Machines parts under a stream of cutting fluid. Used fluid leaves through a separate outlet for recovery. Output amplification is disabled to prevent duplicate returns."),24,UHWSectionMachineTools::StaticClass(),false);
+ GetMutableDefault<UHWPlaceOilMill>()->Setup(TEXT("Wet Machining Center"),{FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartTrestle::StaticClass(),4), FItemAmount(UHWProductSteelPipe::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),2)},{FItemAmount(UHWBuildOilMill::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildAccelerator>()->Setup(AHWPlantAccelerator::StaticClass(),TEXT("Accelerator"),TEXT("Induction Ring"),TEXT("Circulates a charge through a ring of electromagnets. Draws 500 MW while operating."),25,UHWSectionAdvanced::StaticClass(),false);
+ GetMutableDefault<UHWPlaceAccelerator>()->Setup(TEXT("Induction Ring"),{FItemAmount(UHWProductModularFrameHeavy::StaticClass(),8), FItemAmount(UHWProductComputer::StaticClass(),12), FItemAmount(UHWProductMotor::StaticClass(),16), FItemAmount(UHWPartCoil::StaticClass(),20), FItemAmount(UHWPartDrivePack::StaticClass(),4), FItemAmount(UHWPartRack::StaticClass(),3)},{FItemAmount(UHWBuildAccelerator::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildTransmuter>()->Setup(AHWPlantTransmuter::StaticClass(),TEXT("Transmuter"),TEXT("Matter Separator"),TEXT("Separates material in an alternating field. A dedicated pipe carries process fluid."),26,UHWSectionAdvanced::StaticClass(),false);
+ GetMutableDefault<UHWPlaceTransmuter>()->Setup(TEXT("Matter Separator"),{FItemAmount(UHWProductModularFrameFused::StaticClass(),5), FItemAmount(UHWProductComputerSuper::StaticClass(),6), FItemAmount(UHWPartCoil::StaticClass(),20), FItemAmount(UHWPartColdhead::StaticClass(),4), FItemAmount(UHWPartVacuumBench::StaticClass(),1), FItemAmount(UHWPartRack::StaticClass(),4)},{FItemAmount(UHWBuildTransmuter::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildImprinter>()->Setup(AHWPlantImprinter::StaticClass(),TEXT("Imprinter"),TEXT("Quantum Imprinter"),TEXT("Aligns successive layers in a field chamber. Each active chamber draws 1 GW."),27,UHWSectionAdvanced::StaticClass(),false);
+ GetMutableDefault<UHWPlaceImprinter>()->Setup(TEXT("Quantum Imprinter"),{FItemAmount(UHWProductModularFrameFused::StaticClass(),8), FItemAmount(UHWProductComputerSuper::StaticClass(),10), FItemAmount(UHWPartColdhead::StaticClass(),8), FItemAmount(UHWPartServoboard::StaticClass(),4), FItemAmount(UHWPartMirror::StaticClass(),4), FItemAmount(UHWPartRack::StaticClass(),6)},{FItemAmount(UHWBuildImprinter::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildMineHead>()->Setup(AHWPlantMineHead::StaticClass(),TEXT("MineHead"),TEXT("Mine Head"),TEXT("Extracts material from a matching seam within 24 m. Output depends on node purity. Requires tools, process fluid and two clear output belts."),28,UHWSectionExtraction::StaticClass(),false);
+ GetMutableDefault<UHWPlaceMineHead>()->Setup(TEXT("Mine Head"),{FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWProductSteelPlate::StaticClass(),6), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartJig::StaticClass(),2)},{FItemAmount(UHWBuildMineHead::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildBoiler>()->Setup(AHWPlantBoiler::StaticClass(),TEXT("Boiler"),TEXT("Water-Tube Boiler"),TEXT("Raises steam with solid, liquid or gaseous fuel. Separate pipes supply water and fuel. Ash leaves by conveyor. Output amplification is disabled to prevent duplicate returns."),29,UHWSectionSteam::StaticClass(),false);
+ GetMutableDefault<UHWPlaceBoiler>()->Setup(TEXT("Water-Tube Boiler"),{FItemAmount(UHWProductSteelPipe::StaticClass(),12), FItemAmount(UHWProductSteelPlate::StaticClass(),6), FItemAmount(UHWPartCasing::StaticClass(),4), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartCheckvalve::StaticClass(),2)},{FItemAmount(UHWBuildBoiler::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildSteamTurbine>()->Setup(AHWPlantSteamTurbine::StaticClass(),TEXT("SteamTurbine"),TEXT("Steam Turbine"),TEXT("Generates 150 MW from steam and cooling water. The condensate can be treated and returned to the boiler."),30,UHWSectionGeneration::StaticClass(),true);
+ GetMutableDefault<UHWPlaceSteamTurbine>()->Setup(TEXT("Steam Turbine"),{FItemAmount(UHWPartTurbine::StaticClass(),2), FItemAmount(UHWPartTube::StaticClass(),8), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartCoil::StaticClass(),8), FItemAmount(UHWPartTapBox::StaticClass(),4), FItemAmount(UHWPartLoom::StaticClass(),2)},{FItemAmount(UHWBuildSteamTurbine::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildRopeway>()->Setup(AHWPlantRopeway::StaticClass(),TEXT("Ropeway"),TEXT("Ropeway Terminal"),TEXT("Carries freight between powered terminals 36 to 600 m apart. Set one end to send and the other to receive. Press Ctrl+J while aiming at each terminal to link them, or Ctrl+Shift+J to disconnect."),31,UHWSectionConstruction::StaticClass(),false);
+ GetMutableDefault<UHWPlaceRopeway>()->Setup(TEXT("Ropeway Terminal"),{FItemAmount(UHWPartSheave::StaticClass(),4), FItemAmount(UHWPartHaulRope::StaticClass(),8), FItemAmount(UHWPartHaulSkip::StaticClass(),1), FItemAmount(UHWPartGirder::StaticClass(),6), FItemAmount(UHWPartCablehoist::StaticClass(),2)},{FItemAmount(UHWBuildRopeway::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPMechanicalAssembler>()->Setup(AHWPlantDPMechanicalAssembler::StaticClass(),TEXT("DPMechanicalAssembler"),TEXT("Assembly Line"),TEXT("Fits components into mechanical assemblies and forms flexible stock."),32,UHWSectionAssembly::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPMechanicalAssembler>()->Setup(TEXT("Assembly Line"),{FItemAmount(UHWPartSheet::StaticClass(),18), FItemAmount(UHWPartChannel::StaticClass(),12), FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartRivets::StaticClass(),18), FItemAmount(UHWProductWire::StaticClass(),18)},{FItemAmount(UHWBuildDPMechanicalAssembler::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPBlastFurnace>()->Setup(AHWPlantDPBlastFurnace::StaticClass(),TEXT("DPBlastFurnace"),TEXT("Blast Furnace"),TEXT("Reduces crushed siderite with coke and flux. The gas main carries fuel gas away from the iron and slag outlets."),33,UHWSectionSmelting::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPBlastFurnace>()->Setup(TEXT("Blast Furnace"),{FItemAmount(UHWPartCasing::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),15), FItemAmount(UHWPartCuTube::StaticClass(),24), FItemAmount(UHWPartCheckvalve::StaticClass(),10), FItemAmount(UHWProductCement::StaticClass(),108), FItemAmount(UHWPartMarl::StaticClass(),24)},{FItemAmount(UHWBuildDPBlastFurnace::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPSteelConverter>()->Setup(AHWPlantDPSteelConverter::StaticClass(),TEXT("DPSteelConverter"),TEXT("Steel Converter"),TEXT("Refines pig iron with oxygen. Lime binds impurities into the slag."),34,UHWSectionCasting::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPSteelConverter>()->Setup(TEXT("Steel Converter"),{FItemAmount(UHWPartDPSteelPlate::StaticClass(),72), FItemAmount(UHWPartGirder::StaticClass(),60), FItemAmount(UHWPartRefractory::StaticClass(),108), FItemAmount(UHWPartDPPressureShell::StaticClass(),5), FItemAmount(UHWPartGear::StaticClass(),20), FItemAmount(UHWPartBearingset::StaticClass(),15), FItemAmount(UHWPartMotor::StaticClass(),4), FItemAmount(UHWProductCement::StaticClass(),108), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPSteelConverter::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPForgingHammer>()->Setup(AHWPlantDPForgingHammer::StaticClass(),TEXT("DPForgingHammer"),TEXT("Forging Hammer"),TEXT("Shapes hot billets into axles and wheel blanks under repeated blows."),35,UHWSectionForming::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPForgingHammer>()->Setup(TEXT("Forging Hammer"),{FItemAmount(UHWPartGirder::StaticClass(),60), FItemAmount(UHWPartCasing::StaticClass(),8), FItemAmount(UHWPartSpindle::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),15), FItemAmount(UHWPartBearingset::StaticClass(),15), FItemAmount(UHWProductCement::StaticClass(),96), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPForgingHammer::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPWheelLathe>()->Setup(AHWPlantDPWheelLathe::StaticClass(),TEXT("DPWheelLathe"),TEXT("Wheel Lathe"),TEXT("Cuts the tread and flange on a forged railway wheel."),36,UHWSectionForming::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPWheelLathe>()->Setup(TEXT("Wheel Lathe"),{FItemAmount(UHWPartGirder::StaticClass(),36), FItemAmount(UHWPartCasing::StaticClass(),5), FItemAmount(UHWPartGear::StaticClass(),12), FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartMotor::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPWheelLathe::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPMatteSmelter>()->Setup(AHWPlantDPMatteSmelter::StaticClass(),TEXT("DPMatteSmelter"),TEXT("Matte Smelter"),TEXT("Concentrates copper into matte and collects sulfur-bearing offgas."),37,UHWSectionSmelting::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPMatteSmelter>()->Setup(TEXT("Matte Smelter"),{FItemAmount(UHWPartCuTube::StaticClass(),18), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),72), FItemAmount(UHWPartMarl::StaticClass(),24)},{FItemAmount(UHWBuildDPMatteSmelter::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPCopperConverter>()->Setup(AHWPlantDPCopperConverter::StaticClass(),TEXT("DPCopperConverter"),TEXT("Copper Converter"),TEXT("Blows air through copper matte to separate iron into slag."),38,UHWSectionCasting::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPCopperConverter>()->Setup(TEXT("Copper Converter"),{FItemAmount(UHWPartSpindle::StaticClass(),5), FItemAmount(UHWPartGear::StaticClass(),10), FItemAmount(UHWPartCuTube::StaticClass(),20), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),60), FItemAmount(UHWPartMarl::StaticClass(),24)},{FItemAmount(UHWBuildDPCopperConverter::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPContinuousCaster>()->Setup(AHWPlantDPContinuousCaster::StaticClass(),TEXT("DPContinuousCaster"),TEXT("Billet Caster"),TEXT("Refines and casts copper bars into billets. Trim returns to the remelt line."),39,UHWSectionCasting::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPContinuousCaster>()->Setup(TEXT("Billet Caster"),{FItemAmount(UHWPartCasing::StaticClass(),5), FItemAmount(UHWPartSpindle::StaticClass(),8), FItemAmount(UHWPartCuTube::StaticClass(),24), FItemAmount(UHWProductCement::StaticClass(),36)},{FItemAmount(UHWBuildDPContinuousCaster::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPLimeSlaker>()->Setup(AHWPlantDPLimeSlaker::StaticClass(),TEXT("DPLimeSlaker"),TEXT("Lime Slaker"),TEXT("Hydrates quicklime with a measured water charge."),40,UHWSectionMinerals::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPLimeSlaker>()->Setup(TEXT("Lime Slaker"),{FItemAmount(UHWPartSheet::StaticClass(),18), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartSpindle::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),18)},{FItemAmount(UHWBuildDPLimeSlaker::StaticClass(),1)},1,BaseBuildGun);
+}
+static void HWSetupCatalogue520(UClass* BaseBuildGun)
+{
+ GetMutableDefault<UHWBuildDPClinkerCooler>()->Setup(AHWPlantDPClinkerCooler::StaticClass(),TEXT("DPClinkerCooler"),TEXT("Clinker Cooler"),TEXT("Draws air through hot clinker before grinding."),41,UHWSectionMinerals::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPClinkerCooler>()->Setup(TEXT("Clinker Cooler"),{FItemAmount(UHWPartSheet::StaticClass(),36), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),36)},{FItemAmount(UHWBuildDPClinkerCooler::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPCementMill>()->Setup(AHWPlantDPCementMill::StaticClass(),TEXT("DPCementMill"),TEXT("Cement Mill"),TEXT("Grinds clinker and gypsum into cement, with an optional slag addition."),42,UHWSectionMinerals::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPCementMill>()->Setup(TEXT("Cement Mill"),{FItemAmount(UHWPartCasing::StaticClass(),6), FItemAmount(UHWPartGear::StaticClass(),15), FItemAmount(UHWProductCement::StaticClass(),48)},{FItemAmount(UHWBuildDPCementMill::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPPrecastBed>()->Setup(AHWPlantDPPrecastBed::StaticClass(),TEXT("DPPrecastBed"),TEXT("Precast Bed"),TEXT("Holds reinforcement and concrete in position while each section cures."),43,UHWSectionConstruction::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPPrecastBed>()->Setup(TEXT("Precast Bed"),{FItemAmount(UHWPartGirder::StaticClass(),30), FItemAmount(UHWPartDPRebar::StaticClass(),60), FItemAmount(UHWProductCement::StaticClass(),72), FItemAmount(UHWPartRivets::StaticClass(),36), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPPrecastBed::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPSlagGranulator>()->Setup(AHWPlantDPSlagGranulator::StaticClass(),TEXT("DPSlagGranulator"),TEXT("Slag Granulator"),TEXT("Cools slag rapidly in water to produce a granular cement additive."),44,UHWSectionMinerals::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPSlagGranulator>()->Setup(TEXT("Slag Granulator"),{FItemAmount(UHWPartCuTube::StaticClass(),15), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartTube::StaticClass(),12), FItemAmount(UHWPartCheckvalve::StaticClass(),5), FItemAmount(UHWProductCement::StaticClass(),36)},{FItemAmount(UHWBuildDPSlagGranulator::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPTunnelKiln>()->Setup(AHWPlantDPTunnelKiln::StaticClass(),TEXT("DPTunnelKiln"),TEXT("Tunnel Kiln"),TEXT("Fires shaped clay and refractory pieces in a continuous hot zone."),45,UHWSectionMinerals::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPTunnelKiln>()->Setup(TEXT("Tunnel Kiln"),{FItemAmount(UHWPartChannel::StaticClass(),24), FItemAmount(UHWPartSpindle::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),60), FItemAmount(UHWPartMarl::StaticClass(),24)},{FItemAmount(UHWBuildDPTunnelKiln::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPGlassFurnace>()->Setup(AHWPlantDPGlassFurnace::StaticClass(),TEXT("DPGlassFurnace"),TEXT("Glass Furnace"),TEXT("Melts silica and flux into a continuous glass stream. Broken glass can return to the charge."),46,UHWSectionGlass::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPGlassFurnace>()->Setup(TEXT("Glass Furnace"),{FItemAmount(UHWPartCuTube::StaticClass(),18), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),60), FItemAmount(UHWPartMarl::StaticClass(),24)},{FItemAmount(UHWBuildDPGlassFurnace::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPFloatBath>()->Setup(AHWPlantDPFloatBath::StaticClass(),TEXT("DPFloatBath"),TEXT("Float Bath"),TEXT("Spreads molten glass into a flat ribbon on a liquid metal bath."),47,UHWSectionGlass::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPFloatBath>()->Setup(TEXT("Float Bath"),{FItemAmount(UHWPartCuTube::StaticClass(),15), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWPartSpindle::StaticClass(),5), FItemAmount(UHWProductCement::StaticClass(),48)},{FItemAmount(UHWBuildDPFloatBath::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPAnnealingLehr>()->Setup(AHWPlantDPAnnealingLehr::StaticClass(),TEXT("DPAnnealingLehr"),TEXT("Annealing Lehr"),TEXT("Cools the glass ribbon gradually to relieve stress before cutting."),48,UHWSectionGlass::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPAnnealingLehr>()->Setup(TEXT("Annealing Lehr"),{FItemAmount(UHWPartSpindle::StaticClass(),10), FItemAmount(UHWProductWire::StaticClass(),36), FItemAmount(UHWProductCement::StaticClass(),48)},{FItemAmount(UHWBuildDPAnnealingLehr::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPFibreBushing>()->Setup(AHWPlantDPFibreBushing::StaticClass(),TEXT("DPFibreBushing"),TEXT("Fibre Bushing"),TEXT("Draws glass through fine openings into continuous strands."),49,UHWSectionGlass::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPFibreBushing>()->Setup(TEXT("Fibre Bushing"),{FItemAmount(UHWPartGirder::StaticClass(),36), FItemAmount(UHWPartRefractory::StaticClass(),48), FItemAmount(UHWPartDPCeramic::StaticClass(),24), FItemAmount(UHWPartCuTube::StaticClass(),24), FItemAmount(UHWPartMotor::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPFibreBushing::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPTimberSplitter>()->Setup(AHWPlantDPTimberSplitter::StaticClass(),TEXT("DPTimberSplitter"),TEXT("Timber Splitter"),TEXT("Separates usable timber and plant fibre from collected vegetation. Seed stock leaves on a second belt."),50,UHWSectionTimber::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPTimberSplitter>()->Setup(TEXT("Timber Splitter"),{FItemAmount(UHWPartIron::StaticClass(),2), FItemAmount(UHWProductIronRod::StaticClass(),2), FItemAmount(UHWProductWire::StaticClass(),4)},{FItemAmount(UHWBuildDPTimberSplitter::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPPropagationNursery>()->Setup(AHWPlantDPPropagationNursery::StaticClass(),TEXT("DPPropagationNursery"),TEXT("Propagation Nursery"),TEXT("Grows timber and fibre crops with compost and water. Seed returns through a separate outlet."),51,UHWSectionTimber::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPPropagationNursery>()->Setup(TEXT("Propagation Nursery"),{FItemAmount(UHWProductIronRod::StaticClass(),8), FItemAmount(UHWProductWire::StaticClass(),10), FItemAmount(UHWProductCement::StaticClass(),12)},{FItemAmount(UHWBuildDPPropagationNursery::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPPaperMill>()->Setup(AHWPlantDPPaperMill::StaticClass(),TEXT("DPPaperMill"),TEXT("Sheet Former"),TEXT("Forms pulp into sheet stock and applies insulating or mineral coatings."),52,UHWSectionTimber::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPPaperMill>()->Setup(TEXT("Sheet Former"),{FItemAmount(UHWPartSpindle::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),10), FItemAmount(UHWPartRivets::StaticClass(),29)},{FItemAmount(UHWBuildDPPaperMill::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPFilterPress>()->Setup(AHWPlantDPFilterPress::StaticClass(),TEXT("DPFilterPress"),TEXT("Filter Press"),TEXT("Forces liquid through cloth and retains suspended solids in a compact cake."),53,UHWSectionWater::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPFilterPress>()->Setup(TEXT("Filter Press"),{FItemAmount(UHWPartSheet::StaticClass(),18), FItemAmount(UHWPartChannel::StaticClass(),12), FItemAmount(UHWPartSpindle::StaticClass(),3), FItemAmount(UHWPartGear::StaticClass(),5), FItemAmount(UHWPartRivets::StaticClass(),22)},{FItemAmount(UHWBuildDPFilterPress::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPSettlingTank>()->Setup(AHWPlantDPSettlingTank::StaticClass(),TEXT("DPSettlingTank"),TEXT("Clarifier"),TEXT("Separates suspended solids and immiscible liquids into individual streams."),54,UHWSectionWater::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPSettlingTank>()->Setup(TEXT("Clarifier"),{FItemAmount(UHWPartSheet::StaticClass(),24), FItemAmount(UHWProductCement::StaticClass(),36), FItemAmount(UHWPartTube::StaticClass(),10), FItemAmount(UHWPartCheckvalve::StaticClass(),3), FItemAmount(UHWPartRivets::StaticClass(),15)},{FItemAmount(UHWBuildDPSettlingTank::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPCokeOvenBattery>()->Setup(AHWPlantDPCokeOvenBattery::StaticClass(),TEXT("DPCokeOvenBattery"),TEXT("Coke Oven Battery"),TEXT("Heats coal in sealed chambers. Gas, tar and fine coke leave separately."),55,UHWSectionOil::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPCokeOvenBattery>()->Setup(TEXT("Coke Oven Battery"),{FItemAmount(UHWPartTube::StaticClass(),24), FItemAmount(UHWPartCheckvalve::StaticClass(),12), FItemAmount(UHWProductCement::StaticClass(),96)},{FItemAmount(UHWBuildDPCokeOvenBattery::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPGasScrubber>()->Setup(AHWPlantDPGasScrubber::StaticClass(),TEXT("DPGasScrubber"),TEXT("Gas Scrubber"),TEXT("Removes tar from fuel gas or captures sulfur compounds in a lime slurry."),56,UHWSectionSteam::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPGasScrubber>()->Setup(TEXT("Gas Scrubber"),{FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartCuTube::StaticClass(),20), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartTube::StaticClass(),12)},{FItemAmount(UHWBuildDPGasScrubber::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPTarStill>()->Setup(AHWPlantDPTarStill::StaticClass(),TEXT("DPTarStill"),TEXT("Tar Still"),TEXT("Separates coal tar into pitch, oils and chemical feedstocks."),57,UHWSectionOil::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPTarStill>()->Setup(TEXT("Tar Still"),{FItemAmount(UHWPartCuTube::StaticClass(),36), FItemAmount(UHWPartCheckvalve::StaticClass(),10), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartTube::StaticClass(),12)},{FItemAmount(UHWBuildDPTarStill::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPRecoveryBoiler>()->Setup(AHWPlantDPRecoveryBoiler::StaticClass(),TEXT("DPRecoveryBoiler"),TEXT("Recovery Boiler"),TEXT("Recovers heat from byproducts and pulping chemicals from black liquor."),58,UHWSectionSteam::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPRecoveryBoiler>()->Setup(TEXT("Recovery Boiler"),{FItemAmount(UHWPartCuTube::StaticClass(),36), FItemAmount(UHWPartCheckvalve::StaticClass(),12), FItemAmount(UHWPartLiftpump::StaticClass(),4), FItemAmount(UHWProductCement::StaticClass(),72), FItemAmount(UHWPartMarl::StaticClass(),24)},{FItemAmount(UHWBuildDPRecoveryBoiler::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPProcessReactor>()->Setup(AHWPlantDPProcessReactor::StaticClass(),TEXT("DPProcessReactor"),TEXT("Reaction Train"),TEXT("Controls temperature and mixing across several sealed reaction stages."),59,UHWSectionChemical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPProcessReactor>()->Setup(TEXT("Reaction Train"),{FItemAmount(UHWPartCuTube::StaticClass(),18), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),36), FItemAmount(UHWPartTube::StaticClass(),12)},{FItemAmount(UHWBuildDPProcessReactor::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPAcidPlant>()->Setup(AHWPlantDPAcidPlant::StaticClass(),TEXT("DPAcidPlant"),TEXT("Acid Plant"),TEXT("Converts sulfur-bearing offgas into a liquid acid stream."),60,UHWSectionChemical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPAcidPlant>()->Setup(TEXT("Acid Plant"),{FItemAmount(UHWPartCuTube::StaticClass(),36), FItemAmount(UHWPartLiftpump::StaticClass(),5), FItemAmount(UHWPartCheckvalve::StaticClass(),15), FItemAmount(UHWProductCement::StaticClass(),84)},{FItemAmount(UHWBuildDPAcidPlant::StaticClass(),1)},1,BaseBuildGun);
+}
+static void HWSetupCatalogue560(UClass* BaseBuildGun)
+{
+ GetMutableDefault<UHWBuildDPSolventStill>()->Setup(AHWPlantDPSolventStill::StaticClass(),TEXT("DPSolventStill"),TEXT("Extraction Still"),TEXT("Separates volatile solvents from resins and used process liquids."),61,UHWSectionChemical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPSolventStill>()->Setup(TEXT("Extraction Still"),{FItemAmount(UHWPartCuTube::StaticClass(),30), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),36), FItemAmount(UHWPartTube::StaticClass(),12)},{FItemAmount(UHWBuildDPSolventStill::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPFibreGrader>()->Setup(AHWPlantDPFibreGrader::StaticClass(),TEXT("DPFibreGrader"),TEXT("Fibre Grader"),TEXT("Sorts plant fibre by length for paper, rope and filtration products."),62,UHWSectionTimber::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPFibreGrader>()->Setup(TEXT("Fibre Grader"),{FItemAmount(UHWPartSpindle::StaticClass(),5), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartCuTube::StaticClass(),12), FItemAmount(UHWProductCement::StaticClass(),24)},{FItemAmount(UHWBuildDPFibreGrader::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPPulpDigester>()->Setup(AHWPlantDPPulpDigester::StaticClass(),TEXT("DPPulpDigester"),TEXT("Pulp Digester"),TEXT("Separates wood fibres from the compounds that bind them together."),63,UHWSectionTimber::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPPulpDigester>()->Setup(TEXT("Pulp Digester"),{FItemAmount(UHWPartGirder::StaticClass(),42), FItemAmount(UHWPartLiftpump::StaticClass(),4), FItemAmount(UHWPartCheckvalve::StaticClass(),12), FItemAmount(UHWPartSeal::StaticClass(),15), FItemAmount(UHWPartDPProcessInstrument::StaticClass(),5), FItemAmount(UHWProductCement::StaticClass(),60), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPPulpDigester::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPFeedHeater>()->Setup(AHWPlantDPFeedHeater::StaticClass(),TEXT("DPFeedHeater"),TEXT("Feedwater Evaporator"),TEXT("Uses steam to concentrate feedwater and dry saturated cartridges."),64,UHWSectionWater::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPFeedHeater>()->Setup(TEXT("Feedwater Evaporator"),{FItemAmount(UHWPartCuTube::StaticClass(),36), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWPartDPProcessInstrument::StaticClass(),3), FItemAmount(UHWPartSeal::StaticClass(),10), FItemAmount(UHWProductCement::StaticClass(),36), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPFeedHeater::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPFractionatingColumn>()->Setup(AHWPlantDPFractionatingColumn::StaticClass(),TEXT("DPFractionatingColumn"),TEXT("Vacuum Column"),TEXT("Splits washed refinery residue into four fractions under reduced pressure."),65,UHWSectionOil::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPFractionatingColumn>()->Setup(TEXT("Vacuum Column"),{FItemAmount(UHWPartDPPressureShell::StaticClass(),11), FItemAmount(UHWPartGirder::StaticClass(),84), FItemAmount(UHWPartCuTube::StaticClass(),60), FItemAmount(UHWPartLiftpump::StaticClass(),6), FItemAmount(UHWPartCheckvalve::StaticClass(),20), FItemAmount(UHWPartSeal::StaticClass(),24), FItemAmount(UHWProductCement::StaticClass(),108), FItemAmount(UHWPartTube::StaticClass(),20), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPFractionatingColumn::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPRubberCalender>()->Setup(AHWPlantDPRubberCalender::StaticClass(),TEXT("DPRubberCalender"),TEXT("Rubber Calender"),TEXT("Works rubber into sheet stock and reincorporates clean trimmings."),66,UHWSectionOil::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPRubberCalender>()->Setup(TEXT("Rubber Calender"),{FItemAmount(UHWPartGirder::StaticClass(),36), FItemAmount(UHWPartCasing::StaticClass(),5), FItemAmount(UHWPartSpindle::StaticClass(),8), FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartMotor::StaticClass(),3), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPRubberCalender::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPCoilWinder>()->Setup(AHWPlantDPCoilWinder::StaticClass(),TEXT("DPCoilWinder"),TEXT("Coil Winder"),TEXT("Draws and winds conductors for coils and foil capacitors."),67,UHWSectionElectrical::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPCoilWinder>()->Setup(TEXT("Coil Winder"),{FItemAmount(UHWPartChannel::StaticClass(),10), FItemAmount(UHWPartSpindle::StaticClass(),3), FItemAmount(UHWPartGear::StaticClass(),5), FItemAmount(UHWPartRivets::StaticClass(),15), FItemAmount(UHWProductWire::StaticClass(),24)},{FItemAmount(UHWBuildDPCoilWinder::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPPrecisionAssembler>()->Setup(AHWPlantDPPrecisionAssembler::StaticClass(),TEXT("DPPrecisionAssembler"),TEXT("Electronics Line"),TEXT("Fits delicate electrical and mechanical components into instruments and controls."),68,UHWSectionElectronics::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPPrecisionAssembler>()->Setup(TEXT("Electronics Line"),{FItemAmount(UHWPartSheet::StaticClass(),18), FItemAmount(UHWPartSpindle::StaticClass(),5), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartSpring::StaticClass(),5), FItemAmount(UHWPartRivets::StaticClass(),22)},{FItemAmount(UHWBuildDPPrecisionAssembler::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPCalibrationBench>()->Setup(AHWPlantDPCalibrationBench::StaticClass(),TEXT("DPCalibrationBench"),TEXT("Calibration Bench"),TEXT("Sets the operating range of process instruments and protective trips."),69,UHWSectionFieldTools::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPCalibrationBench>()->Setup(TEXT("Calibration Bench"),{FItemAmount(UHWPartSheet::StaticClass(),15), FItemAmount(UHWProductWire::StaticClass(),30), FItemAmount(UHWPartGear::StaticClass(),5), FItemAmount(UHWPartSpindle::StaticClass(),3)},{FItemAmount(UHWBuildDPCalibrationBench::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPEtchingLine>()->Setup(AHWPlantDPEtchingLine::StaticClass(),TEXT("DPEtchingLine"),TEXT("Etching Line"),TEXT("Removes unmasked copper from circuit panels and collects the spent solution."),70,UHWSectionElectronics::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPEtchingLine>()->Setup(TEXT("Etching Line"),{FItemAmount(UHWPartGirder::StaticClass(),36), FItemAmount(UHWPartLiftpump::StaticClass(),5), FItemAmount(UHWPartCuTube::StaticClass(),18), FItemAmount(UHWPartSeal::StaticClass(),18), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPEtchingLine::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPElectrolyticRecoveryCell>()->Setup(AHWPlantDPElectrolyticRecoveryCell::StaticClass(),TEXT("DPElectrolyticRecoveryCell"),TEXT("Electrolytic Recovery Cell"),TEXT("Recovers dissolved copper from used etchant."),71,UHWSectionElectronics::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPElectrolyticRecoveryCell>()->Setup(TEXT("Electrolytic Recovery Cell"),{FItemAmount(UHWPartGirder::StaticClass(),36), FItemAmount(UHWPartRibbon::StaticClass(),36), FItemAmount(UHWPartDPCeramic::StaticClass(),24), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),48), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPElectrolyticRecoveryCell::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPAirCompressor>()->Setup(AHWPlantDPAirCompressor::StaticClass(),TEXT("DPAirCompressor"),TEXT("Air Compressor"),TEXT("Compresses filtered ambient air and dries it for pneumatic controls."),72,UHWSectionSteam::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPAirCompressor>()->Setup(TEXT("Air Compressor"),{FItemAmount(UHWPartCasing::StaticClass(),3), FItemAmount(UHWPartSpindle::StaticClass(),3), FItemAmount(UHWPartGear::StaticClass(),5), FItemAmount(UHWPartRivets::StaticClass(),20)},{FItemAmount(UHWBuildDPAirCompressor::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPAirCondenser>()->Setup(AHWPlantDPAirCondenser::StaticClass(),TEXT("DPAirCondenser"),TEXT("Air Condenser"),TEXT("Condenses low-pressure steam using ambient air."),73,UHWSectionWater::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPAirCondenser>()->Setup(TEXT("Air Condenser"),{FItemAmount(UHWPartCuTube::StaticClass(),36), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartCheckvalve::StaticClass(),5), FItemAmount(UHWProductCement::StaticClass(),24), FItemAmount(UHWPartTube::StaticClass(),12)},{FItemAmount(UHWBuildDPAirCondenser::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPSurfaceCondenser>()->Setup(AHWPlantDPSurfaceCondenser::StaticClass(),TEXT("DPSurfaceCondenser"),TEXT("Surface Condenser"),TEXT("Transfers heat between separate steam and cooling-water circuits."),74,UHWSectionWater::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPSurfaceCondenser>()->Setup(TEXT("Surface Condenser"),{FItemAmount(UHWPartCuTube::StaticClass(),72), FItemAmount(UHWPartGirder::StaticClass(),36), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartCheckvalve::StaticClass(),10), FItemAmount(UHWPartSeal::StaticClass(),15), FItemAmount(UHWProductCement::StaticClass(),60), FItemAmount(UHWPartTube::StaticClass(),16), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPSurfaceCondenser::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPCoolingTower>()->Setup(AHWPlantDPCoolingTower::StaticClass(),TEXT("DPCoolingTower"),TEXT("Cooling Tower"),TEXT("Rejects heat to the atmosphere and bleeds off concentrated salts."),75,UHWSectionWater::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPCoolingTower>()->Setup(TEXT("Cooling Tower"),{FItemAmount(UHWPartGirder::StaticClass(),48), FItemAmount(UHWPartLiftpump::StaticClass(),3), FItemAmount(UHWPartMotor::StaticClass(),3), FItemAmount(UHWPartDPFilterCloth::StaticClass(),12), FItemAmount(UHWProductCement::StaticClass(),72), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPCoolingTower::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPPressureSwingSeparator>()->Setup(AHWPlantDPPressureSwingSeparator::StaticClass(),TEXT("DPPressureSwingSeparator"),TEXT("Pressure Swing Separator"),TEXT("Separates compressed air into oxygen-rich and nitrogen-rich streams."),76,UHWSectionSteam::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPPressureSwingSeparator>()->Setup(TEXT("Pressure Swing Separator"),{FItemAmount(UHWPartDPPressureShell::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),4), FItemAmount(UHWPartCheckvalve::StaticClass(),15), FItemAmount(UHWPartDPFilterCloth::StaticClass(),12), FItemAmount(UHWPartCuTube::StaticClass(),24), FItemAmount(UHWProductCement::StaticClass(),60), FItemAmount(UHWPartSteel::StaticClass(),15)},{FItemAmount(UHWBuildDPPressureSwingSeparator::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPWorkshopBench>()->Setup(AHWPlantDPWorkshopBench::StaticClass(),TEXT("DPWorkshopBench"),TEXT("Workshop Bench"),TEXT("Makes small batches of wire and round bar, assembles survey instruments and packs filters and seed stock."),77,UHWSectionFieldTools::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPWorkshopBench>()->Setup(TEXT("Workshop Bench"),{FItemAmount(UHWPartIron::StaticClass(),3), FItemAmount(UHWProductIronRod::StaticClass(),8), FItemAmount(UHWPartSheet::StaticClass(),12)},{FItemAmount(UHWBuildDPWorkshopBench::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPTransportWorkshop>()->Setup(AHWPlantDPTransportWorkshop::StaticClass(),TEXT("DPTransportWorkshop"),TEXT("Transport Workshop"),TEXT("Assembles road vehicles and trailers for freight orders."),78,UHWSectionConstruction::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPTransportWorkshop>()->Setup(TEXT("Transport Workshop"),{FItemAmount(UHWPartChannel::StaticClass(),15), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),48)},{FItemAmount(UHWBuildDPTransportWorkshop::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildDPRailServiceDepot>()->Setup(AHWPlantDPRailServiceDepot::StaticClass(),TEXT("DPRailServiceDepot"),TEXT("Rail Service Depot"),TEXT("Fits running gear to freight bodies and assembles track sections."),79,UHWSectionConstruction::StaticClass(),false);
+ GetMutableDefault<UHWPlaceDPRailServiceDepot>()->Setup(TEXT("Rail Service Depot"),{FItemAmount(UHWPartGirder::StaticClass(),72), FItemAmount(UHWPartMotor::StaticClass(),4), FItemAmount(UHWPartGear::StaticClass(),15), FItemAmount(UHWProductCement::StaticClass(),96), FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWBuildDPRailServiceDepot::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildFieldCrusher>()->Setup(AHWPlantFieldCrusher::StaticClass(),TEXT("FieldCrusher"),TEXT("Sample Crusher"),TEXT("Hand-fed. Eight portable drives are shared across the world. Each stand holds one until dismantled. F6 opens the drive panel. No belts or grid connection."),80,UHWSectionWorkshop::StaticClass(),false);
+ GetMutableDefault<UHWPlaceFieldCrusher>()->Setup(TEXT("Sample Crusher"),{},{FItemAmount(UHWBuildFieldCrusher::StaticClass(),1)},1,BaseBuildGun);
+}
+static void HWSetupCatalogue600(UClass* BaseWater, UClass* BaseBuildGun)
+{
+ GetMutableDefault<UHWBuildFieldFurnace>()->Setup(AHWPlantFieldFurnace::StaticClass(),TEXT("FieldFurnace"),TEXT("Crucible Furnace"),TEXT("Hand-fed. Eight portable drives are shared across the world. Each stand holds one until dismantled. F6 opens the drive panel. No belts or grid connection."),81,UHWSectionWorkshop::StaticClass(),false);
+ GetMutableDefault<UHWPlaceFieldFurnace>()->Setup(TEXT("Crucible Furnace"),{},{FItemAmount(UHWBuildFieldFurnace::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWBuildFieldPress>()->Setup(AHWPlantFieldPress::StaticClass(),TEXT("FieldPress"),TEXT("Workshop Press"),TEXT("Hand-fed. Eight portable drives are shared across the world. Each stand holds one until dismantled. F6 opens the drive panel. No belts or grid connection."),82,UHWSectionWorkshop::StaticClass(),false);
+ GetMutableDefault<UHWPlaceFieldPress>()->Setup(TEXT("Workshop Press"),{},{FItemAmount(UHWBuildFieldPress::StaticClass(),1)},1,BaseBuildGun);
+ GetMutableDefault<UHWMakeCrush>()->Setup(TEXT("Crushed Siderite"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{FItemAmount(UHWPartCrush::StaticClass(),4)},4.0f,AHWPlantBreaker::StaticClass());
  GetMutableDefault<UHWMakeLeantin>()->Setup(TEXT("Tin from Heavy Sand"),{FItemAmount(UHWPartBlackSand::StaticClass(),4)},{FItemAmount(UHWPartTin::StaticClass(),1)},8.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeGravitysplit>()->Setup(TEXT("Siderite and Cassiterite Separation"),{FItemAmount(UHWPartCrush::StaticClass(),4)},{FItemAmount(UHWPartRichiron::StaticClass(),5), FItemAmount(UHWPartTinfines::StaticClass(),1)},4.0f,AHWPlantShaker::StaticClass());
  GetMutableDefault<UHWMakeRecoveredtin>()->Setup(TEXT("Tin Ingot"),{FItemAmount(UHWPartTinfines::StaticClass(),1)},{FItemAmount(UHWPartTin::StaticClass(),1)},4.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeRichironsmelt>()->Setup(TEXT("Iron Billet (Concentrate)"),{FItemAmount(UHWPartRichiron::StaticClass(),3)},{FItemAmount(UHWPartIron::StaticClass(),3)},4.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeLiquidiron>()->Setup(TEXT("Molten Iron"),{FItemAmount(UHWPartRichiron::StaticClass(),5)},{FItemAmount(UHWPartLiquidiron::StaticClass(),6000)},4.0f,AHWPlantMelttower::StaticClass());
  GetMutableDefault<UHWMakeContinuousiron>()->Setup(TEXT("Iron Billet (Continuous Casting)"),{FItemAmount(UHWPartLiquidiron::StaticClass(),6000)},{FItemAmount(UHWPartIron::StaticClass(),6)},4.0f,AHWPlantCastingwheel::StaticClass());
- GetMutableDefault<UHWMakeSheet>()->Setup(TEXT("Rolled Sheet"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartSheet::StaticClass(),2)},6.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeChannel>()->Setup(TEXT("Iron Channel"),{FItemAmount(UHWPartIron::StaticClass(),2)},{FItemAmount(UHWPartChannel::StaticClass(),1)},6.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeTube>()->Setup(TEXT("Iron Tube"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartTube::StaticClass(),2)},12.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeSpindle>()->Setup(TEXT("Spindle"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartSpindle::StaticClass(),1)},6.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeGear>()->Setup(TEXT("Gear"),{FItemAmount(UHWPartIron::StaticClass(),2)},{FItemAmount(UHWPartGear::StaticClass(),1)},8.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeFlywheel>()->Setup(TEXT("Flywheel"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartFlywheel::StaticClass(),1)},10.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeCasing>()->Setup(TEXT("Machine Casing"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartCasing::StaticClass(),1)},12.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeSpring>()->Setup(TEXT("Spring"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartSpring::StaticClass(),2)},10.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeGauze>()->Setup(TEXT("Wire Mesh"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartGauze::StaticClass(),2)},8.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeRivets>()->Setup(TEXT("Rivets"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartRivets::StaticClass(),4)},6.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeTrestle>()->Setup(TEXT("Support Frame"),{FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartStrap::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartTrestle::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeDrum>()->Setup(TEXT("Cable Drum"),{FItemAmount(UHWPartFlywheel::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),1), FItemAmount(UHWProductCable::StaticClass(),3)},{FItemAmount(UHWPartDrum::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeCheckvalve>()->Setup(TEXT("Check Valve"),{FItemAmount(UHWPartTube::StaticClass(),1), FItemAmount(UHWPartSpring::StaticClass(),1), FItemAmount(UHWPartGauze::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartCheckvalve::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeLiftpump>()->Setup(TEXT("Lift Pump"),{FItemAmount(UHWPartCheckvalve::StaticClass(),1), FItemAmount(UHWPartCasing::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),1)},{FItemAmount(UHWPartLiftpump::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
+ GetMutableDefault<UHWMakeSheet>()->Setup(TEXT("Rolled Sheet"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartSheet::StaticClass(),2)},6.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeChannel>()->Setup(TEXT("Iron Channel"),{FItemAmount(UHWPartIron::StaticClass(),2)},{FItemAmount(UHWPartChannel::StaticClass(),1)},6.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeTube>()->Setup(TEXT("Iron Tube"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartTube::StaticClass(),2)},12.0f,AHWPlantRollstand::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeSpindle>()->Setup(TEXT("Spindle"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartSpindle::StaticClass(),1)},6.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeGear>()->Setup(TEXT("Gear"),{FItemAmount(UHWPartIron::StaticClass(),2)},{FItemAmount(UHWPartGear::StaticClass(),1)},8.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeFlywheel>()->Setup(TEXT("Flywheel"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartFlywheel::StaticClass(),1)},10.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeCasing>()->Setup(TEXT("Machine Casing"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartCasing::StaticClass(),1)},12.0f,AHWPlantRollstand::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeSpring>()->Setup(TEXT("Spring"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartSpring::StaticClass(),2)},10.0f,AHWPlantToolbench::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeGauze>()->Setup(TEXT("Wire Mesh"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartGauze::StaticClass(),2)},8.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeRivets>()->Setup(TEXT("Rivets"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartRivets::StaticClass(),4)},6.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeTrestle>()->Setup(TEXT("Support Frame"),{FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartStrap::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartTrestle::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeDrum>()->Setup(TEXT("Cable Drum"),{FItemAmount(UHWPartFlywheel::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),1), FItemAmount(UHWProductCable::StaticClass(),3)},{FItemAmount(UHWPartDrum::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeCheckvalve>()->Setup(TEXT("Check Valve"),{FItemAmount(UHWPartTube::StaticClass(),1), FItemAmount(UHWPartSpring::StaticClass(),1), FItemAmount(UHWPartGauze::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartCheckvalve::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeLiftpump>()->Setup(TEXT("Lift Pump"),{FItemAmount(UHWPartCheckvalve::StaticClass(),1), FItemAmount(UHWPartCasing::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),1)},{FItemAmount(UHWPartLiftpump::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
  GetMutableDefault<UHWMakeCablehoist>()->Setup(TEXT("Cable Hoist"),{FItemAmount(UHWPartTrestle::StaticClass(),1), FItemAmount(UHWPartDrum::StaticClass(),1)},{FItemAmount(UHWPartCablehoist::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeSumppack>()->Setup(TEXT("Pump Kit"),{FItemAmount(UHWPartLiftpump::StaticClass(),1), FItemAmount(UHWPartCheckvalve::StaticClass(),2), FItemAmount(UHWProductRotor::StaticClass(),1)},{FItemAmount(UHWPartSumppack::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeBronze>()->Setup(TEXT("Bronze Ingot"),{FItemAmount(UHWPartCopper::StaticClass(),2), FItemAmount(UHWPartTin::StaticClass(),1)},{FItemAmount(UHWPartBronze::StaticClass(),3)},6.0f,AHWPlantAlloypot::StaticClass());
@@ -419,14 +797,14 @@ static void HWSetupCatalogue320(UClass* BaseWater, UClass* BaseWorkBench)
  GetMutableDefault<UHWMakeClinker>()->Setup(TEXT("Clinker"),{FItemAmount(UHWPartMarl::StaticClass(),4), FItemAmount(UHWPartShale::StaticClass(),1)},{FItemAmount(UHWPartClinker::StaticClass(),2), FItemAmount(UHWPartKilngas::StaticClass(),1000)},4.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeGastopup>()->Setup(TEXT("Coal-Fired Lime"),{FItemAmount(UHWPartMarl::StaticClass(),2), FItemAmount(UHWPartShale::StaticClass(),1)},{FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(UHWPartKilngas::StaticClass(),2000)},6.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeInsulator>()->Setup(TEXT("Ceramic Insulator"),{FItemAmount(UHWPartClinker::StaticClass(),2), FItemAmount(UHWPartShale::StaticClass(),1), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartInsulator::StaticClass(),1)},10.0f,AHWPlantKiln::StaticClass());
+}
+static void HWSetupCatalogue640(UClass* BaseWater)
+{
  GetMutableDefault<UHWMakePressurebed>()->Setup(TEXT("Pressure Plate"),{FItemAmount(UHWPartRefractory::StaticClass(),4), FItemAmount(UHWPartCoke::StaticClass(),2), FItemAmount(BaseWater,16000)},{FItemAmount(UHWPartPressurebed::StaticClass(),1)},12.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeMotor>()->Setup(TEXT("Geared Motor"),{FItemAmount(UHWProductMotor::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),2), FItemAmount(UHWPartCasing::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),1)},{FItemAmount(UHWPartMotor::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeValvechest>()->Setup(TEXT("Valve Block"),{FItemAmount(UHWPartLiftpump::StaticClass(),1), FItemAmount(UHWProductSteelPipe::StaticClass(),2), FItemAmount(UHWPartPackingRing::StaticClass(),3)},{FItemAmount(UHWPartValvechest::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeManifold>()->Setup(TEXT("Manifold"),{FItemAmount(UHWPartValvechest::StaticClass(),1), FItemAmount(UHWPartContact::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),1)},{FItemAmount(UHWPartManifold::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeTripplate>()->Setup(TEXT("Pressure Switch"),{FItemAmount(UHWPartSheet::StaticClass(),1), FItemAmount(UHWPartSpring::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),4), FItemAmount(UHWPartCarbonBrush::StaticClass(),1)},{FItemAmount(UHWPartTripplate::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
-}
-static void HWSetupCatalogue360(UClass* BaseWater)
-{
  GetMutableDefault<UHWMakeTriprelay>()->Setup(TEXT("Safety Relay"),{FItemAmount(UHWPartTripplate::StaticClass(),1), FItemAmount(UHWPartContact::StaticClass(),2), FItemAmount(UHWPartRibbon::StaticClass(),1), FItemAmount(UHWPartInsulator::StaticClass(),1)},{FItemAmount(UHWPartTriprelay::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeCompressor>()->Setup(TEXT("Compressor"),{FItemAmount(UHWPartMotor::StaticClass(),1), FItemAmount(UHWPartManifold::StaticClass(),1), FItemAmount(UHWPartTriprelay::StaticClass(),1), FItemAmount(UHWPartPressurebed::StaticClass(),1)},{FItemAmount(UHWPartCompressor::StaticClass(),1)},20.0f,AHWPlantGantry::StaticClass());
  GetMutableDefault<UHWMakeTractionunit>()->Setup(TEXT("Traction Unit"),{FItemAmount(UHWPartPoweredwinch::StaticClass(),1), FItemAmount(UHWPartCompressor::StaticClass(),1), FItemAmount(UHWPartWheelset::StaticClass(),1), FItemAmount(UHWPartDrivePack::StaticClass(),1)},{FItemAmount(UHWPartTractionunit::StaticClass(),1)},20.0f,AHWPlantGantry::StaticClass());
@@ -462,20 +840,20 @@ static void HWSetupCatalogue360(UClass* BaseWater)
  GetMutableDefault<UHWMakeContactspring>()->Setup(TEXT("Alternate: Contact Spring"),{FItemAmount(UHWPartRibbon::StaticClass(),1)},{FItemAmount(UHWPartSpring::StaticClass(),3)},10.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakePlatedcontacts>()->Setup(TEXT("Alternate: Plated Contacts"),{FItemAmount(UHWPartCopper::StaticClass(),5), FItemAmount(UHWPartTin::StaticClass(),1)},{FItemAmount(UHWPartContact::StaticClass(),2)},8.0f,AHWPlantAlloypot::StaticClass());
  GetMutableDefault<UHWMakeCeramicbearing>()->Setup(TEXT("Alternate: Ceramic Bearing"),{FItemAmount(UHWPartPorcelain::StaticClass(),1), FItemAmount(UHWPartRibbon::StaticClass(),1)},{FItemAmount(UHWPartBearingset::StaticClass(),1)},8.0f,AHWPlantFittingtable::StaticClass());
+}
+static void HWSetupCatalogue680(UClass* BaseWater, UClass* BaseHardDrive, UClass* BaseDesc_Filter_C)
+{
  GetMutableDefault<UHWMakeGlazedswitch>()->Setup(TEXT("Alternate: Glazed Switch"),{FItemAmount(UHWPartContact::StaticClass(),2), FItemAmount(UHWPartInsulator::StaticClass(),1)},{FItemAmount(UHWPartSwitchblock::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeChannelbed>()->Setup(TEXT("Alternate: Reinforced Pressure Plate"),{FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartClinker::StaticClass(),4), FItemAmount(UHWPartShale::StaticClass(),1), FItemAmount(BaseWater,8000)},{FItemAmount(UHWPartPressurebed::StaticClass(),1)},12.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeInertiamotor>()->Setup(TEXT("Alternate: Inertia Motor"),{FItemAmount(UHWPartCasing::StaticClass(),1), FItemAmount(UHWPartCoil::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),1), FItemAmount(UHWPartFlywheel::StaticClass(),1)},{FItemAmount(UHWPartMotor::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeAircooledglass>()->Setup(TEXT("Alternate: Air-Cooled Sight Glass"),{FItemAmount(UHWProductRawQuartz::StaticClass(),2), FItemAmount(UHWPartShale::StaticClass(),1)},{FItemAmount(UHWPartSightglass::StaticClass(),1)},6.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeOilcoolant>()->Setup(TEXT("Alternate: Oil Coolant"),{FItemAmount(UHWPartLightoil::StaticClass(),2000), FItemAmount(UHWPartKilngas::StaticClass(),1000)},{FItemAmount(UHWPartCoolant::StaticClass(),2000)},6.0f,AHWPlantMixer::StaticClass());
-}
-static void HWSetupCatalogue400(UClass* BaseWater, UClass* BaseHardDrive, UClass* BaseDesc_Filter_C, UClass* BaseDesc_NitrogenGas_C, UClass* BaseWorkBench)
-{
  GetMutableDefault<UHWMakeFramedprism>()->Setup(TEXT("Alternate: Framed Prism"),{FItemAmount(UHWPartSightglass::StaticClass(),1), FItemAmount(UHWPartAluminium::StaticClass(),1)},{FItemAmount(UHWPartPrism::StaticClass(),1)},12.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeSteelspar>()->Setup(TEXT("Alternate: Steel-Spar Trim Vane"),{FItemAmount(UHWPartAluminium::StaticClass(),10), FItemAmount(UHWPartSteel::StaticClass(),10), FItemAmount(UHWPartRivets::StaticClass(),8), FItemAmount(UHWPartSpindle::StaticClass(),1)},{FItemAmount(UHWPartTrimvane::StaticClass(),1)},18.0f,AHWPlantGantry::StaticClass());
  GetMutableDefault<UHWMakeFeltwoundcage>()->Setup(TEXT("Alternate: Felt-Insulated Winding"),{FItemAmount(UHWPartBearingset::StaticClass(),2), FItemAmount(UHWPartCoil::StaticClass(),1), FItemAmount(UHWPartFelt::StaticClass(),4)},{FItemAmount(UHWPartFieldcage::StaticClass(),1)},14.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakePrintedrelay>()->Setup(TEXT("Alternate: Printed Relay"),{FItemAmount(UHWPartTripplate::StaticClass(),1), FItemAmount(UHWPartContact::StaticClass(),1), FItemAmount(UHWPartCardstock::StaticClass(),6), FItemAmount(UHWPartInsulator::StaticClass(),1)},{FItemAmount(UHWPartTriprelay::StaticClass(),1)},14.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeFieldsurvey>()->Setup(TEXT("Field Survey"),{FItemAmount(UHWPartCablehoist::StaticClass(),3), FItemAmount(UHWPartSumppack::StaticClass(),1)},{FItemAmount(UHWPartSurveystamp::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeDecodesurvey>()->Setup(TEXT("Hard Drive Analysis"),{FItemAmount(BaseHardDrive,1)},{FItemAmount(UHWPartSurveystamp::StaticClass(),2)},20.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
+ GetMutableDefault<UHWMakeDecodesurvey>()->Setup(TEXT("Hard Drive Analysis"),{FItemAmount(BaseHardDrive,1)},{FItemAmount(UHWPartSurveystamp::StaticClass(),2)},20.0f,AHWPlantToolbench::StaticClass(),AHWPlantFieldPress::StaticClass());
  GetMutableDefault<UHWMakePublishatlas>()->Setup(TEXT("Survey Mapping"),{FItemAmount(UHWPartSurveyroll::StaticClass(),10)},{FItemAmount(UHWPartSurveystamp::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeCassiteritereduction>()->Setup(TEXT("Cassiterite Reduction"),{FItemAmount(UHWCassiterite::StaticClass(),3)},{FItemAmount(UHWPartTin::StaticClass(),3)},6.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeFillerrecovery>()->Setup(TEXT("Precipitated Mineral Filler"),{FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(UHWPartKilngas::StaticClass(),1000), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartMineralfiller::StaticClass(),2)},4.0f,AHWPlantMixer::StaticClass());
@@ -505,14 +883,14 @@ static void HWSetupCatalogue400(UClass* BaseWater, UClass* BaseHardDrive, UClass
  GetMutableDefault<UHWMakeRubberCompounding>()->Setup(TEXT("Compounded Rubber"),{FItemAmount(UHWPartResin::StaticClass(),3), FItemAmount(UHWProductPolymerResin::StaticClass(),3), FItemAmount(BaseWater,4000)},{FItemAmount(UHWProductRubber::StaticClass(),3)},6.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeSwitchLimiter>()->Setup(TEXT("Switched AI Limiter"),{FItemAmount(UHWPartSwitchblock::StaticClass(),1), FItemAmount(UHWProductHighSpeedWire::StaticClass(),30), FItemAmount(UHWProductCircuitBoard::StaticClass(),1), FItemAmount(UHWPartFelt::StaticClass(),2)},{FItemAmount(UHWProductCircuitBoardHighSpeed::StaticClass(),2)},12.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeRelayConnector>()->Setup(TEXT("High-Speed Relay Connector"),{FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWProductHighSpeedWire::StaticClass(),80), FItemAmount(UHWProductCircuitBoard::StaticClass(),2), FItemAmount(UHWProductCable::StaticClass(),12)},{FItemAmount(UHWProductHighSpeedConnector::StaticClass(),2)},24.0f,AHWPlantCleanbench::StaticClass());
+}
+static void HWSetupCatalogue720(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_C, UClass* BaseDesc_Battery_C, UClass* BaseDesc_GenericBiomass_C)
+{
  GetMutableDefault<UHWMakeRegulatedCrystal>()->Setup(TEXT("Regulated Quartz Resonator"),{FItemAmount(UHWPartEscapement::StaticClass(),1), FItemAmount(UHWProductCable::StaticClass(),10), FItemAmount(UHWPartInsulator::StaticClass(),2), FItemAmount(UHWProductQuartzCrystal::StaticClass(),2)},{FItemAmount(UHWProductCrystalOscillator::StaticClass(),1)},24.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeSurveyRadio>()->Setup(TEXT("Calibrated Radio Control Unit"),{FItemAmount(UHWPartSurveyroll::StaticClass(),2), FItemAmount(UHWProductCrystalOscillator::StaticClass(),1), FItemAmount(UHWProductComputer::StaticClass(),2), FItemAmount(UHWProductAluminumCasing::StaticClass(),12)},{FItemAmount(UHWProductModularFrameLightweight::StaticClass(),2)},48.0f,AHWPlantGantry::StaticClass());
  GetMutableDefault<UHWMakeOpticalComputer>()->Setup(TEXT("Optical Supercomputer"),{FItemAmount(UHWPartSightpack::StaticClass(),1), FItemAmount(UHWProductComputer::StaticClass(),3), FItemAmount(UHWProductCircuitBoardHighSpeed::StaticClass(),2), FItemAmount(UHWProductHighSpeedConnector::StaticClass(),1)},{FItemAmount(UHWProductComputerSuper::StaticClass(),1)},36.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeBrazedHeatSink>()->Setup(TEXT("Brazed Heat Sink"),{FItemAmount(UHWPartHeatstack::StaticClass(),1), FItemAmount(UHWProductAluminumPlate::StaticClass(),16), FItemAmount(UHWProductSilica::StaticClass(),10), FItemAmount(UHWPartCoolant::StaticClass(),4000)},{FItemAmount(UHWProductAluminumPlateReinforced::StaticClass(),6)},24.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeJacketCooling>()->Setup(TEXT("Jacketed Cooling System"),{FItemAmount(UHWPartJacket::StaticClass(),1), FItemAmount(UHWProductAluminumPlateReinforced::StaticClass(),3), FItemAmount(UHWProductRubber::StaticClass(),4), FItemAmount(BaseDesc_NitrogenGas_C,36000)},{FItemAmount(UHWProductCoolingSystem::StaticClass(),2)},24.0f,AHWPlantWetassembly::StaticClass());
-}
-static void HWSetupCatalogue440(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_C, UClass* BaseDesc_Battery_C, UClass* BaseDesc_GenericBiomass_C)
-{
  GetMutableDefault<UHWMakeNitrogenColdHead>()->Setup(TEXT("Nitrogen Cold Head"),{FItemAmount(UHWPartJacket::StaticClass(),1), FItemAmount(UHWPartSightpack::StaticClass(),1), FItemAmount(UHWProductAluminumPlateReinforced::StaticClass(),3), FItemAmount(BaseDesc_NitrogenGas_C,20000)},{FItemAmount(UHWPartColdhead::StaticClass(),1)},24.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeTestedManifold>()->Setup(TEXT("Pressure-Tested Manifold"),{FItemAmount(UHWPartTestrecord::StaticClass(),3), FItemAmount(UHWPartSumppack::StaticClass(),2), FItemAmount(UHWPartBearingset::StaticClass(),3), FItemAmount(UHWProductCopperSheet::StaticClass(),6)},{FItemAmount(UHWPartManifold::StaticClass(),3)},30.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeSilicaRecovery>()->Setup(TEXT("Silica from Red Sand"),{FItemAmount(UHWPartRedsand::StaticClass(),4), FItemAmount(UHWProductSulfuricAcid::StaticClass(),1000)},{FItemAmount(UHWProductSilica::StaticClass(),5)},4.0f,AHWPlantWashdeck::StaticClass());
@@ -523,7 +901,7 @@ static void HWSetupCatalogue440(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_
  GetMutableDefault<UHWMakePrecisionDrive>()->Setup(TEXT("Servo Turbo Motor"),{FItemAmount(UHWPartServodrive::StaticClass(),1), FItemAmount(UHWPartColdhead::StaticClass(),1), FItemAmount(UHWProductCoolingSystem::StaticClass(),1), FItemAmount(UHWProductMotor::StaticClass(),1)},{FItemAmount(UHWProductMotorLightweight::StaticClass(),1)},36.0f,AHWPlantGantry::StaticClass());
  GetMutableDefault<UHWMakeDieCut>()->Setup(TEXT("Gear Die"),{FItemAmount(UHWProductSteelPlate::StaticClass(),4), FItemAmount(UHWPartGear::StaticClass(),1)},{FItemAmount(UHWPartDie::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeChargeDie>()->Setup(TEXT("Load Gear Die"),{FItemAmount(UHWPartDie::StaticClass(),1), FItemAmount(UHWPartIron::StaticClass(),6)},{FItemAmount(UHWPartPressKit::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeStampGears>()->Setup(TEXT("Die-formed Gears"),{FItemAmount(UHWPartPressKit::StaticClass(),1)},{FItemAmount(UHWPartGear::StaticClass(),6), FItemAmount(UHWPartWornDie::StaticClass(),1)},12.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeStampGears>()->Setup(TEXT("Die-formed Gears"),{FItemAmount(UHWPartPressKit::StaticClass(),1)},{FItemAmount(UHWPartGear::StaticClass(),6), FItemAmount(UHWPartWornDie::StaticClass(),1)},12.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeDressDie>()->Setup(TEXT("Resurface Gear Die"),{FItemAmount(UHWPartWornDie::StaticClass(),1), FItemAmount(UHWProductCement::StaticClass(),1)},{FItemAmount(UHWPartDie::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeDiamondDress>()->Setup(TEXT("Diamond Dressing"),{FItemAmount(UHWPartWornDie::StaticClass(),20), FItemAmount(UHWProductDiamond::StaticClass(),1)},{FItemAmount(UHWPartDie::StaticClass(),20)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeBendTray>()->Setup(TEXT("Quench Rack"),{FItemAmount(UHWProductSteelPipe::StaticClass(),4), FItemAmount(UHWPartSpring::StaticClass(),6)},{FItemAmount(UHWPartEmptyTray::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
@@ -548,14 +926,14 @@ static void HWSetupCatalogue440(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_
  GetMutableDefault<UHWMakeSaltAcid>()->Setup(TEXT("Sulphur-Derived Acid"),{FItemAmount(UHWProductSulfur::StaticClass(),2), FItemAmount(BaseWater,8000)},{FItemAmount(UHWProductSulfuricAcid::StaticClass(),2000)},8.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeAnodeStack>()->Setup(TEXT("Electrode Stack"),{FItemAmount(UHWPartCopper::StaticClass(),4), FItemAmount(UHWPartCeramicBed::StaticClass(),2), FItemAmount(UHWPartContact::StaticClass(),2), FItemAmount(UHWProductAluminumCasing::StaticClass(),4)},{FItemAmount(UHWPartCellStack::StaticClass(),2)},16.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeNewCell>()->Setup(TEXT("Industrial Cell"),{FItemAmount(UHWPartCellStack::StaticClass(),2), FItemAmount(UHWPartPackingRing::StaticClass(),4)},{FItemAmount(UHWPartSpentCell::StaticClass(),1)},16.0f,AHWPlantFittingtable::StaticClass());
+}
+static void HWSetupCatalogue760(UClass* BaseWater, UClass* BaseDesc_Battery_C)
+{
  GetMutableDefault<UHWMakeChargeCell>()->Setup(TEXT("Cell Charging"),{FItemAmount(UHWPartSpentCell::StaticClass(),1), FItemAmount(UHWProductSulfuricAcid::StaticClass(),3000)},{FItemAmount(UHWPartChargedCell::StaticClass(),1), FItemAmount(BaseWater,2000)},12.0f,AHWPlantReactor::StaticClass());
  GetMutableDefault<UHWMakeFitCore>()->Setup(TEXT("Motor Armature"),{FItemAmount(UHWPartChargedCell::StaticClass(),1), FItemAmount(UHWProductRotor::StaticClass(),4), FItemAmount(UHWProductStator::StaticClass(),2), FItemAmount(UHWPartCoil::StaticClass(),2)},{FItemAmount(UHWPartRotorCore::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeElectroMotor>()->Setup(TEXT("Electroformed Motors"),{FItemAmount(UHWPartRotorCore::StaticClass(),1)},{FItemAmount(UHWProductMotor::StaticClass(),4), FItemAmount(UHWPartSpentCell::StaticClass(),1)},12.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeElectroMotor>()->Setup(TEXT("Electroformed Motors"),{FItemAmount(UHWPartRotorCore::StaticClass(),1)},{FItemAmount(UHWProductMotor::StaticClass(),4), FItemAmount(UHWPartSpentCell::StaticClass(),1)},12.0f,AHWPlantDPMechanicalAssembler::StaticClass());
  GetMutableDefault<UHWMakeWetBattery>()->Setup(TEXT("Ceramic Battery"),{FItemAmount(UHWPartCellStack::StaticClass(),1), FItemAmount(UHWProductAluminumCasing::StaticClass(),2), FItemAmount(UHWProductSulfuricAcid::StaticClass(),4000), FItemAmount(UHWProductAluminaSolution::StaticClass(),4000)},{FItemAmount(BaseDesc_Battery_C,2), FItemAmount(BaseWater,3000)},6.0f,AHWPlantReactor::StaticClass());
  GetMutableDefault<UHWMakeRelayRack>()->Setup(TEXT("Insulated Control Rod"),{FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWProductStator::StaticClass(),3), FItemAmount(UHWPartCeramicBed::StaticClass(),4), FItemAmount(UHWProductCircuitBoardHighSpeed::StaticClass(),1)},{FItemAmount(UHWProductElectromagneticControlRod::StaticClass(),3)},24.0f,AHWPlantCleanbench::StaticClass());
-}
-static void HWSetupCatalogue480(UClass* BaseWater)
-{
  GetMutableDefault<UHWMakeGasketTank>()->Setup(TEXT("Sealed Fluid Canisters"),{FItemAmount(UHWProductCopperSheet::StaticClass(),3), FItemAmount(UHWPartPackingRing::StaticClass(),1)},{FItemAmount(UHWProductFluidCanister::StaticClass(),8)},10.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakePaperSpacer>()->Setup(TEXT("Laminated Contact"),{FItemAmount(UHWPartCardstock::StaticClass(),4), FItemAmount(UHWProductHighSpeedWire::StaticClass(),12)},{FItemAmount(UHWPartContact::StaticClass(),6)},10.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeWindCore>()->Setup(TEXT("Wound Stator"),{FItemAmount(UHWProductSteelPipe::StaticClass(),3), FItemAmount(UHWPartRibbon::StaticClass(),3)},{FItemAmount(UHWProductStator::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
@@ -573,33 +951,33 @@ static void HWSetupCatalogue480(UClass* BaseWater)
  GetMutableDefault<UHWMakeBypassPulp>()->Setup(TEXT("Dry Fibre"),{FItemAmount(UHWProductFabric::StaticClass(),3)},{FItemAmount(UHWPartFelt::StaticClass(),4)},8.0f,AHWPlantCylindermill::StaticClass());
  GetMutableDefault<UHWMakeEncasedPressure>()->Setup(TEXT("Encased Platen"),{FItemAmount(UHWProductSteelPlateReinforced::StaticClass(),1), FItemAmount(UHWPartClinker::StaticClass(),4)},{FItemAmount(UHWPartPressurebed::StaticClass(),1)},10.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeCastPin>()->Setup(TEXT("Steel Spindles"),{FItemAmount(UHWProductSteelIngot::StaticClass(),2)},{FItemAmount(UHWPartSpindle::StaticClass(),3)},6.0f,AHWPlantToolbench::StaticClass());
- GetMutableDefault<UHWMakePierce>()->Setup(TEXT("Punched Strip"),{FItemAmount(UHWPartSheet::StaticClass(),2)},{FItemAmount(UHWPartStrap::StaticClass(),2), FItemAmount(UHWPartSlugBlank::StaticClass(),1)},6.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakePierce>()->Setup(TEXT("Punched Strip"),{FItemAmount(UHWPartSheet::StaticClass(),2)},{FItemAmount(UHWPartStrap::StaticClass(),2), FItemAmount(UHWPartSlugBlank::StaticClass(),1)},6.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeUpset>()->Setup(TEXT("Cold-Headed Rivets"),{FItemAmount(UHWPartSlugBlank::StaticClass(),1)},{FItemAmount(UHWPartRivets::StaticClass(),4)},6.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeBlankRod>()->Setup(TEXT("Punching Remelt"),{FItemAmount(UHWPartSlugBlank::StaticClass(),4)},{FItemAmount(UHWPartIron::StaticClass(),1)},4.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeShim>()->Setup(TEXT("Flat Strip Spring"),{FItemAmount(UHWPartStrap::StaticClass(),2)},{FItemAmount(UHWPartSpring::StaticClass(),3)},6.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeStackedPlate>()->Setup(TEXT("Strip-Reinforced Plate"),{FItemAmount(UHWProductIronPlate::StaticClass(),2), FItemAmount(UHWPartStrap::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWProductIronPlateReinforced::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeHotRoll>()->Setup(TEXT("Billet Descaling"),{FItemAmount(UHWProductSteelIngot::StaticClass(),3)},{FItemAmount(UHWPartSlab::StaticClass(),2), FItemAmount(UHWPartMillScale::StaticClass(),1)},4.0f,AHWPlantShaker::StaticClass());
- GetMutableDefault<UHWMakeSkelp>()->Setup(TEXT("Steel Coil"),{FItemAmount(UHWPartSlab::StaticClass(),2)},{FItemAmount(UHWPartStripCoil::StaticClass(),3), FItemAmount(UHWPartScrap::StaticClass(),1)},4.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeHotRoll>()->Setup(TEXT("Billet Descaling"),{FItemAmount(UHWProductSteelIngot::StaticClass(),3)},{FItemAmount(UHWPartSlab::StaticClass(),2), FItemAmount(UHWPartMillScale::StaticClass(),1)},4.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeSkelp>()->Setup(TEXT("Steel Coil"),{FItemAmount(UHWPartSlab::StaticClass(),2)},{FItemAmount(UHWPartStripCoil::StaticClass(),3), FItemAmount(UHWPartScrap::StaticClass(),1)},4.0f,AHWPlantRollstand::StaticClass());
  GetMutableDefault<UHWMakeRemelt>()->Setup(TEXT("Offcut Remelting"),{FItemAmount(UHWPartScrap::StaticClass(),4)},{FItemAmount(UHWProductSteelIngot::StaticClass(),2)},16.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeOxideCement>()->Setup(TEXT("Iron Oxide Cement"),{FItemAmount(UHWPartMillScale::StaticClass(),1), FItemAmount(UHWPartMarl::StaticClass(),4)},{FItemAmount(UHWProductCement::StaticClass(),2)},4.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeFerriteBake>()->Setup(TEXT("Ferrite Powder"),{FItemAmount(UHWPartMillScale::StaticClass(),3), FItemAmount(UHWPartCoke::StaticClass(),1)},{FItemAmount(UHWPartFerrite::StaticClass(),2)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeDirectFerrite>()->Setup(TEXT("Roasted Ferrite"),{FItemAmount(UHWPartRichiron::StaticClass(),4), FItemAmount(UHWPartCoalFines::StaticClass(),1)},{FItemAmount(UHWPartFerrite::StaticClass(),2)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeMagnetise>()->Setup(TEXT("Permanent Magnet"),{FItemAmount(UHWPartFerrite::StaticClass(),2), FItemAmount(UHWPartCoil::StaticClass(),1)},{FItemAmount(UHWPartMagnet::StaticClass(),2)},8.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeScrapLath>()->Setup(TEXT("Expanded Metal"),{FItemAmount(UHWPartScrap::StaticClass(),3)},{FItemAmount(UHWPartGauze::StaticClass(),3), FItemAmount(UHWPartSlugBlank::StaticClass(),1)},8.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeScrapLath>()->Setup(TEXT("Expanded Metal"),{FItemAmount(UHWPartScrap::StaticClass(),3)},{FItemAmount(UHWPartGauze::StaticClass(),3), FItemAmount(UHWPartSlugBlank::StaticClass(),1)},8.0f,AHWPlantRollstand::StaticClass());
  GetMutableDefault<UHWMakeRoughShaft>()->Setup(TEXT("Splined Shaft"),{FItemAmount(UHWPartSlab::StaticClass(),2)},{FItemAmount(UHWPartDriveShaft::StaticClass(),1)},8.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeHone>()->Setup(TEXT("Grinding Wheel"),{FItemAmount(UHWPartMillScale::StaticClass(),2), FItemAmount(UHWProductCement::StaticClass(),1)},{FItemAmount(UHWPartGrindingWheel::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakePowderBearing>()->Setup(TEXT("Sintered Bearing"),{FItemAmount(UHWPartGrindings::StaticClass(),3), FItemAmount(UHWPartBronze::StaticClass(),1)},{FItemAmount(UHWPartBearingset::StaticClass(),2)},10.0f,AHWPlantAlloypot::StaticClass());
  GetMutableDefault<UHWMakeToolGrind>()->Setup(TEXT("Spline Broach"),{FItemAmount(UHWPartSlab::StaticClass(),3), FItemAmount(UHWPartGrindingWheel::StaticClass(),2), FItemAmount(UHWPartSpindle::StaticClass(),2)},{FItemAmount(UHWPartBroach::StaticClass(),1)},16.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeMountBroach>()->Setup(TEXT("Load Broaching Fixture"),{FItemAmount(UHWPartStripCoil::StaticClass(),6), FItemAmount(UHWPartBroach::StaticClass(),1)},{FItemAmount(UHWPartLoadedBroach::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeDrawShaft>()->Setup(TEXT("Broached Shafts"),{FItemAmount(UHWPartLoadedBroach::StaticClass(),1)},{FItemAmount(UHWPartDriveShaft::StaticClass(),4), FItemAmount(UHWPartDullBroach::StaticClass(),1)},12.0f,AHWPlantShaker::StaticClass());
+}
+static void HWSetupCatalogue800(UClass* BaseWater)
+{
+ GetMutableDefault<UHWMakeDrawShaft>()->Setup(TEXT("Broached Shafts"),{FItemAmount(UHWPartLoadedBroach::StaticClass(),1)},{FItemAmount(UHWPartDriveShaft::StaticClass(),4), FItemAmount(UHWPartDullBroach::StaticClass(),1)},12.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeWetGrind>()->Setup(TEXT("Broach Grinding"),{FItemAmount(UHWPartDullBroach::StaticClass(),1), FItemAmount(BaseWater,6000)},{FItemAmount(UHWPartBroach::StaticClass(),1), FItemAmount(UHWPartGrindings::StaticClass(),1)},12.0f,AHWPlantWashdeck::StaticClass());
  GetMutableDefault<UHWMakeReface>()->Setup(TEXT("Dry Sharpening"),{FItemAmount(UHWPartDullBroach::StaticClass(),1), FItemAmount(UHWPartGrindingWheel::StaticClass(),1)},{FItemAmount(UHWPartBroach::StaticClass(),1)},16.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeBearingBlend>()->Setup(TEXT("Bearing Steel"),{FItemAmount(UHWPartScrap::StaticClass(),4), FItemAmount(UHWPartGrindings::StaticClass(),2)},{FItemAmount(UHWPartBearingSteel::StaticClass(),2)},12.0f,AHWPlantAlloypot::StaticClass());
  GetMutableDefault<UHWMakeAlloyBearing>()->Setup(TEXT("Alloy Bearing Steel"),{FItemAmount(UHWPartSlab::StaticClass(),2), FItemAmount(UHWPartCoke::StaticClass(),1)},{FItemAmount(UHWPartBearingSteel::StaticClass(),2)},8.0f,AHWPlantAlloypot::StaticClass());
-}
-static void HWSetupCatalogue520(UClass* BaseWater)
-{
- GetMutableDefault<UHWMakeCastRace>()->Setup(TEXT("Ground Bearing Race"),{FItemAmount(UHWPartBearingSteel::StaticClass(),2)},{FItemAmount(UHWPartBearingset::StaticClass(),3), FItemAmount(UHWPartGrindings::StaticClass(),1)},8.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeCastRace>()->Setup(TEXT("Ground Bearing Race"),{FItemAmount(UHWPartBearingSteel::StaticClass(),2)},{FItemAmount(UHWPartBearingset::StaticClass(),3), FItemAmount(UHWPartGrindings::StaticClass(),1)},8.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeJournal>()->Setup(TEXT("Axle Box"),{FItemAmount(UHWPartDriveShaft::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),2), FItemAmount(UHWPartPackingRing::StaticClass(),2)},{FItemAmount(UHWPartAxlebox::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeWheelForge>()->Setup(TEXT("Wheelset"),{FItemAmount(UHWPartAxlebox::StaticClass(),2), FItemAmount(UHWProductSteelPlate::StaticClass(),2), FItemAmount(UHWPartStripCoil::StaticClass(),2)},{FItemAmount(UHWPartWheelset::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeWindRotor>()->Setup(TEXT("Magnetic Rotor"),{FItemAmount(UHWPartMagnet::StaticClass(),2), FItemAmount(UHWPartDriveShaft::StaticClass(),1), FItemAmount(UHWPartRibbon::StaticClass(),1)},{FItemAmount(UHWPartRotorStack::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
@@ -616,7 +994,7 @@ static void HWSetupCatalogue520(UClass* BaseWater)
  GetMutableDefault<UHWMakeCompactInverter>()->Setup(TEXT("Ceramic Inverter"),{FItemAmount(UHWPartCeramicBed::StaticClass(),2), FItemAmount(UHWPartRotorStack::StaticClass(),1), FItemAmount(UHWProductCircuitBoard::StaticClass(),2), FItemAmount(UHWPartSolvent::StaticClass(),2000)},{FItemAmount(UHWPartInverter::StaticClass(),2)},15.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeLapPad>()->Setup(TEXT("Polishing Pad"),{FItemAmount(UHWPartFelt::StaticClass(),4), FItemAmount(UHWPartGrindingWheel::StaticClass(),1)},{FItemAmount(UHWPartPolishingPad::StaticClass(),2)},12.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeGlassCast>()->Setup(TEXT("Lens Blank"),{FItemAmount(UHWProductRawQuartz::StaticClass(),4), FItemAmount(UHWPartQuicklime::StaticClass(),1)},{FItemAmount(UHWPartLensBlank::StaticClass(),2), FItemAmount(UHWPartKilngas::StaticClass(),1000)},8.0f,AHWPlantKiln::StaticClass());
- GetMutableDefault<UHWMakeGlassPreform>()->Setup(TEXT("Lens Preform"),{FItemAmount(UHWPartSightglass::StaticClass(),5)},{FItemAmount(UHWPartLensBlank::StaticClass(),4), FItemAmount(UHWProductSilica::StaticClass(),1)},8.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeGlassPreform>()->Setup(TEXT("Lens Preform"),{FItemAmount(UHWPartSightglass::StaticClass(),5)},{FItemAmount(UHWPartLensBlank::StaticClass(),4), FItemAmount(UHWProductSilica::StaticClass(),1)},8.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeCutLens>()->Setup(TEXT("Ground Optical Flat"),{FItemAmount(UHWPartLensBlank::StaticClass(),2), FItemAmount(UHWPartGrindingWheel::StaticClass(),1), FItemAmount(UHWPartFelt::StaticClass(),2)},{FItemAmount(UHWPartOpticalFlat::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeLapLens>()->Setup(TEXT("Optical Polishing"),{FItemAmount(UHWPartLensBlank::StaticClass(),3), FItemAmount(UHWPartPolishingPad::StaticClass(),1), FItemAmount(UHWPartCoolant::StaticClass(),2000)},{FItemAmount(UHWPartOpticalFlat::StaticClass(),3)},12.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeUsedPad>()->Setup(TEXT("Load Lapping Plate"),{FItemAmount(UHWPartLensBlank::StaticClass(),3), FItemAmount(UHWPartPolishingPad::StaticClass(),1)},{FItemAmount(UHWPartSpentPad::StaticClass(),1)},12.0f,AHWPlantWetassembly::StaticClass());
@@ -634,14 +1012,14 @@ static void HWSetupCatalogue520(UClass* BaseWater)
  GetMutableDefault<UHWMakePressCarbon>()->Setup(TEXT("Carbon Block"),{FItemAmount(UHWPartCoke::StaticClass(),3), FItemAmount(UHWPartPitch::StaticClass(),1)},{FItemAmount(UHWPartCarbonBlock::StaticClass(),3)},12.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeGraphitise>()->Setup(TEXT("Graphite Electrode"),{FItemAmount(UHWPartCarbonBlock::StaticClass(),3)},{FItemAmount(UHWPartGraphiteRod::StaticClass(),3), FItemAmount(UHWPartKilngas::StaticClass(),1000)},12.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeBrushPair>()->Setup(TEXT("Carbon Brush"),{FItemAmount(UHWPartGraphiteRod::StaticClass(),1), FItemAmount(UHWProductWire::StaticClass(),4), FItemAmount(UHWPartSpring::StaticClass(),1)},{FItemAmount(UHWPartCarbonBrush::StaticClass(),2)},8.0f,AHWPlantFittingtable::StaticClass());
+}
+static void HWSetupCatalogue840(UClass* BaseWater)
+{
  GetMutableDefault<UHWMakeLiningBrick>()->Setup(TEXT("Furnace Brick"),{FItemAmount(UHWPartClinker::StaticClass(),2), FItemAmount(UHWPartCoalFines::StaticClass(),1)},{FItemAmount(UHWPartRefractory::StaticClass(),2), FItemAmount(UHWPartKilngas::StaticClass(),1000)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeBauxiteBrick>()->Setup(TEXT("High Alumina Firebrick"),{FItemAmount(UHWPartRedsand::StaticClass(),4), FItemAmount(UHWPartPitch::StaticClass(),1)},{FItemAmount(UHWPartRefractory::StaticClass(),4), FItemAmount(UHWPartKilngas::StaticClass(),1000)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeGraphiteLining>()->Setup(TEXT("Carbon Lining"),{FItemAmount(UHWPartRefractory::StaticClass(),4), FItemAmount(UHWPartCoke::StaticClass(),2)},{FItemAmount(UHWPartPressurebed::StaticClass(),1), FItemAmount(UHWPartKilngas::StaticClass(),1000)},12.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeSteamCarbon>()->Setup(TEXT("Activated Carbon"),{FItemAmount(UHWPartCoke::StaticClass(),2), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartActivatedCarbon::StaticClass(),2), FItemAmount(UHWPartKilngas::StaticClass(),1000)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeCarbonPolish>()->Setup(TEXT("Filtered Fuel"),{FItemAmount(UHWPartActivatedCarbon::StaticClass(),1), FItemAmount(UHWPartNaphtha::StaticClass(),6000)},{FItemAmount(UHWPartSpentFilter::StaticClass(),1), FItemAmount(UHWProductLiquidFuel::StaticClass(),4000)},6.0f,AHWPlantReactor::StaticClass());
-}
-static void HWSetupCatalogue560(UClass* BaseWater)
-{
  GetMutableDefault<UHWMakeCleanTar>()->Setup(TEXT("Filtered Creosote"),{FItemAmount(UHWPartActivatedCarbon::StaticClass(),1), FItemAmount(UHWPartCoalTar::StaticClass(),3000)},{FItemAmount(UHWPartSpentFilter::StaticClass(),1), FItemAmount(UHWPartCreosote::StaticClass(),2000)},6.0f,AHWPlantReactor::StaticClass());
  GetMutableDefault<UHWMakeSteamStrip>()->Setup(TEXT("Carbon Regeneration"),{FItemAmount(UHWPartSpentFilter::StaticClass(),1), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartActivatedCarbon::StaticClass(),1), FItemAmount(UHWPartKilngas::StaticClass(),1000)},6.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeBreakCarbon>()->Setup(TEXT("Carbon Reclamation"),{FItemAmount(UHWPartSpentFilter::StaticClass(),1)},{FItemAmount(UHWPartCarbonBlack::StaticClass(),1), FItemAmount(UHWPartCoalFines::StaticClass(),1)},6.0f,AHWPlantShaker::StaticClass());
@@ -677,22 +1055,22 @@ static void HWSetupCatalogue560(UClass* BaseWater)
  GetMutableDefault<UHWMakeSolventKiln>()->Setup(TEXT("Solvent Fired Clinker"),{FItemAmount(UHWPartMarl::StaticClass(),4), FItemAmount(UHWPartSpentSolvent::StaticClass(),4000)},{FItemAmount(UHWPartClinker::StaticClass(),2), FItemAmount(UHWPartKilngas::StaticClass(),1000)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeSolventStill>()->Setup(TEXT("Waste Solvent Distillation"),{FItemAmount(UHWPartSpentSolvent::StaticClass(),4000)},{FItemAmount(UHWPartCarbonBlack::StaticClass(),1), FItemAmount(UHWProductLiquidFuel::StaticClass(),2000)},8.0f,AHWPlantStill::StaticClass());
  GetMutableDefault<UHWMakeOilSolvent>()->Setup(TEXT("Light Oil Fractionation"),{FItemAmount(UHWPartLightoil::StaticClass(),4000)},{FItemAmount(UHWPartResin::StaticClass(),1), FItemAmount(UHWPartSolvent::StaticClass(),3000)},8.0f,AHWPlantStill::StaticClass());
+}
+static void HWSetupCatalogue880(UClass* BaseWater, UClass* BaseCrudeoil)
+{
  GetMutableDefault<UHWMakeBayerCharge>()->Setup(TEXT("Digestion Liquor"),{FItemAmount(UHWPartCaustic::StaticClass(),3000), FItemAmount(BaseWater,9000)},{FItemAmount(UHWPartDigestLiquor::StaticClass(),12000)},6.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeBayerReturn>()->Setup(TEXT("Liquor Regeneration"),{FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(UHWPartMineralSalt::StaticClass(),1), FItemAmount(UHWPartSpentLiquor::StaticClass(),4000), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartGypsum::StaticClass(),1), FItemAmount(UHWPartDigestLiquor::StaticClass(),6000)},4.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeBayerCement>()->Setup(TEXT("Slag Cement"),{FItemAmount(UHWPartClinker::StaticClass(),2), FItemAmount(UHWPartSpentLiquor::StaticClass(),4000)},{FItemAmount(UHWProductCement::StaticClass(),4), FItemAmount(BaseWater,2000)},4.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeDesilicate>()->Setup(TEXT("Sand Digestion"),{FItemAmount(UHWPartRedsand::StaticClass(),4), FItemAmount(UHWPartSpentLiquor::StaticClass(),4000), FItemAmount(BaseWater,2000)},{FItemAmount(UHWProductSilica::StaticClass(),3), FItemAmount(UHWPartBrine::StaticClass(),2000)},8.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeBauxiteScrub>()->Setup(TEXT("Filtered Bauxite"),{FItemAmount(UHWProductOreBauxite::StaticClass(),10), FItemAmount(UHWPartFilterMedia::StaticClass(),1), FItemAmount(UHWPartDigestLiquor::StaticClass(),8000), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartRedsand::StaticClass(),3), FItemAmount(UHWProductAluminaSolution::StaticClass(),10000)},6.0f,AHWPlantMixer::StaticClass());
-}
-static void HWSetupCatalogue600(UClass* BaseWater, UClass* BaseCrudeoil, UClass* BaseWorkBench)
-{
  GetMutableDefault<UHWMakeBleachedStock>()->Setup(TEXT("Bleached Cardstock"),{FItemAmount(UHWPartMineralpulp::StaticClass(),3), FItemAmount(UHWPartBleach::StaticClass(),1), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartCardstock::StaticClass(),4), FItemAmount(UHWPartBrine::StaticClass(),1000)},8.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeSulfurScrub>()->Setup(TEXT("Sulfur Scrubbing"),{FItemAmount(UHWProductSulfur::StaticClass(),4), FItemAmount(UHWPartFilterMedia::StaticClass(),1), FItemAmount(UHWPartKilngas::StaticClass(),2000), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartGypsum::StaticClass(),1), FItemAmount(UHWProductSulfuricAcid::StaticClass(),3000)},8.0f,AHWPlantMixer::StaticClass());
  GetMutableDefault<UHWMakeSpentWash>()->Setup(TEXT("Countercurrent Washing"),{FItemAmount(UHWPartRedsand::StaticClass(),4), FItemAmount(UHWPartSpentLiquor::StaticClass(),2000)},{FItemAmount(UHWProductSilica::StaticClass(),3), FItemAmount(UHWPartMineralSalt::StaticClass(),1)},8.0f,AHWPlantWashdeck::StaticClass());
  GetMutableDefault<UHWMakeFlexConnector>()->Setup(TEXT("Flexible Connector"),{FItemAmount(UHWPartMaskFilm::StaticClass(),2), FItemAmount(UHWPartEtchedPanel::StaticClass(),2), FItemAmount(UHWProductHighSpeedWire::StaticClass(),28), FItemAmount(UHWPartRibbon::StaticClass(),4)},{FItemAmount(UHWProductHighSpeedConnector::StaticClass(),2)},16.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakePhotoLimiter>()->Setup(TEXT("Thin Film AI Limiter"),{FItemAmount(UHWPartCleanWafer::StaticClass(),2), FItemAmount(UHWPartMaskFilm::StaticClass(),1), FItemAmount(UHWPartCopperFlake::StaticClass(),2), FItemAmount(UHWProductHighSpeedWire::StaticClass(),24)},{FItemAmount(UHWProductCircuitBoardHighSpeed::StaticClass(),2)},16.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakePhotoServo>()->Setup(TEXT("Photolithographic Servo Board"),{FItemAmount(UHWPartEtchedPanel::StaticClass(),2), FItemAmount(UHWPartCleanWafer::StaticClass(),3), FItemAmount(UHWPartMaskFilm::StaticClass(),2), FItemAmount(UHWPartSolvent::StaticClass(),4000)},{FItemAmount(UHWPartServoboard::StaticClass(),3)},20.0f,AHWPlantWetassembly::StaticClass());
- GetMutableDefault<UHWMakeMeal>()->Setup(TEXT("Ground Chalk"),{FItemAmount(UHWPartMarl::StaticClass(),6)},{FItemAmount(UHWPartLimeMeal::StaticClass(),3)},6.0f,AHWPlantBreaker::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeWireRod>()->Setup(TEXT("Copper Rod"),{FItemAmount(UHWPartCopper::StaticClass(),3)},{FItemAmount(UHWPartCuRod::StaticClass(),3)},6.0f,AHWPlantRollstand::StaticClass(),BaseWorkBench);
+ GetMutableDefault<UHWMakeMeal>()->Setup(TEXT("Ground Chalk"),{FItemAmount(UHWPartMarl::StaticClass(),6)},{FItemAmount(UHWPartLimeMeal::StaticClass(),3)},6.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeWireRod>()->Setup(TEXT("Copper Rod"),{FItemAmount(UHWPartCopper::StaticClass(),3)},{FItemAmount(UHWPartCuRod::StaticClass(),3)},6.0f,AHWPlantRollstand::StaticClass());
  GetMutableDefault<UHWMakeFormCore>()->Setup(TEXT("Wound Stator Core"),{FItemAmount(UHWPartCoil::StaticClass(),2), FItemAmount(UHWPartStrap::StaticClass(),2)},{FItemAmount(UHWPartArmoured::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeCartridge>()->Setup(TEXT("Turbine Cartridge"),{FItemAmount(UHWProductRotor::StaticClass(),2), FItemAmount(UHWPartFlywheel::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartChannel::StaticClass(),4)},{FItemAmount(UHWPartTurbine::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeSkid>()->Setup(TEXT("Returnable Pallet"),{FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartPallet::StaticClass(),1)},6.0f,AHWPlantFittingtable::StaticClass());
@@ -720,14 +1098,14 @@ static void HWSetupCatalogue600(UClass* BaseWater, UClass* BaseCrudeoil, UClass*
  GetMutableDefault<UHWMakeMineStone>()->Setup(TEXT("Chalk Extraction"),{FItemAmount(UHWPartGauze::StaticClass(),1), FItemAmount(BaseWater,8000)},{FItemAmount(UHWPartMarl::StaticClass(),36), FItemAmount(UHWPartLimeMeal::StaticClass(),4)},12.0f,AHWPlantMineHead::StaticClass());
  GetMutableDefault<UHWMakeMineCoal>()->Setup(TEXT("Bituminous Coal Extraction"),{FItemAmount(UHWPartGauze::StaticClass(),1), FItemAmount(BaseWater,16000)},{FItemAmount(UHWPartShale::StaticClass(),36), FItemAmount(UHWPartCoalFines::StaticClass(),6)},12.0f,AHWPlantMineHead::StaticClass());
  GetMutableDefault<UHWMakeMineQuartz>()->Setup(TEXT("Quartzite Extraction"),{FItemAmount(UHWPartGrindingWheel::StaticClass(),1), FItemAmount(UHWPartEmulsion::StaticClass(),4000)},{FItemAmount(UHWPartQuartzite::StaticClass(),36), FItemAmount(UHWProductSilica::StaticClass(),6)},12.0f,AHWPlantMineHead::StaticClass());
+}
+static void HWSetupCatalogue920(UClass* BaseWater)
+{
  GetMutableDefault<UHWMakeMineBauxite>()->Setup(TEXT("Laterite Extraction"),{FItemAmount(UHWPartFilterMedia::StaticClass(),1), FItemAmount(UHWPartCaustic::StaticClass(),6000)},{FItemAmount(UHWPartLaterite::StaticClass(),36), FItemAmount(UHWPartRedsand::StaticClass(),6)},12.0f,AHWPlantMineHead::StaticClass());
  GetMutableDefault<UHWMakeCoalSteam>()->Setup(TEXT("Coal Firing"),{FItemAmount(UHWPartShale::StaticClass(),3), FItemAmount(BaseWater,10000)},{FItemAmount(UHWPartFlyAsh::StaticClass(),1), FItemAmount(UHWPartSteam::StaticClass(),8000)},6.0f,AHWPlantBoiler::StaticClass());
  GetMutableDefault<UHWMakeCokeSteam>()->Setup(TEXT("Mixed Coke Firing"),{FItemAmount(UHWPartCoke::StaticClass(),2), FItemAmount(UHWPartCoalFines::StaticClass(),1), FItemAmount(BaseWater,10000)},{FItemAmount(UHWPartFlyAsh::StaticClass(),1), FItemAmount(UHWPartSteam::StaticClass(),8000)},4.0f,AHWPlantBoiler::StaticClass());
  GetMutableDefault<UHWMakePetcokeSteam>()->Setup(TEXT("Petroleum Coke Firing"),{FItemAmount(UHWProductPetroleumCoke::StaticClass(),5), FItemAmount(BaseWater,10000)},{FItemAmount(UHWPartFlyAsh::StaticClass(),1), FItemAmount(UHWPartSteam::StaticClass(),8000)},6.0f,AHWPlantBoiler::StaticClass());
  GetMutableDefault<UHWMakeExpandSteam>()->Setup(TEXT("Steam Expansion"),{FItemAmount(UHWPartSteam::StaticClass(),8000), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartCondensate::StaticClass(),10000)},6.0f,AHWPlantSteamTurbine::StaticClass());
-}
-static void HWSetupCatalogue640(UClass* BaseWater)
-{
  GetMutableDefault<UHWMakeRecoverWater>()->Setup(TEXT("Feedwater Recovery"),{FItemAmount(UHWPartCondensate::StaticClass(),10000)},{FItemAmount(BaseWater,10000)},6.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeAshCement>()->Setup(TEXT("Fly Ash Concrete"),{FItemAmount(UHWPartFlyAsh::StaticClass(),1), FItemAmount(UHWPartMarl::StaticClass(),2)},{FItemAmount(UHWProductCement::StaticClass(),2)},6.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeYardIdlers>()->Setup(TEXT("Palletized Idler Assembly"),{FItemAmount(UHWPartPallet::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),10), FItemAmount(UHWPartSheet::StaticClass(),10)},{FItemAmount(UHWPartBeltLoad::StaticClass(),6)},30.0f,AHWPlantGantry::StaticClass());
@@ -763,14 +1141,14 @@ static void HWSetupCatalogue640(UClass* BaseWater)
  GetMutableDefault<UHWMakeLiftGirdersLoad>()->Setup(TEXT("Girder Bundles - Loading"),{FItemAmount(UHWPartTrussLoad::StaticClass(),12)},{FItemAmount(UHWPartPallet::StaticClass(),12)},30.0f,AHWPlantRopeway::StaticClass());
  GetMutableDefault<UHWMakeLiftGirdersReturn>()->Setup(TEXT("Girder Bundles - Receiving"),{FItemAmount(UHWPartPallet::StaticClass(),12)},{FItemAmount(UHWPartTrussLoad::StaticClass(),12)},30.0f,AHWPlantRopeway::StaticClass());
  GetMutableDefault<UHWMakeElutriate>()->Setup(TEXT("Clay Separation"),{FItemAmount(UHWPartMarl::StaticClass(),6), FItemAmount(BaseWater,8000)},{FItemAmount(UHWPartClay::StaticClass(),4), FItemAmount(UHWPartLimeMeal::StaticClass(),2)},6.0f,AHWPlantWashdeck::StaticClass());
+}
+static void HWSetupCatalogue960(UClass* BaseWater)
+{
  GetMutableDefault<UHWMakePressBrick>()->Setup(TEXT("Brick Moulding"),{FItemAmount(UHWPartClay::StaticClass(),4), FItemAmount(UHWPartLimeMeal::StaticClass(),1)},{FItemAmount(UHWPartGreenware::StaticClass(),4)},6.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeFireBrick>()->Setup(TEXT("Brick Firing"),{FItemAmount(UHWPartGreenware::StaticClass(),2), FItemAmount(UHWPartCoke::StaticClass(),1)},{FItemAmount(UHWPartFireclay::StaticClass(),2)},6.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeBuildCase>()->Setup(TEXT("Firing Case"),{FItemAmount(UHWPartFireclay::StaticClass(),4), FItemAmount(UHWPartCoalFines::StaticClass(),2)},{FItemAmount(UHWPartSaggar::StaticClass(),2)},6.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeSealCase>()->Setup(TEXT("Carburising"),{FItemAmount(UHWPartSaggar::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartSteam::StaticClass(),2000)},{FItemAmount(UHWPartHotCase::StaticClass(),1), FItemAmount(UHWPartCondensate::StaticClass(),2000)},12.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeShakeOut>()->Setup(TEXT("Case Knockout"),{FItemAmount(UHWPartHotCase::StaticClass(),1)},{FItemAmount(UHWPartHardenedPin::StaticClass(),6), FItemAmount(UHWPartSpentCase::StaticClass(),1)},6.0f,AHWPlantShaker::StaticClass());
-}
-static void HWSetupCatalogue680(UClass* BaseWater)
-{
  GetMutableDefault<UHWMakeReline>()->Setup(TEXT("Case Relining"),{FItemAmount(UHWPartSpentCase::StaticClass(),1), FItemAmount(UHWPartClay::StaticClass(),1), FItemAmount(UHWPartCoalFines::StaticClass(),1)},{FItemAmount(UHWPartSaggar::StaticClass(),1)},6.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeAshBrick>()->Setup(TEXT("Ash Brick"),{FItemAmount(UHWPartGreenware::StaticClass(),3), FItemAmount(UHWPartFlyAsh::StaticClass(),2)},{FItemAmount(UHWPartFireclay::StaticClass(),4)},9.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakePatch>()->Setup(TEXT("Refractory Patch"),{FItemAmount(UHWPartFireclay::StaticClass(),2), FItemAmount(UHWPartAshBinder::StaticClass(),2)},{FItemAmount(UHWPartRefractory::StaticClass(),3)},8.0f,AHWPlantFittingtable::StaticClass());
@@ -806,14 +1184,14 @@ static void HWSetupCatalogue680(UClass* BaseWater)
  GetMutableDefault<UHWMakeBreakerPanel>()->Setup(TEXT("Switchgear Cubicle"),{FItemAmount(UHWPartContactor::StaticClass(),2), FItemAmount(UHWPartCapacitor::StaticClass(),2), FItemAmount(UHWPartTapBox::StaticClass(),1), FItemAmount(UHWPartChannel::StaticClass(),4)},{FItemAmount(UHWPartCubicle::StaticClass(),1)},12.0f,AHWPlantGantry::StaticClass());
  GetMutableDefault<UHWMakeSpeedDrive>()->Setup(TEXT("Variable Speed Drive"),{FItemAmount(UHWPartCubicle::StaticClass(),1), FItemAmount(UHWPartInverter::StaticClass(),1), FItemAmount(UHWPartCapacitor::StaticClass(),2), FItemAmount(UHWPartTriprelay::StaticClass(),1)},{FItemAmount(UHWPartDrivePack::StaticClass(),1)},12.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeFilmWind>()->Setup(TEXT("Film Winding"),{FItemAmount(UHWPartMaskFilm::StaticClass(),1), FItemAmount(UHWPartFoil::StaticClass(),6)},{FItemAmount(UHWPartWoundFoil::StaticClass(),4)},8.0f,AHWPlantFittingtable::StaticClass());
+}
+static void HWSetupCatalogue1000(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_C)
+{
  GetMutableDefault<UHWMakeWetCan>()->Setup(TEXT("Impregnated Capacitor"),{FItemAmount(UHWPartWoundFoil::StaticClass(),3), FItemAmount(UHWPartCasing::StaticClass(),3), FItemAmount(UHWPartBushing::StaticClass(),2), FItemAmount(UHWPartVarnish::StaticClass(),2000)},{FItemAmount(UHWPartCapacitor::StaticClass(),3)},9.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeBusTap>()->Setup(TEXT("Plated Junction Box"),{FItemAmount(UHWPartCopperFlake::StaticClass(),2), FItemAmount(UHWPartStripCoil::StaticClass(),1), FItemAmount(UHWPartBushing::StaticClass(),1)},{FItemAmount(UHWPartTapBox::StaticClass(),4)},8.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeBusSwitch>()->Setup(TEXT("Busbar Switchgear"),{FItemAmount(UHWPartContactor::StaticClass(),3), FItemAmount(UHWPartCapacitor::StaticClass(),4), FItemAmount(UHWPartCuRod::StaticClass(),6), FItemAmount(UHWPartGirder::StaticClass(),2)},{FItemAmount(UHWPartCubicle::StaticClass(),2)},16.0f,AHWPlantGantry::StaticClass());
  GetMutableDefault<UHWMakeHydroform>()->Setup(TEXT("Metal Bellows"),{FItemAmount(UHWProductAluminumCasing::StaticClass(),2), FItemAmount(UHWPartTube::StaticClass(),2), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartBellows::StaticClass(),2)},8.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeVacPump>()->Setup(TEXT("Vacuum Pump"),{FItemAmount(UHWPartBellows::StaticClass(),2), FItemAmount(UHWPartDrivePack::StaticClass(),1), FItemAmount(UHWPartCompressor::StaticClass(),1), FItemAmount(UHWPartHardenedPin::StaticClass(),4)},{FItemAmount(UHWPartBackingPump::StaticClass(),1)},16.0f,AHWPlantGantry::StaticClass());
-}
-static void HWSetupCatalogue720(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_C, UClass* BaseWorkBench)
-{
  GetMutableDefault<UHWMakeSealGlass>()->Setup(TEXT("Optical Viewport"),{FItemAmount(UHWPartOpticalFlat::StaticClass(),1), FItemAmount(UHWPartBellows::StaticClass(),1), FItemAmount(UHWPartSeal::StaticClass(),2)},{FItemAmount(UHWPartViewport::StaticClass(),1)},10.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeTrapVapour>()->Setup(TEXT("Cold Trap"),{FItemAmount(UHWPartColdhead::StaticClass(),1), FItemAmount(UHWPartBellows::StaticClass(),2), FItemAmount(UHWPartJacket::StaticClass(),1), FItemAmount(UHWPartCoolant::StaticClass(),6000)},{FItemAmount(UHWPartColdTrap::StaticClass(),1)},12.0f,AHWPlantWetassembly::StaticClass());
  GetMutableDefault<UHWMakeMountBlank>()->Setup(TEXT("Mirror Blank"),{FItemAmount(UHWPartOpticalFlat::StaticClass(),2), FItemAmount(UHWProductAluminumCasing::StaticClass(),2), FItemAmount(UHWPartSeal::StaticClass(),1)},{FItemAmount(UHWPartMirrorBlank::StaticClass(),2)},10.0f,AHWPlantCleanbench::StaticClass());
@@ -835,11 +1213,11 @@ static void HWSetupCatalogue720(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_
  GetMutableDefault<UHWMakeCertifiedSteel>()->Setup(TEXT("Certified Bearing Steel"),{FItemAmount(UHWPartStripCoil::StaticClass(),4), FItemAmount(UHWPartStandard::StaticClass(),1)},{FItemAmount(UHWPartBearingSteel::StaticClass(),6)},10.0f,AHWPlantAlloypot::StaticClass());
  GetMutableDefault<UHWMakeGrade>()->Setup(TEXT("Calibrated Pins"),{FItemAmount(UHWPartAssay::StaticClass(),1), FItemAmount(UHWPartDriveShaft::StaticClass(),1), FItemAmount(UHWPartGrindingWheel::StaticClass(),1)},{FItemAmount(UHWPartHardenedPin::StaticClass(),12)},8.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeAcceptance>()->Setup(TEXT("Accepted Batch"),{FItemAmount(UHWPartAssay::StaticClass(),4), FItemAmount(UHWPartGauge::StaticClass(),2)},{FItemAmount(UHWPartTestrecord::StaticClass(),16)},8.0f,AHWPlantCleanbench::StaticClass());
- GetMutableDefault<UHWMakeCopperBreak>()->Setup(TEXT("Crushed Chalcopyrite"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),4)},{FItemAmount(UHWProductOreCopper::StaticClass(),4)},4.0f,AHWPlantBreaker::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeQuartzBreak>()->Setup(TEXT("Quartz Sand"),{FItemAmount(UHWPartQuartzite::StaticClass(),4)},{FItemAmount(UHWProductRawQuartz::StaticClass(),3)},5.0f,AHWPlantBreaker::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeSulfurBreak>()->Setup(TEXT("Refined Sulfur"),{FItemAmount(UHWPartBrimstone::StaticClass(),3)},{FItemAmount(UHWProductSulfur::StaticClass(),2)},5.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeGoldBreak>()->Setup(TEXT("Caterium Concentrate"),{FItemAmount(UHWPartAuriferite::StaticClass(),4)},{FItemAmount(UHWProductOreGold::StaticClass(),3)},6.0f,AHWPlantBreaker::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeVioletBreak>()->Setup(TEXT("SAM Concentrate"),{FItemAmount(UHWPartBreccia::StaticClass(),4)},{FItemAmount(UHWProductSAM::StaticClass(),3)},8.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
+ GetMutableDefault<UHWMakeCopperBreak>()->Setup(TEXT("Crushed Chalcopyrite"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),4)},{FItemAmount(UHWProductOreCopper::StaticClass(),4)},4.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeQuartzBreak>()->Setup(TEXT("Quartz Sand"),{FItemAmount(UHWPartQuartzite::StaticClass(),4)},{FItemAmount(UHWProductRawQuartz::StaticClass(),3)},5.0f,AHWPlantBreaker::StaticClass(),AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeSulfurBreak>()->Setup(TEXT("Refined Sulfur"),{FItemAmount(UHWPartBrimstone::StaticClass(),3)},{FItemAmount(UHWProductSulfur::StaticClass(),2)},5.0f,AHWPlantBreaker::StaticClass(),AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeGoldBreak>()->Setup(TEXT("Caterium Concentrate"),{FItemAmount(UHWPartAuriferite::StaticClass(),4)},{FItemAmount(UHWProductOreGold::StaticClass(),3)},6.0f,AHWPlantBreaker::StaticClass(),AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeVioletBreak>()->Setup(TEXT("SAM Concentrate"),{FItemAmount(UHWPartBreccia::StaticClass(),4)},{FItemAmount(UHWProductSAM::StaticClass(),3)},8.0f,AHWPlantBreaker::StaticClass(),AHWPlantFieldCrusher::StaticClass());
  GetMutableDefault<UHWMakeBauxiteScreen>()->Setup(TEXT("Laterite Screening"),{FItemAmount(UHWPartLaterite::StaticClass(),6)},{FItemAmount(UHWProductOreBauxite::StaticClass(),5), FItemAmount(UHWPartGrit::StaticClass(),2)},6.0f,AHWPlantShaker::StaticClass());
  GetMutableDefault<UHWMakeGreenWash>()->Setup(TEXT("Uranium Concentrate"),{FItemAmount(UHWPartVeinstone::StaticClass(),8), FItemAmount(BaseWater,12000)},{FItemAmount(UHWProductOreUranium::StaticClass(),8), FItemAmount(UHWPartGangue::StaticClass(),2)},8.0f,AHWPlantWashdeck::StaticClass());
  GetMutableDefault<UHWMakeScreenIron>()->Setup(TEXT("Siderite Classification"),{FItemAmount(UHWPartSiderite::StaticClass(),6)},{FItemAmount(UHWPartCrush::StaticClass(),7), FItemAmount(UHWPartGangue::StaticClass(),2)},6.0f,AHWPlantShaker::StaticClass());
@@ -849,19 +1227,19 @@ static void HWSetupCatalogue720(UClass* BaseWater, UClass* BaseDesc_NitrogenGas_
  GetMutableDefault<UHWMakeRoastMatte>()->Setup(TEXT("Copper Matte"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),8), FItemAmount(UHWPartFlux::StaticClass(),2)},{FItemAmount(UHWPartCopperMatte::StaticClass(),6)},8.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeCleanCopper>()->Setup(TEXT("Copper Matte Converting"),{FItemAmount(UHWPartCopperMatte::StaticClass(),6), FItemAmount(UHWPartFlux::StaticClass(),1)},{FItemAmount(UHWPartCopper::StaticClass(),10)},8.0f,AHWPlantAlloypot::StaticClass());
  GetMutableDefault<UHWMakeKilnFlux>()->Setup(TEXT("Flux Granules"),{FItemAmount(UHWPartGrit::StaticClass(),2), FItemAmount(UHWPartMarl::StaticClass(),3)},{FItemAmount(UHWPartFlux::StaticClass(),4)},6.0f,AHWPlantFittingtable::StaticClass());
+}
+static void HWSetupCatalogue1040(UClass* BaseWater)
+{
  GetMutableDefault<UHWMakeFireLiner>()->Setup(TEXT("Liner Firing"),{FItemAmount(UHWPartFlux::StaticClass(),4), FItemAmount(UHWPartGrit::StaticClass(),2)},{FItemAmount(UHWPartLiner::StaticClass(),3)},12.0f,AHWPlantKiln::StaticClass());
  GetMutableDefault<UHWMakeLinerReclaim>()->Setup(TEXT("Reline a Casting Case"),{FItemAmount(UHWPartSpentCase::StaticClass(),1), FItemAmount(UHWPartLiner::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartCasing::StaticClass(),2)},9.0f,AHWPlantFittingtable::StaticClass());
- GetMutableDefault<UHWMakeCableEnds>()->Setup(TEXT("Crimped Leads"),{FItemAmount(UHWProductCable::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartLead::StaticClass(),4)},6.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeTieLoom>()->Setup(TEXT("Loom Assembly"),{FItemAmount(UHWPartLead::StaticClass(),6), FItemAmount(UHWPartGauze::StaticClass(),2)},{FItemAmount(UHWPartLoom::StaticClass(),2)},9.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
+ GetMutableDefault<UHWMakeCableEnds>()->Setup(TEXT("Crimped Leads"),{FItemAmount(UHWProductCable::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartLead::StaticClass(),4)},6.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeTieLoom>()->Setup(TEXT("Loom Assembly"),{FItemAmount(UHWPartLead::StaticClass(),6), FItemAmount(UHWPartGauze::StaticClass(),2)},{FItemAmount(UHWPartLoom::StaticClass(),2)},9.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
  GetMutableDefault<UHWMakeBackplaneFrame>()->Setup(TEXT("Relay Backplane"),{FItemAmount(UHWPartLoom::StaticClass(),2), FItemAmount(UHWPartSwitchblock::StaticClass(),2), FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartContact::StaticClass(),4)},{FItemAmount(UHWPartRack::StaticClass(),1)},18.0f,AHWPlantFittingtable::StaticClass());
-}
-static void HWSetupCatalogue760(UClass* BaseWater, UClass* BaseWorkBench)
-{
- GetMutableDefault<UHWMakeCutCore>()->Setup(TEXT("Cut a Core Sample"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{FItemAmount(UHWPartCore::StaticClass(),1)},6.0f,AHWPlantToolbench::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeMountSection>()->Setup(TEXT("Mount a Polished Section"),{FItemAmount(UHWPartCore::StaticClass(),2), FItemAmount(UHWPartGrit::StaticClass(),2), FItemAmount(UHWPartSheet::StaticClass(),1)},{FItemAmount(UHWPartSection::StaticClass(),2)},9.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeReadCore>()->Setup(TEXT("Log a Drill Run"),{FItemAmount(UHWPartSection::StaticClass(),2), FItemAmount(UHWProductOreCopper::StaticClass(),3), FItemAmount(UHWProductWire::StaticClass(),4)},{FItemAmount(UHWPartLog::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeIndexJig>()->Setup(TEXT("Indexing Jig"),{FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartSpring::StaticClass(),4)},{FItemAmount(UHWPartJig::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
- GetMutableDefault<UHWMakeTracePattern>()->Setup(TEXT("Punch a Pattern Card"),{FItemAmount(UHWPartLog::StaticClass(),1), FItemAmount(UHWPartJig::StaticClass(),1), FItemAmount(UHWPartSurveystamp::StaticClass(),1)},{FItemAmount(UHWPartPattern::StaticClass(),3)},12.0f,AHWPlantFittingtable::StaticClass(),BaseWorkBench);
+ GetMutableDefault<UHWMakeCutCore>()->Setup(TEXT("Cut a Core Sample"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{FItemAmount(UHWPartCore::StaticClass(),1)},6.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeMountSection>()->Setup(TEXT("Mount a Polished Section"),{FItemAmount(UHWPartCore::StaticClass(),2), FItemAmount(UHWPartGrit::StaticClass(),2), FItemAmount(UHWPartSheet::StaticClass(),1)},{FItemAmount(UHWPartSection::StaticClass(),2)},9.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeReadCore>()->Setup(TEXT("Log a Drill Run"),{FItemAmount(UHWPartSection::StaticClass(),2), FItemAmount(UHWProductOreCopper::StaticClass(),3), FItemAmount(UHWProductWire::StaticClass(),4)},{FItemAmount(UHWPartLog::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeIndexJig>()->Setup(TEXT("Indexing Jig"),{FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartChannel::StaticClass(),2), FItemAmount(UHWPartSpring::StaticClass(),4)},{FItemAmount(UHWPartJig::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeTracePattern>()->Setup(TEXT("Punch a Pattern Card"),{FItemAmount(UHWPartLog::StaticClass(),1), FItemAmount(UHWPartJig::StaticClass(),1), FItemAmount(UHWPartSurveystamp::StaticClass(),1)},{FItemAmount(UHWPartPattern::StaticClass(),3)},12.0f,AHWPlantFittingtable::StaticClass(),AHWPlantFieldPress::StaticClass());
  GetMutableDefault<UHWMakePhotoPattern>()->Setup(TEXT("Expose a Pattern Sheet"),{FItemAmount(UHWPartLog::StaticClass(),2), FItemAmount(UHWPartCardstock::StaticClass(),4), FItemAmount(UHWPartFoil::StaticClass(),2)},{FItemAmount(UHWPartPattern::StaticClass(),8)},18.0f,AHWPlantCleanbench::StaticClass());
  GetMutableDefault<UHWMakeJigGear>()->Setup(TEXT("Indexed Gears"),{FItemAmount(UHWPartJig::StaticClass(),1), FItemAmount(UHWPartIron::StaticClass(),6), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartGear::StaticClass(),6)},12.0f,AHWPlantFittingtable::StaticClass());
  GetMutableDefault<UHWMakeRackRewire>()->Setup(TEXT("Prewired Switchboard"),{FItemAmount(UHWPartLoom::StaticClass(),1), FItemAmount(UHWPartContact::StaticClass(),4), FItemAmount(UHWPartSpring::StaticClass(),4)},{FItemAmount(UHWPartSwitchblock::StaticClass(),3)},12.0f,AHWPlantFittingtable::StaticClass());
@@ -871,7 +1249,7 @@ static void HWSetupCatalogue760(UClass* BaseWater, UClass* BaseWorkBench)
  GetMutableDefault<UHWMakeCopperTubeDraw>()->Setup(TEXT("Copper Tube Drawing"),{FItemAmount(UHWPartCopper::StaticClass(),3)},{FItemAmount(UHWPartCuTube::StaticClass(),3)},6.0f,AHWPlantRollstand::StaticClass());
  GetMutableDefault<UHWMakeWeaveCopper>()->Setup(TEXT("Copper Screen Weaving"),{FItemAmount(UHWProductWire::StaticClass(),6)},{FItemAmount(UHWPartCuMesh::StaticClass(),2)},6.0f,AHWPlantRollstand::StaticClass());
  GetMutableDefault<UHWMakeSolderCast>()->Setup(TEXT("Tin-Copper Solder"),{FItemAmount(UHWPartTin::StaticClass(),4), FItemAmount(UHWPartCuRod::StaticClass(),1)},{FItemAmount(UHWPartSolderWire::StaticClass(),6)},12.0f,AHWPlantAlloypot::StaticClass());
- GetMutableDefault<UHWMakeStampContacts>()->Setup(TEXT("Stamped Contacts"),{FItemAmount(UHWPartRibbon::StaticClass(),6)},{FItemAmount(UHWPartContact::StaticClass(),10), FItemAmount(UHWPartCuTrim::StaticClass(),1)},15.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeStampContacts>()->Setup(TEXT("Stamped Contacts"),{FItemAmount(UHWPartRibbon::StaticClass(),6)},{FItemAmount(UHWPartContact::StaticClass(),10), FItemAmount(UHWPartCuTrim::StaticClass(),1)},15.0f,AHWPlantToolbench::StaticClass());
  GetMutableDefault<UHWMakeReturnTrim>()->Setup(TEXT("Clean Copper Remelt"),{FItemAmount(UHWPartCuTrim::StaticClass(),4)},{FItemAmount(UHWPartCopper::StaticClass(),3)},20.0f,AHWPlantHearth::StaticClass());
  GetMutableDefault<UHWMakeScrapSolder>()->Setup(TEXT("Solder from Clean Trimmings"),{FItemAmount(UHWPartTin::StaticClass(),5), FItemAmount(UHWPartCuTrim::StaticClass(),1)},{FItemAmount(UHWPartSolderWire::StaticClass(),7)},15.0f,AHWPlantAlloypot::StaticClass());
  GetMutableDefault<UHWMakeSolderLeads>()->Setup(TEXT("Soldered Leads"),{FItemAmount(UHWProductCable::StaticClass(),3), FItemAmount(UHWPartSolderWire::StaticClass(),1)},{FItemAmount(UHWPartLead::StaticClass(),8)},6.0f,AHWPlantFittingtable::StaticClass());
@@ -890,93 +1268,573 @@ static void HWSetupCatalogue760(UClass* BaseWater, UClass* BaseWorkBench)
  GetMutableDefault<UHWMakeAnodeRecovery>()->Setup(TEXT("Anode Slime Washing"),{FItemAmount(UHWPartCuResidue::StaticClass(),4), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartCopperFlake::StaticClass(),1), FItemAmount(UHWProductOreGold::StaticClass(),1)},16.0f,AHWPlantWashdeck::StaticClass());
  GetMutableDefault<UHWMakeCathodeRod>()->Setup(TEXT("High-Conductivity Rod"),{FItemAmount(UHWPartCuCathode::StaticClass(),5)},{FItemAmount(UHWPartCuRod::StaticClass(),8)},8.0f,AHWPlantRollstand::StaticClass());
  GetMutableDefault<UHWMakeCathodeFoil>()->Setup(TEXT("Cathode Foil Rolling"),{FItemAmount(UHWPartCuCathode::StaticClass(),5)},{FItemAmount(UHWPartFoil::StaticClass(),16)},8.0f,AHWPlantRollstand::StaticClass());
- GetMutableDefault<UHWHub0>()->Setup(TEXT("Starting Blueprints"),TEXT("Unlocks Ore Crusher, Smelting Furnace, Rolling Mill, Machining Center, Mechanical Assembler, Crushed Siderite."),1,TEXT("P_Siderite"),{},{},{UHWMakeCrush::StaticClass(), UHWMakeSheet::StaticClass(), UHWMakeChannel::StaticClass(), UHWMakeSpindle::StaticClass(), UHWMakeGear::StaticClass(), UHWMakeFlywheel::StaticClass(), UHWMakeRivets::StaticClass(), UHWMakeMeal::StaticClass(), UHWMakeWireRod::StaticClass(), UHWMakeCopperBreak::StaticClass(), UHWMakeCutCore::StaticClass(), UHWPlaceBreaker::StaticClass(), UHWPlaceHearth::StaticClass(), UHWPlaceRollstand::StaticClass(), UHWPlaceToolbench::StaticClass(), UHWPlaceFittingtable::StaticClass()},0);
- GetMutableDefault<UHWHub1>()->Setup(TEXT("Logistics"),TEXT("Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Punching Remelt."),1,TEXT("P_Gear"),{FItemAmount(UHWPartSheet::StaticClass(),40), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartCuRod::StaticClass(),20)},{},{UHWMakeTrestle::StaticClass(), UHWMakeDrum::StaticClass(), UHWMakePierce::StaticClass(), UHWMakeUpset::StaticClass(), UHWMakeBlankRod::StaticClass(), UHWMakeStackedPlate::StaticClass(), UHWMakeIdlerTrain::StaticClass(), UHWMakeTapCabinet::StaticClass(), UHWMakeScreenIron::StaticClass(), UHWMakeWindSand::StaticClass(), UHWMakeKilnFlux::StaticClass(), UHWPlaceShaker::StaticClass()},1);
- GetMutableDefault<UHWHub2>()->Setup(TEXT("Base Building"),TEXT("Unlocks Iron Tube, Machine Casing, Spring, Wire Mesh, Check Valve, Lift Pump."),1,TEXT("P_Channel"),{FItemAmount(UHWPartSheet::StaticClass(),30), FItemAmount(UHWPartChannel::StaticClass(),20), FItemAmount(UHWProductCement::StaticClass(),60)},{},{UHWMakeTube::StaticClass(), UHWMakeCasing::StaticClass(), UHWMakeSpring::StaticClass(), UHWMakeGauze::StaticClass(), UHWMakeCheckvalve::StaticClass(), UHWMakeLiftpump::StaticClass(), UHWMakeCablehoist::StaticClass(), UHWMakeShim::StaticClass(), UHWMakeCableEnds::StaticClass(), UHWMakeTieLoom::StaticClass()},2);
- GetMutableDefault<UHWHub3>()->Setup(TEXT("Part Assembly"),TEXT("Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."),2,TEXT("P_Jig"),{FItemAmount(UHWPartTrestle::StaticClass(),6), FItemAmount(UHWPartCasing::StaticClass(),6), FItemAmount(UHWPartFlywheel::StaticClass(),8), FItemAmount(UHWPartLoom::StaticClass(),4)},{},{UHWMakeSumppack::StaticClass(), UHWMakeBeltBush::StaticClass(), UHWMakeSpunSpring::StaticClass(), UHWMakeStampedCase::StaticClass(), UHWMakeCartridge::StaticClass(), UHWMakeIndexJig::StaticClass()},3);
- GetMutableDefault<UHWHub4>()->Setup(TEXT("Basic Steel Production"),TEXT("Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot."),3,TEXT("P_Liner"),{FItemAmount(UHWProductModularFrame::StaticClass(),20), FItemAmount(UHWPartCablehoist::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),80), FItemAmount(UHWProductRotor::StaticClass(),20), FItemAmount(UHWPartJig::StaticClass(),3)},{},{UHWMakeLeantin::StaticClass(), UHWMakeGravitysplit::StaticClass(), UHWMakeRecoveredtin::StaticClass(), UHWMakeRichironsmelt::StaticClass(), UHWMakeBronze::StaticClass(), UHWMakeBearingset::StaticClass(), UHWMakeCoil::StaticClass(), UHWMakeRibbon::StaticClass(), UHWMakeContact::StaticClass(), UHWMakeSwitchblock::StaticClass(), UHWMakeEscapement::StaticClass(), UHWMakeFieldsurvey::StaticClass(), UHWMakeDecodesurvey::StaticClass(), UHWMakeCassiteritereduction::StaticClass(), UHWMakeCableReel::StaticClass(), UHWMakeGauzeSieve::StaticClass(), UHWMakeTinSolder::StaticClass(), UHWMakeCastPin::StaticClass(), UHWMakeHotRoll::StaticClass(), UHWMakeSkelp::StaticClass(), UHWMakeRemelt::StaticClass(), UHWMakeOxideCement::StaticClass(), UHWMakeFerriteBake::StaticClass(), UHWMakeDirectFerrite::StaticClass(), UHWMakeMagnetise::StaticClass(), UHWMakeScrapLath::StaticClass(), UHWMakeRoughShaft::StaticClass(), UHWMakeHone::StaticClass(), UHWMakeBakeCoke::StaticClass(), UHWMakeFiredConcrete::StaticClass(), UHWMakeFormCore::StaticClass(), UHWMakeTruss::StaticClass(), UHWMakePanTin::StaticClass(), UHWMakeRoastMatte::StaticClass(), UHWMakeCleanCopper::StaticClass(), UHWMakeFireLiner::StaticClass(), UHWMakeBackplaneFrame::StaticClass(), UHWMakeCopperTubeDraw::StaticClass(), UHWMakeWeaveCopper::StaticClass(), UHWMakeSolderCast::StaticClass(), UHWMakeStampContacts::StaticClass(), UHWMakeReturnTrim::StaticClass(), UHWMakeScrapSolder::StaticClass(), UHWMakeSolderLeads::StaticClass(), UHWMakeShieldLoom::StaticClass(), UHWPlaceAlloypot::StaticClass(), UHWPlaceKiln::StaticClass(), UHWPlaceWashdeck::StaticClass()},4);
- GetMutableDefault<UHWHub5>()->Setup(TEXT("Advanced Steel Production"),TEXT("Unlocks Wind Turbine Mk.1, Field Winding, Speed Governor, Powered Winch, Crush Washer, Fibre Gland Packing."),4,TEXT("P_Bearingset"),{FItemAmount(UHWProductSteelPipe::StaticClass(),60), FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWProductModularFrame::StaticClass(),30), FItemAmount(UHWPartContact::StaticClass(),24), FItemAmount(UHWPartLoom::StaticClass(),4)},{},{UHWMakeFieldcage::StaticClass(), UHWMakeGovernor::StaticClass(), UHWMakePoweredwinch::StaticClass(), UHWMakeCopperSeal::StaticClass(), UHWMakeOakum::StaticClass(), UHWMakePowderBearing::StaticClass(), UHWMakeToolGrind::StaticClass(), UHWMakeMountBroach::StaticClass(), UHWMakeDrawShaft::StaticClass(), UHWMakeWetGrind::StaticClass(), UHWMakeReface::StaticClass(), UHWMakeBearingBlend::StaticClass(), UHWMakeAlloyBearing::StaticClass(), UHWMakeCastRace::StaticClass(), UHWMakeJournal::StaticClass(), UHWMakeWheelForge::StaticClass(), UHWMakeWindRotor::StaticClass(), UHWMakeMagneticMotor::StaticClass(), UHWPlaceRidgeRotor::StaticClass()},5);
- GetMutableDefault<UHWHub6>()->Setup(TEXT("Oil Processing"),TEXT("Unlocks Solvent Still, Industrial Mixer, Precision Assembler, Hydraulic Press, Settling Tank, Feed Heater."),5,TEXT("P_Manifold"),{FItemAmount(UHWProductMotor::StaticClass(),30), FItemAmount(UHWProductSteelPlateReinforced::StaticClass(),50), FItemAmount(UHWPartSumppack::StaticClass(),8), FItemAmount(UHWPartPoweredwinch::StaticClass(),10), FItemAmount(UHWPartDeckPanel::StaticClass(),32), FItemAmount(UHWPartLeafChain::StaticClass(),16), FItemAmount(UHWPartLiner::StaticClass(),6)},{},{UHWMakeClinker::StaticClass(), UHWMakeGastopup::StaticClass(), UHWMakeInsulator::StaticClass(), UHWMakeMotor::StaticClass(), UHWMakeValvechest::StaticClass(), UHWMakeManifold::StaticClass(), UHWMakeTripplate::StaticClass(), UHWMakeCarbonatedConcrete::StaticClass(), UHWMakeCokeClinker::StaticClass(), UHWMakeSaltRoast::StaticClass(), UHWMakePermeable::StaticClass(), UHWMakeSintered::StaticClass(), UHWMakeBraid::StaticClass(), UHWMakeMaintenance::StaticClass(), UHWMakeGasketTank::StaticClass(), UHWMakeClayForm::StaticClass(), UHWMakePorcelainLiner::StaticClass(), UHWMakeMachineOil::StaticClass(), UHWMakeCutBearing::StaticClass(), UHWMakeCutGear::StaticClass(), UHWMakeCutAxle::StaticClass(), UHWMakeSettle::StaticClass(), UHWMakeBrakeFuel::StaticClass(), UHWMakeExtrude::StaticClass(), UHWMakeTarRecovery::StaticClass(), UHWMakeSoftPitch::StaticClass(), UHWMakePetroleumPitch::StaticClass(), UHWMakeLampblack::StaticClass(), UHWMakePressFines::StaticClass(), UHWMakeWashFines::StaticClass(), UHWMakePressCarbon::StaticClass(), UHWMakeGraphitise::StaticClass(), UHWMakeBrushPair::StaticClass(), UHWMakeLiningBrick::StaticClass(), UHWMakeSteamCarbon::StaticClass(), UHWMakeCarbonPolish::StaticClass(), UHWMakeCleanTar::StaticClass(), UHWMakeSteamStrip::StaticClass(), UHWMakeBreakCarbon::StaticClass(), UHWMakeBrineLeach::StaticClass(), UHWMakeLimeBurn::StaticClass(), UHWMakeChlorAlkali::StaticClass(), UHWMakeSetRetarder::StaticClass(), UHWMakeBleachScrub::StaticClass(), UHWMakeAlkaliConcrete::StaticClass(), UHWMakeLaminatePress::StaticClass(), UHWMakeFreshBath::StaticClass(), UHWMakePanelEtching::StaticClass(), UHWMakeStripCopper::StaticClass(), UHWMakeCopperPress::StaticClass(), UHWMakeFeedWater::StaticClass(), UHWMakeFeedHeat::StaticClass(), UHWMakeCutCrude::StaticClass(), UHWMakeBeads::StaticClass(), UHWMakeLatex::StaticClass(), UHWMakeQuartzSaw::StaticClass(), UHWMakeCopperLap::StaticClass(), UHWMakeMineQuartz::StaticClass(), UHWMakePetcokeSteam::StaticClass(), UHWMakeLiftQuartzLoad::StaticClass(), UHWMakeLiftQuartzReturn::StaticClass(), UHWMakeBauxiteScreen::StaticClass(), UHWPlaceStill::StaticClass(), UHWPlaceMixer::StaticClass(), UHWPlaceCleanbench::StaticClass(), UHWPlaceWetassembly::StaticClass(), UHWPlaceSettler::StaticClass(), UHWPlacePreheater::StaticClass(), UHWPlaceFractionator::StaticClass(), UHWPlaceReactor::StaticClass(), UHWPlaceOilMill::StaticClass()},6);
+ GetMutableDefault<UHWMakeDPMI02>()->Setup(TEXT("Charcoal iron smelting"),{FItemAmount(UHWPartCrush::StaticClass(),6), FItemAmount(UHWPartDPCharcoal::StaticClass(),1)},{FItemAmount(UHWPartIron::StaticClass(),5), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),1)},6.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMI03>()->Setup(TEXT("Iron sheet rolling"),{FItemAmount(UHWPartIron::StaticClass(),12)},{FItemAmount(UHWPartSheet::StaticClass(),10), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},20.0f,AHWPlantRollstand::StaticClass());
 }
-static void HWSetupCatalogue800(UClass* BaseHub3, UClass* BaseHub4, UClass* BaseHub5, UClass* BaseHub6, UClass* BaseHub7, UClass* BaseHub8, UClass* BaseHub9, UClass* BaseHub10)
+static void HWSetupCatalogue1080()
 {
- GetMutableDefault<UHWHub7>()->Setup(TEXT("Industrial Manufacturing"),TEXT("Unlocks Assembly Gantry, Paper Mill, Pressure Plate, Safety Relay, Compressor, Mineral Pulp."),6,TEXT("P_Rack"),{FItemAmount(UHWProductModularFrame::StaticClass(),60), FItemAmount(UHWProductMotor::StaticClass(),30), FItemAmount(UHWProductCircuitBoard::StaticClass(),24), FItemAmount(UHWPartManifold::StaticClass(),10), FItemAmount(UHWPartRack::StaticClass(),4)},{},{UHWMakePressurebed::StaticClass(), UHWMakeTriprelay::StaticClass(), UHWMakeCompressor::StaticClass(), UHWMakeMineralpulp::StaticClass(), UHWMakeCardstock::StaticClass(), UHWMakeFelt::StaticClass(), UHWMakeSurveyroll::StaticClass(), UHWMakeSteel::StaticClass(), UHWMakeWafer::StaticClass(), UHWMakePublishatlas::StaticClass(), UHWMakePaperCircuitBoard::StaticClass(), UHWMakeImpregnatedFelt::StaticClass(), UHWMakePleatedFilter::StaticClass(), UHWMakeInsulatedStator::StaticClass(), UHWMakeWeldedHeavyFrame::StaticClass(), UHWMakeFibreBraid::StaticClass(), UHWMakePaperSpacer::StaticClass(), UHWMakeShredRag::StaticClass(), UHWMakeBypassPulp::StaticClass(), UHWMakeEncasedPressure::StaticClass(), UHWMakeDegrease::StaticClass(), UHWMakeInverterModule::StaticClass(), UHWMakeCompactInverter::StaticClass(), UHWMakeLapPad::StaticClass(), UHWMakePackCatalyst::StaticClass(), UHWMakeCrackResidue::StaticClass(), UHWMakeWashCatalyst::StaticClass(), UHWMakeTyreRubber::StaticClass(), UHWMakeCarbonCanister::StaticClass(), UHWMakeCopperInk::StaticClass(), UHWMakeBathReturn::StaticClass(), UHWMakeFilmCoat::StaticClass(), UHWMakeFilmEtching::StaticClass(), UHWMakeSolventCut::StaticClass(), UHWMakeFilterPaper::StaticClass(), UHWMakeCarbonFilter::StaticClass(), UHWMakeWaferPolish::StaticClass(), UHWMakeSolventReclaim::StaticClass(), UHWMakeSolventKiln::StaticClass(), UHWMakeBleachedStock::StaticClass(), UHWMakeRaffinate::StaticClass(), UHWMakeSolderBoard::StaticClass(), UHWPlaceGantry::StaticClass(), UHWPlaceCylindermill::StaticClass()},7);
- GetMutableDefault<UHWHub8>()->Setup(TEXT("Bauxite Refinement"),TEXT("Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation."),7,TEXT("P_Laterite"),{FItemAmount(UHWProductComputer::StaticClass(),30), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),40), FItemAmount(UHWPartTractionunit::StaticClass(),10), FItemAmount(UHWPartPressurebed::StaticClass(),40), FItemAmount(UHWPartDrivePack::StaticClass(),8)},{},{UHWMakeLiquidiron::StaticClass(), UHWMakeContinuousiron::StaticClass(), UHWMakeOilsplit::StaticClass(), UHWMakeCoolant::StaticClass(), UHWMakeSeal::StaticClass(), UHWMakeSightglass::StaticClass(), UHWMakeSightpack::StaticClass(), UHWMakeJacket::StaticClass(), UHWMakeHeatstack::StaticClass(), UHWMakeLightOilCoking::StaticClass(), UHWMakeBlendedFuel::StaticClass(), UHWMakeResinExtraction::StaticClass(), UHWMakeRubberCompounding::StaticClass(), UHWMakeRegulatedCrystal::StaticClass(), UHWMakeSaltAcid::StaticClass(), UHWMakeAnodeStack::StaticClass(), UHWMakeSinterRing::StaticClass(), UHWMakeDepositGlass::StaticClass(), UHWMakeGlassCast::StaticClass(), UHWMakeGlassPreform::StaticClass(), UHWMakeCutLens::StaticClass(), UHWMakeLapLens::StaticClass(), UHWMakeUsedPad::StaticClass(), UHWMakeSplitPad::StaticClass(), UHWMakeOpticalGauge::StaticClass(), UHWMakeBauxiteBrick::StaticClass(), UHWMakeGraphiteLining::StaticClass(), UHWMakeCrackTar::StaticClass(), UHWMakeStripCatalyst::StaticClass(), UHWMakeCreosoteResin::StaticClass(), UHWMakeSolventStill::StaticClass(), UHWMakeOilSolvent::StaticClass(), UHWMakeBayerCharge::StaticClass(), UHWMakeBayerReturn::StaticClass(), UHWMakeBayerCement::StaticClass(), UHWMakeDesilicate::StaticClass(), UHWMakeMineBauxite::StaticClass(), UHWMakeLiftBauxiteLoad::StaticClass(), UHWMakeLiftBauxiteReturn::StaticClass(), UHWMakeCoiledJacket::StaticClass(), UHWPlaceMelttower::StaticClass(), UHWPlaceCastingwheel::StaticClass(), UHWPlaceAccelerator::StaticClass()},8);
- GetMutableDefault<UHWHub9>()->Setup(TEXT("Advanced Aluminum Production"),TEXT("Unlocks Wind Turbine Mk.2, Cold Head, Line Condenser, Switched AI Limiter, High-Speed Relay Connector, Calibrated Radio Control Unit."),8,TEXT("P_Jacket"),{FItemAmount(UHWProductModularFrameLightweight::StaticClass(),32), FItemAmount(UHWProductAluminumCasing::StaticClass(),150), FItemAmount(UHWPartJacket::StaticClass(),12), FItemAmount(UHWPartHeatstack::StaticClass(),12)},{},{UHWMakeColdhead::StaticClass(), UHWMakeLinecondenser::StaticClass(), UHWMakeSwitchLimiter::StaticClass(), UHWMakeRelayConnector::StaticClass(), UHWMakeSurveyRadio::StaticClass(), UHWMakeOpticalComputer::StaticClass(), UHWMakeBrazedHeatSink::StaticClass(), UHWMakeJacketCooling::StaticClass(), UHWMakeNitrogenColdHead::StaticClass(), UHWMakeWetBattery::StaticClass(), UHWMakeRelayRack::StaticClass(), UHWMakeBauxiteScrub::StaticClass(), UHWMakeSulfurScrub::StaticClass(), UHWMakeSpentWash::StaticClass(), UHWMakeFlexConnector::StaticClass(), UHWMakePhotoLimiter::StaticClass(), UHWMakeFormJacket::StaticClass(), UHWPlaceHighMast::StaticClass()},9);
- GetMutableDefault<UHWHub10>()->Setup(TEXT("Matter Conversion"),TEXT("Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound."),9,TEXT("P_Mirror"),{FItemAmount(UHWProductModularFrameFused::StaticClass(),32), FItemAmount(UHWProductModularFrameLightweight::StaticClass(),75), FItemAmount(UHWPartLinecondenser::StaticClass(),12), FItemAmount(UHWPartMirror::StaticClass(),12)},{},{UHWMakeAlumina::StaticClass(), UHWMakeAluminium::StaticClass(), UHWMakeSlewring::StaticClass(), UHWMakePotting::StaticClass(), UHWMakeServoboard::StaticClass(), UHWMakePrism::StaticClass(), UHWMakeServodrive::StaticClass(), UHWMakeSlewframe::StaticClass(), UHWMakeTrimvane::StaticClass(), UHWMakeSkyrudder::StaticClass(), UHWMakeCloudlouvre::StaticClass(), UHWMakeSilicaRecovery::StaticClass(), UHWMakeCalcinedAluminum::StaticClass(), UHWMakeCooledBattery::StaticClass(), UHWMakeRingFrame::StaticClass(), UHWMakeThermalFiller::StaticClass(), UHWPlaceTransmuter::StaticClass(), UHWPlaceImprinter::StaticClass()},10);
- GetMutableDefault<UHWStudy01>()->Setup(TEXT("Machine Diagnostics"),TEXT("Project research. Inspect a production machine at close range with F7 to reveal its active recipe and dial setting."),0,TEXT("P_Gear"),{FItemAmount(UHWPartGear::StaticClass(),12), FItemAmount(UHWPartSpring::StaticClass(),6), FItemAmount(UHWPartLead::StaticClass(),4)},{BaseHub3},{},11);
- GetMutableDefault<UHWStudy02>()->Setup(TEXT("Production Monitor"),TEXT("Project research. The inspector measures the share of recent time a machine spent producing."),0,TEXT("P_Governor"),{FItemAmount(UHWPartGovernor::StaticClass(),6), FItemAmount(UHWPartSwitchblock::StaticClass(),6), FItemAmount(UHWPartLoom::StaticClass(),2)},{BaseHub5, UHWStudy01::StaticClass()},{},12);
- GetMutableDefault<UHWStudy03>()->Setup(TEXT("Inventory Monitor"),TEXT("Show inlet and outlet stock on the inspector, including fluid quantities. Also requires Switchgear."),0,TEXT("P_Triprelay"),{FItemAmount(UHWPartTriprelay::StaticClass(),4), FItemAmount(UHWPartInsulator::StaticClass(),8)},{BaseHub7, UHWStudy02::StaticClass(), UHWSwitchgear::StaticClass()},{},13);
- GetMutableDefault<UHWStudy04>()->Setup(TEXT("Altimeter"),TEXT("Project research. The inspector now gives your elevation and the vertical difference to the target."),0,TEXT("P_Sumppack"),{FItemAmount(UHWPartSumppack::StaticClass(),4), FItemAmount(UHWPartTube::StaticClass(),12)},{BaseHub3},{},14);
- GetMutableDefault<UHWStudy05>()->Setup(TEXT("Mineral Recovery"),TEXT("Quicklime binds carbon dioxide from kiln exhaust into a fine mineral filler."),0,TEXT("P_Manifold"),{FItemAmount(UHWPartManifold::StaticClass(),6), FItemAmount(UHWPartPressurebed::StaticClass(),4)},{BaseHub7, UHWExchange::StaticClass()},{UHWMakeFillerrecovery::StaticClass(), UHWMakeFilledpressurebed::StaticClass(), UHWMakeFilledCanister::StaticClass()},15);
- GetMutableDefault<UHWStudy06>()->Setup(TEXT("Atmospheric Condensation"),TEXT("A chilled intake condenses atmospheric moisture. Filter media and coolant keep the intake working. Also requires Cold Traps."),0,TEXT("P_Coldhead"),{FItemAmount(UHWPartColdhead::StaticClass(),3), FItemAmount(UHWPartSightglass::StaticClass(),12)},{BaseHub9, UHWStudy05::StaticClass(), UHWTrap::StaticClass()},{UHWMakeMistcollection::StaticClass()},16);
- GetMutableDefault<UHWStudy07>()->Setup(TEXT("Palletized Freight"),TEXT("Pack idlers, junction boxes or girders for delivery. Unload them on an Ore Separator. Route its second outlet back to the loading site. Hoists can travel in their own crates."),0,TEXT("P_Poweredwinch"),{FItemAmount(UHWPartPoweredwinch::StaticClass(),4), FItemAmount(UHWPartTrestle::StaticClass(),12)},{BaseHub5, UHWChain::StaticClass()},{UHWMakePackHoistcrate::StaticClass(), UHWMakeOpenHoistcrate::StaticClass(), UHWMakeCratedWinches::StaticClass(), UHWMakeSkid::StaticClass(), UHWMakePackBeltLoad::StaticClass(), UHWMakeEmptyBeltLoad::StaticClass(), UHWMakePackGridLoad::StaticClass(), UHWMakeEmptyGridLoad::StaticClass(), UHWMakePackTrussLoad::StaticClass(), UHWMakeEmptyTrussLoad::StaticClass(), UHWMakeLiftIdlersLoad::StaticClass(), UHWMakeLiftIdlersReturn::StaticClass(), UHWMakeLiftElectricalLoad::StaticClass(), UHWMakeLiftElectricalReturn::StaticClass(), UHWMakeLiftGirdersLoad::StaticClass(), UHWMakeLiftGirdersReturn::StaticClass()},17);
- GetMutableDefault<UHWStudy08>()->Setup(TEXT("Prefabricated Shipments"),TEXT("An Assembly Gantry can make and load idlers, junction boxes or lattice girders in a single pass. One Ore Separator keeps up. Return empty pallets on its second belt. Compressors travel four to a skid. Also requires Variable Speed Drives."),0,TEXT("P_Tractionunit"),{FItemAmount(UHWPartTractionunit::StaticClass(),6), FItemAmount(UHWPartTripplate::StaticClass(),10)},{BaseHub7, UHWStudy07::StaticClass(), UHWTraction::StaticClass()},{UHWMakePackCompressorskid::StaticClass(), UHWMakeOpenCompressorskid::StaticClass(), UHWMakeSkidTraction::StaticClass(), UHWMakeYardIdlers::StaticClass(), UHWMakeYardTerminals::StaticClass(), UHWMakeYardGirders::StaticClass()},18);
- GetMutableDefault<UHWStudy09>()->Setup(TEXT("Downtime Monitor"),TEXT("The inspector records the longest interruption while you watch a machine. Also requires Inventory Monitor."),0,TEXT("P_Skyrudder"),{FItemAmount(UHWPartSkyrudder::StaticClass(),2), FItemAmount(UHWPartServoboard::StaticClass(),6)},{BaseHub10, UHWStudy08::StaticClass(), UHWStudy03::StaticClass()},{},19);
- GetMutableDefault<UHWStudy10>()->Setup(TEXT("Gauge Testing"),TEXT("Project research. Set up a gauge inspection route. Prepare a gauge, check it at the mechanical assembler and redeem the record for a stamp. Also requires Machine Diagnostics."),0,TEXT("P_Bearingset"),{FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartEscapement::StaticClass(),4), FItemAmount(UHWPartLog::StaticClass(),1), FItemAmount(UHWPartJig::StaticClass(),2)},{BaseHub5, UHWStudy01::StaticClass(), UHWPetrology::StaticClass()},{UHWMakeMakegauge::StaticClass(), UHWMakeInspectgauge::StaticClass(), UHWMakeCertifysurvey::StaticClass(), UHWMakeQuartzSort::StaticClass()},20);
- GetMutableDefault<UHWStudy11>()->Setup(TEXT("Batch Testing"),TEXT("Project research. Batch four inspection records per pass in the precision assembler. Also requires Vacuum Deposition."),0,TEXT("P_Sightpack"),{FItemAmount(UHWPartSightpack::StaticClass(),8), FItemAmount(UHWPartTriprelay::StaticClass(),4), FItemAmount(UHWPartRack::StaticClass(),1), FItemAmount(UHWPartSection::StaticClass(),4)},{BaseHub9, UHWStudy10::StaticClass(), UHWCoating::StaticClass()},{UHWMakeParallelinspection::StaticClass(), UHWMakeTestedManifold::StaticClass()},21);
- GetMutableDefault<UHWStudy12>()->Setup(TEXT("Tin Prospecting"),TEXT("The field instrument locates the nearest tin-bearing siderite. Classify the ore, then pan heavy sand for cassiterite."),0,TEXT("P_Prism"),{FItemAmount(UHWPartPrism::StaticClass(),3), FItemAmount(UHWPartPotting::StaticClass(),3), FItemAmount(UHWPartTrimvane::StaticClass(),3), FItemAmount(UHWPartLog::StaticClass(),6)},{BaseHub10, UHWStudy11::StaticClass(), UHWStudy06::StaticClass(), UHWEmission::StaticClass()},{},22);
- GetMutableDefault<UHWFamily1>()->Setup(TEXT("Sheet-Metal Works"),TEXT("Feed awkward castings from a copper-rich sheet shop. Also requires Gauge Testing."),0,TEXT("P_Sheet"),{FItemAmount(UHWPartSheet::StaticClass(),24), FItemAmount(UHWPartRibbon::StaticClass(),24), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub5, UHWStudy10::StaticClass(), UHWArchive::StaticClass()},{UHWMakeFoldedcasing::StaticClass(), UHWMakeSeamedtube::StaticClass(), UHWMakeJigGear::StaticClass()},23);
- GetMutableDefault<UHWFamily2>()->Setup(TEXT("Instrument Wire"),TEXT("Use strip windings in place of a separate stator core. Pair contact plating with rolled spring stock to rebalance the sorter. Also requires Gauge Testing."),0,TEXT("P_Spring"),{FItemAmount(UHWPartSpring::StaticClass(),40), FItemAmount(UHWPartGauze::StaticClass(),20), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub5, UHWStudy10::StaticClass(), UHWArchive::StaticClass()},{UHWMakeContactspring::StaticClass(), UHWMakePlatedcontacts::StaticClass(), UHWMakeWindCore::StaticClass(), UHWMakeRackRewire::StaticClass()},24);
- GetMutableDefault<UHWFamily3>()->Setup(TEXT("Porcelain Works"),TEXT("Save tin at the cost of more kiln capacity. Also requires Sealed Terminals."),0,TEXT("P_Insulator"),{FItemAmount(UHWPartInsulator::StaticClass(),20), FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub7, UHWFamily1::StaticClass(), UHWFamily2::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeCeramicbearing::StaticClass(), UHWMakeGlazedswitch::StaticClass()},25);
- GetMutableDefault<UHWFamily4>()->Setup(TEXT("Mountain Haulage"),TEXT("Use iron near the incline to shave copper and water freight. Also requires Palletized Freight."),0,TEXT("P_Motor"),{FItemAmount(UHWPartMotor::StaticClass(),8), FItemAmount(UHWPartPressurebed::StaticClass(),8), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub7, UHWStudy07::StaticClass(), UHWArchive::StaticClass()},{UHWMakeChannelbed::StaticClass(), UHWMakeInertiamotor::StaticClass()},26);
- GetMutableDefault<UHWFamily5>()->Setup(TEXT("Dry Cooling"),TEXT("Trade water for fuel. The still may have resin left over. Also requires Vacuum Pumps."),0,TEXT("P_Sightglass"),{FItemAmount(UHWPartSightglass::StaticClass(),24), FItemAmount(UHWPartSeal::StaticClass(),10), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub9, UHWFamily4::StaticClass(), UHWPump::StaticClass()},{UHWMakeAircooledglass::StaticClass(), UHWMakeOilcoolant::StaticClass(), UHWMakeCoilHeat::StaticClass()},27);
- GetMutableDefault<UHWFamily6>()->Setup(TEXT("Airframe Shop"),TEXT("Exchange quarry or bauxite demand for local thermal capacity. Also requires Vacuum Deposition."),0,TEXT("P_Prism"),{FItemAmount(UHWPartPrism::StaticClass(),6), FItemAmount(UHWPartTrimvane::StaticClass(),2), FItemAmount(UHWPartPattern::StaticClass(),3)},{BaseHub10, UHWFamily5::StaticClass(), UHWCoating::StaticClass()},{UHWMakeFramedprism::StaticClass(), UHWMakeSteelspar::StaticClass()},28);
- GetMutableDefault<UHWFamily7>()->Setup(TEXT("Mineral Paper"),TEXT("Insulate the electrical works with felt and card. The mill and the cold heads want the same kiln gas. Also requires Capacitor Winding."),0,TEXT("P_Surveyroll"),{FItemAmount(UHWPartSurveyroll::StaticClass(),10), FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub7, UHWFamily2::StaticClass(), UHWWinding::StaticClass()},{UHWMakeFeltwoundcage::StaticClass(), UHWMakePrintedrelay::StaticClass(), UHWMakePhotoPattern::StaticClass()},29);
- GetMutableDefault<UHWCycle1>()->Setup(TEXT("Closed-die forming"),TEXT("A hard die stamps several gears from one billet charge. A worn die keeps its steel. Dress the face with abrasive and send it back. Also requires Machine Diagnostics."),0,TEXT("P_Die"),{FItemAmount(UHWProductSteelPlate::StaticClass(),12), FItemAmount(UHWPartGear::StaticClass(),20), FItemAmount(UHWProductCement::StaticClass(),30), FItemAmount(UHWPartJig::StaticClass(),3)},{BaseHub4, UHWStudy01::StaticClass()},{UHWMakeDieCut::StaticClass(), UHWMakeChargeDie::StaticClass(), UHWMakeStampGears::StaticClass(), UHWMakeDressDie::StaticClass()},30);
- GetMutableDefault<UHWCycle2>()->Setup(TEXT("Water hardening"),TEXT("Cool entire racks of bearing races to harden the surface. The rack leaves the washer on its own belt. Also requires Altimeter."),0,TEXT("P_BearingTray"),{FItemAmount(UHWPartBearingset::StaticClass(),6), FItemAmount(UHWProductSteelPipe::StaticClass(),20), FItemAmount(UHWPartSpring::StaticClass(),8)},{BaseHub4, UHWStudy04::StaticClass()},{UHWMakeBendTray::StaticClass(), UHWMakeTurnRace::StaticClass(), UHWMakeAlloyRace::StaticClass(), UHWMakeLoadTray::StaticClass(), UHWMakeImmerse::StaticClass()},31);
- GetMutableDefault<UHWCycle3>()->Setup(TEXT("Copper filtration"),TEXT("A reusable filter recovers copper and mineral salts from wet ore. Use the smelting furnace directly where water is scarce. Also requires Ion Exchange."),0,TEXT("P_FilterFrame"),{FItemAmount(UHWProductCopperSheet::StaticClass(),20), FItemAmount(UHWPartClinker::StaticClass(),12), FItemAmount(UHWPartGauze::StaticClass(),15), FItemAmount(UHWPartCopperMatte::StaticClass(),6)},{BaseHub6, UHWExchange::StaticClass()},{UHWMakeWetCopper::StaticClass(), UHWMakeFilterPress::StaticClass(), UHWMakePackFilter::StaticClass(), UHWMakeStripFilter::StaticClass(), UHWMakeSaltLeach::StaticClass(), UHWMakeSaltResin::StaticClass(), UHWMakeGoldWash::StaticClass()},32);
- GetMutableDefault<UHWCycle4>()->Setup(TEXT("Electroforming"),TEXT("Transfer electrical work between sites in rechargeable cells. Return the discharged cell to the acid plant. Also requires Switchgear."),0,TEXT("P_ChargedCell"),{FItemAmount(UHWPartCellStack::StaticClass(),4), FItemAmount(UHWProductAluminumCasing::StaticClass(),12), FItemAmount(UHWProductCircuitBoard::StaticClass(),10)},{BaseHub8, UHWSwitchgear::StaticClass()},{UHWMakeNewCell::StaticClass(), UHWMakeChargeCell::StaticClass(), UHWMakeFitCore::StaticClass(), UHWMakeElectroMotor::StaticClass()},33);
- GetMutableDefault<UHWBrick>()->Setup(TEXT("Firebrick"),TEXT("Project research. Separate the clay fraction from wet chalk. Divert the excess meal to cement or precast work. Also requires Altimeter."),0,TEXT("P_Fireclay"),{FItemAmount(UHWPartMarl::StaticClass(),48), FItemAmount(UHWPartSumppack::StaticClass(),2), FItemAmount(UHWPartCoke::StaticClass(),6), FItemAmount(UHWPartFlux::StaticClass(),4)},{BaseHub4, UHWStudy04::StaticClass()},{UHWMakeElutriate::StaticClass(), UHWMakePressBrick::StaticClass(), UHWMakeFireBrick::StaticClass()},34);
- GetMutableDefault<UHWPackFire>()->Setup(TEXT("Pack Hardening"),TEXT("Project research. Pack steel pins in carbon, fire the case and break the seal in an Ore Separator. Route spent cases back to the workshop. Also requires Machine Diagnostics."),0,TEXT("P_Saggar"),{FItemAmount(UHWPartFireclay::StaticClass(),10), FItemAmount(UHWPartSpindle::StaticClass(),12), FItemAmount(UHWPartCoalFines::StaticClass(),16)},{UHWBrick::StaticClass(), UHWStudy01::StaticClass()},{UHWMakeBuildCase::StaticClass(), UHWMakeSealCase::StaticClass(), UHWMakeShakeOut::StaticClass(), UHWMakeReline::StaticClass()},35);
- GetMutableDefault<UHWMortar>()->Setup(TEXT("Kiln Repairs"),TEXT("Fire in an ash bed or bind chipped brick into lining. Useful where boiler ash accumulates."),0,TEXT("P_Greenware"),{FItemAmount(UHWPartFireclay::StaticClass(),8), FItemAmount(UHWPartFlyAsh::StaticClass(),12), FItemAmount(UHWPartLiner::StaticClass(),3)},{UHWBrick::StaticClass()},{UHWMakeAshBrick::StaticClass(), UHWMakePatch::StaticClass()},36);
- GetMutableDefault<UHWReface>()->Setup(TEXT("Case Rebuilding"),TEXT("Rebuild cases in pairs from unfired stock. A second route empties the return belt into a cement line."),0,TEXT("P_SpentCase"),{FItemAmount(UHWPartSpentCase::StaticClass(),4), FItemAmount(UHWPartGreenware::StaticClass(),12)},{UHWPackFire::StaticClass(), UHWMortar::StaticClass()},{UHWMakeRefacePair::StaticClass(), UHWMakeGrog::StaticClass(), UHWMakeLinerReclaim::StaticClass()},37);
- GetMutableDefault<UHWGlazing>()->Setup(TEXT("Salt Glaze"),TEXT("Project research. Mill quartz into slip with recovered salt and softened water. Fire two porcelain shells at a time. Also requires Ion Exchange."),0,TEXT("P_Porcelain"),{FItemAmount(UHWPartClay::StaticClass(),20), FItemAmount(UHWPartSaltBlock::StaticClass(),8), FItemAmount(UHWPartCeramicBed::StaticClass(),8)},{UHWPackFire::StaticClass(), UHWExchange::StaticClass()},{UHWMakeGlazeMill::StaticClass(), UHWMakePorcelainFire::StaticClass()},38);
- GetMutableDefault<UHWFeedthrough>()->Setup(TEXT("Sealed Terminals"),TEXT("Project research. A copper conductor passes through the shell. The same sealed terminal fits a switchboard or a vacuum chamber. Also requires Production Monitor."),0,TEXT("P_Bushing"),{FItemAmount(UHWPartPorcelain::StaticClass(),8), FItemAmount(UHWPartContact::StaticClass(),12), FItemAmount(UHWPartTapBox::StaticClass(),4)},{UHWGlazing::StaticClass(), UHWStudy02::StaticClass()},{UHWMakeInsert::StaticClass()},39);
- GetMutableDefault<UHWPorous>()->Setup(TEXT("Porous Ceramics"),TEXT("Make hard filter media at a ceramic works. Spent exchange medium supplies the pore former. Also requires Copper filtration."),0,TEXT("P_CeramicBed"),{FItemAmount(UHWPartPorcelain::StaticClass(),6), FItemAmount(UHWPartFilterFrame::StaticClass(),4), FItemAmount(UHWPartFireclay::StaticClass(),8)},{UHWFeedthrough::StaticClass(), UHWCycle3::StaticClass()},{UHWMakeBedFire::StaticClass(), UHWMakePorousFilter::StaticClass()},40);
- GetMutableDefault<UHWChain>()->Setup(TEXT("Chain Drives"),TEXT("Project research. Pin paired links together. Use lifting chains for grid assembly and traction equipment. Also requires Pack Hardening."),0,TEXT("P_LeafChain"),{FItemAmount(UHWPartHardenedPin::StaticClass(),18), FItemAmount(UHWPartStripCoil::StaticClass(),8), FItemAmount(UHWPartSheave::StaticClass(),2)},{BaseHub4, UHWPackFire::StaticClass()},{UHWMakeHangSkip::StaticClass(), UHWMakePinLinks::StaticClass()},41);
- GetMutableDefault<UHWRigging>()->Setup(TEXT("Lifting Frames"),TEXT("Assemble chain hoists or assemble skips without a separate sheave line."),0,TEXT("P_HaulSkip"),{FItemAmount(UHWPartLeafChain::StaticClass(),12), FItemAmount(UHWPartHoistcrate::StaticClass(),1)},{UHWStudy07::StaticClass()},{UHWMakeChainSkip::StaticClass(), UHWMakeChainWinch::StaticClass()},42);
- GetMutableDefault<UHWHoistTest>()->Setup(TEXT("Load Testing"),TEXT("Measure the pins under load. The test consumes the pins and saves a check valve per record. Also requires Chain Drives."),0,TEXT("P_HardenedPin"),{FItemAmount(UHWPartLeafChain::StaticClass(),4), FItemAmount(UHWPartGauge::StaticClass(),4), FItemAmount(UHWPartJig::StaticClass(),2)},{UHWStudy10::StaticClass(), UHWChain::StaticClass()},{UHWMakePinTest::StaticClass()},43);
- GetMutableDefault<UHWFailure>()->Setup(TEXT("Condition Monitoring"),TEXT("Build a governor and a service kit around a common stock of hardened pins. Also requires Load Testing."),0,TEXT("P_Gauge"),{FItemAmount(UHWPartTestrecord::StaticClass(),10), FItemAmount(UHWPartGovernor::StaticClass(),4)},{UHWStudy02::StaticClass(), UHWHoistTest::StaticClass()},{UHWMakePinGovernor::StaticClass(), UHWMakePinKit::StaticClass()},44);
- GetMutableDefault<UHWExchange>()->Setup(TEXT("Ion Exchange"),TEXT("Project research. Soften water for glaze and paper. Regenerate exhausted beds with brine. Evaporation leaves a salt cake for the ceramic works."),0,TEXT("P_Zeolite"),{FItemAmount(UHWPartFlyAsh::StaticClass(),30), FItemAmount(UHWPartMineralSalt::StaticClass(),20), FItemAmount(UHWPartQuicklime::StaticClass(),10)},{BaseHub6, UHWStudy04::StaticClass()},{UHWMakeGrowBed::StaticClass(), UHWMakeSoften::StaticClass(), UHWMakeRechargeBed::StaticClass(), UHWMakeCrystallise::StaticClass(), UHWMakeRedox::StaticClass()},45);
- GetMutableDefault<UHWPolishWater>()->Setup(TEXT("Brine Recovery"),TEXT("Dissolve salt cake to reduce the fresh brine requirement. Leave enough for porcelain."),0,TEXT("P_SaltBlock"),{FItemAmount(UHWPartWetZeolite::StaticClass(),4), FItemAmount(UHWPartSaltBlock::StaticClass(),12)},{UHWExchange::StaticClass()},{UHWMakeSaltReturn::StaticClass(), UHWMakeAshless::StaticClass()},46);
+ GetMutableDefault<UHWMakeDPMI04>()->Setup(TEXT("Iron rod rolling"),{FItemAmount(UHWPartIron::StaticClass(),7)},{FItemAmount(UHWProductIronRod::StaticClass(),12), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI05>()->Setup(TEXT("Iron offcut remelting"),{FItemAmount(UHWPartDPIronScrap::StaticClass(),12), FItemAmount(UHWPartDPCharcoal::StaticClass(),3)},{FItemAmount(UHWPartIron::StaticClass(),9), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},60.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMI06>()->Setup(TEXT("Channel rolling"),{FItemAmount(UHWPartIron::StaticClass(),30)},{FItemAmount(UHWPartChannel::StaticClass(),20), FItemAmount(UHWPartDPIronScrap::StaticClass(),3)},60.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI07>()->Setup(TEXT("Fastener cutting"),{FItemAmount(UHWProductIronRod::StaticClass(),15)},{FItemAmount(UHWPartRivets::StaticClass(),60), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},30.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeDPMI08>()->Setup(TEXT("Small shaft turning"),{FItemAmount(UHWProductIronRod::StaticClass(),10)},{FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},20.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeDPMI09>()->Setup(TEXT("Gear cutting"),{FItemAmount(UHWPartIron::StaticClass(),8)},{FItemAmount(UHWPartGear::StaticClass(),4), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},20.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeDPMI10>()->Setup(TEXT("Cast machine housings"),{FItemAmount(UHWPartIron::StaticClass(),15), FItemAmount(UHWPartDPFoundrySand::StaticClass(),6)},{FItemAmount(UHWPartCasing::StaticClass(),3), FItemAmount(UHWPartDPSpentFoundrySand::StaticClass(),5)},30.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMI11>()->Setup(TEXT("Iron pipe forming"),{FItemAmount(UHWPartSheet::StaticClass(),8)},{FItemAmount(UHWPartTube::StaticClass(),6), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},20.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI12>()->Setup(TEXT("Rebar rolling"),{FItemAmount(UHWPartIron::StaticClass(),12)},{FItemAmount(UHWPartDPRebar::StaticClass(),15), FItemAmount(UHWPartDPIronScrap::StaticClass(),1)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI13>()->Setup(TEXT("Siderite dry classification"),{FItemAmount(UHWPartSiderite::StaticClass(),10)},{FItemAmount(UHWPartCrush::StaticClass(),10), FItemAmount(UHWPartBlackSand::StaticClass(),1), FItemAmount(UHWPartDPAggregate::StaticClass(),2)},10.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMI14>()->Setup(TEXT("Workshop steel"),{FItemAmount(UHWPartIron::StaticClass(),30), FItemAmount(UHWPartDPCharcoal::StaticClass(),10), FItemAmount(UHWPartQuicklime::StaticClass(),5)},{FItemAmount(UHWPartSteel::StaticClass(),24), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),6)},60.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMI15>()->Setup(TEXT("Steel sections"),{FItemAmount(UHWPartSteel::StaticClass(),10)},{FItemAmount(UHWPartGirder::StaticClass(),8), FItemAmount(UHWPartMillScale::StaticClass(),1)},20.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI16>()->Setup(TEXT("Steel plate"),{FItemAmount(UHWPartSteel::StaticClass(),10)},{FItemAmount(UHWPartDPSteelPlate::StaticClass(),8), FItemAmount(UHWPartMillScale::StaticClass(),1)},20.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI17>()->Setup(TEXT("Coil spring forming"),{FItemAmount(UHWPartSteel::StaticClass(),12)},{FItemAmount(UHWPartSpring::StaticClass(),18), FItemAmount(UHWPartMillScale::StaticClass(),1)},60.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPMI18>()->Setup(TEXT("Scale recovery"),{FItemAmount(UHWPartMillScale::StaticClass(),12), FItemAmount(UHWPartDPCharcoal::StaticClass(),4)},{FItemAmount(UHWPartIron::StaticClass(),8), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),3)},60.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMI19>()->Setup(TEXT("Blast furnace iron"),{FItemAmount(UHWPartCrush::StaticClass(),8), FItemAmount(UHWPartCoke::StaticClass(),4), FItemAmount(UHWPartFlux::StaticClass(),2)},{FItemAmount(UHWPartDPPigIron::StaticClass(),6), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2), FItemAmount(UHWPartDPCoalGas::StaticClass(),2000)},4.0f,AHWPlantDPBlastFurnace::StaticClass());
+ GetMutableDefault<UHWMakeDPMI20>()->Setup(TEXT("Small hearth pig-iron refining"),{FItemAmount(UHWPartDPPigIron::StaticClass(),30), FItemAmount(UHWPartQuicklime::StaticClass(),5), FItemAmount(UHWPartDPCompressedAir::StaticClass(),15000)},{FItemAmount(UHWPartSteel::StaticClass(),24), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),5)},30.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMI21>()->Setup(TEXT("Oxygen steel refining"),{FItemAmount(UHWPartDPPigIron::StaticClass(),45), FItemAmount(UHWPartDPOxygen::StaticClass(),15000), FItemAmount(UHWPartQuicklime::StaticClass(),5)},{FItemAmount(UHWPartSteel::StaticClass(),42), FItemAmount(UHWPartMillScale::StaticClass(),3), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},30.0f,AHWPlantDPSteelConverter::StaticClass());
+ GetMutableDefault<UHWMakeDPMI22>()->Setup(TEXT("Rail rolling"),{FItemAmount(UHWPartSteel::StaticClass(),24)},{FItemAmount(UHWPartDPRail::StaticClass(),15), FItemAmount(UHWPartMillScale::StaticClass(),2)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI23>()->Setup(TEXT("Axle forging"),{FItemAmount(UHWPartSteel::StaticClass(),10)},{FItemAmount(UHWPartDPAxle::StaticClass(),2), FItemAmount(UHWPartMillScale::StaticClass(),1)},20.0f,AHWPlantDPForgingHammer::StaticClass());
+ GetMutableDefault<UHWMakeDPMI24>()->Setup(TEXT("Railway wheel forging"),{FItemAmount(UHWPartSteel::StaticClass(),10)},{FItemAmount(UHWPartDPWheelBlank::StaticClass(),2), FItemAmount(UHWPartMillScale::StaticClass(),1)},15.0f,AHWPlantDPForgingHammer::StaticClass());
+ GetMutableDefault<UHWMakeDPMI25>()->Setup(TEXT("Railway wheel profiling"),{FItemAmount(UHWPartDPWheelBlank::StaticClass(),2)},{FItemAmount(UHWPartDPRailwayWheel::StaticClass(),2), FItemAmount(UHWPartScrap::StaticClass(),1)},15.0f,AHWPlantDPWheelLathe::StaticClass());
+ GetMutableDefault<UHWMakeDPMI26>()->Setup(TEXT("Steel offcut recovery"),{FItemAmount(UHWPartScrap::StaticClass(),12), FItemAmount(UHWPartCoke::StaticClass(),3)},{FItemAmount(UHWPartSteel::StaticClass(),9), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},60.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMC01>()->Setup(TEXT("Coarse copper smelting"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),12), FItemAmount(UHWPartDPCharcoal::StaticClass(),3)},{FItemAmount(UHWPartCopper::StaticClass(),4), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),6)},12.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMC02>()->Setup(TEXT("Copper wire rod casting"),{FItemAmount(UHWPartCopper::StaticClass(),2)},{FItemAmount(UHWPartCuRod::StaticClass(),2)},5.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMC03>()->Setup(TEXT("Bare copper wire drawing"),{FItemAmount(UHWPartCuRod::StaticClass(),12)},{FItemAmount(UHWProductWire::StaticClass(),36), FItemAmount(UHWPartCuTrim::StaticClass(),1)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMC04>()->Setup(TEXT("Copper strip rolling"),{FItemAmount(UHWPartCopper::StaticClass(),12)},{FItemAmount(UHWPartRibbon::StaticClass(),15), FItemAmount(UHWPartCuTrim::StaticClass(),1)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMC05>()->Setup(TEXT("Copper tube drawing"),{FItemAmount(UHWPartCopper::StaticClass(),30), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),2000)},{FItemAmount(UHWPartCuTube::StaticClass(),30), FItemAmount(UHWPartCuTrim::StaticClass(),3)},60.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMC05a>()->Setup(TEXT("Workshop copper tube forming"),{FItemAmount(UHWPartRibbon::StaticClass(),12), FItemAmount(UHWPartRivets::StaticClass(),3)},{FItemAmount(UHWPartCuTube::StaticClass(),6), FItemAmount(UHWPartCuTrim::StaticClass(),1)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMC06>()->Setup(TEXT("Copper scrap remelting"),{FItemAmount(UHWPartCuTrim::StaticClass(),12), FItemAmount(UHWPartDPCharcoal::StaticClass(),3)},{FItemAmount(UHWPartCopper::StaticClass(),9), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},60.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMC07>()->Setup(TEXT("Copper matte smelting"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),8), FItemAmount(UHWPartFlux::StaticClass(),2)},{FItemAmount(UHWPartCopperMatte::StaticClass(),6), FItemAmount(UHWPartSmelterGas::StaticClass(),4000), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},4.0f,AHWPlantDPMatteSmelter::StaticClass());
+ GetMutableDefault<UHWMakeDPMC08>()->Setup(TEXT("Matte converting"),{FItemAmount(UHWPartCopperMatte::StaticClass(),15), FItemAmount(UHWPartDPCompressedAir::StaticClass(),10000)},{FItemAmount(UHWPartDPBlisterCopper::StaticClass(),12), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},10.0f,AHWPlantDPCopperConverter::StaticClass());
+ GetMutableDefault<UHWMakeDPMC09>()->Setup(TEXT("Fire refining and casting"),{FItemAmount(UHWPartDPBlisterCopper::StaticClass(),12)},{FItemAmount(UHWPartCopper::StaticClass(),11), FItemAmount(UHWPartCuTrim::StaticClass(),1)},10.0f,AHWPlantDPContinuousCaster::StaticClass());
+ GetMutableDefault<UHWMakeDPMC10>()->Setup(TEXT("Copper mesh weaving"),{FItemAmount(UHWProductWire::StaticClass(),30)},{FItemAmount(UHWPartCuMesh::StaticClass(),10), FItemAmount(UHWPartCuTrim::StaticClass(),1)},30.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPMC11>()->Setup(TEXT("Enamelled winding wire"),{FItemAmount(UHWProductWire::StaticClass(),60), FItemAmount(UHWPartResin::StaticClass(),6), FItemAmount(UHWPartSolvent::StaticClass(),3000)},{FItemAmount(UHWPartDPEnamelledWire::StaticClass(),60), FItemAmount(UHWPartSpentSolvent::StaticClass(),2000)},60.0f,AHWPlantReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPMT01>()->Setup(TEXT("Heavy-sand separation"),{FItemAmount(UHWPartBlackSand::StaticClass(),6)},{FItemAmount(UHWPartTinfines::StaticClass(),3), FItemAmount(UHWProductSilica::StaticClass(),2), FItemAmount(UHWPartDPAggregate::StaticClass(),1)},30.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMT02>()->Setup(TEXT("Cassiterite ore concentration"),{FItemAmount(UHWCassiterite::StaticClass(),5)},{FItemAmount(UHWPartTinfines::StaticClass(),3), FItemAmount(UHWPartDPAggregate::StaticClass(),2)},5.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMT03>()->Setup(TEXT("Tin reduction"),{FItemAmount(UHWPartTinfines::StaticClass(),4), FItemAmount(UHWPartDPCharcoal::StaticClass(),2)},{FItemAmount(UHWPartTin::StaticClass(),3), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),1)},20.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPMT04>()->Setup(TEXT("Bearing bronze alloy"),{FItemAmount(UHWPartCopper::StaticClass(),4), FItemAmount(UHWPartTin::StaticClass(),1)},{FItemAmount(UHWPartBronze::StaticClass(),5)},10.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMT05>()->Setup(TEXT("Bronze bearing shells"),{FItemAmount(UHWPartBronze::StaticClass(),6)},{FItemAmount(UHWPartDPBearingShell::StaticClass(),6), FItemAmount(UHWPartDPBronzeSwarf::StaticClass(),1)},30.0f,AHWPlantToolbench::StaticClass());
 }
-static void HWSetupCatalogue840(UClass* BaseHardDrive, UClass* BaseHub1, UClass* BaseHub6, UClass* BaseHub7, UClass* BaseHub8, UClass* BaseHub9, UClass* BaseHub10, UClass* BaseHub11)
+static void HWSetupCatalogue1120(UClass* BaseWater)
 {
- GetMutableDefault<UHWTailWater>()->Setup(TEXT("Tailings Recovery"),TEXT("Divert water treatment waste into chemical production or use it to recover clay from bauxite residue."),0,TEXT("P_OT_WetZeolite"),{FItemAmount(UHWPartGypsum::StaticClass(),24), FItemAmount(UHWPartMineralfiller::StaticClass(),8)},{BaseHub8, UHWPolishWater::StaticClass(), UHWStudy05::StaticClass()},{UHWMakeClayReturn::StaticClass(), UHWMakeGypsumReturn::StaticClass()},47);
- GetMutableDefault<UHWThinStrip>()->Setup(TEXT("Foil Rolling"),TEXT("Project research. Roll thin copper for wound elements. Recover etching flakes as foil at the alloy furnace. Also requires Gauge Testing."),0,TEXT("P_Foil"),{FItemAmount(UHWProductCopperSheet::StaticClass(),24), FItemAmount(UHWPartGauge::StaticClass(),6)},{BaseHub6, UHWStudy10::StaticClass()},{UHWMakeRollFoil::StaticClass(), UHWMakeCastFoil::StaticClass()},48);
- GetMutableDefault<UHWLacquer>()->Setup(TEXT("Electrical Insulation"),TEXT("Project research. Dissolve pitch in solvent. Saturate mineral paper in varnish with softened rinse water. Also requires Ion Exchange."),0,TEXT("P_OT_Dielectric"),{FItemAmount(UHWPartCardstock::StaticClass(),20), FItemAmount(UHWPartBleach::StaticClass(),8), FItemAmount(UHWPartFoil::StaticClass(),8)},{BaseHub7, UHWThinStrip::StaticClass(), UHWExchange::StaticClass()},{UHWMakeMakeVarnish::StaticClass(), UHWMakeCoatStock::StaticClass()},49);
- GetMutableDefault<UHWArcBreak>()->Setup(TEXT("Arc Control"),TEXT("Project research. Combine a spring return and a coil with sealed contacts. Switchboards use two contactors. Also requires Sealed Terminals."),0,TEXT("P_Contactor"),{FItemAmount(UHWPartBushing::StaticClass(),6), FItemAmount(UHWPartCoil::StaticClass(),12), FItemAmount(UHWPartContact::StaticClass(),16)},{UHWThinStrip::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeArcSwitch::StaticClass()},50);
- GetMutableDefault<UHWSequencing>()->Setup(TEXT("Switch Interlocks"),TEXT("Project research. Wire a contactor to an etched control panel for a compact trip relay."),0,TEXT("P_Triprelay"),{FItemAmount(UHWPartContactor::StaticClass(),4), FItemAmount(UHWPartGovernor::StaticClass(),4)},{UHWArcBreak::StaticClass(), BaseHub7},{UHWMakeInterlocked::StaticClass()},51);
- GetMutableDefault<UHWWinding>()->Setup(TEXT("Capacitor Winding"),TEXT("Project research. Wind the paper between copper strips. Terminate the roll and seal it in a casing. Also requires Sealed Terminals."),0,TEXT("P_WoundFoil"),{FItemAmount(UHWPartDielectric::StaticClass(),12), FItemAmount(UHWPartFoil::StaticClass(),24), FItemAmount(UHWPartContact::StaticClass(),8)},{UHWLacquer::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeSpiralWind::StaticClass(), UHWMakeCloseCan::StaticClass()},52);
- GetMutableDefault<UHWSwitchgear>()->Setup(TEXT("Switchgear"),TEXT("Project research. Build switchgear for freight terminals and high-power plant. Keep some capacitors on a separate belt for drives."),0,TEXT("P_Cubicle"),{FItemAmount(UHWPartContactor::StaticClass(),4), FItemAmount(UHWPartCapacitor::StaticClass(),4), FItemAmount(UHWPartTapBox::StaticClass(),6), FItemAmount(UHWPartRack::StaticClass(),2)},{UHWWinding::StaticClass(), UHWSequencing::StaticClass()},{UHWMakeBreakerPanel::StaticClass()},53);
- GetMutableDefault<UHWTraction>()->Setup(TEXT("Variable Speed Drives"),TEXT("Project research. Pair a control cabinet with an inverter. Send complete drives to the gantry for traction units. Also requires Chain Drives."),0,TEXT("P_DrivePack"),{FItemAmount(UHWPartInverter::StaticClass(),3), FItemAmount(UHWPartCubicle::StaticClass(),2), FItemAmount(UHWPartLeafChain::StaticClass(),4)},{UHWSwitchgear::StaticClass(), UHWChain::StaticClass()},{UHWMakeTractionunit::StaticClass(), UHWMakeSpeedDrive::StaticClass()},54);
- GetMutableDefault<UHWOilFilm>()->Setup(TEXT("Film Capacitors"),TEXT("Wind polymer film instead of mineral paper. Impregnate the winding with insulating varnish on a wet assembly line. Also requires Mineral Paper."),0,TEXT("P_Capacitor"),{FItemAmount(UHWPartMaskFilm::StaticClass(),8), FItemAmount(UHWPartWoundFoil::StaticClass(),4)},{UHWWinding::StaticClass(), UHWFamily7::StaticClass()},{UHWMakeFilmWind::StaticClass(), UHWMakeWetCan::StaticClass()},55);
- GetMutableDefault<UHWBusbars>()->Setup(TEXT("Busbar Assembly"),TEXT("Plate a branch of the distribution grid with copper reclaimed from etching. Save wire at the junction box line. Also requires Copper filtration."),0,TEXT("P_TapBox"),{FItemAmount(UHWPartCopperFlake::StaticClass(),10), FItemAmount(UHWPartContactor::StaticClass(),4)},{UHWSwitchgear::StaticClass(), UHWCycle3::StaticClass()},{UHWMakeBusTap::StaticClass(), UHWMakeBusSwitch::StaticClass()},56);
- GetMutableDefault<UHWFormSeal>()->Setup(TEXT("Flexible Seals"),TEXT("Project research. Form a corrugated coupling so a pump can run without shaking the chamber. Also requires Variable Speed Drives."),0,TEXT("P_Bellows"),{FItemAmount(UHWProductAluminumCasing::StaticClass(),16), FItemAmount(UHWPartSeal::StaticClass(),8), FItemAmount(UHWPartDrivePack::StaticClass(),1)},{BaseHub8, UHWTraction::StaticClass()},{UHWMakeHydroform::StaticClass()},57);
- GetMutableDefault<UHWPump>()->Setup(TEXT("Vacuum Pumps"),TEXT("Project research. Pair a compression stage with its drive and a flexible inlet. Share pump production with the orbital order. Also requires Chain Drives."),0,TEXT("P_BackingPump"),{FItemAmount(UHWPartBellows::StaticClass(),6), FItemAmount(UHWPartHardenedPin::StaticClass(),12), FItemAmount(UHWPartDriveShaft::StaticClass(),4)},{UHWFormSeal::StaticClass(), UHWChain::StaticClass()},{UHWMakeVacPump::StaticClass()},58);
- GetMutableDefault<UHWWindow>()->Setup(TEXT("Optical Seals"),TEXT("Project research. Seal a polished optical flat against the metal bellows. Reserve viewports for the coating chamber. Also requires Sealed Terminals."),0,TEXT("P_Viewport"),{FItemAmount(UHWPartBushing::StaticClass(),4), FItemAmount(UHWPartOpticalFlat::StaticClass(),6), FItemAmount(UHWPartSeal::StaticClass(),8)},{UHWFormSeal::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeSealGlass::StaticClass()},59);
- GetMutableDefault<UHWTrap>()->Setup(TEXT("Cold Traps"),TEXT("Project research. Condense vapour before it reaches the pump. Feed the trap with coolant from the jacket line."),0,TEXT("P_ColdTrap"),{FItemAmount(UHWPartBackingPump::StaticClass(),2), FItemAmount(UHWPartColdhead::StaticClass(),2), FItemAmount(UHWPartJacket::StaticClass(),6)},{BaseHub9, UHWPump::StaticClass()},{UHWMakeTrapVapour::StaticClass()},60);
- GetMutableDefault<UHWOpticalTools>()->Setup(TEXT("Mirror Blanks"),TEXT("Project research. Bond a polished flat to a stiff aluminium carrier. The chamber puts the reflective film on the front face."),0,TEXT("P_MirrorBlank"),{FItemAmount(UHWPartViewport::StaticClass(),2), FItemAmount(UHWPartInterferometer::StaticClass(),1), FItemAmount(UHWPartOpticalFlat::StaticClass(),8)},{UHWWindow::StaticClass()},{UHWMakeMountBlank::StaticClass()},61);
- GetMutableDefault<UHWCoating>()->Setup(TEXT("Vacuum Deposition"),TEXT("Project research. Evacuate the chamber and deposit aluminium onto blanks. Clean and return the chamber after each batch. Also requires Thin Film Sources."),0,TEXT("P_VacuumBench"),{FItemAmount(UHWPartMirrorBlank::StaticClass(),4), FItemAmount(UHWPartColdTrap::StaticClass(),2), FItemAmount(UHWPartViewport::StaticClass(),2)},{UHWTrap::StaticClass(), UHWOpticalTools::StaticClass(), UHWEvaporation::StaticClass()},{UHWMakeChamber::StaticClass(), UHWMakeChargeChamber::StaticClass(), UHWMakeReleaseMirrors::StaticClass()},62);
- GetMutableDefault<UHWEmission>()->Setup(TEXT("Emission Spectroscopy"),TEXT("Project research. Align a prism with two front-surface mirrors. The last orbital shipment needs instruments for material analysis. Also requires Alloy Sampling."),0,TEXT("P_Spectrometer"),{FItemAmount(UHWPartMirror::StaticClass(),6), FItemAmount(UHWPartPrism::StaticClass(),3), FItemAmount(UHWPartTestrecord::StaticClass(),8)},{BaseHub10, UHWSampling::StaticClass()},{UHWMakeCloudengine::StaticClass(), UHWMakeSpectrum::StaticClass(), UHWMakeMeasure::StaticClass()},63);
- GetMutableDefault<UHWOpticalSort>()->Setup(TEXT("Optical Inspection"),TEXT("Adapt finished optics to guidance systems or reject flaws on a second pass through the clean room. Also requires Tin Scanner."),0,TEXT("P_Mirror"),{FItemAmount(UHWPartSpectrometer::StaticClass(),2), FItemAmount(UHWPartTestrecord::StaticClass(),6), FItemAmount(UHWPartSection::StaticClass(),5)},{UHWEmission::StaticClass(), UHWStudy12::StaticClass()},{UHWMakeMirrorDrive::StaticClass(), UHWMakeSpectralTest::StaticClass(), UHWMakeCoreRead::StaticClass()},64);
- GetMutableDefault<UHWEvaporation>()->Setup(TEXT("Thin Film Sources"),TEXT("Project research. Line a ceramic dish with graphite. Fill the dish with aluminium and prepare a fresh getter for each vacuum cycle. Also requires Optical Seals."),0,TEXT("P_Crucible"),{FItemAmount(UHWPartFireclay::StaticClass(),10), FItemAmount(UHWPartGraphiteRod::StaticClass(),8), FItemAmount(UHWPartViewport::StaticClass(),2)},{UHWFeedthrough::StaticClass(), UHWWindow::StaticClass()},{UHWMakeFireCup::StaticClass(), UHWMakeSource::StaticClass(), UHWMakeGetterStack::StaticClass()},65);
- GetMutableDefault<UHWGetterReturn>()->Setup(TEXT("Getter Recycling"),TEXT("Strip the spent filters from oil refining. Clean their housings and repack them as getter cartridges for the coating line. Also requires Thin Film Sources."),0,TEXT("P_Getter"),{FItemAmount(UHWPartGetter::StaticClass(),4), FItemAmount(UHWPartCrucible::StaticClass(),4)},{BaseHub9, UHWCycle4::StaticClass(), UHWEvaporation::StaticClass()},{UHWMakeGetterCharge::StaticClass(), UHWMakeReturnGetter::StaticClass(), UHWMakeCleanGetter::StaticClass()},66);
- GetMutableDefault<UHWSampling>()->Setup(TEXT("Alloy Sampling"),TEXT("Project research. Section bearing steel and establish an optical reference for the first spectrometer."),0,TEXT("P_Sample"),{FItemAmount(UHWPartInterferometer::StaticClass(),2), FItemAmount(UHWPartMirror::StaticClass(),4), FItemAmount(UHWPartBearingSteel::StaticClass(),8)},{UHWStudy11::StaticClass()},{UHWMakeSliceTest::StaticClass(), UHWMakeOptRef::StaticClass()},67);
- GetMutableDefault<UHWCertification>()->Setup(TEXT("Certified Alloys"),TEXT("Process a different steel lot with a certified sample, or trade a stack of spectrum records for calibrated components. Also requires Emission Spectroscopy."),0,TEXT("P_Assay"),{FItemAmount(UHWPartAssay::StaticClass(),6), FItemAmount(UHWPartStandard::StaticClass(),1), FItemAmount(UHWPartLog::StaticClass(),3)},{UHWSampling::StaticClass(), UHWEmission::StaticClass()},{UHWMakeCertifiedSteel::StaticClass(), UHWMakeGrade::StaticClass(), UHWMakeAcceptance::StaticClass()},68);
- GetMutableDefault<UHWDiamondTools>()->Setup(TEXT("Diamond Tooling"),TEXT("Dress an entire rack of worn dies with a single diamond. Divert the remaining concrete to construction."),0,TEXT("P_Die"),{FItemAmount(UHWPartWornDie::StaticClass(),8), FItemAmount(UHWProductDiamond::StaticClass(),2)},{BaseHub10, UHWCycle1::StaticClass(), UHWCycle2::StaticClass()},{UHWMakeDiamondDress::StaticClass()},69);
- GetMutableDefault<UHWPetrology>()->Setup(TEXT("Core Library"),TEXT("Log a polished section against a copper witness sample. Bring the log to the drawing office or use it to qualify an instrument."),0,TEXT("P_Section"),{FItemAmount(UHWPartSection::StaticClass(),3), FItemAmount(UHWPartChalcopyrite::StaticClass(),8)},{BaseHub1, BaseHub11},{UHWMakeReadCore::StaticClass()},70);
- GetMutableDefault<UHWArchive>()->Setup(TEXT("Recovered Drawings"),TEXT("Recover the drawing archive from one crash-site drive. Punch three pattern cards at a time with a log, a drill jig and a survey stamp."),0,TEXT("P_Pattern"),{FItemAmount(BaseHardDrive,1), FItemAmount(UHWPartLog::StaticClass(),2), FItemAmount(UHWPartJig::StaticClass(),1)},{UHWPetrology::StaticClass(), UHWStudy10::StaticClass()},{UHWMakeTracePattern::StaticClass()},71);
- GetMutableDefault<UHWGasWorks>()->Setup(TEXT("Smelter Gas Recovery"),TEXT("Collect sulphur dioxide from matte conversion. Scrub it with chalk for gypsum or recover the sulphur as process acid."),0,TEXT("P_OT_SmelterGas"),{FItemAmount(UHWPartCopperMatte::StaticClass(),12), FItemAmount(UHWPartQuicklime::StaticClass(),8), FItemAmount(UHWPartCuTube::StaticClass(),12)},{UHWStudy05::StaticClass()},{UHWMakeBlowMatte::StaticClass(), UHWMakeBreakTap::StaticClass(), UHWMakeSlagGrit::StaticClass(), UHWMakeSlagConcrete::StaticClass(), UHWMakeScrubOffgas::StaticClass(), UHWMakeOffgasAcid::StaticClass()},72);
- GetMutableDefault<UHWTankhouse>()->Setup(TEXT("Copper Electrorefining"),TEXT("Cast anodes, run the refining bath and strip the cathodes. The residue carries traces of precious metals. Also requires Foil Rolling."),0,TEXT("P_OT_CuCathode"),{FItemAmount(UHWPartCopper::StaticClass(),20), FItemAmount(UHWPartCuMesh::StaticClass(),6), FItemAmount(UHWProductSulfuricAcid::StaticClass(),4000)},{UHWGasWorks::StaticClass(), BaseHub8, UHWThinStrip::StaticClass()},{UHWMakeAnodeCast::StaticClass(), UHWMakeCathodePlate::StaticClass(), UHWMakeStripRack::StaticClass(), UHWMakeAnodeRecovery::StaticClass(), UHWMakeCathodeRod::StaticClass(), UHWMakeCathodeFoil::StaticClass()},73);
- GetMutableDefault<UHWHub11>()->Setup(TEXT("Field Research"),TEXT("Unlocks Quartz Sand, Refined Sulfur, Caterium Concentrate, SAM Concentrate, Mount a Polished Section."),1,TEXT("P_Core"),{FItemAmount(UHWPartCore::StaticClass(),3), FItemAmount(UHWPartSpindle::StaticClass(),10), FItemAmount(UHWPartCuRod::StaticClass(),12), FItemAmount(UHWPartRivets::StaticClass(),24)},{},{UHWMakeQuartzBreak::StaticClass(), UHWMakeSulfurBreak::StaticClass(), UHWMakeGoldBreak::StaticClass(), UHWMakeVioletBreak::StaticClass(), UHWMakeMountSection::StaticClass()},74);
- GetMutableDefault<UHWHub12>()->Setup(TEXT("Coal Power"),TEXT("Unlocks Water-Tube Boiler, Steam Turbine, Coal Screening, Coal Firing, Mixed Coke Firing, Steam Expansion."),3,TEXT("P_Sumppack"),{FItemAmount(UHWProductRotor::StaticClass(),20), FItemAmount(UHWPartSumppack::StaticClass(),4), FItemAmount(UHWProductIronPlateReinforced::StaticClass(),30), FItemAmount(UHWProductCable::StaticClass(),60)},{},{UHWMakeScreenCoal::StaticClass(), UHWMakeCoalSteam::StaticClass(), UHWMakeCokeSteam::StaticClass(), UHWMakeExpandSteam::StaticClass(), UHWMakeRecoverWater::StaticClass(), UHWMakeAshCement::StaticClass(), UHWMakeCureAsh::StaticClass(), UHWMakeCastPanel::StaticClass(), UHWPlaceBoiler::StaticClass(), UHWPlaceSteamTurbine::StaticClass()},75);
- GetMutableDefault<UHWHub13>()->Setup(TEXT("Vehicular Transport"),TEXT("Unlocks Ropeway Terminal, Cable Sheave, Winding Rope, Siderite - Loading, Siderite - Receiving, Chalcopyrite - Loading."),3,TEXT("P_Cablehoist"),{FItemAmount(UHWProductModularFrame::StaticClass(),15), FItemAmount(UHWPartCablehoist::StaticClass(),4), FItemAmount(UHWProductRotor::StaticClass(),25)},{},{UHWMakeRimTurn::StaticClass(), UHWMakeStrand::StaticClass(), UHWMakeLiftIronLoad::StaticClass(), UHWMakeLiftIronReturn::StaticClass(), UHWMakeLiftCopperLoad::StaticClass(), UHWMakeLiftCopperReturn::StaticClass(), UHWMakeLiftCoalLoad::StaticClass(), UHWMakeLiftCoalReturn::StaticClass(), UHWMakeLiftStoneLoad::StaticClass(), UHWMakeLiftStoneReturn::StaticClass(), UHWMakeLiftAshLoad::StaticClass(), UHWMakeLiftAshReturn::StaticClass(), UHWMakeLiftPanelsLoad::StaticClass(), UHWMakeLiftPanelsReturn::StaticClass(), UHWMakeLiftSteelLoad::StaticClass(), UHWMakeLiftSteelReturn::StaticClass(), UHWPlaceRopeway::StaticClass()},76);
- GetMutableDefault<UHWHub14>()->Setup(TEXT("Logistics Mk.2"),TEXT("Unlocks Mine Head, Siderite Extraction, Chalcopyrite Extraction, Chalk Extraction, Bituminous Coal Extraction."),3,TEXT("P_Drum"),{FItemAmount(UHWProductIronPlateReinforced::StaticClass(),20), FItemAmount(UHWPartDrum::StaticClass(),6), FItemAmount(UHWPartChannel::StaticClass(),30)},{},{UHWMakeMineIron::StaticClass(), UHWMakeMineCopper::StaticClass(), UHWMakeMineStone::StaticClass(), UHWMakeMineCoal::StaticClass(), UHWPlaceMineHead::StaticClass()},77);
- GetMutableDefault<UHWHub15>()->Setup(TEXT("Fluid Packaging"),TEXT("Unlocks Filling Station."),5,TEXT("P_Casing"),{FItemAmount(UHWProductPlastic::StaticClass(),160), FItemAmount(UHWProductSteelPipe::StaticClass(),40), FItemAmount(UHWPartValvechest::StaticClass(),10)},{},{UHWPlaceFiller::StaticClass()},78);
- GetMutableDefault<UHWHub16>()->Setup(TEXT("Nuclear Power"),TEXT("Unlocks Uranium Concentrate."),8,TEXT("P_Veinstone"),{FItemAmount(UHWProductComputerSuper::StaticClass(),24), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),50), FItemAmount(UHWPartCompressor::StaticClass(),24), FItemAmount(UHWPartTriprelay::StaticClass(),60)},{},{UHWMakeGreenWash::StaticClass()},79);
- GetMutableDefault<UHWHub17>()->Setup(TEXT("Quantum Encoding"),TEXT("Unlocks Printed Servo Board, Servo Turbo Motor, Photolithographic Servo Board."),9,TEXT("P_Servodrive"),{FItemAmount(UHWProductTimeCrystal::StaticClass(),24), FItemAmount(UHWProductFicsiteMesh::StaticClass(),100), FItemAmount(UHWPartServodrive::StaticClass(),12), FItemAmount(UHWProductComputerSuper::StaticClass(),40), FItemAmount(UHWPartRack::StaticClass(),8)},{},{UHWMakePrintedServo::StaticClass(), UHWMakePrecisionDrive::StaticClass(), UHWMakePhotoServo::StaticClass()},80);
+ GetMutableDefault<UHWMakeDPMT06>()->Setup(TEXT("Lined bearing assembly"),{FItemAmount(UHWPartDPBearingShell::StaticClass(),4), FItemAmount(UHWProductIronRod::StaticClass(),4), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),1000)},{FItemAmount(UHWPartBearingset::StaticClass(),4)},20.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPMT07>()->Setup(TEXT("Lead-free solder"),{FItemAmount(UHWPartTin::StaticClass(),9), FItemAmount(UHWPartCopper::StaticClass(),1)},{FItemAmount(UHWPartSolderWire::StaticClass(),12)},30.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMT08>()->Setup(TEXT("Bronze swarf recovery"),{FItemAmount(UHWPartDPBronzeSwarf::StaticClass(),12), FItemAmount(UHWPartDPCharcoal::StaticClass(),3)},{FItemAmount(UHWPartBronze::StaticClass(),9), FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},60.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeDPMT09>()->Setup(TEXT("Bearing relining"),{FItemAmount(UHWPartDPWornBearing::StaticClass(),12), FItemAmount(UHWPartTin::StaticClass(),3), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),2000)},{FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartDPBronzeSwarf::StaticClass(),1)},60.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeDPML01>()->Setup(TEXT("Chalk crushing"),{FItemAmount(UHWPartMarl::StaticClass(),3)},{FItemAmount(UHWPartDPAggregate::StaticClass(),2), FItemAmount(UHWPartLimeMeal::StaticClass(),1)},3.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPML02>()->Setup(TEXT("Lime burning"),{FItemAmount(UHWPartMarl::StaticClass(),6), FItemAmount(UHWPartDPCharcoal::StaticClass(),1)},{FItemAmount(UHWPartQuicklime::StaticClass(),3)},6.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPML03>()->Setup(TEXT("Foundation lime mix"),{FItemAmount(UHWPartDPAggregate::StaticClass(),3), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(BaseWater,1000)},{FItemAmount(UHWProductCement::StaticClass(),2)},6.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPML04>()->Setup(TEXT("Flux blending"),{FItemAmount(UHWPartQuicklime::StaticClass(),4), FItemAmount(UHWProductSilica::StaticClass(),1)},{FItemAmount(UHWPartFlux::StaticClass(),5)},10.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPML05>()->Setup(TEXT("Hydrated lime"),{FItemAmount(UHWPartQuicklime::StaticClass(),3), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartDPHydratedLime::StaticClass(),4)},6.0f,AHWPlantDPLimeSlaker::StaticClass());
+ GetMutableDefault<UHWMakeDPML06>()->Setup(TEXT("Chalk filler milling"),{FItemAmount(UHWPartLimeMeal::StaticClass(),2)},{FItemAmount(UHWPartMineralfiller::StaticClass(),2)},4.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPML07>()->Setup(TEXT("Raw cement meal"),{FItemAmount(UHWPartMarl::StaticClass(),20), FItemAmount(UHWPartClay::StaticClass(),5), FItemAmount(UHWPartMillScale::StaticClass(),1)},{FItemAmount(UHWPartDPRawMeal::StaticClass(),20)},20.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPML08>()->Setup(TEXT("Clinker burning"),{FItemAmount(UHWPartDPRawMeal::StaticClass(),15), FItemAmount(UHWPartCoke::StaticClass(),3)},{FItemAmount(UHWPartDPHotClinker::StaticClass(),10)},15.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPML09>()->Setup(TEXT("Clinker cooling"),{FItemAmount(UHWPartDPHotClinker::StaticClass(),2)},{FItemAmount(UHWPartClinker::StaticClass(),2)},3.0f,AHWPlantDPClinkerCooler::StaticClass());
+ GetMutableDefault<UHWMakeDPML10>()->Setup(TEXT("Portland cement grinding"),{FItemAmount(UHWPartClinker::StaticClass(),9), FItemAmount(UHWPartGypsum::StaticClass(),1)},{FItemAmount(UHWPartDPCement::StaticClass(),10)},15.0f,AHWPlantDPCementMill::StaticClass());
+ GetMutableDefault<UHWMakeDPML11>()->Setup(TEXT("Blended slag cement"),{FItemAmount(UHWPartClinker::StaticClass(),6), FItemAmount(UHWPartDPGranulatedSlag::StaticClass(),3), FItemAmount(UHWPartGypsum::StaticClass(),1)},{FItemAmount(UHWPartDPCement::StaticClass(),10)},15.0f,AHWPlantDPCementMill::StaticClass());
+ GetMutableDefault<UHWMakeDPML12>()->Setup(TEXT("Concrete batching"),{FItemAmount(UHWPartDPCement::StaticClass(),1), FItemAmount(UHWPartDPAggregate::StaticClass(),3), FItemAmount(BaseWater,1000)},{FItemAmount(UHWProductCement::StaticClass(),3)},3.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPML13>()->Setup(TEXT("Reinforced precast sections"),{FItemAmount(UHWProductCement::StaticClass(),15), FItemAmount(UHWPartDPRebar::StaticClass(),5)},{FItemAmount(UHWPartDPPrecastSection::StaticClass(),3)},15.0f,AHWPlantDPPrecastBed::StaticClass());
+ GetMutableDefault<UHWMakeDPML14>()->Setup(TEXT("Cold slag crushing"),{FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),5)},{FItemAmount(UHWPartDPAggregate::StaticClass(),4)},10.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPML15>()->Setup(TEXT("Hot slag granulation"),{FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),15), FItemAmount(BaseWater,6000)},{FItemAmount(UHWPartDPGranulatedSlag::StaticClass(),12), FItemAmount(UHWPartDPWasteWater::StaticClass(),5000)},30.0f,AHWPlantDPSlagGranulator::StaticClass());
+ GetMutableDefault<UHWMakeDPML16>()->Setup(TEXT("Mine backfill blending"),{FItemAmount(UHWPartDPAggregate::StaticClass(),5), FItemAmount(UHWPartBlackSand::StaticClass(),1), FItemAmount(UHWPartLimeMeal::StaticClass(),1)},{FItemAmount(UHWPartDPBackfill::StaticClass(),6)},10.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPML17>()->Setup(TEXT("Synthetic gypsum"),{FItemAmount(UHWPartQuicklime::StaticClass(),6), FItemAmount(UHWPartDPSulfur::StaticClass(),3), FItemAmount(BaseWater,3000)},{FItemAmount(UHWPartGypsum::StaticClass(),10)},30.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPMK01>()->Setup(TEXT("Clay grog preparation"),{FItemAmount(UHWPartClay::StaticClass(),2)},{FItemAmount(UHWPartDPPreparedClay::StaticClass(),2)},4.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMK02>()->Setup(TEXT("Utility ceramics"),{FItemAmount(UHWPartDPPreparedClay::StaticClass(),15), FItemAmount(UHWPartDPCharcoal::StaticClass(),3)},{FItemAmount(UHWPartDPCeramic::StaticClass(),10)},30.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPMK03>()->Setup(TEXT("Workshop refractory brick"),{FItemAmount(UHWPartDPPreparedClay::StaticClass(),4), FItemAmount(UHWProductSilica::StaticClass(),2), FItemAmount(UHWPartDPCharcoal::StaticClass(),1)},{FItemAmount(UHWPartRefractory::StaticClass(),4)},10.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPMK04>()->Setup(TEXT("Porcelain body"),{FItemAmount(UHWPartDPPreparedClay::StaticClass(),6), FItemAmount(UHWProductSilica::StaticClass(),4), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartDPPorcelainBody::StaticClass(),10)},20.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPMK05>()->Setup(TEXT("Electrical insulators"),{FItemAmount(UHWPartDPPorcelainBody::StaticClass(),5), FItemAmount(UHWPartCoke::StaticClass(),1)},{FItemAmount(UHWPartInsulator::StaticClass(),4)},10.0f,AHWPlantDPTunnelKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPMK06>()->Setup(TEXT("Ceramic pipe sections"),{FItemAmount(UHWPartDPPreparedClay::StaticClass(),15), FItemAmount(UHWProductSilica::StaticClass(),3), FItemAmount(UHWPartCoke::StaticClass(),3)},{FItemAmount(UHWPartDPCeramicPipe::StaticClass(),10)},30.0f,AHWPlantDPTunnelKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPMK07>()->Setup(TEXT("Spent refractory crushing"),{FItemAmount(UHWPartDPSpentRefractory::StaticClass(),20)},{FItemAmount(UHWPartDPGrog::StaticClass(),15), FItemAmount(UHWPartDPAggregate::StaticClass(),4)},60.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMK08>()->Setup(TEXT("Recycled refractory brick"),{FItemAmount(UHWPartDPGrog::StaticClass(),15), FItemAmount(UHWPartDPPreparedClay::StaticClass(),12), FItemAmount(UHWProductSilica::StaticClass(),6), FItemAmount(UHWPartCoke::StaticClass(),4)},{FItemAmount(UHWPartRefractory::StaticClass(),24)},60.0f,AHWPlantDPTunnelKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ01>()->Setup(TEXT("Quartzite grading"),{FItemAmount(UHWPartQuartzite::StaticClass(),5)},{FItemAmount(UHWProductSilica::StaticClass(),4), FItemAmount(UHWPartDPAggregate::StaticClass(),1)},5.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ02>()->Setup(TEXT("Foundry sand grading"),{FItemAmount(UHWPartQuartzite::StaticClass(),5)},{FItemAmount(UHWPartDPFoundrySand::StaticClass(),4), FItemAmount(UHWProductSilica::StaticClass(),1)},10.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ03>()->Setup(TEXT("Foundry sand reclamation"),{FItemAmount(UHWPartDPSpentFoundrySand::StaticClass(),15)},{FItemAmount(UHWPartDPFoundrySand::StaticClass(),12), FItemAmount(UHWPartDPAggregate::StaticClass(),2)},30.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ04>()->Setup(TEXT("Workshop glass"),{FItemAmount(UHWProductSilica::StaticClass(),5), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(UHWPartDPCharcoal::StaticClass(),1)},{FItemAmount(UHWPartDPGlass::StaticClass(),3)},10.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ05>()->Setup(TEXT("Molten glass batch"),{FItemAmount(UHWProductSilica::StaticClass(),8), FItemAmount(UHWPartQuicklime::StaticClass(),2), FItemAmount(UHWPartDPPotash::StaticClass(),1), FItemAmount(UHWPartCoke::StaticClass(),2)},{FItemAmount(UHWPartDPMoltenGlass::StaticClass(),8000)},10.0f,AHWPlantDPGlassFurnace::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ06>()->Setup(TEXT("Glass ribbon forming"),{FItemAmount(UHWPartDPMoltenGlass::StaticClass(),4000)},{FItemAmount(UHWPartDPHotGlass::StaticClass(),4000)},5.0f,AHWPlantDPFloatBath::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ07>()->Setup(TEXT("Glass annealing"),{FItemAmount(UHWPartDPHotGlass::StaticClass(),4000)},{FItemAmount(UHWPartDPGlass::StaticClass(),4)},5.0f,AHWPlantDPAnnealingLehr::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ08>()->Setup(TEXT("Glass tube drawing"),{FItemAmount(UHWPartDPGlass::StaticClass(),12)},{FItemAmount(UHWPartDPGlassTube::StaticClass(),12), FItemAmount(UHWPartDPCullet::StaticClass(),1)},30.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ09>()->Setup(TEXT("Glass cullet remelting"),{FItemAmount(UHWPartDPCullet::StaticClass(),30), FItemAmount(UHWPartCoke::StaticClass(),4)},{FItemAmount(UHWPartDPMoltenGlass::StaticClass(),27000)},60.0f,AHWPlantDPGlassFurnace::StaticClass());
+ GetMutableDefault<UHWMakeDPMQ10>()->Setup(TEXT("Glass fibre drawing"),{FItemAmount(UHWPartDPMoltenGlass::StaticClass(),30000), FItemAmount(UHWPartResin::StaticClass(),3), FItemAmount(UHWPartDPProcessWater::StaticClass(),6000)},{FItemAmount(UHWPartDPGlassFibre::StaticClass(),30), FItemAmount(UHWPartDPWasteWater::StaticClass(),4000)},60.0f,AHWPlantDPFibreBushing::StaticClass());
+ GetMutableDefault<UHWMakeDPMP01>()->Setup(TEXT("Calaverite dry concentration"),{FItemAmount(UHWPartAuriferite::StaticClass(),10)},{FItemAmount(UHWPartDPPreciousConcentrate::StaticClass(),4), FItemAmount(UHWPartDPAggregate::StaticClass(),5), FItemAmount(UHWPartBlackSand::StaticClass(),1)},10.0f,AHWPlantShaker::StaticClass());
+}
+static void HWSetupCatalogue1160(UClass* BaseWater, UClass* BaseDesc_Wood_C, UClass* BaseDesc_Leaves_C)
+{
+ GetMutableDefault<UHWMakeDPML18>()->Setup(TEXT("Chalk flint recovery"),{FItemAmount(UHWPartLimeMeal::StaticClass(),5)},{FItemAmount(UHWProductSilica::StaticClass(),1), FItemAmount(UHWPartMineralfiller::StaticClass(),3)},10.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPMI29>()->Setup(TEXT("Steel wire drawing"),{FItemAmount(UHWPartSteel::StaticClass(),12), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),1000)},{FItemAmount(UHWPartDPSteelWire::StaticClass(),36), FItemAmount(UHWPartMillScale::StaticClass(),1)},30.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeDPMI30>()->Setup(TEXT("Workshop pressure shells"),{FItemAmount(UHWPartDPSteelPlate::StaticClass(),8), FItemAmount(UHWPartRivets::StaticClass(),8)},{FItemAmount(UHWPartDPPressureShell::StaticClass(),1), FItemAmount(UHWPartScrap::StaticClass(),1)},20.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPCFieldWood>()->Setup(TEXT("Collect and split a timber cutting"),{FItemAmount(BaseDesc_Wood_C,5)},{FItemAmount(UHWPartDPWood::StaticClass(),10), FItemAmount(UHWPartDPTreeSeed::StaticClass(),1)},30.0f,AHWPlantDPTimberSplitter::StaticClass());
+ GetMutableDefault<UHWMakeDPCFieldFibre>()->Setup(TEXT("Strip a fibre cutting"),{FItemAmount(BaseDesc_Leaves_C,20)},{FItemAmount(UHWPartDPFibre::StaticClass(),20), FItemAmount(UHWPartDPFibreSeed::StaticClass(),1)},60.0f,AHWPlantDPTimberSplitter::StaticClass());
+ GetMutableDefault<UHWMakeDPCCharcoal>()->Setup(TEXT("Charcoal batch"),{FItemAmount(UHWPartDPWood::StaticClass(),10)},{FItemAmount(UHWPartDPCharcoal::StaticClass(),5), FItemAmount(UHWPartDPAsh::StaticClass(),1)},30.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeDPCCoal>()->Setup(TEXT("Dry coal preparation"),{FItemAmount(UHWPartShale::StaticClass(),3)},{FItemAmount(UHWPartDPCoal::StaticClass(),3)},3.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPCSulfur>()->Setup(TEXT("Break native sulfur"),{FItemAmount(UHWPartBrimstone::StaticClass(),2)},{FItemAmount(UHWPartDPSulfur::StaticClass(),2)},4.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPCCompost>()->Setup(TEXT("Compost bark and fibre"),{FItemAmount(UHWPartDPBark::StaticClass(),10), FItemAmount(UHWPartDPFibre::StaticClass(),5), FItemAmount(BaseWater,5000)},{FItemAmount(UHWPartDPCompost::StaticClass(),12)},60.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCStartCompost>()->Setup(TEXT("Timber and fibre compost"),{FItemAmount(UHWPartDPWood::StaticClass(),2), FItemAmount(UHWPartDPFibre::StaticClass(),1), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPCompost::StaticClass(),2)},12.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCTrees>()->Setup(TEXT("Managed timber crop"),{FItemAmount(UHWPartDPTreeSeed::StaticClass(),1), FItemAmount(UHWPartDPCompost::StaticClass(),3), FItemAmount(BaseWater,30000)},{FItemAmount(UHWPartDPTreeSeed::StaticClass(),1), FItemAmount(UHWPartDPWood::StaticClass(),30), FItemAmount(UHWPartDPBark::StaticClass(),6)},60.0f,AHWPlantDPPropagationNursery::StaticClass());
+ GetMutableDefault<UHWMakeDPCFibreCrop>()->Setup(TEXT("Managed fibre crop"),{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1), FItemAmount(UHWPartDPCompost::StaticClass(),3), FItemAmount(BaseWater,24000)},{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1), FItemAmount(UHWPartDPFibre::StaticClass(),30), FItemAmount(UHWPartDPGreenWaste::StaticClass(),6)},60.0f,AHWPlantDPPropagationNursery::StaticClass());
+ GetMutableDefault<UHWMakeDPCOilCrop>()->Setup(TEXT("Harvest fibre and oilseed"),{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1), FItemAmount(UHWPartDPCompost::StaticClass(),3), FItemAmount(BaseWater,24000)},{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1), FItemAmount(UHWPartDPFibre::StaticClass(),12), FItemAmount(UHWPartDPOilSeed::StaticClass(),12), FItemAmount(UHWPartDPGreenWaste::StaticClass(),6)},60.0f,AHWPlantDPPropagationNursery::StaticClass());
+ GetMutableDefault<UHWMakeDPCSeedOil>()->Setup(TEXT("Press plant oilseed"),{FItemAmount(UHWPartDPOilSeed::StaticClass(),2)},{FItemAmount(UHWPartDPVegetableOil::StaticClass(),1000), FItemAmount(UHWPartDPSeedMeal::StaticClass(),1)},10.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPCSeedCompost>()->Setup(TEXT("Compost pressed seed meal"),{FItemAmount(UHWPartDPSeedMeal::StaticClass(),4), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPCompost::StaticClass(),2)},20.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCPlantLube>()->Setup(TEXT("Vegetable lubricant"),{FItemAmount(UHWPartDPVegetableOil::StaticClass(),6000), FItemAmount(UHWPartDPCharcoal::StaticClass(),2)},{FItemAmount(UHWPartDPLubricatingOil::StaticClass(),6000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPCPacking>()->Setup(TEXT("Braid and grease pump packing"),{FItemAmount(UHWPartDPFilterCloth::StaticClass(),2), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),1000)},{FItemAmount(UHWPartSeal::StaticClass(),4)},20.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPCGreenCompost>()->Setup(TEXT("Compost green screenings"),{FItemAmount(UHWPartDPGreenWaste::StaticClass(),4), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPCompost::StaticClass(),2)},20.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCCloth>()->Setup(TEXT("Weave filter cloth"),{FItemAmount(UHWPartDPFibre::StaticClass(),6)},{FItemAmount(UHWPartDPFilterCloth::StaticClass(),3), FItemAmount(UHWPartDPClothScrap::StaticClass(),1)},30.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPCScrapCompost>()->Setup(TEXT("Compost clean cloth offcuts"),{FItemAmount(UHWPartDPClothScrap::StaticClass(),10), FItemAmount(BaseWater,5000)},{FItemAmount(UHWPartDPCompost::StaticClass(),4)},60.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCPulpSimple>()->Setup(TEXT("Mechanical fibre pulp"),{FItemAmount(UHWPartDPFibre::StaticClass(),2), FItemAmount(BaseWater,3000)},{FItemAmount(UHWPartDPPulp::StaticClass(),2)},6.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCPaper>()->Setup(TEXT("Plain paper web"),{FItemAmount(UHWPartDPPulp::StaticClass(),1)},{FItemAmount(UHWPartCardstock::StaticClass(),1)},3.0f,AHWPlantDPPaperMill::StaticClass());
+ GetMutableDefault<UHWMakeDPCWaterFilter>()->Setup(TEXT("Clarify process water"),{FItemAmount(BaseWater,120000), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPProcessWater::StaticClass(),114000), FItemAmount(UHWPartDPWaterSludge::StaticClass(),6000), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPCClothWash>()->Setup(TEXT("Wash used filter cloth"),{FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),5), FItemAmount(BaseWater,10000)},{FItemAmount(UHWPartDPFilterCloth::StaticClass(),4), FItemAmount(UHWPartDPWasteWater::StaticClass(),10000), FItemAmount(UHWPartDPContaminatedCloth::StaticClass(),1)},60.0f,AHWPlantWashdeck::StaticClass());
+ GetMutableDefault<UHWMakeDPCSludgePress>()->Setup(TEXT("Press waterworks sludge"),{FItemAmount(UHWPartDPWaterSludge::StaticClass(),30000)},{FItemAmount(BaseWater,24000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),5000)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPCWaterPurge>()->Setup(TEXT("Neutral process-water treatment"),{FItemAmount(UHWPartDPWasteWater::StaticClass(),20000), FItemAmount(UHWPartQuicklime::StaticClass(),1)},{FItemAmount(BaseWater,16000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),3000)},20.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPCPotash>()->Setup(TEXT("Leach wood ash"),{FItemAmount(UHWPartDPAsh::StaticClass(),4), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartDPPotash::StaticClass(),2), FItemAmount(UHWPartDPWasteWater::StaticClass(),3000)},20.0f,AHWPlantWashdeck::StaticClass());
+ GetMutableDefault<UHWMakeDPCCoke>()->Setup(TEXT("Recover coke-oven products"),{FItemAmount(UHWPartDPCoal::StaticClass(),10)},{FItemAmount(UHWPartCoke::StaticClass(),6), FItemAmount(UHWPartCoalTar::StaticClass(),2000), FItemAmount(UHWPartDPRawCoalGas::StaticClass(),3000), FItemAmount(UHWPartDPCokeFines::StaticClass(),1)},5.0f,AHWPlantDPCokeOvenBattery::StaticClass());
+ GetMutableDefault<UHWMakeDPCCokeFinish>()->Setup(TEXT("Briquette coke fines"),{FItemAmount(UHWPartDPCokeFines::StaticClass(),6), FItemAmount(UHWPartPitch::StaticClass(),1)},{FItemAmount(UHWPartCoke::StaticClass(),5)},30.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPCActivatedCarbon>()->Setup(TEXT("Steam-activate porous carbon"),{FItemAmount(UHWPartDPCharcoal::StaticClass(),10), FItemAmount(UHWPartSteam::StaticClass(),10000)},{FItemAmount(UHWPartActivatedCarbon::StaticClass(),6), FItemAmount(UHWPartCondensate::StaticClass(),8000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},30.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPCGasClean>()->Setup(TEXT("Clean coke-oven gas"),{FItemAmount(UHWPartDPRawCoalGas::StaticClass(),12000), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartDPCoalGas::StaticClass(),10000), FItemAmount(UHWPartCoalTar::StaticClass(),1000), FItemAmount(UHWPartDPWasteWater::StaticClass(),4000)},20.0f,AHWPlantDPGasScrubber::StaticClass());
+ GetMutableDefault<UHWMakeDPCTarDistill>()->Setup(TEXT("Distil coal tar"),{FItemAmount(UHWPartCoalTar::StaticClass(),15000)},{FItemAmount(UHWPartPitch::StaticClass(),3), FItemAmount(UHWPartLightoil::StaticClass(),4000), FItemAmount(UHWPartCreosote::StaticClass(),3000), FItemAmount(UHWPartDPPhenol::StaticClass(),2000), FItemAmount(UHWPartDPHeavyOil::StaticClass(),3000)},30.0f,AHWPlantDPTarStill::StaticClass());
+ GetMutableDefault<UHWMakeDPCTarHeat>()->Setup(TEXT("Burn surplus tar for process steam"),{FItemAmount(UHWPartCoalTar::StaticClass(),4000), FItemAmount(BaseWater,12000)},{FItemAmount(UHWPartSteam::StaticClass(),12000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},20.0f,AHWPlantDPRecoveryBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPCCreosote>()->Setup(TEXT("Treat timber with creosote"),{FItemAmount(UHWPartDPWood::StaticClass(),5), FItemAmount(UHWPartCreosote::StaticClass(),1000)},{FItemAmount(UHWPartDPTreatedTimber::StaticClass(),5)},10.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCPitchCoat>()->Setup(TEXT("Apply pitch waterproofing"),{FItemAmount(UHWPartCardstock::StaticClass(),5), FItemAmount(UHWPartPitch::StaticClass(),1)},{FItemAmount(UHWPartDPWaterproofSheet::StaticClass(),5)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPCLightFuel>()->Setup(TEXT("Blend light tar fuel"),{FItemAmount(UHWPartLightoil::StaticClass(),10000), FItemAmount(UHWPartDPCoalGas::StaticClass(),5000)},{FItemAmount(UHWPartDPLiquidFuel::StaticClass(),12000)},30.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCHeavyHeat>()->Setup(TEXT("Burn heavy oil for process steam"),{FItemAmount(UHWPartDPHeavyOil::StaticClass(),6000), FItemAmount(BaseWater,18000)},{FItemAmount(UHWPartSteam::StaticClass(),18000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},30.0f,AHWPlantDPRecoveryBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPCPhenolResin>()->Setup(TEXT("Make phenolic binder"),{FItemAmount(UHWPartDPPhenol::StaticClass(),2000), FItemAmount(UHWPartDPWood::StaticClass(),2), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartResin::StaticClass(),3), FItemAmount(UHWPartDPWasteWater::StaticClass(),1000)},15.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCSulfurGas>()->Setup(TEXT("Prepare sulfur burner gas"),{FItemAmount(UHWPartDPSulfur::StaticClass(),1), FItemAmount(UHWPartDPCompressedAir::StaticClass(),2000)},{FItemAmount(UHWPartSmelterGas::StaticClass(),4000)},4.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPCGasAcid>()->Setup(TEXT("Recover acid from sulfur-bearing gas"),{FItemAmount(UHWPartSmelterGas::StaticClass(),4000), FItemAmount(BaseWater,2000)},{FItemAmount(UHWProductSulfuricAcid::StaticClass(),2000)},4.0f,AHWPlantDPAcidPlant::StaticClass());
+}
+static void HWSetupCatalogue1200(UClass* BaseWater)
+{
+ GetMutableDefault<UHWMakeDPCGasScrub>()->Setup(TEXT("Scrub sulfur-bearing gas with lime"),{FItemAmount(UHWPartSmelterGas::StaticClass(),6000), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartGypsum::StaticClass(),2), FItemAmount(UHWPartDPWasteWater::StaticClass(),1000)},6.0f,AHWPlantDPGasScrubber::StaticClass());
+ GetMutableDefault<UHWMakeDPCGypsum>()->Setup(TEXT("Press gypsum board"),{FItemAmount(UHWPartGypsum::StaticClass(),2), FItemAmount(UHWPartCardstock::StaticClass(),1)},{FItemAmount(UHWPartDPGypsumBoard::StaticClass(),2)},6.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPCAcidNeutral>()->Setup(TEXT("Neutralise spent acid"),{FItemAmount(UHWPartSpentEtchant::StaticClass(),6000), FItemAmount(UHWPartQuicklime::StaticClass(),2)},{FItemAmount(UHWPartGypsum::StaticClass(),3), FItemAmount(UHWPartDPWasteWater::StaticClass(),4000), FItemAmount(UHWPartDPMetalSludge::StaticClass(),1)},12.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCWoodResin>()->Setup(TEXT("Recover woodland resin"),{FItemAmount(UHWPartDPWood::StaticClass(),10), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartResin::StaticClass(),4), FItemAmount(UHWPartDPTurpentine::StaticClass(),2000), FItemAmount(UHWPartDPFibre::StaticClass(),2), FItemAmount(UHWPartDPWasteWater::StaticClass(),3000)},20.0f,AHWPlantDPSolventStill::StaticClass());
+ GetMutableDefault<UHWMakeDPCTurpentine>()->Setup(TEXT("Formulate woodland solvent"),{FItemAmount(UHWPartDPTurpentine::StaticClass(),4000), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartSolvent::StaticClass(),4000)},20.0f,AHWPlantDPSolventStill::StaticClass());
+ GetMutableDefault<UHWMakeDPCFibreGrade>()->Setup(TEXT("Grade plant fibre"),{FItemAmount(UHWPartDPFibre::StaticClass(),10)},{FItemAmount(UHWPartDPLongFibre::StaticClass(),6), FItemAmount(UHWPartDPShortFibre::StaticClass(),3), FItemAmount(UHWPartDPGreenWaste::StaticClass(),1)},20.0f,AHWPlantDPFibreGrader::StaticClass());
+ GetMutableDefault<UHWMakeDPCShortPulp>()->Setup(TEXT("Pulp short fibre"),{FItemAmount(UHWPartDPShortFibre::StaticClass(),3), FItemAmount(UHWPartDPProcessWater::StaticClass(),3000)},{FItemAmount(UHWPartDPPulp::StaticClass(),3)},10.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCInsulationPaper>()->Setup(TEXT("Treat electrical insulation paper"),{FItemAmount(UHWPartCardstock::StaticClass(),5), FItemAmount(UHWPartResin::StaticClass(),1)},{FItemAmount(UHWPartDPInsulationPaper::StaticClass(),5)},15.0f,AHWPlantDPPaperMill::StaticClass());
+ GetMutableDefault<UHWMakeDPCCoatedPaper>()->Setup(TEXT("Coat technical drawing paper"),{FItemAmount(UHWPartCardstock::StaticClass(),10), FItemAmount(UHWPartMineralfiller::StaticClass(),2), FItemAmount(UHWPartResin::StaticClass(),1)},{FItemAmount(UHWPartDPCoatedPaper::StaticClass(),10)},30.0f,AHWPlantDPPaperMill::StaticClass());
+ GetMutableDefault<UHWMakeDPCLongFilter>()->Setup(TEXT("Weave long-fibre filter media"),{FItemAmount(UHWPartDPLongFibre::StaticClass(),6)},{FItemAmount(UHWPartDPFilterCloth::StaticClass(),4), FItemAmount(UHWPartDPClothScrap::StaticClass(),1)},20.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPCRope>()->Setup(TEXT("Lay fibre rope"),{FItemAmount(UHWPartDPLongFibre::StaticClass(),9), FItemAmount(UHWPartResin::StaticClass(),1)},{FItemAmount(UHWPartDPRope::StaticClass(),6)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPCBrineConcentrate>()->Setup(TEXT("Concentrate raw brine"),{FItemAmount(UHWPartBrine::StaticClass(),12000)},{FItemAmount(UHWPartDPConcentratedBrine::StaticClass(),6000), FItemAmount(BaseWater,5000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),1000)},6.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPCSalt>()->Setup(TEXT("Crystallise salt"),{FItemAmount(UHWPartDPConcentratedBrine::StaticClass(),4000)},{FItemAmount(UHWPartDPSalt::StaticClass(),2), FItemAmount(UHWPartDPMotherLiquor::StaticClass(),2000)},4.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPCBrinePurge>()->Setup(TEXT("Finish mother liquor"),{FItemAmount(UHWPartDPMotherLiquor::StaticClass(),6000)},{FItemAmount(UHWPartDPSalt::StaticClass(),1), FItemAmount(BaseWater,4000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),1000)},12.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPCWoodChip>()->Setup(TEXT("Chip pulpwood"),{FItemAmount(UHWPartDPWood::StaticClass(),5)},{FItemAmount(UHWPartDPWoodChip::StaticClass(),4), FItemAmount(UHWPartDPBark::StaticClass(),1)},5.0f,AHWPlantDPTimberSplitter::StaticClass());
+ GetMutableDefault<UHWMakeDPCKraft>()->Setup(TEXT("Digest wood pulp"),{FItemAmount(UHWPartDPWoodChip::StaticClass(),12), FItemAmount(UHWPartDPWhiteLiquor::StaticClass(),3000), FItemAmount(UHWPartDPProcessWater::StaticClass(),9000)},{FItemAmount(UHWPartDPPulp::StaticClass(),10), FItemAmount(UHWPartDPBlackLiquor::StaticClass(),9000)},15.0f,AHWPlantDPPulpDigester::StaticClass());
+ GetMutableDefault<UHWMakeDPCWhiteLiquorStart>()->Setup(TEXT("Charge fresh pulping liquor"),{FItemAmount(UHWPartDPPotash::StaticClass(),2), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartDPWhiteLiquor::StaticClass(),4000)},20.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCLiquorRecovery>()->Setup(TEXT("Recover pulp chemicals and heat"),{FItemAmount(UHWPartDPBlackLiquor::StaticClass(),18000), FItemAmount(BaseWater,20000)},{FItemAmount(UHWPartDPGreenLiquor::StaticClass(),5000), FItemAmount(UHWPartSteam::StaticClass(),20000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},30.0f,AHWPlantDPRecoveryBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPCRecaustic>()->Setup(TEXT("Recausticise pulping liquor"),{FItemAmount(UHWPartDPGreenLiquor::StaticClass(),5000), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPWhiteLiquor::StaticClass(),5000), FItemAmount(UHWPartDPLimeMud::StaticClass(),1)},30.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCLimeMud>()->Setup(TEXT("Reburn lime mud"),{FItemAmount(UHWPartDPLimeMud::StaticClass(),10), FItemAmount(UHWPartDPCharcoal::StaticClass(),2)},{FItemAmount(UHWPartQuicklime::StaticClass(),8), FItemAmount(UHWPartDPAsh::StaticClass(),1)},60.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPCBoilerDistill>()->Setup(TEXT("Distil boiler feed"),{FItemAmount(UHWPartDPProcessWater::StaticClass(),20000), FItemAmount(UHWPartSteam::StaticClass(),6000)},{FItemAmount(UHWPartDPDeminWater::StaticClass(),18000), FItemAmount(UHWPartCondensate::StaticClass(),5000), FItemAmount(UHWPartDPMineralScale::StaticClass(),1)},12.0f,AHWPlantDPFeedHeater::StaticClass());
+ GetMutableDefault<UHWMakeDPCCondensate>()->Setup(TEXT("Polish returned condensate"),{FItemAmount(UHWPartCondensate::StaticClass(),100000), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPDeminWater::StaticClass(),96000), FItemAmount(UHWPartDPWasteWater::StaticClass(),4000), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPCDesalt>()->Setup(TEXT("Wash atmospheric residue"),{FItemAmount(UHWProductHeavyOilResidue::StaticClass(),60000), FItemAmount(UHWPartDPProcessWater::StaticClass(),6000)},{FItemAmount(UHWPartDPDesaltedCrude::StaticClass(),59000), FItemAmount(UHWPartDPOilyWater::StaticClass(),6000)},30.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPCDistill>()->Setup(TEXT("Vacuum distillation of washed residue"),{FItemAmount(UHWPartDPDesaltedCrude::StaticClass(),12000)},{FItemAmount(UHWPartDPNaphtha::StaticClass(),3000), FItemAmount(UHWPartDPMiddleOil::StaticClass(),4000), FItemAmount(UHWPartDPHeavyOil::StaticClass(),4000), FItemAmount(UHWPartDPRefineryGas::StaticClass(),1000)},6.0f,AHWPlantDPFractionatingColumn::StaticClass());
+ GetMutableDefault<UHWMakeDPCOilyWater>()->Setup(TEXT("Separate oily water"),{FItemAmount(UHWPartDPOilyWater::StaticClass(),60000), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(BaseWater,42000), FItemAmount(UHWPartDPHeavyOil::StaticClass(),6000), FItemAmount(UHWPartDPMetalSludge::StaticClass(),6), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPCDiesel>()->Setup(TEXT("Hydrotreat middle distillate"),{FItemAmount(UHWPartDPMiddleOil::StaticClass(),8000), FItemAmount(UHWPartDPHydrogen::StaticClass(),2000)},{FItemAmount(UHWPartDPDiesel::StaticClass(),8000), FItemAmount(UHWPartDPRefineryGas::StaticClass(),1000)},12.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCLube>()->Setup(TEXT("Make lubricating oil"),{FItemAmount(UHWPartDPHeavyOil::StaticClass(),8000), FItemAmount(UHWPartDPHydrogen::StaticClass(),2000)},{FItemAmount(UHWPartDPLubricatingOil::StaticClass(),6000), FItemAmount(UHWPartDPRefineryGas::StaticClass(),1000)},12.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCCrack>()->Setup(TEXT("Steam cracking"),{FItemAmount(UHWPartDPNaphtha::StaticClass(),10000), FItemAmount(UHWPartSteam::StaticClass(),5000)},{FItemAmount(UHWPartDPEthylene::StaticClass(),4000), FItemAmount(UHWPartDPPropylene::StaticClass(),2000), FItemAmount(UHWPartDPButadiene::StaticClass(),2000), FItemAmount(UHWPartDPRefineryGas::StaticClass(),2000), FItemAmount(UHWPartCondensate::StaticClass(),4000)},10.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCGasSteam>()->Setup(TEXT("Recover refinery gas heat"),{FItemAmount(UHWPartDPRefineryGas::StaticClass(),5000), FItemAmount(BaseWater,8000)},{FItemAmount(UHWPartSteam::StaticClass(),8000)},20.0f,AHWPlantDPRecoveryBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPCNaphthaFuel>()->Setup(TEXT("Blend surplus naphtha into fuel"),{FItemAmount(UHWPartDPNaphtha::StaticClass(),10000), FItemAmount(UHWPartDPDiesel::StaticClass(),5000)},{FItemAmount(UHWPartDPLiquidFuel::StaticClass(),14000)},30.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCAlkali>()->Setup(TEXT("Brine electrolysis"),{FItemAmount(UHWPartDPSalt::StaticClass(),3), FItemAmount(UHWPartDPDeminWater::StaticClass(),6000)},{FItemAmount(UHWPartCaustic::StaticClass(),3000), FItemAmount(UHWPartDPChlorine::StaticClass(),2000), FItemAmount(UHWPartDPHydrogen::StaticClass(),1000)},6.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCHypochlorite>()->Setup(TEXT("Convert surplus chlorine to treatment reagent"),{FItemAmount(UHWPartDPChlorine::StaticClass(),2000), FItemAmount(UHWPartCaustic::StaticClass(),1000), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartDPTreatmentReagent::StaticClass(),3000)},6.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCTertiaryWater>()->Setup(TEXT("Tertiary process-water recovery"),{FItemAmount(UHWPartDPWasteWater::StaticClass(),120000), FItemAmount(UHWPartDPTreatmentReagent::StaticClass(),3000), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPProcessWater::StaticClass(),108000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),9000), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPCChlorineCapture>()->Setup(TEXT("Contain excess chlorine as stabilized salt"),{FItemAmount(UHWPartDPChlorine::StaticClass(),2000), FItemAmount(UHWPartQuicklime::StaticClass(),1), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPHazardousResidue::StaticClass(),2)},6.0f,AHWPlantReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCSoda>()->Setup(TEXT("Make soda ash"),{FItemAmount(UHWPartDPSalt::StaticClass(),4), FItemAmount(UHWPartMarl::StaticClass(),4), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartDPSodaAsh::StaticClass(),3), FItemAmount(UHWPartDPCalciumChloride::StaticClass(),3), FItemAmount(UHWPartDPWasteWater::StaticClass(),2000)},12.0f,AHWPlantDPProcessReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCDesiccant>()->Setup(TEXT("Pack regenerable desiccant"),{FItemAmount(UHWPartDPCalciumChloride::StaticClass(),10), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPDesiccantCartridge::StaticClass(),10)},60.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPCDesiccantRegen>()->Setup(TEXT("Regenerate wet desiccant"),{FItemAmount(UHWPartDPWetDesiccant::StaticClass(),10), FItemAmount(UHWPartSteam::StaticClass(),6000)},{FItemAmount(UHWPartDPDesiccantCartridge::StaticClass(),8), FItemAmount(UHWPartCondensate::StaticClass(),5000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),2000)},60.0f,AHWPlantDPFeedHeater::StaticClass());
+ GetMutableDefault<UHWMakeDPCSaltDust>()->Setup(TEXT("Make dust-suppression brine"),{FItemAmount(UHWPartDPCalciumChloride::StaticClass(),1), FItemAmount(BaseWater,3000)},{FItemAmount(UHWPartDPDustSuppressant::StaticClass(),4)},4.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCPlastic>()->Setup(TEXT("Polymerise ethylene"),{FItemAmount(UHWPartDPEthylene::StaticClass(),2000)},{FItemAmount(UHWProductPlastic::StaticClass(),2)},5.0f,AHWPlantReactor::StaticClass());
+ GetMutableDefault<UHWMakeDPCEpoxy>()->Setup(TEXT("Make epoxy system"),{FItemAmount(UHWPartDPPropylene::StaticClass(),12000), FItemAmount(UHWPartDPChlorine::StaticClass(),10000), FItemAmount(UHWPartDPPhenol::StaticClass(),4000), FItemAmount(UHWPartCaustic::StaticClass(),10000)},{FItemAmount(UHWPartDPEpoxy::StaticClass(),20000), FItemAmount(UHWPartDPSalt::StaticClass(),8), FItemAmount(UHWPartDPWasteWater::StaticClass(),5000)},60.0f,AHWPlantDPProcessReactor::StaticClass());
+}
+static void HWSetupCatalogue1240(UClass* BaseWater)
+{
+ GetMutableDefault<UHWMakeDPCRubber>()->Setup(TEXT("Calender and cure industrial rubber"),{FItemAmount(UHWPartDPButadiene::StaticClass(),6000), FItemAmount(UHWPartCarbonBlack::StaticClass(),2), FItemAmount(UHWPartDPSulfur::StaticClass(),1)},{FItemAmount(UHWProductRubber::StaticClass(),9)},30.0f,AHWPlantDPRubberCalender::StaticClass());
+ GetMutableDefault<UHWMakeDPCCarbonBlack>()->Setup(TEXT("Recover carbon black"),{FItemAmount(UHWPartDPHeavyOil::StaticClass(),12000), FItemAmount(UHWPartDPCompressedAir::StaticClass(),6000)},{FItemAmount(UHWPartCarbonBlack::StaticClass(),8), FItemAmount(UHWPartDPRefineryGas::StaticClass(),3000)},60.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeDPCSeals>()->Setup(TEXT("Cut rubber seals"),{FItemAmount(UHWProductRubber::StaticClass(),6)},{FItemAmount(UHWPartSeal::StaticClass(),10), FItemAmount(UHWPartDPRubberScrap::StaticClass(),1)},30.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPCRubberReclaim>()->Setup(TEXT("Reclaim rubber offcuts"),{FItemAmount(UHWPartDPRubberScrap::StaticClass(),5), FItemAmount(UHWPartDPHeavyOil::StaticClass(),1000)},{FItemAmount(UHWProductRubber::StaticClass(),3), FItemAmount(UHWPartDPHazardousResidue::StaticClass(),1)},30.0f,AHWPlantDPRubberCalender::StaticClass());
+ GetMutableDefault<UHWMakeDPCSolvent>()->Setup(TEXT("Blend industrial solvent"),{FItemAmount(UHWPartLightoil::StaticClass(),6000), FItemAmount(UHWPartDPNaphtha::StaticClass(),3000)},{FItemAmount(UHWPartSolvent::StaticClass(),8000)},30.0f,AHWPlantDPSolventStill::StaticClass());
+ GetMutableDefault<UHWMakeDPCCoolant>()->Setup(TEXT("Formulate machining coolant"),{FItemAmount(UHWPartDPLubricatingOil::StaticClass(),1000), FItemAmount(UHWPartDPProcessWater::StaticClass(),9000)},{FItemAmount(UHWPartCoolant::StaticClass(),10000)},10.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPCSolventReclaim>()->Setup(TEXT("Distil spent solvent"),{FItemAmount(UHWPartSpentSolvent::StaticClass(),10000), FItemAmount(UHWPartSteam::StaticClass(),5000)},{FItemAmount(UHWPartSolvent::StaticClass(),8000), FItemAmount(UHWPartDPHazardousResidue::StaticClass(),2), FItemAmount(UHWPartCondensate::StaticClass(),4000)},30.0f,AHWPlantDPSolventStill::StaticClass());
+ GetMutableDefault<UHWMakeDPCOilReclaim>()->Setup(TEXT("Reclaim dirty lubricant"),{FItemAmount(UHWPartDPDirtyLubricatingOil::StaticClass(),20000), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPLubricatingOil::StaticClass(),15000), FItemAmount(UHWPartDPHazardousResidue::StaticClass(),5), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPACompass>()->Setup(TEXT("Mechanical survey compass"),{FItemAmount(UHWPartIron::StaticClass(),3), FItemAmount(UHWProductWire::StaticClass(),6)},{FItemAmount(UHWPartDPSurveyCompass::StaticClass(),1)},30.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPARepairKit>()->Setup(TEXT("Workshop repair kit"),{FItemAmount(UHWPartSheet::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4), FItemAmount(UHWPartDPFibre::StaticClass(),2)},{FItemAmount(UHWPartServiceKit::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPAWoundCoil>()->Setup(TEXT("Cloth wound coil"),{FItemAmount(UHWProductWire::StaticClass(),3), FItemAmount(UHWProductIronRod::StaticClass(),1), FItemAmount(UHWPartDPFibre::StaticClass(),2)},{FItemAmount(UHWPartCoil::StaticClass(),1)},6.0f,AHWPlantDPCoilWinder::StaticClass());
+ GetMutableDefault<UHWMakeDPAContact>()->Setup(TEXT("Fine contact blanking"),{FItemAmount(UHWPartRibbon::StaticClass(),30)},{FItemAmount(UHWPartContact::StaticClass(),46), FItemAmount(UHWPartCuTrim::StaticClass(),7)},60.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeDPARelay>()->Setup(TEXT("Workshop relay"),{FItemAmount(UHWPartCoil::StaticClass(),1), FItemAmount(UHWPartContact::StaticClass(),2), FItemAmount(UHWPartSpring::StaticClass(),1), FItemAmount(UHWPartDPCeramic::StaticClass(),1)},{FItemAmount(UHWPartTriprelay::StaticClass(),1)},6.0f,AHWPlantDPPrecisionAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPAMotor>()->Setup(TEXT("Workshop motor"),{FItemAmount(UHWPartCoil::StaticClass(),2), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartMotor::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPARelayPanel>()->Setup(TEXT("Relay panel"),{FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWPartContact::StaticClass(),4), FItemAmount(UHWProductWire::StaticClass(),12), FItemAmount(UHWPartSheet::StaticClass(),4)},{FItemAmount(UHWPartDPRelayPanel::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPAPressureGauge>()->Setup(TEXT("Bourdon pressure gauge"),{FItemAmount(UHWPartCuTube::StaticClass(),2), FItemAmount(UHWPartDPGlass::StaticClass(),2), FItemAmount(UHWPartBronze::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),1)},{FItemAmount(UHWPartGauge::StaticClass(),1)},12.0f,AHWPlantDPPrecisionAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPAThermostat>()->Setup(TEXT("Bimetal thermostat"),{FItemAmount(UHWPartRibbon::StaticClass(),2), FItemAmount(UHWPartSheet::StaticClass(),2), FItemAmount(UHWPartSpring::StaticClass(),2), FItemAmount(UHWPartDPCeramic::StaticClass(),1)},{FItemAmount(UHWPartDPThermostat::StaticClass(),1)},12.0f,AHWPlantDPPrecisionAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPAInsulatedCoil>()->Setup(TEXT("Paper insulated winding"),{FItemAmount(UHWProductWire::StaticClass(),20), FItemAmount(UHWPartDPInsulationPaper::StaticClass(),10), FItemAmount(UHWPartResin::StaticClass(),4)},{FItemAmount(UHWPartDPInsulatedCoil::StaticClass(),5)},20.0f,AHWPlantDPCoilWinder::StaticClass());
+ GetMutableDefault<UHWMakeDPAInstrument>()->Setup(TEXT("Calibrated process instrument"),{FItemAmount(UHWPartGauge::StaticClass(),5), FItemAmount(UHWPartDPThermostat::StaticClass(),5), FItemAmount(UHWProductWire::StaticClass(),15), FItemAmount(UHWPartDPGlassTube::StaticClass(),2)},{FItemAmount(UHWPartDPProcessInstrument::StaticClass(),5)},60.0f,AHWPlantDPCalibrationBench::StaticClass());
+ GetMutableDefault<UHWMakeDPABreaker>()->Setup(TEXT("Mechanical circuit breaker"),{FItemAmount(UHWPartContact::StaticClass(),3), FItemAmount(UHWPartTriprelay::StaticClass(),1), FItemAmount(UHWPartSpring::StaticClass(),1), FItemAmount(UHWPartDPCeramic::StaticClass(),2)},{FItemAmount(UHWPartDPCircuitBreaker::StaticClass(),1)},6.0f,AHWPlantDPPrecisionAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPASwitchPanel>()->Setup(TEXT("Industrial switch panel"),{FItemAmount(UHWPartDPCircuitBreaker::StaticClass(),2), FItemAmount(UHWPartDPRelayPanel::StaticClass(),1), FItemAmount(UHWPartInsulator::StaticClass(),4), FItemAmount(UHWPartGirder::StaticClass(),2)},{FItemAmount(UHWPartDPSwitchPanel::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPAAlternator>()->Setup(TEXT("Wound alternator"),{FItemAmount(UHWPartDPInsulatedCoil::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),2), FItemAmount(UHWPartGirder::StaticClass(),2)},{FItemAmount(UHWPartDPAlternator::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPATripUnit>()->Setup(TEXT("Overspeed and current trip"),{FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWPartDPThermostat::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),2), FItemAmount(UHWPartContact::StaticClass(),2)},{FItemAmount(UHWPartTripplate::StaticClass(),1)},12.0f,AHWPlantDPCalibrationBench::StaticClass());
+ GetMutableDefault<UHWMakeDPAFreightRelay>()->Setup(TEXT("Freight relay interlock"),{FItemAmount(UHWPartDPRelayPanel::StaticClass(),1), FItemAmount(UHWPartTripplate::StaticClass(),1), FItemAmount(UHWProductWire::StaticClass(),6)},{FItemAmount(UHWPartDPFreightInterlock::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPACladPanel>()->Setup(TEXT("Copper clad relay substrate"),{FItemAmount(UHWPartRibbon::StaticClass(),15), FItemAmount(UHWPartDPInsulationPaper::StaticClass(),20), FItemAmount(UHWPartResin::StaticClass(),6)},{FItemAmount(UHWPartDPCladPanel::StaticClass(),10)},30.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPAEtchPanel>()->Setup(TEXT("Etched relay substrate"),{FItemAmount(UHWPartDPCladPanel::StaticClass(),5), FItemAmount(UHWProductSulfuricAcid::StaticClass(),3000), FItemAmount(UHWPartDPProcessWater::StaticClass(),5000)},{FItemAmount(UHWPartEtchedPanel::StaticClass(),5), FItemAmount(UHWPartDPEtchantWaste::StaticClass(),4000)},15.0f,AHWPlantDPEtchingLine::StaticClass());
+ GetMutableDefault<UHWMakeDPAEtchantRecovery>()->Setup(TEXT("Copper etchant recovery"),{FItemAmount(UHWPartDPEtchantWaste::StaticClass(),16000), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartCopper::StaticClass(),3), FItemAmount(UHWProductSulfuricAcid::StaticClass(),8000), FItemAmount(UHWPartDPSpentRinse::StaticClass(),12000)},60.0f,AHWPlantDPElectrolyticRecoveryCell::StaticClass());
+ GetMutableDefault<UHWMakeDPAEtchantRinse>()->Setup(TEXT("Etchant rinse conditioning"),{FItemAmount(UHWPartDPSpentRinse::StaticClass(),6000), FItemAmount(UHWPartQuicklime::StaticClass(),1)},{FItemAmount(UHWPartDPProcessWater::StaticClass(),4000), FItemAmount(UHWPartDPEtchSludge::StaticClass(),1)},30.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPAEtchSludge>()->Setup(TEXT("Etch sludge stabilisation"),{FItemAmount(UHWPartDPEtchSludge::StaticClass(),2), FItemAmount(UHWPartDPCement::StaticClass(),1)},{FItemAmount(UHWPartDPStabilisedEtchResidue::StaticClass(),2)},12.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPAResistor>()->Setup(TEXT("Carbon resistor"),{FItemAmount(UHWPartDPCharcoal::StaticClass(),1), FItemAmount(UHWProductWire::StaticClass(),2), FItemAmount(UHWPartDPCeramic::StaticClass(),1)},{FItemAmount(UHWPartDPResistor::StaticClass(),2)},6.0f,AHWPlantCleanbench::StaticClass());
+ GetMutableDefault<UHWMakeDPAPaperCapacitor>()->Setup(TEXT("Paper capacitor"),{FItemAmount(UHWPartRibbon::StaticClass(),4), FItemAmount(UHWPartDPInsulationPaper::StaticClass(),4), FItemAmount(UHWPartResin::StaticClass(),1)},{FItemAmount(UHWPartDPPaperCapacitor::StaticClass(),4)},12.0f,AHWPlantDPCoilWinder::StaticClass());
+ GetMutableDefault<UHWMakeDPAControlBoard>()->Setup(TEXT("Relay control board"),{FItemAmount(UHWPartEtchedPanel::StaticClass(),2), FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWPartDPResistor::StaticClass(),4), FItemAmount(UHWPartDPPaperCapacitor::StaticClass(),4), FItemAmount(UHWPartSolderWire::StaticClass(),1)},{FItemAmount(UHWProductCircuitBoard::StaticClass(),2)},12.0f,AHWPlantDPPrecisionAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPATensionMember>()->Setup(TEXT("Tension member"),{FItemAmount(UHWPartGirder::StaticClass(),3), FItemAmount(UHWPartRivets::StaticClass(),6)},{FItemAmount(UHWPartDPTensionMember::StaticClass(),1)},6.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPAHandlingFrame>()->Setup(TEXT("Load handling frame"),{FItemAmount(UHWPartDPTensionMember::StaticClass(),2), FItemAmount(UHWPartGear::StaticClass(),2), FItemAmount(UHWPartBearingset::StaticClass(),4)},{FItemAmount(UHWPartDPHandlingFrame::StaticClass(),1)},12.0f,AHWPlantGantry::StaticClass());
+ GetMutableDefault<UHWMakeDPAHoistAssembly>()->Setup(TEXT("Qualified hoist assembly"),{FItemAmount(UHWPartDPHandlingFrame::StaticClass(),1), FItemAmount(UHWPartMotor::StaticClass(),1), FItemAmount(UHWPartHaulRope::StaticClass(),8), FItemAmount(UHWPartTripplate::StaticClass(),1)},{FItemAmount(UHWPartDPHoistAssembly::StaticClass(),1)},12.0f,AHWPlantGantry::StaticClass());
+ GetMutableDefault<UHWMakeDPALoadModule>()->Setup(TEXT("Load-handling qualification module"),{FItemAmount(UHWPartDPHoistAssembly::StaticClass(),2), FItemAmount(UHWPartDPFreightInterlock::StaticClass(),2), FItemAmount(UHWPartGirder::StaticClass(),20), FItemAmount(UHWPartDPSwitchPanel::StaticClass(),1)},{FItemAmount(UHWPartDPLoadHandlingModule::StaticClass(),2)},60.0f,AHWPlantGantry::StaticClass());
+ GetMutableDefault<UHWMakeDPAThermalSkid>()->Setup(TEXT("Process thermal skid"),{FItemAmount(UHWPartCuTube::StaticClass(),10), FItemAmount(UHWPartDPPressureShell::StaticClass(),1), FItemAmount(UHWPartDPProcessInstrument::StaticClass(),1), FItemAmount(UHWPartSeal::StaticClass(),2)},{FItemAmount(UHWPartDPThermalSkid::StaticClass(),1)},15.0f,AHWPlantGantry::StaticClass());
+ GetMutableDefault<UHWMakeDPAAutomatedLoad>()->Setup(TEXT("Automated load-handling module"),{FItemAmount(UHWPartDPHoistAssembly::StaticClass(),2), FItemAmount(UHWProductCircuitBoard::StaticClass(),4), FItemAmount(UHWPartDPThermalSkid::StaticClass(),2), FItemAmount(UHWPartDPAlternator::StaticClass(),1)},{FItemAmount(UHWPartDPAutomatedLoadModule::StaticClass(),2)},60.0f,AHWPlantGantry::StaticClass());
+ GetMutableDefault<UHWMakeDPUAir>()->Setup(TEXT("Air compression with fibre intake filters"),{FItemAmount(UHWPartDPFibre::StaticClass(),1)},{FItemAmount(UHWPartDPCompressedAir::StaticClass(),20000)},20.0f,AHWPlantDPAirCompressor::StaticClass());
+ GetMutableDefault<UHWMakeDPUHeatstart>()->Setup(TEXT("Workshop steam"),{FItemAmount(UHWPartDPCoal::StaticClass(),6), FItemAmount(BaseWater,60000)},{FItemAmount(UHWPartSteam::StaticClass(),48000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},120.0f,AHWPlantBoiler::StaticClass());
+}
+static void HWSetupCatalogue1280(UClass* BaseWater)
+{
+ GetMutableDefault<UHWMakeDPUExhaustvent>()->Setup(TEXT("Startup exhaust condensation"),{FItemAmount(UHWPartDPExhaustSteam::StaticClass(),6000)},{FItemAmount(BaseWater,5000)},15.0f,AHWPlantDPAirCondenser::StaticClass());
+ GetMutableDefault<UHWMakeDPUBoilercoke>()->Setup(TEXT("Coke boiler"),{FItemAmount(UHWPartCoke::StaticClass(),10), FItemAmount(UHWPartDPDeminWater::StaticClass(),60000)},{FItemAmount(UHWPartSteam::StaticClass(),60000), FItemAmount(UHWPartDPAsh::StaticClass(),1)},30.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPUBoilergas>()->Setup(TEXT("Gas boiler"),{FItemAmount(UHWPartDPCoalGas::StaticClass(),5000), FItemAmount(UHWPartDPDeminWater::StaticClass(),8000)},{FItemAmount(UHWPartSteam::StaticClass(),8000)},4.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPUCondenser>()->Setup(TEXT("Surface condensation"),{FItemAmount(UHWPartDPExhaustSteam::StaticClass(),20000), FItemAmount(UHWPartDPProcessWater::StaticClass(),40000)},{FItemAmount(UHWPartCondensate::StaticClass(),19000), FItemAmount(UHWPartDPWarmCoolingWater::StaticClass(),40000)},10.0f,AHWPlantDPSurfaceCondenser::StaticClass());
+ GetMutableDefault<UHWMakeDPUCondensate>()->Setup(TEXT("Condensate polishing"),{FItemAmount(UHWPartCondensate::StaticClass(),19000)},{FItemAmount(UHWPartDPDeminWater::StaticClass(),19000)},10.0f,AHWPlantDPFeedHeater::StaticClass());
+ GetMutableDefault<UHWMakeDPUTower>()->Setup(TEXT("Wet cooling"),{FItemAmount(UHWPartDPWarmCoolingWater::StaticClass(),40000)},{FItemAmount(UHWPartDPProcessWater::StaticClass(),38000), FItemAmount(UHWPartDPCoolingBlowdown::StaticClass(),1000)},10.0f,AHWPlantDPCoolingTower::StaticClass());
+ GetMutableDefault<UHWMakeDPUBlowdown>()->Setup(TEXT("Cooling purge treatment"),{FItemAmount(UHWPartDPCoolingBlowdown::StaticClass(),6000), FItemAmount(UHWPartQuicklime::StaticClass(),1)},{FItemAmount(BaseWater,4000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),1000)},60.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPUDrycooling>()->Setup(TEXT("Dry condensing module"),{FItemAmount(UHWPartDPExhaustSteam::StaticClass(),30000)},{FItemAmount(UHWPartCondensate::StaticClass(),29000)},20.0f,AHWPlantDPAirCondenser::StaticClass());
+ GetMutableDefault<UHWMakeDPUSwing>()->Setup(TEXT("Pressure-swing gas separation"),{FItemAmount(UHWPartDPCompressedAir::StaticClass(),15000)},{FItemAmount(UHWPartDPOxygen::StaticClass(),2000), FItemAmount(UHWPartDPNitrogen::StaticClass(),9000)},15.0f,AHWPlantDPPressureSwingSeparator::StaticClass());
+ GetMutableDefault<UHWMakeDPUWirerope>()->Setup(TEXT("Steel wire rope"),{FItemAmount(UHWPartDPSteelWire::StaticClass(),12), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),1000)},{FItemAmount(UHWPartHaulRope::StaticClass(),6)},30.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPUBearingtest>()->Setup(TEXT("Bearing endurance test"),{FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),4000)},{FItemAmount(UHWPartDPWornBearing::StaticClass(),3), FItemAmount(UHWPartDPDirtyLubricatingOil::StaticClass(),3000)},60.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPULiningreturn>()->Setup(TEXT("Strip worn furnace linings"),{FItemAmount(UHWPartRefractory::StaticClass(),4)},{FItemAmount(UHWPartDPSpentRefractory::StaticClass(),3)},20.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUDesiccantuse>()->Setup(TEXT("Instrument air drying"),{FItemAmount(UHWPartDPCompressedAir::StaticClass(),60000), FItemAmount(UHWPartDPDesiccantCartridge::StaticClass(),1)},{FItemAmount(UHWPartDPDryInstrumentAir::StaticClass(),54000), FItemAmount(UHWPartDPWetDesiccant::StaticClass(),1)},60.0f,AHWPlantDPAirCompressor::StaticClass());
+ GetMutableDefault<UHWMakeDPUPump>()->Setup(TEXT("Centrifugal pump"),{FItemAmount(UHWPartCasing::StaticClass(),1), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),1), FItemAmount(UHWPartCuTube::StaticClass(),2), FItemAmount(UHWPartSeal::StaticClass(),1)},{FItemAmount(UHWPartLiftpump::StaticClass(),1)},15.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPUValve>()->Setup(TEXT("Process valve"),{FItemAmount(UHWPartIron::StaticClass(),3), FItemAmount(UHWPartBronze::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartCheckvalve::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUHose>()->Setup(TEXT("Flexible hose"),{FItemAmount(UHWProductRubber::StaticClass(),4), FItemAmount(UHWPartDPFibre::StaticClass(),2), FItemAmount(UHWPartBronze::StaticClass(),1)},{FItemAmount(UHWPartDPHose::StaticClass(),4)},20.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUPallet>()->Setup(TEXT("Cargo pallet"),{FItemAmount(UHWPartDPWood::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartPallet::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUFrame>()->Setup(TEXT("Reusable cargo frame"),{FItemAmount(UHWPartGirder::StaticClass(),3), FItemAmount(UHWPartRivets::StaticClass(),6), FItemAmount(UHWPartPallet::StaticClass(),1)},{FItemAmount(UHWPartDPCargoFrame::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUDrum>()->Setup(TEXT("Reusable liquid drum"),{FItemAmount(UHWPartSheet::StaticClass(),3), FItemAmount(UHWPartSeal::StaticClass(),1)},{FItemAmount(UHWPartDPEmptyDrum::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUAciddrum>()->Setup(TEXT("Fill acid drum"),{FItemAmount(UHWProductSulfuricAcid::StaticClass(),5000), FItemAmount(UHWPartDPEmptyDrum::StaticClass(),1)},{FItemAmount(UHWPartDPAcidDrum::StaticClass(),1)},15.0f,AHWPlantFiller::StaticClass());
+ GetMutableDefault<UHWMakeDPUAcidunload>()->Setup(TEXT("Empty acid drum"),{FItemAmount(UHWPartDPAcidDrum::StaticClass(),1)},{FItemAmount(UHWProductSulfuricAcid::StaticClass(),5000), FItemAmount(UHWPartDPEmptyDrum::StaticClass(),1)},15.0f,AHWPlantFiller::StaticClass());
+ GetMutableDefault<UHWMakeDPUCablecarrier>()->Setup(TEXT("Ropeway carrier"),{FItemAmount(UHWProductIronRod::StaticClass(),6), FItemAmount(UHWPartGear::StaticClass(),2), FItemAmount(UHWPartPallet::StaticClass(),1)},{FItemAmount(UHWPartDPRopewayCarrier::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPURope>()->Setup(TEXT("Load-bearing rope"),{FItemAmount(UHWPartDPFibre::StaticClass(),2)},{FItemAmount(UHWPartDPRope::StaticClass(),1)},5.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUTire>()->Setup(TEXT("Vehicle tire"),{FItemAmount(UHWProductRubber::StaticClass(),3), FItemAmount(UHWPartDPSteelWire::StaticClass(),1)},{FItemAmount(UHWPartDPTire::StaticClass(),1)},15.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPUTrackbelt>()->Setup(TEXT("Track and belt carcass"),{FItemAmount(UHWPartSheet::StaticClass(),3), FItemAmount(UHWPartDPRope::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartDPBeltSection::StaticClass(),2)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUSteelbelt>()->Setup(TEXT("Industrial belt carcass"),{FItemAmount(UHWPartDPSteelWire::StaticClass(),1), FItemAmount(UHWProductRubber::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),1)},{FItemAmount(UHWPartDPIndustrialBeltSection::StaticClass(),1)},5.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUPipesection>()->Setup(TEXT("Flanged pipe"),{FItemAmount(UHWPartTube::StaticClass(),2), FItemAmount(UHWPartSheet::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),2), FItemAmount(UHWPartSeal::StaticClass(),1)},{FItemAmount(UHWPartDPPipeSection::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUCablesupport>()->Setup(TEXT("Belt trestle"),{FItemAmount(UHWProductIronRod::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartTrestle::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPURailassembly>()->Setup(TEXT("Rail panel"),{FItemAmount(UHWPartDPRail::StaticClass(),2), FItemAmount(UHWProductCement::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartDPRailPanel::StaticClass(),1)},5.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUAxleassembly>()->Setup(TEXT("Wheelset"),{FItemAmount(UHWPartDPRailwayWheel::StaticClass(),2), FItemAmount(UHWPartDPAxle::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),2)},{FItemAmount(UHWPartWheelset::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUTruck>()->Setup(TEXT("Freight truck"),{FItemAmount(UHWPartGirder::StaticClass(),24), FItemAmount(UHWPartDPDieselEngine::StaticClass(),1), FItemAmount(UHWPartDPGearbox::StaticClass(),2), FItemAmount(UHWPartDPTire::StaticClass(),6), FItemAmount(UHWPartDPRelayPanel::StaticClass(),1)},{FItemAmount(UHWPartDPFreightTruck::StaticClass(),1)},60.0f,AHWPlantDPTransportWorkshop::StaticClass());
+ GetMutableDefault<UHWMakeDPUTractor>()->Setup(TEXT("Workshop haul tractor"),{FItemAmount(UHWPartSheet::StaticClass(),20), FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartDPRope::StaticClass(),8), FItemAmount(UHWPartDPSmallEngine::StaticClass(),1)},{FItemAmount(UHWPartDPHaulTractor::StaticClass(),1)},60.0f,AHWPlantDPTransportWorkshop::StaticClass());
+ GetMutableDefault<UHWMakeDPUTrailer>()->Setup(TEXT("Cargo trailer"),{FItemAmount(UHWPartGirder::StaticClass(),12), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartDPCargoDeck::StaticClass(),1), FItemAmount(UHWPartDPRoadWheel::StaticClass(),4), FItemAmount(UHWPartDPBeltSection::StaticClass(),4)},{FItemAmount(UHWPartDPCargoTrailer::StaticClass(),1)},60.0f,AHWPlantDPTransportWorkshop::StaticClass());
+ GetMutableDefault<UHWMakeDPUDeck>()->Setup(TEXT("Cargo deck"),{FItemAmount(UHWPartDPWood::StaticClass(),4), FItemAmount(UHWPartSheet::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartDPCargoDeck::StaticClass(),1)},20.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUSmallengine>()->Setup(TEXT("Workshop engine"),{FItemAmount(UHWPartIron::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),1), FItemAmount(UHWPartGear::StaticClass(),2), FItemAmount(UHWPartCuTube::StaticClass(),2)},{FItemAmount(UHWPartDPSmallEngine::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUDieselengine>()->Setup(TEXT("Diesel engine assembly"),{FItemAmount(UHWPartDPPressureShell::StaticClass(),2), FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartLiftpump::StaticClass(),2), FItemAmount(UHWPartSeal::StaticClass(),8)},{FItemAmount(UHWPartDPDieselEngine::StaticClass(),1)},60.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPUGearbox>()->Setup(TEXT("Gearbox assembly"),{FItemAmount(UHWPartGear::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartCasing::StaticClass(),1)},{FItemAmount(UHWPartDPGearbox::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUSteamloco>()->Setup(TEXT("Steam locomotive"),{FItemAmount(UHWPartDPPressureShell::StaticClass(),6), FItemAmount(UHWPartGirder::StaticClass(),40), FItemAmount(UHWPartWheelset::StaticClass(),4), FItemAmount(UHWPartCheckvalve::StaticClass(),12), FItemAmount(UHWPartDPGearbox::StaticClass(),2)},{FItemAmount(UHWPartDPSteamLocomotive::StaticClass(),1)},60.0f,AHWPlantDPRailServiceDepot::StaticClass());
+ GetMutableDefault<UHWMakeDPUWagon>()->Setup(TEXT("Hopper wagon"),{FItemAmount(UHWPartGirder::StaticClass(),24), FItemAmount(UHWPartSheet::StaticClass(),40), FItemAmount(UHWPartWheelset::StaticClass(),2), FItemAmount(UHWPartCheckvalve::StaticClass(),4), FItemAmount(UHWPartDPCargoFrame::StaticClass(),4)},{FItemAmount(UHWPartDPHopperWagon::StaticClass(),1)},60.0f,AHWPlantDPRailServiceDepot::StaticClass());
+ GetMutableDefault<UHWMakeDPUTankwagon>()->Setup(TEXT("Tank wagon"),{FItemAmount(UHWPartDPPressureShell::StaticClass(),6), FItemAmount(UHWPartGirder::StaticClass(),24), FItemAmount(UHWPartWheelset::StaticClass(),2), FItemAmount(UHWPartSeal::StaticClass(),12), FItemAmount(UHWPartDPCargoFrame::StaticClass(),4)},{FItemAmount(UHWPartDPTankWagon::StaticClass(),1)},60.0f,AHWPlantDPRailServiceDepot::StaticClass());
+}
+static void HWSetupCatalogue1320(UClass* BaseWater)
+{
+ GetMutableDefault<UHWMakeDPUStructure>()->Setup(TEXT("Structural installation kit"),{FItemAmount(UHWPartSheet::StaticClass(),2), FItemAmount(UHWPartChannel::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),4), FItemAmount(UHWProductCement::StaticClass(),2)},{FItemAmount(UHWPartDPStructuralKit::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUPrefab>()->Setup(TEXT("Precast structural kit"),{FItemAmount(UHWProductCement::StaticClass(),10), FItemAmount(UHWPartGirder::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4)},{FItemAmount(UHWPartDPPrecastKit::StaticClass(),1)},10.0f,AHWPlantGantry::StaticClass());
+ GetMutableDefault<UHWMakeDPUUtilitykit>()->Setup(TEXT("Utility installation kit"),{FItemAmount(UHWPartLiftpump::StaticClass(),1), FItemAmount(UHWPartCheckvalve::StaticClass(),3), FItemAmount(UHWPartDPPipeSection::StaticClass(),6), FItemAmount(UHWProductWire::StaticClass(),12)},{FItemAmount(UHWPartDPUtilityKit::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUSitehoist>()->Setup(TEXT("Site hoist"),{FItemAmount(UHWPartDPGearbox::StaticClass(),1), FItemAmount(UHWPartMotor::StaticClass(),1), FItemAmount(UHWPartDPRope::StaticClass(),6), FItemAmount(UHWPartGirder::StaticClass(),6)},{FItemAmount(UHWPartDPSiteHoist::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUSurveytools>()->Setup(TEXT("Survey tool set"),{FItemAmount(UHWProductWire::StaticClass(),12), FItemAmount(UHWPartDPGlass::StaticClass(),4), FItemAmount(UHWPartDPSurveyCompass::StaticClass(),1)},{FItemAmount(UHWPartDPSurveyTool::StaticClass(),2)},60.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUPpe>()->Setup(TEXT("Protective clothing"),{FItemAmount(UHWPartDPFibre::StaticClass(),10), FItemAmount(UHWPartDPCharcoal::StaticClass(),3), FItemAmount(UHWPartSheet::StaticClass(),1)},{FItemAmount(UHWPartDPProtectiveClothing::StaticClass(),1)},30.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUAirfilter>()->Setup(TEXT("Carbon air filter"),{FItemAmount(UHWPartDPFilterCloth::StaticClass(),3), FItemAmount(UHWPartActivatedCarbon::StaticClass(),3), FItemAmount(UHWProductPlastic::StaticClass(),2)},{FItemAmount(UHWPartDPAirFilter::StaticClass(),2)},30.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUCondensateearly>()->Setup(TEXT("Workshop condensate recovery"),{FItemAmount(UHWPartCondensate::StaticClass(),2000)},{FItemAmount(BaseWater,2000)},4.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPUMineralfill>()->Setup(TEXT("Mineral-filler roadbed"),{FItemAmount(UHWPartMineralfiller::StaticClass(),1), FItemAmount(UHWPartMarl::StaticClass(),1)},{FItemAmount(UHWPartDPRoadbedFill::StaticClass(),1)},5.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUSeedstore>()->Setup(TEXT("Keep tree seed stock"),{FItemAmount(UHWPartDPTreeSeed::StaticClass(),1)},{FItemAmount(UHWPartDPSeedPacket::StaticClass(),1)},60.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUSeedunpack>()->Setup(TEXT("Unpack tree seed"),{FItemAmount(UHWPartDPSeedPacket::StaticClass(),1)},{FItemAmount(UHWPartDPTreeSeed::StaticClass(),1)},60.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUFibreseedstore>()->Setup(TEXT("Keep fibre seed stock"),{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1)},{FItemAmount(UHWPartDPFibreSeedPacket::StaticClass(),1)},60.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPUFibreseedunpack>()->Setup(TEXT("Unpack fibre seed"),{FItemAmount(UHWPartDPFibreSeedPacket::StaticClass(),1)},{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1)},60.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPURoadwheel>()->Setup(TEXT("Workshop road wheel"),{FItemAmount(UHWPartIron::StaticClass(),3), FItemAmount(UHWPartDPWood::StaticClass(),3), FItemAmount(UHWPartRivets::StaticClass(),3)},{FItemAmount(UHWPartDPRoadWheel::StaticClass(),1)},15.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPUBoilercoal>()->Setup(TEXT("Direct coal boiler"),{FItemAmount(UHWPartDPCoal::StaticClass(),15), FItemAmount(UHWPartDPDeminWater::StaticClass(),120000)},{FItemAmount(UHWPartSteam::StaticClass(),120000), FItemAmount(UHWPartDPAsh::StaticClass(),2)},60.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPLEnamelledwindings>()->Setup(TEXT("Enamelled industrial winding"),{FItemAmount(UHWPartDPEnamelledWire::StaticClass(),12), FItemAmount(UHWPartDPInsulationPaper::StaticClass(),3)},{FItemAmount(UHWPartDPInsulatedCoil::StaticClass(),4)},12.0f,AHWPlantDPCoilWinder::StaticClass());
+ GetMutableDefault<UHWMakeDPLSodaglass>()->Setup(TEXT("Soda-lime glass batch"),{FItemAmount(UHWProductSilica::StaticClass(),24), FItemAmount(UHWPartQuicklime::StaticClass(),3), FItemAmount(UHWPartDPSodaAsh::StaticClass(),3), FItemAmount(UHWPartCoke::StaticClass(),5)},{FItemAmount(UHWPartDPMoltenGlass::StaticClass(),27000)},30.0f,AHWPlantDPGlassFurnace::StaticClass());
+ GetMutableDefault<UHWMakeDPBAggregateroad>()->Setup(TEXT("Compact aggregate roadbed"),{FItemAmount(UHWPartDPAggregate::StaticClass(),12), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPRoadbedFill::StaticClass(),12)},30.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPBChalkroad>()->Setup(TEXT("Compact chalk roadbed"),{FItemAmount(UHWPartMarl::StaticClass(),12), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPRoadbedFill::StaticClass(),12)},30.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPBHandrod>()->Setup(TEXT("Bench casting of iron rods"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWProductIronRod::StaticClass(),2)},4.0f,AHWPlantDPWorkshopBench::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeDPBHandwire>()->Setup(TEXT("Bench drawing of copper wire"),{FItemAmount(UHWPartCuRod::StaticClass(),1)},{FItemAmount(UHWProductWire::StaticClass(),3)},4.0f,AHWPlantDPWorkshopBench::StaticClass(),AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeDPBPropagateTree>()->Setup(TEXT("Propagate tree seed"),{FItemAmount(UHWPartDPTreeSeed::StaticClass(),1), FItemAmount(UHWPartDPCompost::StaticClass(),3), FItemAmount(BaseWater,6000)},{FItemAmount(UHWPartDPTreeSeed::StaticClass(),2)},60.0f,AHWPlantDPPropagationNursery::StaticClass());
+ GetMutableDefault<UHWMakeDPBPropagateFibre>()->Setup(TEXT("Propagate fibre seed"),{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1), FItemAmount(UHWPartDPCompost::StaticClass(),3), FItemAmount(BaseWater,6000)},{FItemAmount(UHWPartDPFibreSeed::StaticClass(),2)},60.0f,AHWPlantDPPropagationNursery::StaticClass());
+ GetMutableDefault<UHWMakeDPBRivetedpump>()->Setup(TEXT("Workshop riveted pump"),{FItemAmount(UHWPartSheet::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartBearingset::StaticClass(),2), FItemAmount(UHWPartCuTube::StaticClass(),4), FItemAmount(UHWPartSeal::StaticClass(),2)},{FItemAmount(UHWPartLiftpump::StaticClass(),1)},30.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeDPBAlkalineutralise>()->Setup(TEXT("Neutralise surplus alkali"),{FItemAmount(UHWPartCaustic::StaticClass(),10000), FItemAmount(UHWProductSulfuricAcid::StaticClass(),10000)},{FItemAmount(UHWPartDPWasteWater::StaticClass(),15000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),6000)},30.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPBSodaneutralise>()->Setup(TEXT("Neutralise surplus carbonate"),{FItemAmount(UHWPartDPSodaAsh::StaticClass(),10), FItemAmount(UHWProductSulfuricAcid::StaticClass(),10000), FItemAmount(BaseWater,5000)},{FItemAmount(UHWPartDPWasteWater::StaticClass(),10000), FItemAmount(UHWPartDPMineralSludge::StaticClass(),6000), FItemAmount(UHWPartDPCarbonDioxide::StaticClass(),3000)},30.0f,AHWPlantDPSettlingTank::StaticClass());
+ GetMutableDefault<UHWMakeDPBBackfillroad>()->Setup(TEXT("Lay conditioned backfill roadbed"),{FItemAmount(UHWPartDPBackfill::StaticClass(),2)},{FItemAmount(UHWPartDPRoadbedFill::StaticClass(),2)},5.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPBSteamdump>()->Setup(TEXT("Condense surplus process steam"),{FItemAmount(UHWPartSteam::StaticClass(),5000)},{FItemAmount(BaseWater,4000)},5.0f,AHWPlantDPAirCondenser::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatPropylene>()->Setup(TEXT("Recover heat from surplus propylene"),{FItemAmount(UHWPartDPPropylene::StaticClass(),5000), FItemAmount(UHWPartDPDeminWater::StaticClass(),13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},25.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatEthylene>()->Setup(TEXT("Recover heat from surplus ethylene"),{FItemAmount(UHWPartDPEthylene::StaticClass(),5000), FItemAmount(UHWPartDPDeminWater::StaticClass(),13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},25.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatButadiene>()->Setup(TEXT("Recover heat from surplus butadiene"),{FItemAmount(UHWPartDPButadiene::StaticClass(),5000), FItemAmount(UHWPartDPDeminWater::StaticClass(),13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},25.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatTurpentine>()->Setup(TEXT("Recover heat from surplus turpentine"),{FItemAmount(UHWPartDPTurpentine::StaticClass(),5000), FItemAmount(BaseWater,13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},25.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatCreosote>()->Setup(TEXT("Recover heat from surplus creosote"),{FItemAmount(UHWPartCreosote::StaticClass(),15000), FItemAmount(BaseWater,26000)},{FItemAmount(UHWPartSteam::StaticClass(),26000)},75.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatPhenol>()->Setup(TEXT("Recover heat from surplus phenol"),{FItemAmount(UHWPartDPPhenol::StaticClass(),12000), FItemAmount(BaseWater,13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},60.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatPitch>()->Setup(TEXT("Recover heat from surplus pitch"),{FItemAmount(UHWPartPitch::StaticClass(),3), FItemAmount(BaseWater,13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},15.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBHeatLiquidFuel>()->Setup(TEXT("Recover heat from surplus liquid fuel"),{FItemAmount(UHWPartDPLiquidFuel::StaticClass(),5000), FItemAmount(BaseWater,13000)},{FItemAmount(UHWPartSteam::StaticClass(),13000)},25.0f,AHWPlantBoiler::StaticClass());
+ GetMutableDefault<UHWMakeDPBDewater>()->Setup(TEXT("Press mineral cake for containment"),{FItemAmount(UHWPartDPMineralSludge::StaticClass(),60000), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(BaseWater,46000), FItemAmount(UHWPartDPInertResidue::StaticClass(),12), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPHx>()->Setup(TEXT("Steam heating"),{FItemAmount(UHWPartSteam::StaticClass(),3000), FItemAmount(BaseWater,3000)},{FItemAmount(UHWPartDPExhaustSteam::StaticClass(),3000), FItemAmount(UHWPartDPWarmCoolingWater::StaticClass(),3000)},3.0f,AHWPlantDPSurfaceCondenser::StaticClass());
+ GetMutableDefault<UHWMakeDPFilter>()->Setup(TEXT("Intake filtration"),{FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPCompressedAir::StaticClass(),60000), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPAirCompressor::StaticClass());
+ GetMutableDefault<UHWMakeDPCarbonation>()->Setup(TEXT("Carbonated lime filler"),{FItemAmount(UHWPartDPCarbonDioxide::StaticClass(),3000), FItemAmount(UHWPartDPHydratedLime::StaticClass(),6)},{FItemAmount(UHWPartMineralfiller::StaticClass(),6), FItemAmount(BaseWater,2000)},60.0f,AHWPlantReactor::StaticClass());
+}
+static void HWSetupCatalogue1360(UClass* BaseWater, UClass* BaseDesc_GenericBiomass_C)
+{
+ GetMutableDefault<UHWMakeDPBlanket>()->Setup(TEXT("Bright annealed wire"),{FItemAmount(UHWPartDPNitrogen::StaticClass(),18000), FItemAmount(UHWPartCuRod::StaticClass(),12)},{FItemAmount(UHWProductWire::StaticClass(),22), FItemAmount(UHWPartCuTrim::StaticClass(),1)},60.0f,AHWPlantDPCoilWinder::StaticClass());
+ GetMutableDefault<UHWMakeDPPneumatic>()->Setup(TEXT("Pneumatic riveting"),{FItemAmount(UHWPartDPDryInstrumentAir::StaticClass(),27000), FItemAmount(UHWProductIronRod::StaticClass(),8)},{FItemAmount(UHWPartRivets::StaticClass(),32)},60.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeDPComposite>()->Setup(TEXT("Glass laminate layup"),{FItemAmount(UHWPartDPGlassFibre::StaticClass(),2), FItemAmount(UHWPartDPEpoxy::StaticClass(),1000), FItemAmount(UHWPartRibbon::StaticClass(),1)},{FItemAmount(UHWPartDPCladPanel::StaticClass(),1)},10.0f,AHWPlantWetassembly::StaticClass());
+ GetMutableDefault<UHWMakeDPFoundations>()->Setup(TEXT("Precast retaining walls"),{FItemAmount(UHWPartDPPrecastSection::StaticClass(),2), FItemAmount(UHWPartDPRoadbedFill::StaticClass(),2), FItemAmount(UHWPartDPRebar::StaticClass(),1)},{FItemAmount(UHWPartDPPrecastKit::StaticClass(),1)},20.0f,AHWPlantDPPrecastBed::StaticClass());
+ GetMutableDefault<UHWMakeDPTrack>()->Setup(TEXT("Ballasted track panels"),{FItemAmount(UHWPartDPRailPanel::StaticClass(),1), FItemAmount(UHWPartDPTreatedTimber::StaticClass(),2), FItemAmount(UHWPartDPRoadbedFill::StaticClass(),2)},{FItemAmount(UHWPartDPStructuralKit::StaticClass(),1)},15.0f,AHWPlantDPRailServiceDepot::StaticClass());
+ GetMutableDefault<UHWMakeDPPanel>()->Setup(TEXT("Weatherproof load controls"),{FItemAmount(UHWPartDPSwitchPanel::StaticClass(),1), FItemAmount(UHWPartDPWaterproofSheet::StaticClass(),2), FItemAmount(UHWPartDPStructuralKit::StaticClass(),1)},{FItemAmount(UHWPartDPFreightInterlock::StaticClass(),1)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeDPDrain>()->Setup(TEXT("Drainage kit assembly"),{FItemAmount(UHWPartDPCeramicPipe::StaticClass(),6), FItemAmount(UHWPartDPHydratedLime::StaticClass(),3), FItemAmount(UHWPartDPPrecastKit::StaticClass(),1)},{FItemAmount(UHWPartDPUtilityKit::StaticClass(),2)},60.0f,AHWPlantDPWorkshopBench::StaticClass());
+ GetMutableDefault<UHWMakeDPReworkSludge>()->Setup(TEXT("Metal sludge dewatering"),{FItemAmount(UHWPartDPMetalSludge::StaticClass(),6), FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},{FItemAmount(UHWPartDPInertResidue::StaticClass(),4), FItemAmount(UHWPartDPSpentFilterCloth::StaticClass(),1), FItemAmount(UHWPartDPWasteWater::StaticClass(),2000)},12.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeDPReworkScale>()->Setup(TEXT("Mineral scale milling"),{FItemAmount(UHWPartDPMineralScale::StaticClass(),6)},{FItemAmount(UHWPartMineralfiller::StaticClass(),4)},12.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeDPReworkWaste>()->Setup(TEXT("Residue encapsulation"),{FItemAmount(UHWPartDPHazardousResidue::StaticClass(),2), FItemAmount(UHWPartDPCement::StaticClass(),4), FItemAmount(BaseWater,2000)},{FItemAmount(UHWPartDPInertResidue::StaticClass(),6)},12.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPReworkFill>()->Setup(TEXT("Bound fill"),{FItemAmount(UHWPartDPInertResidue::StaticClass(),6), FItemAmount(UHWPartDPAggregate::StaticClass(),3), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPRoadbedFill::StaticClass(),6)},12.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeDPReworkCloth>()->Setup(TEXT("Deep clean filter fabric"),{FItemAmount(UHWPartDPContaminatedCloth::StaticClass(),3), FItemAmount(BaseWater,9000)},{FItemAmount(UHWPartDPFilterCloth::StaticClass(),2), FItemAmount(UHWPartDPWasteWater::StaticClass(),9000)},15.0f,AHWPlantWashdeck::StaticClass());
+ GetMutableDefault<UHWMakeDPReworkSlab>()->Setup(TEXT("Bound etch solids"),{FItemAmount(UHWPartDPStabilisedEtchResidue::StaticClass(),2), FItemAmount(UHWPartDPCement::StaticClass(),2), FItemAmount(BaseWater,1000)},{FItemAmount(UHWPartDPInertResidue::StaticClass(),3)},12.0f,AHWPlantMixer::StaticClass());
+ GetMutableDefault<UHWMakeStarterScreen>()->Setup(TEXT("Dry Siderite Screening"),{FItemAmount(UHWPartSiderite::StaticClass(),6)},{FItemAmount(UHWPartCrush::StaticClass(),6), FItemAmount(UHWPartGangue::StaticClass(),2)},6.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeDryMix>()->Setup(TEXT("Screened Concrete"),{FItemAmount(UHWPartGangue::StaticClass(),2), FItemAmount(UHWPartLimeMeal::StaticClass(),2)},{FItemAmount(UHWProductCement::StaticClass(),2)},6.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeFineMix>()->Setup(TEXT("Fine Chalk Concrete"),{FItemAmount(UHWPartMineralfiller::StaticClass(),3), FItemAmount(UHWPartLimeMeal::StaticClass(),3)},{FItemAmount(UHWProductCement::StaticClass(),3)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeSeedMealEarly>()->Setup(TEXT("Seed Biomass"),{FItemAmount(UHWPartDPTreeSeed::StaticClass(),1)},{FItemAmount(BaseDesc_GenericBiomass_C,2)},30.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeFibreMealEarly>()->Setup(TEXT("Fibre Seed Biomass"),{FItemAmount(UHWPartDPFibreSeed::StaticClass(),1)},{FItemAmount(BaseDesc_GenericBiomass_C,2)},60.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeAshFill>()->Setup(TEXT("Ash Concrete"),{FItemAmount(UHWPartDPAsh::StaticClass(),1), FItemAmount(UHWPartLimeMeal::StaticClass(),5)},{FItemAmount(UHWProductCement::StaticClass(),4)},30.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeSlagBase>()->Setup(TEXT("Crushed Furnace Slag"),{FItemAmount(UHWPartDPFurnaceSlag::StaticClass(),2)},{FItemAmount(UHWPartDPAggregate::StaticClass(),1)},12.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeBaseMix>()->Setup(TEXT("Aggregate Concrete"),{FItemAmount(UHWPartDPAggregate::StaticClass(),2), FItemAmount(UHWPartLimeMeal::StaticClass(),2)},{FItemAmount(UHWProductCement::StaticClass(),2)},6.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeReturnBar>()->Setup(TEXT("Iron Offcut Remelt"),{FItemAmount(UHWPartDPIronScrap::StaticClass(),3)},{FItemAmount(UHWPartIron::StaticClass(),2)},20.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeWireEnds>()->Setup(TEXT("Copper Trimming Remelt"),{FItemAmount(UHWPartCuTrim::StaticClass(),2)},{FItemAmount(UHWPartCopper::StaticClass(),1)},30.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeShortFilter>()->Setup(TEXT("Patched Filter Cloth"),{FItemAmount(UHWPartDPClothScrap::StaticClass(),2), FItemAmount(UHWPartDPFibre::StaticClass(),1)},{FItemAmount(UHWPartDPFilterCloth::StaticClass(),1)},60.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeOilPolish>()->Setup(TEXT("Oil Polishing"),{FItemAmount(UHWPartDPDirtyLubricatingOil::StaticClass(),3000)},{FItemAmount(UHWPartDPLubricatingOil::StaticClass(),2000)},60.0f,AHWPlantDPFilterPress::StaticClass());
+ GetMutableDefault<UHWMakeGiltContact>()->Setup(TEXT("Gold-Plated Contacts"),{FItemAmount(UHWPartDPPreciousConcentrate::StaticClass(),4), FItemAmount(UHWPartCopper::StaticClass(),4)},{FItemAmount(UHWPartContact::StaticClass(),8)},10.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeGritMix>()->Setup(TEXT("Grit Concrete"),{FItemAmount(UHWPartGrit::StaticClass(),5), FItemAmount(UHWPartLimeMeal::StaticClass(),5)},{FItemAmount(UHWProductCement::StaticClass(),5)},18.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeMatteCampaign>()->Setup(TEXT("Charcoal Copper Smelting"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),12), FItemAmount(UHWPartDPCharcoal::StaticClass(),2)},{FItemAmount(UHWPartCopper::StaticClass(),10), FItemAmount(UHWPartCuSlag::StaticClass(),2)},12.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeCopperRecovery>()->Setup(TEXT("Copper Slag Recovery"),{FItemAmount(UHWPartCuSlag::StaticClass(),2)},{FItemAmount(UHWPartCopperFlake::StaticClass(),1)},12.0f,AHWPlantBreaker::StaticClass());
+ GetMutableDefault<UHWMakeRecoveredBar>()->Setup(TEXT("Recovered Copper"),{FItemAmount(UHWPartCopperFlake::StaticClass(),1)},{FItemAmount(UHWPartCopper::StaticClass(),1)},12.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeTinStarter>()->Setup(TEXT("Heavy Sand Screening"),{FItemAmount(UHWPartBlackSand::StaticClass(),2)},{FItemAmount(UHWCassiterite::StaticClass(),1), FItemAmount(UHWPartGrit::StaticClass(),1)},18.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeTinBatch>()->Setup(TEXT("Small-Batch Tin"),{FItemAmount(UHWCassiterite::StaticClass(),1)},{FItemAmount(UHWPartTin::StaticClass(),1)},18.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeTinnedWire>()->Setup(TEXT("Tinned Wire"),{FItemAmount(UHWPartTin::StaticClass(),1), FItemAmount(UHWPartCuRod::StaticClass(),3)},{FItemAmount(UHWProductWire::StaticClass(),8)},18.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeGradedSand>()->Setup(TEXT("Optical Sand Sorting"),{FItemAmount(UHWPartBlackSand::StaticClass(),6)},{FItemAmount(UHWCassiterite::StaticClass(),3), FItemAmount(UHWPartDPFoundrySand::StaticClass(),2), FItemAmount(UHWPartGrit::StaticClass(),1)},12.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeSectionStandard>()->Setup(TEXT("Mineral Reference Standard"),{FItemAmount(UHWPartSample::StaticClass(),2), FItemAmount(UHWPartMirror::StaticClass(),1), FItemAmount(UHWPartSection::StaticClass(),2), FItemAmount(UHWPartTestrecord::StaticClass(),2)},{FItemAmount(UHWPartStandard::StaticClass(),3)},12.0f,AHWPlantCleanbench::StaticClass());
+ GetMutableDefault<UHWMakeSortedCharge>()->Setup(TEXT("Certified Scrap Charge"),{FItemAmount(UHWPartStripCoil::StaticClass(),4), FItemAmount(UHWPartStandard::StaticClass(),1), FItemAmount(UHWPartDPIronScrap::StaticClass(),3)},{FItemAmount(UHWPartBearingSteel::StaticClass(),8)},10.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeClothCartridge>()->Setup(TEXT("Cloth Filter Cartridge"),{FItemAmount(UHWPartGauze::StaticClass(),2), FItemAmount(UHWPartDPFilterCloth::StaticClass(),2), FItemAmount(UHWPartCarbonBlack::StaticClass(),1)},{FItemAmount(UHWPartFilterMedia::StaticClass(),4)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeGritBond>()->Setup(TEXT("Grit Grinding Wheel"),{FItemAmount(UHWPartGrit::StaticClass(),4), FItemAmount(UHWPartMillScale::StaticClass(),2), FItemAmount(UHWProductCement::StaticClass(),1)},{FItemAmount(UHWPartGrindingWheel::StaticClass(),2)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeBlendedBinder>()->Setup(TEXT("Blended Ash Binder"),{FItemAmount(UHWPartFlyAsh::StaticClass(),1), FItemAmount(UHWPartDPAsh::StaticClass(),1), FItemAmount(UHWPartLimeMeal::StaticClass(),2), FItemAmount(UHWPartCondensate::StaticClass(),2000)},{FItemAmount(UHWPartAshBinder::StaticClass(),5), FItemAmount(BaseWater,2000)},6.0f,AHWPlantKiln::StaticClass());
+ GetMutableDefault<UHWMakeMineVein>()->Setup(TEXT("Quartz Vein Extraction"),{FItemAmount(UHWPartGrindingWheel::StaticClass(),1), FItemAmount(UHWPartEmulsion::StaticClass(),4000)},{FItemAmount(UHWPartQuartzite::StaticClass(),34), FItemAmount(UHWPartMixedSulphides::StaticClass(),8)},12.0f,AHWPlantMineHead::StaticClass());
+}
+static void HWSetupCatalogue1400(UClass* BaseWater)
+{
+ GetMutableDefault<UHWMakeVeinSand>()->Setup(TEXT("Heavy Mineral Washing"),{FItemAmount(UHWPartBlackSand::StaticClass(),8), FItemAmount(BaseWater,6000)},{FItemAmount(UHWPartMixedSulphides::StaticClass(),4), FItemAmount(UHWPartGrit::StaticClass(),4)},12.0f,AHWPlantWashdeck::StaticClass());
+ GetMutableDefault<UHWMakeVeinSplit>()->Setup(TEXT("Sulphide Separation"),{FItemAmount(UHWPartMixedSulphides::StaticClass(),8)},{FItemAmount(UHWPartGalena::StaticClass(),3), FItemAmount(UHWPartSphalerite::StaticClass(),4), FItemAmount(UHWPartGrit::StaticClass(),1)},12.0f,AHWPlantShaker::StaticClass());
+ GetMutableDefault<UHWMakeVeinLead>()->Setup(TEXT("Silver-Bearing Lead Smelting"),{FItemAmount(UHWPartGalena::StaticClass(),3), FItemAmount(UHWPartDPCharcoal::StaticClass(),1)},{FItemAmount(UHWPartLeadMetal::StaticClass(),2), FItemAmount(UHWPartSilverMetal::StaticClass(),1)},12.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeVeinZinc>()->Setup(TEXT("Zinc Condensation"),{FItemAmount(UHWPartSphalerite::StaticClass(),4), FItemAmount(UHWPartDPCharcoal::StaticClass(),1)},{FItemAmount(UHWPartZincMetal::StaticClass(),3)},12.0f,AHWPlantHearth::StaticClass());
+ GetMutableDefault<UHWMakeVeinBrass>()->Setup(TEXT("Brass Casting"),{FItemAmount(UHWPartCopper::StaticClass(),4), FItemAmount(UHWPartZincMetal::StaticClass(),2)},{FItemAmount(UHWPartBrassStock::StaticClass(),6)},12.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeVeinValve>()->Setup(TEXT("Turned Brass Valves"),{FItemAmount(UHWPartBrassStock::StaticClass(),3), FItemAmount(UHWPartSpring::StaticClass(),2), FItemAmount(UHWPartGauze::StaticClass(),2)},{FItemAmount(UHWPartCheckvalve::StaticClass(),2)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeVeinShell>()->Setup(TEXT("Brass Bearing Shells"),{FItemAmount(UHWPartBrassStock::StaticClass(),4)},{FItemAmount(UHWPartDPBearingShell::StaticClass(),4)},15.0f,AHWPlantToolbench::StaticClass());
+ GetMutableDefault<UHWMakeVeinContact>()->Setup(TEXT("Silver Contacts"),{FItemAmount(UHWPartCopper::StaticClass(),2), FItemAmount(UHWPartSilverMetal::StaticClass(),1)},{FItemAmount(UHWPartContact::StaticClass(),4)},12.0f,AHWPlantAlloypot::StaticClass());
+ GetMutableDefault<UHWMakeVeinBallast>()->Setup(TEXT("Cast Counterweight"),{FItemAmount(UHWPartLeadMetal::StaticClass(),2), FItemAmount(UHWPartSheet::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),2)},{FItemAmount(UHWPartHoistBallast::StaticClass(),1)},12.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeVeinHoist>()->Setup(TEXT("Balanced Cable Hoists"),{FItemAmount(UHWPartTrestle::StaticClass(),1), FItemAmount(UHWPartDrum::StaticClass(),2), FItemAmount(UHWPartHoistBallast::StaticClass(),1)},{FItemAmount(UHWPartCablehoist::StaticClass(),2)},18.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeVeinPanel>()->Setup(TEXT("Galvanised Rail Panels"),{FItemAmount(UHWPartDPRail::StaticClass(),5), FItemAmount(UHWPartZincMetal::StaticClass(),1), FItemAmount(UHWPartRivets::StaticClass(),5)},{FItemAmount(UHWPartDPRailPanel::StaticClass(),3)},24.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeVeinLiner>()->Setup(TEXT("Laminated Shielding"),{FItemAmount(UHWPartLeadMetal::StaticClass(),2), FItemAmount(UHWPartSheet::StaticClass(),2)},{FItemAmount(UHWPartLeadApron::StaticClass(),2)},12.0f,AHWPlantRollstand::StaticClass());
+ GetMutableDefault<UHWMakeVeinScreen>()->Setup(TEXT("Shielded Relay Panel"),{FItemAmount(UHWPartTriprelay::StaticClass(),3), FItemAmount(UHWPartContact::StaticClass(),6), FItemAmount(UHWProductWire::StaticClass(),20), FItemAmount(UHWPartLeadApron::StaticClass(),2)},{FItemAmount(UHWPartDPRelayPanel::StaticClass(),2)},24.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeVeinMirror>()->Setup(TEXT("Silvered Mirror Blanks"),{FItemAmount(UHWPartOpticalFlat::StaticClass(),3), FItemAmount(UHWPartSilverMetal::StaticClass(),1), FItemAmount(UHWPartSeal::StaticClass(),1)},{FItemAmount(UHWPartMirrorBlank::StaticClass(),3)},18.0f,AHWPlantCleanbench::StaticClass());
+ GetMutableDefault<UHWMakeVeinSlime>()->Setup(TEXT("Gold from Anode Slime"),{FItemAmount(UHWPartCuResidue::StaticClass(),4), FItemAmount(BaseWater,4000)},{FItemAmount(UHWPartCopperFlake::StaticClass(),1), FItemAmount(UHWPartDPPreciousConcentrate::StaticClass(),1)},12.0f,AHWPlantWashdeck::StaticClass());
+ GetMutableDefault<UHWMakeBearingInspect>()->Setup(TEXT("Bearing Inspection"),{FItemAmount(UHWPartBearingset::StaticClass(),4), FItemAmount(UHWPartDPLubricatingOil::StaticClass(),4000)},{FItemAmount(UHWPartInspectedSet::StaticClass(),1), FItemAmount(UHWPartDPWornBearing::StaticClass(),3), FItemAmount(UHWPartDPDirtyLubricatingOil::StaticClass(),3000)},60.0f,AHWPlantDPMechanicalAssembler::StaticClass());
+ GetMutableDefault<UHWMakeAxleMatched>()->Setup(TEXT("Matched Railway Axles"),{FItemAmount(UHWPartDPRailwayWheel::StaticClass(),2), FItemAmount(UHWPartDPAxle::StaticClass(),1), FItemAmount(UHWPartInspectedSet::StaticClass(),2)},{FItemAmount(UHWPartWheelset::StaticClass(),1)},10.0f,AHWPlantFittingtable::StaticClass());
+ GetMutableDefault<UHWMakeFieldCrush>()->Setup(TEXT("Crushed Siderite"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{FItemAmount(UHWPartCrush::StaticClass(),4)},6.0f,AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeFieldCopperBreak>()->Setup(TEXT("Crushed Chalcopyrite"),{FItemAmount(UHWPartChalcopyrite::StaticClass(),4)},{FItemAmount(UHWProductOreCopper::StaticClass(),4)},6.0f,AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeFieldMeal>()->Setup(TEXT("Ground Chalk"),{FItemAmount(UHWPartMarl::StaticClass(),6)},{FItemAmount(UHWPartLimeMeal::StaticClass(),3)},6.0f,AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeFieldCutCore>()->Setup(TEXT("Cut a Core Sample"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{FItemAmount(UHWPartCore::StaticClass(),1)},6.0f,AHWPlantFieldCrusher::StaticClass());
+ GetMutableDefault<UHWMakeFieldSheet>()->Setup(TEXT("Rolled Sheet"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartSheet::StaticClass(),2)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldChannel>()->Setup(TEXT("Iron Channel"),{FItemAmount(UHWPartIron::StaticClass(),2)},{FItemAmount(UHWPartChannel::StaticClass(),1)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldSpindle>()->Setup(TEXT("Spindle"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartSpindle::StaticClass(),1)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldGear>()->Setup(TEXT("Gear"),{FItemAmount(UHWPartIron::StaticClass(),2)},{FItemAmount(UHWPartGear::StaticClass(),1)},8.25f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldFlywheel>()->Setup(TEXT("Flywheel"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWPartFlywheel::StaticClass(),1)},10.5f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldRivets>()->Setup(TEXT("Rivets"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartRivets::StaticClass(),4)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldWireRod>()->Setup(TEXT("Copper Rod"),{FItemAmount(UHWPartCopper::StaticClass(),3)},{FItemAmount(UHWPartCuRod::StaticClass(),3)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldIron>()->Setup(TEXT("Iron Billet"),{FItemAmount(UHWPartCrush::StaticClass(),3)},{FItemAmount(UHWPartIron::StaticClass(),2)},6.0f,AHWPlantFieldFurnace::StaticClass());
+ GetMutableDefault<UHWMakeFieldCopper>()->Setup(TEXT("Blister Copper"),{FItemAmount(UHWProductOreCopper::StaticClass(),1)},{FItemAmount(UHWPartCopper::StaticClass(),1)},6.0f,AHWPlantFieldFurnace::StaticClass());
+ GetMutableDefault<UHWMakeFieldBar>()->Setup(TEXT("Round Bar"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWProductIronRod::StaticClass(),1)},4.5f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldPlate>()->Setup(TEXT("Cut Plate"),{FItemAmount(UHWPartSheet::StaticClass(),2)},{FItemAmount(UHWProductIronPlate::StaticClass(),3)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldWire>()->Setup(TEXT("Wire"),{FItemAmount(UHWPartCuRod::StaticClass(),1)},{FItemAmount(UHWProductWire::StaticClass(),2)},4.5f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldCable>()->Setup(TEXT("Insulated Cable"),{FItemAmount(UHWProductWire::StaticClass(),2)},{FItemAmount(UHWProductCable::StaticClass(),1)},4.5f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldMix>()->Setup(TEXT("Chalk Concrete"),{FItemAmount(UHWPartLimeMeal::StaticClass(),3)},{FItemAmount(UHWProductCement::StaticClass(),2)},6.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldBlankPlate>()->Setup(TEXT("Cut Plate from Billets"),{FItemAmount(UHWPartIron::StaticClass(),3)},{FItemAmount(UHWProductIronPlate::StaticClass(),3)},9.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldOrder>()->Setup(TEXT("Workshop Order - Crusher, Furnace and Mill"),{FItemAmount(UHWPartIron::StaticClass(),29)},{FItemAmount(UHWProductIronPlate::StaticClass(),15), FItemAmount(UHWProductIronRod::StaticClass(),10), FItemAmount(UHWPartChannel::StaticClass(),2)},99.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldTools>()->Setup(TEXT("Workshop Order - Machining Center and Assembler"),{FItemAmount(UHWPartIron::StaticClass(),35)},{FItemAmount(UHWProductIronPlate::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartChannel::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),4), FItemAmount(UHWPartRivets::StaticClass(),12)},94.5f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldDPARepairKit>()->Setup(TEXT("Workshop repair kit"),{FItemAmount(UHWPartSheet::StaticClass(),2), FItemAmount(UHWPartRivets::StaticClass(),4), FItemAmount(UHWPartDPFibre::StaticClass(),2)},{FItemAmount(UHWPartServiceKit::StaticClass(),1)},15.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldDPUSurveytools>()->Setup(TEXT("Survey tool set"),{FItemAmount(UHWProductWire::StaticClass(),12), FItemAmount(UHWPartDPGlass::StaticClass(),4), FItemAmount(UHWPartDPSurveyCompass::StaticClass(),1)},{FItemAmount(UHWPartDPSurveyTool::StaticClass(),2)},90.0f,AHWPlantFieldPress::StaticClass());
+}
+static void HWSetupCatalogue1440(UClass* BaseHub3, UClass* BaseHub4, UClass* BaseHub5, UClass* BaseHub6, UClass* BaseHub7, UClass* BaseHub8, UClass* BaseHub9, UClass* BaseHub10)
+{
+ GetMutableDefault<UHWMakeFieldGritBond>()->Setup(TEXT("Grit Grinding Wheel"),{FItemAmount(UHWPartGrit::StaticClass(),4), FItemAmount(UHWPartMillScale::StaticClass(),2), FItemAmount(UHWProductCement::StaticClass(),1)},{FItemAmount(UHWPartGrindingWheel::StaticClass(),2)},18.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWMakeFieldGauze>()->Setup(TEXT("Wire Mesh"),{FItemAmount(UHWPartIron::StaticClass(),1)},{FItemAmount(UHWPartGauze::StaticClass(),2)},12.0f,AHWPlantFieldPress::StaticClass());
+ GetMutableDefault<UHWHub0>()->Setup(TEXT("Landing kit"),TEXT("Place the Outpost on clear ground with the Build Gun under Production, Field Workshop."),1,TEXT("P_V3_Siderite"),{},{},{},0);
+ GetMutableDefault<UHWHub1>()->Setup(TEXT("Outpost 3 / Mechanical handling"),TEXT("Build the Ore Separator and make a Cable Drum. Unlock Strip punching to make support frames. Heavy sand separation recovers grit and black sand."),1,TEXT("P_V3_Gear"),{FItemAmount(UHWPartSheet::StaticClass(),40), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWPartCuRod::StaticClass(),20)},{},{UHWMakeTrestle::StaticClass(), UHWMakeDrum::StaticClass(), UHWMakePierce::StaticClass(), UHWMakeUpset::StaticClass(), UHWMakeBlankRod::StaticClass(), UHWMakeStackedPlate::StaticClass(), UHWMakeIdlerTrain::StaticClass(), UHWMakeTapCabinet::StaticClass(), UHWMakeWindSand::StaticClass(), UHWMakeKilnFlux::StaticClass(), UHWMakeStarterScreen::StaticClass(), UHWMakeDryMix::StaticClass(), UHWMakeGritMix::StaticClass(), UHWMakeTinStarter::StaticClass(), UHWMakeTinBatch::StaticClass(), UHWMakeTinnedWire::StaticClass(), UHWPlaceShaker::StaticClass()},1);
+ GetMutableDefault<UHWHub2>()->Setup(TEXT("Outpost 4 / Structural deck"),TEXT("Roll channels and crush chalk for the concrete crew. Use Tubular stock and Wire cloth for pump components. Combine Wire cloth with Cable termination to unlock Harness loom."),1,TEXT("P_V3_Channel"),{FItemAmount(UHWPartSheet::StaticClass(),30), FItemAmount(UHWPartChannel::StaticClass(),20), FItemAmount(UHWProductCement::StaticClass(),60)},{},{UHWMakeTube::StaticClass(), UHWMakeCasing::StaticClass(), UHWMakeSpring::StaticClass(), UHWMakeGauze::StaticClass(), UHWMakeCheckvalve::StaticClass(), UHWMakeLiftpump::StaticClass(), UHWMakeCablehoist::StaticClass(), UHWMakeShim::StaticClass(), UHWMakeCableEnds::StaticClass(), UHWMakeTieLoom::StaticClass(), UHWMakeFieldGauze::StaticClass()},2);
+ GetMutableDefault<UHWHub3>()->Setup(TEXT("Outpost 4 / Assembly line"),TEXT("Fit the first pump and commission the mechanical shop. Interchangeable fittings adds alternative production routes."),2,TEXT("P_V3_Jig"),{FItemAmount(UHWPartTrestle::StaticClass(),6), FItemAmount(UHWPartCasing::StaticClass(),6), FItemAmount(UHWPartFlywheel::StaticClass(),8), FItemAmount(UHWPartLoom::StaticClass(),4)},{},{UHWMakeSumppack::StaticClass(), UHWMakeBeltBush::StaticClass(), UHWMakeSpunSpring::StaticClass(), UHWMakeStampedCase::StaticClass(), UHWMakeCartridge::StaticClass(), UHWMakeIndexJig::StaticClass()},3);
+ GetMutableDefault<UHWHub4>()->Setup(TEXT("Outpost 5 / Ironworks"),TEXT("Use Gravity concentration and Bearing bronze for bearings. Switch contacts supplies the next rolling upgrade."),3,TEXT("P_V3_Liner"),{FItemAmount(UHWProductModularFrame::StaticClass(),20), FItemAmount(UHWPartCablehoist::StaticClass(),8), FItemAmount(UHWProductCement::StaticClass(),80), FItemAmount(UHWProductRotor::StaticClass(),20), FItemAmount(UHWPartJig::StaticClass(),3)},{},{UHWMakeLeantin::StaticClass(), UHWMakeGravitysplit::StaticClass(), UHWMakeRecoveredtin::StaticClass(), UHWMakeRichironsmelt::StaticClass(), UHWMakeBronze::StaticClass(), UHWMakeBearingset::StaticClass(), UHWMakeCoil::StaticClass(), UHWMakeRibbon::StaticClass(), UHWMakeContact::StaticClass(), UHWMakeSwitchblock::StaticClass(), UHWMakeEscapement::StaticClass(), UHWMakeFieldsurvey::StaticClass(), UHWMakeDecodesurvey::StaticClass(), UHWMakeCassiteritereduction::StaticClass(), UHWMakeCableReel::StaticClass(), UHWMakeGauzeSieve::StaticClass(), UHWMakeTinSolder::StaticClass(), UHWMakeCastPin::StaticClass(), UHWMakeHotRoll::StaticClass(), UHWMakeSkelp::StaticClass(), UHWMakeRemelt::StaticClass(), UHWMakeOxideCement::StaticClass(), UHWMakeFerriteBake::StaticClass(), UHWMakeDirectFerrite::StaticClass(), UHWMakeMagnetise::StaticClass(), UHWMakeScrapLath::StaticClass(), UHWMakeRoughShaft::StaticClass(), UHWMakeHone::StaticClass(), UHWMakeBakeCoke::StaticClass(), UHWMakeFiredConcrete::StaticClass(), UHWMakeFormCore::StaticClass(), UHWMakeTruss::StaticClass(), UHWMakePanTin::StaticClass(), UHWMakeRoastMatte::StaticClass(), UHWMakeCleanCopper::StaticClass(), UHWMakeFireLiner::StaticClass(), UHWMakeBackplaneFrame::StaticClass(), UHWMakeCopperTubeDraw::StaticClass(), UHWMakeWeaveCopper::StaticClass(), UHWMakeSolderCast::StaticClass(), UHWMakeStampContacts::StaticClass(), UHWMakeReturnTrim::StaticClass(), UHWMakeScrapSolder::StaticClass(), UHWMakeSolderLeads::StaticClass(), UHWMakeShieldLoom::StaticClass(), UHWMakeScreenIron::StaticClass(), UHWPlaceWashdeck::StaticClass()},4);
+ GetMutableDefault<UHWHub5>()->Setup(TEXT("Outpost 6 / Heavy rolling"),TEXT("Smelt tin from sand and alloy it with copper. Machine the races before assembling the bearings."),4,TEXT("P_V3_Bearingset"),{FItemAmount(UHWProductSteelPipe::StaticClass(),60), FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWProductModularFrame::StaticClass(),30), FItemAmount(UHWPartContact::StaticClass(),24), FItemAmount(UHWPartLoom::StaticClass(),4)},{},{UHWMakeFieldcage::StaticClass(), UHWMakeGovernor::StaticClass(), UHWMakePoweredwinch::StaticClass(), UHWMakeCopperSeal::StaticClass(), UHWMakeOakum::StaticClass(), UHWMakePowderBearing::StaticClass(), UHWMakeToolGrind::StaticClass(), UHWMakeMountBroach::StaticClass(), UHWMakeDrawShaft::StaticClass(), UHWMakeWetGrind::StaticClass(), UHWMakeReface::StaticClass(), UHWMakeBearingBlend::StaticClass(), UHWMakeAlloyBearing::StaticClass(), UHWMakeCastRace::StaticClass(), UHWMakeJournal::StaticClass(), UHWMakeWheelForge::StaticClass(), UHWMakeWindRotor::StaticClass(), UHWMakeMagneticMotor::StaticClass(), UHWPlaceRidgeRotor::StaticClass()},5);
+ GetMutableDefault<UHWHub6>()->Setup(TEXT("Outpost 7 / Chemical works"),TEXT("Settle the crude, recover heat and feed the column. Reserve space for both fractions."),5,TEXT("P_V3_Manifold"),{FItemAmount(UHWProductMotor::StaticClass(),30), FItemAmount(UHWProductSteelPlateReinforced::StaticClass(),50), FItemAmount(UHWPartSumppack::StaticClass(),8), FItemAmount(UHWPartPoweredwinch::StaticClass(),10), FItemAmount(UHWPartDeckPanel::StaticClass(),32), FItemAmount(UHWPartLeafChain::StaticClass(),16), FItemAmount(UHWPartLiner::StaticClass(),6)},{},{UHWMakeClinker::StaticClass(), UHWMakeGastopup::StaticClass(), UHWMakeInsulator::StaticClass(), UHWMakeMotor::StaticClass(), UHWMakeValvechest::StaticClass(), UHWMakeManifold::StaticClass(), UHWMakeTripplate::StaticClass(), UHWMakeCarbonatedConcrete::StaticClass(), UHWMakeCokeClinker::StaticClass(), UHWMakeSaltRoast::StaticClass(), UHWMakePermeable::StaticClass(), UHWMakeSintered::StaticClass(), UHWMakeBraid::StaticClass(), UHWMakeMaintenance::StaticClass(), UHWMakeGasketTank::StaticClass(), UHWMakeClayForm::StaticClass(), UHWMakePorcelainLiner::StaticClass(), UHWMakeMachineOil::StaticClass(), UHWMakeCutBearing::StaticClass(), UHWMakeCutGear::StaticClass(), UHWMakeCutAxle::StaticClass(), UHWMakeSettle::StaticClass(), UHWMakeBrakeFuel::StaticClass(), UHWMakeExtrude::StaticClass(), UHWMakeTarRecovery::StaticClass(), UHWMakeSoftPitch::StaticClass(), UHWMakePetroleumPitch::StaticClass(), UHWMakeLampblack::StaticClass(), UHWMakePressFines::StaticClass(), UHWMakeWashFines::StaticClass(), UHWMakePressCarbon::StaticClass(), UHWMakeGraphitise::StaticClass(), UHWMakeBrushPair::StaticClass(), UHWMakeLiningBrick::StaticClass(), UHWMakeSteamCarbon::StaticClass(), UHWMakeCarbonPolish::StaticClass(), UHWMakeCleanTar::StaticClass(), UHWMakeSteamStrip::StaticClass(), UHWMakeBreakCarbon::StaticClass(), UHWMakeBrineLeach::StaticClass(), UHWMakeLimeBurn::StaticClass(), UHWMakeChlorAlkali::StaticClass(), UHWMakeSetRetarder::StaticClass(), UHWMakeBleachScrub::StaticClass(), UHWMakeAlkaliConcrete::StaticClass(), UHWMakeLaminatePress::StaticClass(), UHWMakeFreshBath::StaticClass(), UHWMakePanelEtching::StaticClass(), UHWMakeStripCopper::StaticClass(), UHWMakeCopperPress::StaticClass(), UHWMakeFeedWater::StaticClass(), UHWMakeFeedHeat::StaticClass(), UHWMakeCutCrude::StaticClass(), UHWMakeBeads::StaticClass(), UHWMakeLatex::StaticClass(), UHWMakeQuartzSaw::StaticClass(), UHWMakeCopperLap::StaticClass(), UHWMakeMineQuartz::StaticClass(), UHWMakePetcokeSteam::StaticClass(), UHWMakeLiftQuartzLoad::StaticClass(), UHWMakeLiftQuartzReturn::StaticClass(), UHWPlaceStill::StaticClass(), UHWPlaceCleanbench::StaticClass(), UHWPlaceSettler::StaticClass(), UHWPlacePreheater::StaticClass(), UHWPlaceFractionator::StaticClass(), UHWPlaceReactor::StaticClass(), UHWPlaceOilMill::StaticClass()},6);
+ GetMutableDefault<UHWHub7>()->Setup(TEXT("Outpost 8 / Heavy industry"),TEXT("Interlock the gantry drives and plumb the manifold before lifting heavy frames."),6,TEXT("P_V3_Rack"),{FItemAmount(UHWProductModularFrame::StaticClass(),60), FItemAmount(UHWProductMotor::StaticClass(),30), FItemAmount(UHWProductCircuitBoard::StaticClass(),24), FItemAmount(UHWPartManifold::StaticClass(),10), FItemAmount(UHWPartRack::StaticClass(),4)},{},{UHWMakePressurebed::StaticClass(), UHWMakeTriprelay::StaticClass(), UHWMakeCompressor::StaticClass(), UHWMakeMineralpulp::StaticClass(), UHWMakeCardstock::StaticClass(), UHWMakeFelt::StaticClass(), UHWMakeSurveyroll::StaticClass(), UHWMakeSteel::StaticClass(), UHWMakeWafer::StaticClass(), UHWMakePublishatlas::StaticClass(), UHWMakePaperCircuitBoard::StaticClass(), UHWMakeImpregnatedFelt::StaticClass(), UHWMakePleatedFilter::StaticClass(), UHWMakeInsulatedStator::StaticClass(), UHWMakeWeldedHeavyFrame::StaticClass(), UHWMakeFibreBraid::StaticClass(), UHWMakePaperSpacer::StaticClass(), UHWMakeShredRag::StaticClass(), UHWMakeBypassPulp::StaticClass(), UHWMakeEncasedPressure::StaticClass(), UHWMakeDegrease::StaticClass(), UHWMakeInverterModule::StaticClass(), UHWMakeCompactInverter::StaticClass(), UHWMakeLapPad::StaticClass(), UHWMakePackCatalyst::StaticClass(), UHWMakeCrackResidue::StaticClass(), UHWMakeWashCatalyst::StaticClass(), UHWMakeTyreRubber::StaticClass(), UHWMakeCarbonCanister::StaticClass(), UHWMakeCopperInk::StaticClass(), UHWMakeBathReturn::StaticClass(), UHWMakeFilmCoat::StaticClass(), UHWMakeFilmEtching::StaticClass(), UHWMakeSolventCut::StaticClass(), UHWMakeFilterPaper::StaticClass(), UHWMakeCarbonFilter::StaticClass(), UHWMakeWaferPolish::StaticClass(), UHWMakeSolventReclaim::StaticClass(), UHWMakeSolventKiln::StaticClass(), UHWMakeBleachedStock::StaticClass(), UHWMakeRaffinate::StaticClass(), UHWMakeSolderBoard::StaticClass(), UHWMakeClothCartridge::StaticClass(), UHWMakeGritBond::StaticClass(), UHWPlaceCylindermill::StaticClass()},7);
+ GetMutableDefault<UHWHub8>()->Setup(TEXT("Outpost 9 / Alloy casting"),TEXT("Screen laterite into bauxite and grit. Route the grit back to the kiln and wash the bauxite separately."),7,TEXT("P_V3_Laterite"),{FItemAmount(UHWProductComputer::StaticClass(),30), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),40), FItemAmount(UHWPartTractionunit::StaticClass(),10), FItemAmount(UHWPartPressurebed::StaticClass(),40), FItemAmount(UHWPartDrivePack::StaticClass(),8)},{},{UHWMakeLiquidiron::StaticClass(), UHWMakeContinuousiron::StaticClass(), UHWMakeOilsplit::StaticClass(), UHWMakeCoolant::StaticClass(), UHWMakeSeal::StaticClass(), UHWMakeSightglass::StaticClass(), UHWMakeSightpack::StaticClass(), UHWMakeJacket::StaticClass(), UHWMakeHeatstack::StaticClass(), UHWMakeLightOilCoking::StaticClass(), UHWMakeBlendedFuel::StaticClass(), UHWMakeResinExtraction::StaticClass(), UHWMakeRubberCompounding::StaticClass(), UHWMakeRegulatedCrystal::StaticClass(), UHWMakeSaltAcid::StaticClass(), UHWMakeAnodeStack::StaticClass(), UHWMakeSinterRing::StaticClass(), UHWMakeDepositGlass::StaticClass(), UHWMakeGlassCast::StaticClass(), UHWMakeGlassPreform::StaticClass(), UHWMakeCutLens::StaticClass(), UHWMakeLapLens::StaticClass(), UHWMakeUsedPad::StaticClass(), UHWMakeSplitPad::StaticClass(), UHWMakeOpticalGauge::StaticClass(), UHWMakeBauxiteBrick::StaticClass(), UHWMakeGraphiteLining::StaticClass(), UHWMakeCrackTar::StaticClass(), UHWMakeStripCatalyst::StaticClass(), UHWMakeCreosoteResin::StaticClass(), UHWMakeSolventStill::StaticClass(), UHWMakeOilSolvent::StaticClass(), UHWMakeBayerCharge::StaticClass(), UHWMakeBayerReturn::StaticClass(), UHWMakeBayerCement::StaticClass(), UHWMakeDesilicate::StaticClass(), UHWMakeMineBauxite::StaticClass(), UHWMakeLiftBauxiteLoad::StaticClass(), UHWMakeLiftBauxiteReturn::StaticClass(), UHWMakeCoiledJacket::StaticClass(), UHWMakeBauxiteScreen::StaticClass(), UHWPlaceMelttower::StaticClass(), UHWPlaceCastingwheel::StaticClass(), UHWPlaceAccelerator::StaticClass()},8);
+ GetMutableDefault<UHWHub9>()->Setup(TEXT("Outpost 9 / Precision works"),TEXT("Fit a cooling jacket around the hot end. Keep the return circuit clear."),8,TEXT("P_V3_Jacket"),{FItemAmount(UHWProductModularFrameLightweight::StaticClass(),32), FItemAmount(UHWProductAluminumCasing::StaticClass(),150), FItemAmount(UHWPartJacket::StaticClass(),12), FItemAmount(UHWPartHeatstack::StaticClass(),12)},{},{UHWMakeColdhead::StaticClass(), UHWMakeLinecondenser::StaticClass(), UHWMakeSwitchLimiter::StaticClass(), UHWMakeRelayConnector::StaticClass(), UHWMakeSurveyRadio::StaticClass(), UHWMakeOpticalComputer::StaticClass(), UHWMakeBrazedHeatSink::StaticClass(), UHWMakeJacketCooling::StaticClass(), UHWMakeNitrogenColdHead::StaticClass(), UHWMakeWetBattery::StaticClass(), UHWMakeRelayRack::StaticClass(), UHWMakeBauxiteScrub::StaticClass(), UHWMakeSulfurScrub::StaticClass(), UHWMakeSpentWash::StaticClass(), UHWMakeFlexConnector::StaticClass(), UHWMakePhotoLimiter::StaticClass(), UHWMakeFormJacket::StaticClass(), UHWPlaceHighMast::StaticClass()},9);
+ GetMutableDefault<UHWHub10>()->Setup(TEXT("Outpost 11 / Matter processing"),TEXT("Align the optics and supply the final process cells with power and cooling."),9,TEXT("P_V3_Mirror"),{FItemAmount(UHWProductModularFrameFused::StaticClass(),32), FItemAmount(UHWProductModularFrameLightweight::StaticClass(),75), FItemAmount(UHWPartLinecondenser::StaticClass(),12), FItemAmount(UHWPartMirror::StaticClass(),12)},{},{UHWMakeAlumina::StaticClass(), UHWMakeAluminium::StaticClass(), UHWMakeSlewring::StaticClass(), UHWMakePotting::StaticClass(), UHWMakeServoboard::StaticClass(), UHWMakePrism::StaticClass(), UHWMakeServodrive::StaticClass(), UHWMakeSlewframe::StaticClass(), UHWMakeTrimvane::StaticClass(), UHWMakeSkyrudder::StaticClass(), UHWMakeCloudlouvre::StaticClass(), UHWMakeSilicaRecovery::StaticClass(), UHWMakeCalcinedAluminum::StaticClass(), UHWMakeCooledBattery::StaticClass(), UHWMakeRingFrame::StaticClass(), UHWMakeThermalFiller::StaticClass(), UHWPlaceTransmuter::StaticClass(), UHWPlaceImprinter::StaticClass()},10);
+ GetMutableDefault<UHWStudy01>()->Setup(TEXT("Machine Diagnostics"),TEXT("Project research. Inspect a production machine at close range with F7 to reveal its active recipe and dial setting."),0,TEXT("P_V3_Gear"),{FItemAmount(UHWPartGear::StaticClass(),12), FItemAmount(UHWPartSpring::StaticClass(),6), FItemAmount(UHWPartLead::StaticClass(),4)},{BaseHub3},{},11);
+ GetMutableDefault<UHWStudy02>()->Setup(TEXT("Production Monitor"),TEXT("Project research. The inspector measures the share of recent time a machine spent producing."),0,TEXT("P_V3_Governor"),{FItemAmount(UHWPartGovernor::StaticClass(),6), FItemAmount(UHWPartSwitchblock::StaticClass(),6), FItemAmount(UHWPartLoom::StaticClass(),2)},{BaseHub5, UHWStudy01::StaticClass()},{},12);
+ GetMutableDefault<UHWStudy03>()->Setup(TEXT("Inventory Monitor"),TEXT("Show inlet and outlet stock on the inspector, including fluid quantities. Also requires Switchgear."),0,TEXT("P_V3_Triprelay"),{FItemAmount(UHWPartTriprelay::StaticClass(),4), FItemAmount(UHWPartInsulator::StaticClass(),8)},{BaseHub7, UHWStudy02::StaticClass(), UHWSwitchgear::StaticClass()},{},13);
+ GetMutableDefault<UHWStudy04>()->Setup(TEXT("Altimeter"),TEXT("Project research. The inspector now gives your elevation and the vertical difference to the target."),0,TEXT("P_V3_Sumppack"),{FItemAmount(UHWPartSumppack::StaticClass(),4), FItemAmount(UHWPartTube::StaticClass(),12)},{BaseHub3},{},14);
+ GetMutableDefault<UHWStudy05>()->Setup(TEXT("Mineral Recovery"),TEXT("Quicklime binds carbon dioxide from kiln exhaust into a fine mineral filler."),0,TEXT("P_V3_Manifold"),{FItemAmount(UHWPartManifold::StaticClass(),6), FItemAmount(UHWPartPressurebed::StaticClass(),4)},{BaseHub7, UHWExchange::StaticClass()},{UHWMakeFillerrecovery::StaticClass(), UHWMakeFilledpressurebed::StaticClass(), UHWMakeFilledCanister::StaticClass()},15);
+ GetMutableDefault<UHWStudy06>()->Setup(TEXT("Atmospheric Condensation"),TEXT("A chilled intake condenses atmospheric moisture. Filter media and coolant keep the intake working. Also requires Cold Traps."),0,TEXT("P_V3_Coldhead"),{FItemAmount(UHWPartColdhead::StaticClass(),3), FItemAmount(UHWPartSightglass::StaticClass(),12)},{BaseHub9, UHWStudy05::StaticClass(), UHWTrap::StaticClass()},{UHWMakeMistcollection::StaticClass()},16);
+ GetMutableDefault<UHWStudy07>()->Setup(TEXT("Palletized Freight"),TEXT("Pack idlers, junction boxes or girders for delivery. Unload them on an Ore Separator. Route its second outlet back to the loading site. Hoists can travel in their own crates."),0,TEXT("P_V3_Poweredwinch"),{FItemAmount(UHWPartPoweredwinch::StaticClass(),4), FItemAmount(UHWPartTrestle::StaticClass(),12)},{BaseHub5, UHWChain::StaticClass()},{UHWMakePackHoistcrate::StaticClass(), UHWMakeOpenHoistcrate::StaticClass(), UHWMakeCratedWinches::StaticClass(), UHWMakeSkid::StaticClass(), UHWMakePackBeltLoad::StaticClass(), UHWMakeEmptyBeltLoad::StaticClass(), UHWMakePackGridLoad::StaticClass(), UHWMakeEmptyGridLoad::StaticClass(), UHWMakePackTrussLoad::StaticClass(), UHWMakeEmptyTrussLoad::StaticClass(), UHWMakeLiftIdlersLoad::StaticClass(), UHWMakeLiftIdlersReturn::StaticClass(), UHWMakeLiftElectricalLoad::StaticClass(), UHWMakeLiftElectricalReturn::StaticClass(), UHWMakeLiftGirdersLoad::StaticClass(), UHWMakeLiftGirdersReturn::StaticClass()},17);
+ GetMutableDefault<UHWStudy08>()->Setup(TEXT("Prefabricated Shipments"),TEXT("An Assembly Gantry can make and load idlers, junction boxes or lattice girders in a single pass. One Ore Separator keeps up. Return empty pallets on its second belt. Compressors travel four to a skid. Also requires Variable Speed Drives."),0,TEXT("P_V3_Tractionunit"),{FItemAmount(UHWPartTractionunit::StaticClass(),6), FItemAmount(UHWPartTripplate::StaticClass(),10)},{BaseHub7, UHWStudy07::StaticClass(), UHWTraction::StaticClass()},{UHWMakePackCompressorskid::StaticClass(), UHWMakeOpenCompressorskid::StaticClass(), UHWMakeSkidTraction::StaticClass(), UHWMakeYardIdlers::StaticClass(), UHWMakeYardTerminals::StaticClass(), UHWMakeYardGirders::StaticClass()},18);
+ GetMutableDefault<UHWStudy09>()->Setup(TEXT("Downtime Monitor"),TEXT("The inspector records the longest interruption while you watch a machine. Also requires Inventory Monitor."),0,TEXT("P_V3_Skyrudder"),{FItemAmount(UHWPartSkyrudder::StaticClass(),2), FItemAmount(UHWPartServoboard::StaticClass(),6)},{BaseHub10, UHWStudy08::StaticClass(), UHWStudy03::StaticClass()},{},19);
+ GetMutableDefault<UHWStudy10>()->Setup(TEXT("Gauge Testing"),TEXT("Project research. Set up a gauge inspection route. Prepare a gauge, check it at the mechanical assembler and redeem the record for a stamp. Also requires Machine Diagnostics."),0,TEXT("P_V3_Bearingset"),{FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartEscapement::StaticClass(),4), FItemAmount(UHWPartLog::StaticClass(),1), FItemAmount(UHWPartJig::StaticClass(),2)},{BaseHub5, UHWStudy01::StaticClass(), UHWPetrology::StaticClass()},{UHWMakeMakegauge::StaticClass(), UHWMakeInspectgauge::StaticClass(), UHWMakeCertifysurvey::StaticClass(), UHWMakeQuartzSort::StaticClass()},20);
+ GetMutableDefault<UHWStudy11>()->Setup(TEXT("Batch Testing"),TEXT("Project research. Batch four inspection records per pass in the precision assembler. Also requires Vacuum Deposition."),0,TEXT("P_V3_Sightpack"),{FItemAmount(UHWPartSightpack::StaticClass(),8), FItemAmount(UHWPartTriprelay::StaticClass(),4), FItemAmount(UHWPartRack::StaticClass(),1), FItemAmount(UHWPartSection::StaticClass(),4)},{BaseHub9, UHWStudy10::StaticClass(), UHWCoating::StaticClass()},{UHWMakeParallelinspection::StaticClass(), UHWMakeTestedManifold::StaticClass()},21);
+ GetMutableDefault<UHWStudy12>()->Setup(TEXT("Tin Prospecting"),TEXT("The field instrument locates the nearest tin-bearing siderite. Classify the ore, then pan heavy sand for cassiterite."),0,TEXT("P_V3_Prism"),{FItemAmount(UHWPartPrism::StaticClass(),3), FItemAmount(UHWPartPotting::StaticClass(),3), FItemAmount(UHWPartTrimvane::StaticClass(),3), FItemAmount(UHWPartLog::StaticClass(),6)},{BaseHub10, UHWStudy11::StaticClass(), UHWStudy06::StaticClass(), UHWEmission::StaticClass()},{},22);
+ GetMutableDefault<UHWFamily1>()->Setup(TEXT("Sheet-Metal Works"),TEXT("Feed awkward castings from a copper-rich sheet shop. Also requires Gauge Testing."),0,TEXT("P_V3_Sheet"),{FItemAmount(UHWPartSheet::StaticClass(),24), FItemAmount(UHWPartRibbon::StaticClass(),24), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub5, UHWStudy10::StaticClass(), UHWArchive::StaticClass()},{UHWMakeFoldedcasing::StaticClass(), UHWMakeSeamedtube::StaticClass(), UHWMakeJigGear::StaticClass()},23);
+ GetMutableDefault<UHWFamily2>()->Setup(TEXT("Instrument Wire"),TEXT("Use strip windings in place of a separate stator core. Pair contact plating with rolled spring stock to rebalance the sorter. Also requires Gauge Testing."),0,TEXT("P_V3_Spring"),{FItemAmount(UHWPartSpring::StaticClass(),40), FItemAmount(UHWPartGauze::StaticClass(),20), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub5, UHWStudy10::StaticClass(), UHWArchive::StaticClass()},{UHWMakeContactspring::StaticClass(), UHWMakePlatedcontacts::StaticClass(), UHWMakeWindCore::StaticClass(), UHWMakeRackRewire::StaticClass()},24);
+ GetMutableDefault<UHWFamily3>()->Setup(TEXT("Porcelain Works"),TEXT("Save tin at the cost of more kiln capacity. Also requires Sealed Terminals."),0,TEXT("P_V3_Insulator"),{FItemAmount(UHWPartInsulator::StaticClass(),20), FItemAmount(UHWPartBearingset::StaticClass(),12), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub7, UHWFamily1::StaticClass(), UHWFamily2::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeCeramicbearing::StaticClass(), UHWMakeGlazedswitch::StaticClass()},25);
+ GetMutableDefault<UHWFamily4>()->Setup(TEXT("Mountain Haulage"),TEXT("Use iron near the incline to shave copper and water freight. Also requires Palletized Freight."),0,TEXT("P_V3_Motor"),{FItemAmount(UHWPartMotor::StaticClass(),8), FItemAmount(UHWPartPressurebed::StaticClass(),8), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub7, UHWStudy07::StaticClass(), UHWArchive::StaticClass()},{UHWMakeChannelbed::StaticClass(), UHWMakeInertiamotor::StaticClass()},26);
+ GetMutableDefault<UHWFamily5>()->Setup(TEXT("Dry Cooling"),TEXT("Trade water for fuel. The still may have resin left over. Also requires Vacuum Pumps."),0,TEXT("P_V3_Sightglass"),{FItemAmount(UHWPartSightglass::StaticClass(),24), FItemAmount(UHWPartSeal::StaticClass(),10), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub9, UHWFamily4::StaticClass(), UHWPump::StaticClass()},{UHWMakeAircooledglass::StaticClass(), UHWMakeOilcoolant::StaticClass(), UHWMakeCoilHeat::StaticClass()},27);
+ GetMutableDefault<UHWFamily6>()->Setup(TEXT("Airframe Shop"),TEXT("Exchange quarry or bauxite demand for local thermal capacity. Also requires Vacuum Deposition."),0,TEXT("P_V3_Prism"),{FItemAmount(UHWPartPrism::StaticClass(),6), FItemAmount(UHWPartTrimvane::StaticClass(),2), FItemAmount(UHWPartPattern::StaticClass(),3)},{BaseHub10, UHWFamily5::StaticClass(), UHWCoating::StaticClass()},{UHWMakeFramedprism::StaticClass(), UHWMakeSteelspar::StaticClass()},28);
+ GetMutableDefault<UHWFamily7>()->Setup(TEXT("Mineral Paper"),TEXT("Insulate the electrical works with felt and card. The mill and the cold heads want the same kiln gas. Also requires Capacitor Winding."),0,TEXT("P_V3_Surveyroll"),{FItemAmount(UHWPartSurveyroll::StaticClass(),10), FItemAmount(UHWPartTriprelay::StaticClass(),2), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub7, UHWFamily2::StaticClass(), UHWWinding::StaticClass()},{UHWMakeFeltwoundcage::StaticClass(), UHWMakePrintedrelay::StaticClass(), UHWMakePhotoPattern::StaticClass()},29);
+ GetMutableDefault<UHWCycle1>()->Setup(TEXT("Closed-die forming"),TEXT("A hard die stamps several gears from one billet charge. A worn die keeps its steel. Dress the face with abrasive and send it back. Also requires Machine Diagnostics."),0,TEXT("P_V3_Die"),{FItemAmount(UHWProductSteelPlate::StaticClass(),12), FItemAmount(UHWPartGear::StaticClass(),20), FItemAmount(UHWProductCement::StaticClass(),30), FItemAmount(UHWPartJig::StaticClass(),3)},{BaseHub4, UHWStudy01::StaticClass()},{UHWMakeDieCut::StaticClass(), UHWMakeChargeDie::StaticClass(), UHWMakeStampGears::StaticClass(), UHWMakeDressDie::StaticClass()},30);
+ GetMutableDefault<UHWCycle2>()->Setup(TEXT("Water hardening"),TEXT("Cool entire racks of bearing races to harden the surface. The rack leaves the washer on its own belt. Also requires Altimeter."),0,TEXT("P_V3_BearingTray"),{FItemAmount(UHWPartBearingset::StaticClass(),6), FItemAmount(UHWProductSteelPipe::StaticClass(),20), FItemAmount(UHWPartSpring::StaticClass(),8)},{BaseHub4, UHWStudy04::StaticClass()},{UHWMakeBendTray::StaticClass(), UHWMakeTurnRace::StaticClass(), UHWMakeAlloyRace::StaticClass(), UHWMakeLoadTray::StaticClass(), UHWMakeImmerse::StaticClass()},31);
+ GetMutableDefault<UHWCycle3>()->Setup(TEXT("Copper filtration"),TEXT("A reusable filter recovers copper and mineral salts from wet ore. Use the smelting furnace directly where water is scarce. Also requires Ion Exchange."),0,TEXT("P_V3_FilterFrame"),{FItemAmount(UHWProductCopperSheet::StaticClass(),20), FItemAmount(UHWPartClinker::StaticClass(),12), FItemAmount(UHWPartGauze::StaticClass(),15), FItemAmount(UHWPartCopperMatte::StaticClass(),6)},{BaseHub6, UHWExchange::StaticClass()},{UHWMakeWetCopper::StaticClass(), UHWMakeFilterPress::StaticClass(), UHWMakePackFilter::StaticClass(), UHWMakeStripFilter::StaticClass(), UHWMakeSaltLeach::StaticClass(), UHWMakeSaltResin::StaticClass(), UHWMakeGoldWash::StaticClass()},32);
+ GetMutableDefault<UHWCycle4>()->Setup(TEXT("Electroforming"),TEXT("Transfer electrical work between sites in rechargeable cells. Return the discharged cell to the acid plant. Also requires Switchgear."),0,TEXT("P_V3_ChargedCell"),{FItemAmount(UHWPartCellStack::StaticClass(),4), FItemAmount(UHWProductAluminumCasing::StaticClass(),12), FItemAmount(UHWProductCircuitBoard::StaticClass(),10)},{BaseHub8, UHWSwitchgear::StaticClass()},{UHWMakeNewCell::StaticClass(), UHWMakeChargeCell::StaticClass(), UHWMakeFitCore::StaticClass(), UHWMakeElectroMotor::StaticClass()},33);
+ GetMutableDefault<UHWBrick>()->Setup(TEXT("Firebrick"),TEXT("Project research. Separate the clay fraction from wet chalk. Divert the excess meal to cement or precast work. Also requires Altimeter."),0,TEXT("P_V3_Fireclay"),{FItemAmount(UHWPartMarl::StaticClass(),48), FItemAmount(UHWPartSumppack::StaticClass(),2), FItemAmount(UHWPartCoke::StaticClass(),6), FItemAmount(UHWPartFlux::StaticClass(),4)},{BaseHub4, UHWStudy04::StaticClass()},{UHWMakeElutriate::StaticClass(), UHWMakePressBrick::StaticClass(), UHWMakeFireBrick::StaticClass()},34);
+ GetMutableDefault<UHWPackFire>()->Setup(TEXT("Pack Hardening"),TEXT("Project research. Pack steel pins in carbon, fire the case and break the seal in an Ore Separator. Route spent cases back to the workshop. Also requires Machine Diagnostics."),0,TEXT("P_V3_Saggar"),{FItemAmount(UHWPartFireclay::StaticClass(),10), FItemAmount(UHWPartSpindle::StaticClass(),12), FItemAmount(UHWPartCoalFines::StaticClass(),16)},{UHWBrick::StaticClass(), UHWStudy01::StaticClass()},{UHWMakeBuildCase::StaticClass(), UHWMakeSealCase::StaticClass(), UHWMakeShakeOut::StaticClass(), UHWMakeReline::StaticClass()},35);
+ GetMutableDefault<UHWMortar>()->Setup(TEXT("Kiln Repairs"),TEXT("Fire in an ash bed or bind chipped brick into lining. Useful where boiler ash accumulates."),0,TEXT("P_V3_Greenware"),{FItemAmount(UHWPartFireclay::StaticClass(),8), FItemAmount(UHWPartFlyAsh::StaticClass(),12), FItemAmount(UHWPartLiner::StaticClass(),3)},{UHWBrick::StaticClass()},{UHWMakeAshBrick::StaticClass(), UHWMakePatch::StaticClass()},36);
+ GetMutableDefault<UHWReface>()->Setup(TEXT("Case Rebuilding"),TEXT("Rebuild cases in pairs from unfired stock. A second route empties the return belt into a cement line."),0,TEXT("P_V3_SpentCase"),{FItemAmount(UHWPartSpentCase::StaticClass(),4), FItemAmount(UHWPartGreenware::StaticClass(),12)},{UHWPackFire::StaticClass(), UHWMortar::StaticClass()},{UHWMakeRefacePair::StaticClass(), UHWMakeGrog::StaticClass(), UHWMakeLinerReclaim::StaticClass()},37);
+}
+static void HWSetupCatalogue1480(UClass* BaseHardDrive, UClass* BaseHub1, UClass* BaseHub4, UClass* BaseHub6, UClass* BaseHub7, UClass* BaseHub8, UClass* BaseHub9, UClass* BaseHub10, UClass* BaseHub11)
+{
+ GetMutableDefault<UHWGlazing>()->Setup(TEXT("Salt Glaze"),TEXT("Project research. Mill quartz into slip with recovered salt and softened water. Fire two porcelain shells at a time. Also requires Ion Exchange."),0,TEXT("P_V3_Porcelain"),{FItemAmount(UHWPartClay::StaticClass(),20), FItemAmount(UHWPartSaltBlock::StaticClass(),8), FItemAmount(UHWPartCeramicBed::StaticClass(),8)},{UHWPackFire::StaticClass(), UHWExchange::StaticClass()},{UHWMakeGlazeMill::StaticClass(), UHWMakePorcelainFire::StaticClass()},38);
+ GetMutableDefault<UHWFeedthrough>()->Setup(TEXT("Sealed Terminals"),TEXT("Project research. A copper conductor passes through the shell. The same sealed terminal fits a switchboard or a vacuum chamber. Also requires Production Monitor."),0,TEXT("P_V3_Bushing"),{FItemAmount(UHWPartPorcelain::StaticClass(),8), FItemAmount(UHWPartContact::StaticClass(),12), FItemAmount(UHWPartTapBox::StaticClass(),4)},{UHWGlazing::StaticClass(), UHWStudy02::StaticClass()},{UHWMakeInsert::StaticClass()},39);
+ GetMutableDefault<UHWPorous>()->Setup(TEXT("Porous Ceramics"),TEXT("Make hard filter media at a ceramic works. Spent exchange medium supplies the pore former. Also requires Copper filtration."),0,TEXT("P_V3_CeramicBed"),{FItemAmount(UHWPartPorcelain::StaticClass(),6), FItemAmount(UHWPartFilterFrame::StaticClass(),4), FItemAmount(UHWPartFireclay::StaticClass(),8)},{UHWFeedthrough::StaticClass(), UHWCycle3::StaticClass()},{UHWMakeBedFire::StaticClass(), UHWMakePorousFilter::StaticClass()},40);
+ GetMutableDefault<UHWChain>()->Setup(TEXT("Chain Drives"),TEXT("Project research. Pin paired links together. Use lifting chains for grid assembly and traction equipment. Also requires Pack Hardening."),0,TEXT("P_V3_LeafChain"),{FItemAmount(UHWPartHardenedPin::StaticClass(),18), FItemAmount(UHWPartStripCoil::StaticClass(),8), FItemAmount(UHWPartSheave::StaticClass(),2)},{BaseHub4, UHWPackFire::StaticClass()},{UHWMakeHangSkip::StaticClass(), UHWMakePinLinks::StaticClass()},41);
+ GetMutableDefault<UHWRigging>()->Setup(TEXT("Lifting Frames"),TEXT("Assemble chain hoists or assemble skips without a separate sheave line."),0,TEXT("P_V3_HaulSkip"),{FItemAmount(UHWPartLeafChain::StaticClass(),12), FItemAmount(UHWPartHoistcrate::StaticClass(),1)},{UHWStudy07::StaticClass()},{UHWMakeChainSkip::StaticClass(), UHWMakeChainWinch::StaticClass()},42);
+ GetMutableDefault<UHWHoistTest>()->Setup(TEXT("Load Testing"),TEXT("Measure the pins under load. The test consumes the pins and saves a check valve per record. Also requires Chain Drives."),0,TEXT("P_V3_HardenedPin"),{FItemAmount(UHWPartLeafChain::StaticClass(),4), FItemAmount(UHWPartGauge::StaticClass(),4), FItemAmount(UHWPartJig::StaticClass(),2)},{UHWStudy10::StaticClass(), UHWChain::StaticClass()},{UHWMakePinTest::StaticClass()},43);
+ GetMutableDefault<UHWFailure>()->Setup(TEXT("Condition Monitoring"),TEXT("Build a governor and a service kit around a common stock of hardened pins. Also requires Load Testing."),0,TEXT("P_V3_Gauge"),{FItemAmount(UHWPartTestrecord::StaticClass(),10), FItemAmount(UHWPartGovernor::StaticClass(),4)},{UHWStudy02::StaticClass(), UHWHoistTest::StaticClass()},{UHWMakePinGovernor::StaticClass(), UHWMakePinKit::StaticClass()},44);
+ GetMutableDefault<UHWExchange>()->Setup(TEXT("Ion Exchange"),TEXT("Project research. Soften water for glaze and paper. Regenerate exhausted beds with brine. Evaporation leaves a salt cake for the ceramic works."),0,TEXT("P_V3_Zeolite"),{FItemAmount(UHWPartFlyAsh::StaticClass(),30), FItemAmount(UHWPartMineralSalt::StaticClass(),20), FItemAmount(UHWPartQuicklime::StaticClass(),10)},{BaseHub6, UHWStudy04::StaticClass()},{UHWMakeGrowBed::StaticClass(), UHWMakeSoften::StaticClass(), UHWMakeRechargeBed::StaticClass(), UHWMakeCrystallise::StaticClass(), UHWMakeRedox::StaticClass()},45);
+ GetMutableDefault<UHWPolishWater>()->Setup(TEXT("Brine Recovery"),TEXT("Dissolve salt cake to reduce the fresh brine requirement. Leave enough for porcelain."),0,TEXT("P_V3_SaltBlock"),{FItemAmount(UHWPartWetZeolite::StaticClass(),4), FItemAmount(UHWPartSaltBlock::StaticClass(),12)},{UHWExchange::StaticClass()},{UHWMakeSaltReturn::StaticClass(), UHWMakeAshless::StaticClass()},46);
+ GetMutableDefault<UHWTailWater>()->Setup(TEXT("Tailings Recovery"),TEXT("Divert water treatment waste into chemical production or use it to recover clay from bauxite residue."),0,TEXT("P_V3_WetZeolite"),{FItemAmount(UHWPartGypsum::StaticClass(),24), FItemAmount(UHWPartMineralfiller::StaticClass(),8)},{BaseHub8, UHWPolishWater::StaticClass(), UHWStudy05::StaticClass()},{UHWMakeClayReturn::StaticClass(), UHWMakeGypsumReturn::StaticClass()},47);
+ GetMutableDefault<UHWThinStrip>()->Setup(TEXT("Foil Rolling"),TEXT("Project research. Roll thin copper for wound elements. Recover etching flakes as foil at the alloy furnace. Also requires Gauge Testing."),0,TEXT("P_V3_Foil"),{FItemAmount(UHWProductCopperSheet::StaticClass(),24), FItemAmount(UHWPartGauge::StaticClass(),6)},{BaseHub6, UHWStudy10::StaticClass()},{UHWMakeRollFoil::StaticClass(), UHWMakeCastFoil::StaticClass()},48);
+ GetMutableDefault<UHWLacquer>()->Setup(TEXT("Electrical Insulation"),TEXT("Project research. Dissolve pitch in solvent. Saturate mineral paper in varnish with softened rinse water. Also requires Ion Exchange."),0,TEXT("P_V3_Dielectric"),{FItemAmount(UHWPartCardstock::StaticClass(),20), FItemAmount(UHWPartBleach::StaticClass(),8), FItemAmount(UHWPartFoil::StaticClass(),8)},{BaseHub7, UHWThinStrip::StaticClass(), UHWExchange::StaticClass()},{UHWMakeMakeVarnish::StaticClass(), UHWMakeCoatStock::StaticClass()},49);
+ GetMutableDefault<UHWArcBreak>()->Setup(TEXT("Arc Control"),TEXT("Project research. Combine a spring return and a coil with sealed contacts. Switchboards use two contactors. Also requires Sealed Terminals."),0,TEXT("P_V3_Contactor"),{FItemAmount(UHWPartBushing::StaticClass(),6), FItemAmount(UHWPartCoil::StaticClass(),12), FItemAmount(UHWPartContact::StaticClass(),16)},{UHWThinStrip::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeArcSwitch::StaticClass()},50);
+ GetMutableDefault<UHWSequencing>()->Setup(TEXT("Switch Interlocks"),TEXT("Project research. Wire a contactor to an etched control panel for a compact trip relay."),0,TEXT("P_V3_Triprelay"),{FItemAmount(UHWPartContactor::StaticClass(),4), FItemAmount(UHWPartGovernor::StaticClass(),4)},{UHWArcBreak::StaticClass(), BaseHub7},{UHWMakeInterlocked::StaticClass()},51);
+ GetMutableDefault<UHWWinding>()->Setup(TEXT("Capacitor Winding"),TEXT("Project research. Wind the paper between copper strips. Terminate the roll and seal it in a casing. Also requires Sealed Terminals."),0,TEXT("P_V3_WoundFoil"),{FItemAmount(UHWPartDielectric::StaticClass(),12), FItemAmount(UHWPartFoil::StaticClass(),24), FItemAmount(UHWPartContact::StaticClass(),8)},{UHWLacquer::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeSpiralWind::StaticClass(), UHWMakeCloseCan::StaticClass()},52);
+ GetMutableDefault<UHWSwitchgear>()->Setup(TEXT("Switchgear"),TEXT("Project research. Build switchgear for freight terminals and high-power plant. Keep some capacitors on a separate belt for drives."),0,TEXT("P_V3_Cubicle"),{FItemAmount(UHWPartContactor::StaticClass(),4), FItemAmount(UHWPartCapacitor::StaticClass(),4), FItemAmount(UHWPartTapBox::StaticClass(),6), FItemAmount(UHWPartRack::StaticClass(),2)},{UHWWinding::StaticClass(), UHWSequencing::StaticClass()},{UHWMakeBreakerPanel::StaticClass()},53);
+ GetMutableDefault<UHWTraction>()->Setup(TEXT("Variable Speed Drives"),TEXT("Project research. Pair a control cabinet with an inverter. Send complete drives to the gantry for traction units. Also requires Chain Drives."),0,TEXT("P_V3_DrivePack"),{FItemAmount(UHWPartInverter::StaticClass(),3), FItemAmount(UHWPartCubicle::StaticClass(),2), FItemAmount(UHWPartLeafChain::StaticClass(),4)},{UHWSwitchgear::StaticClass(), UHWChain::StaticClass()},{UHWMakeTractionunit::StaticClass(), UHWMakeSpeedDrive::StaticClass()},54);
+ GetMutableDefault<UHWOilFilm>()->Setup(TEXT("Film Capacitors"),TEXT("Wind polymer film instead of mineral paper. Impregnate the winding with insulating varnish on a wet assembly line. Also requires Mineral Paper."),0,TEXT("P_V3_Capacitor"),{FItemAmount(UHWPartMaskFilm::StaticClass(),8), FItemAmount(UHWPartWoundFoil::StaticClass(),4)},{UHWWinding::StaticClass(), UHWFamily7::StaticClass()},{UHWMakeFilmWind::StaticClass(), UHWMakeWetCan::StaticClass()},55);
+ GetMutableDefault<UHWBusbars>()->Setup(TEXT("Busbar Assembly"),TEXT("Plate a branch of the distribution grid with copper reclaimed from etching. Save wire at the junction box line. Also requires Copper filtration."),0,TEXT("P_V3_TapBox"),{FItemAmount(UHWPartCopperFlake::StaticClass(),10), FItemAmount(UHWPartContactor::StaticClass(),4)},{UHWSwitchgear::StaticClass(), UHWCycle3::StaticClass()},{UHWMakeBusTap::StaticClass(), UHWMakeBusSwitch::StaticClass()},56);
+ GetMutableDefault<UHWFormSeal>()->Setup(TEXT("Flexible Seals"),TEXT("Project research. Form a corrugated coupling so a pump can run without shaking the chamber. Also requires Variable Speed Drives."),0,TEXT("P_V3_Bellows"),{FItemAmount(UHWProductAluminumCasing::StaticClass(),16), FItemAmount(UHWPartSeal::StaticClass(),8), FItemAmount(UHWPartDrivePack::StaticClass(),1)},{BaseHub8, UHWTraction::StaticClass()},{UHWMakeHydroform::StaticClass()},57);
+ GetMutableDefault<UHWPump>()->Setup(TEXT("Vacuum Pumps"),TEXT("Project research. Pair a compression stage with its drive and a flexible inlet. Share pump production with the orbital order. Also requires Chain Drives."),0,TEXT("P_V3_BackingPump"),{FItemAmount(UHWPartBellows::StaticClass(),6), FItemAmount(UHWPartHardenedPin::StaticClass(),12), FItemAmount(UHWPartDriveShaft::StaticClass(),4)},{UHWFormSeal::StaticClass(), UHWChain::StaticClass()},{UHWMakeVacPump::StaticClass()},58);
+ GetMutableDefault<UHWWindow>()->Setup(TEXT("Optical Seals"),TEXT("Project research. Seal a polished optical flat against the metal bellows. Reserve viewports for the coating chamber. Also requires Sealed Terminals."),0,TEXT("P_V3_Viewport"),{FItemAmount(UHWPartBushing::StaticClass(),4), FItemAmount(UHWPartOpticalFlat::StaticClass(),6), FItemAmount(UHWPartSeal::StaticClass(),8)},{UHWFormSeal::StaticClass(), UHWFeedthrough::StaticClass()},{UHWMakeSealGlass::StaticClass()},59);
+ GetMutableDefault<UHWTrap>()->Setup(TEXT("Cold Traps"),TEXT("Project research. Condense vapour before it reaches the pump. Feed the trap with coolant from the jacket line."),0,TEXT("P_V3_ColdTrap"),{FItemAmount(UHWPartBackingPump::StaticClass(),2), FItemAmount(UHWPartColdhead::StaticClass(),2), FItemAmount(UHWPartJacket::StaticClass(),6)},{BaseHub9, UHWPump::StaticClass()},{UHWMakeTrapVapour::StaticClass()},60);
+ GetMutableDefault<UHWOpticalTools>()->Setup(TEXT("Mirror Blanks"),TEXT("Project research. Bond a polished flat to a stiff aluminium carrier. The chamber puts the reflective film on the front face."),0,TEXT("P_V3_MirrorBlank"),{FItemAmount(UHWPartViewport::StaticClass(),2), FItemAmount(UHWPartInterferometer::StaticClass(),1), FItemAmount(UHWPartOpticalFlat::StaticClass(),8)},{UHWWindow::StaticClass()},{UHWMakeMountBlank::StaticClass(), UHWMakeVeinMirror::StaticClass()},61);
+ GetMutableDefault<UHWCoating>()->Setup(TEXT("Vacuum Deposition"),TEXT("Project research. Evacuate the chamber and deposit aluminium onto blanks. Clean and return the chamber after each batch. Also requires Thin Film Sources."),0,TEXT("P_V3_VacuumBench"),{FItemAmount(UHWPartMirrorBlank::StaticClass(),4), FItemAmount(UHWPartColdTrap::StaticClass(),2), FItemAmount(UHWPartViewport::StaticClass(),2)},{UHWTrap::StaticClass(), UHWOpticalTools::StaticClass(), UHWEvaporation::StaticClass()},{UHWMakeChamber::StaticClass(), UHWMakeChargeChamber::StaticClass(), UHWMakeReleaseMirrors::StaticClass()},62);
+ GetMutableDefault<UHWEmission>()->Setup(TEXT("Emission Spectroscopy"),TEXT("Project research. Align a prism with two front-surface mirrors. The last orbital shipment needs instruments for material analysis. Also requires Alloy Sampling."),0,TEXT("P_V3_Spectrometer"),{FItemAmount(UHWPartMirror::StaticClass(),6), FItemAmount(UHWPartPrism::StaticClass(),3), FItemAmount(UHWPartTestrecord::StaticClass(),8)},{BaseHub10, UHWSampling::StaticClass()},{UHWMakeCloudengine::StaticClass(), UHWMakeSpectrum::StaticClass(), UHWMakeMeasure::StaticClass()},63);
+ GetMutableDefault<UHWOpticalSort>()->Setup(TEXT("Optical Inspection"),TEXT("Adapt finished optics to guidance systems or reject flaws on a second pass through the clean room. Also requires Tin Scanner."),0,TEXT("P_V3_Mirror"),{FItemAmount(UHWPartSpectrometer::StaticClass(),2), FItemAmount(UHWPartTestrecord::StaticClass(),6), FItemAmount(UHWPartSection::StaticClass(),5)},{UHWEmission::StaticClass(), UHWStudy12::StaticClass()},{UHWMakeMirrorDrive::StaticClass(), UHWMakeSpectralTest::StaticClass(), UHWMakeCoreRead::StaticClass(), UHWMakeGradedSand::StaticClass()},64);
+ GetMutableDefault<UHWEvaporation>()->Setup(TEXT("Thin Film Sources"),TEXT("Project research. Line a ceramic dish with graphite. Fill the dish with aluminium and prepare a fresh getter for each vacuum cycle. Also requires Optical Seals."),0,TEXT("P_V3_Crucible"),{FItemAmount(UHWPartFireclay::StaticClass(),10), FItemAmount(UHWPartGraphiteRod::StaticClass(),8), FItemAmount(UHWPartViewport::StaticClass(),2)},{UHWFeedthrough::StaticClass(), UHWWindow::StaticClass()},{UHWMakeFireCup::StaticClass(), UHWMakeSource::StaticClass(), UHWMakeGetterStack::StaticClass()},65);
+ GetMutableDefault<UHWGetterReturn>()->Setup(TEXT("Getter Recycling"),TEXT("Strip the spent filters from oil refining. Clean their housings and repack them as getter cartridges for the coating line. Also requires Thin Film Sources."),0,TEXT("P_V3_Getter"),{FItemAmount(UHWPartGetter::StaticClass(),4), FItemAmount(UHWPartCrucible::StaticClass(),4)},{BaseHub9, UHWCycle4::StaticClass(), UHWEvaporation::StaticClass()},{UHWMakeGetterCharge::StaticClass(), UHWMakeReturnGetter::StaticClass(), UHWMakeCleanGetter::StaticClass()},66);
+ GetMutableDefault<UHWSampling>()->Setup(TEXT("Alloy Sampling"),TEXT("Project research. Section bearing steel and establish an optical reference for the first spectrometer."),0,TEXT("P_V3_Sample"),{FItemAmount(UHWPartInterferometer::StaticClass(),2), FItemAmount(UHWPartMirror::StaticClass(),4), FItemAmount(UHWPartBearingSteel::StaticClass(),8)},{UHWStudy11::StaticClass()},{UHWMakeSliceTest::StaticClass(), UHWMakeOptRef::StaticClass(), UHWMakeSectionStandard::StaticClass()},67);
+ GetMutableDefault<UHWCertification>()->Setup(TEXT("Certified Alloys"),TEXT("Process a different steel lot with a certified sample, or trade a stack of spectrum records for calibrated components. Also requires Emission Spectroscopy."),0,TEXT("P_V3_Assay"),{FItemAmount(UHWPartAssay::StaticClass(),6), FItemAmount(UHWPartStandard::StaticClass(),1), FItemAmount(UHWPartLog::StaticClass(),3)},{UHWSampling::StaticClass(), UHWEmission::StaticClass()},{UHWMakeCertifiedSteel::StaticClass(), UHWMakeGrade::StaticClass(), UHWMakeAcceptance::StaticClass(), UHWMakeSortedCharge::StaticClass()},68);
+ GetMutableDefault<UHWDiamondTools>()->Setup(TEXT("Diamond Tooling"),TEXT("Dress an entire rack of worn dies with a single diamond. Divert the remaining concrete to construction."),0,TEXT("P_V3_Die"),{FItemAmount(UHWPartWornDie::StaticClass(),8), FItemAmount(UHWProductDiamond::StaticClass(),2)},{BaseHub10, UHWCycle1::StaticClass(), UHWCycle2::StaticClass()},{UHWMakeDiamondDress::StaticClass()},69);
+ GetMutableDefault<UHWPetrology>()->Setup(TEXT("Core Library"),TEXT("Log a polished section against a copper witness sample. Bring the log to the drawing office or use it to qualify an instrument."),0,TEXT("P_V3_Section"),{FItemAmount(UHWPartSection::StaticClass(),3), FItemAmount(UHWPartChalcopyrite::StaticClass(),8)},{BaseHub1, BaseHub11},{UHWMakeReadCore::StaticClass()},70);
+ GetMutableDefault<UHWArchive>()->Setup(TEXT("Recovered Drawings"),TEXT("Recover the drawing archive from one crash-site drive. Punch three pattern cards at a time with a log, a drill jig and a survey stamp."),0,TEXT("P_V3_Pattern"),{FItemAmount(BaseHardDrive,1), FItemAmount(UHWPartLog::StaticClass(),2), FItemAmount(UHWPartJig::StaticClass(),1)},{UHWPetrology::StaticClass(), UHWStudy10::StaticClass()},{UHWMakeTracePattern::StaticClass()},71);
+ GetMutableDefault<UHWGasWorks>()->Setup(TEXT("Smelter Gas Recovery"),TEXT("Collect sulphur dioxide from matte conversion. Scrub it with chalk for gypsum or recover the sulphur as process acid."),0,TEXT("P_V3_SmelterGas"),{FItemAmount(UHWPartCopperMatte::StaticClass(),12), FItemAmount(UHWPartQuicklime::StaticClass(),8), FItemAmount(UHWPartCuTube::StaticClass(),12)},{UHWStudy05::StaticClass()},{UHWMakeBlowMatte::StaticClass(), UHWMakeBreakTap::StaticClass(), UHWMakeSlagGrit::StaticClass(), UHWMakeSlagConcrete::StaticClass(), UHWMakeScrubOffgas::StaticClass(), UHWMakeOffgasAcid::StaticClass()},72);
+ GetMutableDefault<UHWTankhouse>()->Setup(TEXT("Copper Electrorefining"),TEXT("Cast anodes, run the refining bath and strip the cathodes. The residue carries traces of precious metals. Also requires Foil Rolling."),0,TEXT("P_V3_CuCathode"),{FItemAmount(UHWPartCopper::StaticClass(),20), FItemAmount(UHWPartCuMesh::StaticClass(),6), FItemAmount(UHWProductSulfuricAcid::StaticClass(),4000)},{UHWGasWorks::StaticClass(), BaseHub8, UHWThinStrip::StaticClass()},{UHWMakeAnodeCast::StaticClass(), UHWMakeCathodePlate::StaticClass(), UHWMakeStripRack::StaticClass(), UHWMakeAnodeRecovery::StaticClass(), UHWMakeCathodeRod::StaticClass(), UHWMakeCathodeFoil::StaticClass(), UHWMakeVeinSlime::StaticClass()},73);
+ GetMutableDefault<UHWHub11>()->Setup(TEXT("Outpost 4 / Sample laboratory"),TEXT("Bring a cut core. The MAM can compare polished sections with samples from a copper seam."),1,TEXT("P_V3_Core"),{FItemAmount(UHWPartCore::StaticClass(),3), FItemAmount(UHWPartSpindle::StaticClass(),10), FItemAmount(UHWPartCuRod::StaticClass(),12), FItemAmount(UHWPartRivets::StaticClass(),24)},{},{UHWMakeQuartzBreak::StaticClass(), UHWMakeSulfurBreak::StaticClass(), UHWMakeGoldBreak::StaticClass(), UHWMakeVioletBreak::StaticClass(), UHWMakeMountSection::StaticClass()},74);
+ GetMutableDefault<UHWHub12>()->Setup(TEXT("Outpost 5 / Steam plant"),TEXT("Prime the coal supply with graded bituminous coal. Keep water flowing while the first fuel arrives."),3,TEXT("P_V3_Sumppack"),{FItemAmount(UHWProductRotor::StaticClass(),20), FItemAmount(UHWPartSumppack::StaticClass(),4), FItemAmount(UHWProductIronPlateReinforced::StaticClass(),30), FItemAmount(UHWProductCable::StaticClass(),60)},{},{UHWMakeScreenCoal::StaticClass(), UHWMakeCoalSteam::StaticClass(), UHWMakeCokeSteam::StaticClass(), UHWMakeExpandSteam::StaticClass(), UHWMakeRecoverWater::StaticClass(), UHWMakeAshCement::StaticClass(), UHWMakeCureAsh::StaticClass(), UHWMakeCastPanel::StaticClass(), UHWMakeBlendedBinder::StaticClass(), UHWPlaceBoiler::StaticClass(), UHWPlaceSteamTurbine::StaticClass()},75);
+ GetMutableDefault<UHWHub13>()->Setup(TEXT("Outpost 6 / Freight handling"),TEXT("Send heavy parts to an outlying mine. Bring back graded mineral loads."),3,TEXT("P_V3_Cablehoist"),{FItemAmount(UHWProductModularFrame::StaticClass(),15), FItemAmount(UHWPartCablehoist::StaticClass(),4), FItemAmount(UHWProductRotor::StaticClass(),25)},{},{UHWMakeRimTurn::StaticClass(), UHWMakeStrand::StaticClass(), UHWMakeLiftIronLoad::StaticClass(), UHWMakeLiftIronReturn::StaticClass(), UHWMakeLiftCopperLoad::StaticClass(), UHWMakeLiftCopperReturn::StaticClass(), UHWMakeLiftCoalLoad::StaticClass(), UHWMakeLiftCoalReturn::StaticClass(), UHWMakeLiftStoneLoad::StaticClass(), UHWMakeLiftStoneReturn::StaticClass(), UHWMakeLiftAshLoad::StaticClass(), UHWMakeLiftAshReturn::StaticClass(), UHWMakeLiftPanelsLoad::StaticClass(), UHWMakeLiftPanelsReturn::StaticClass(), UHWMakeLiftSteelLoad::StaticClass(), UHWMakeLiftSteelReturn::StaticClass(), UHWPlaceRopeway::StaticClass()},76);
+ GetMutableDefault<UHWHub14>()->Setup(TEXT("Outpost 4 / Powered conveyors"),TEXT("Build drives and frames for the next belt speed. Unlocks Mine Head blueprints. Build with steel and bearings after Basic Steel Production. Supply water from Coal Power and keep both outputs clear."),3,TEXT("P_V3_Drum"),{FItemAmount(UHWProductIronPlateReinforced::StaticClass(),20), FItemAmount(UHWPartDrum::StaticClass(),6), FItemAmount(UHWPartChannel::StaticClass(),30)},{},{UHWMakeMineIron::StaticClass(), UHWMakeMineCopper::StaticClass(), UHWMakeMineStone::StaticClass(), UHWMakeMineCoal::StaticClass(), UHWPlaceMineHead::StaticClass()},77);
+}
+static void HWSetupCatalogue1520(UClass* BaseHub1, UClass* BaseHub3, UClass* BaseHub4, UClass* BaseHub5, UClass* BaseHub6, UClass* BaseHub11, UClass* BaseHub15)
+{
+ GetMutableDefault<UHWHub15>()->Setup(TEXT("Outpost 7 / Fluid handling"),TEXT("Fill and empty drums at opposite ends of a freight line. Allow space for the return belt."),5,TEXT("P_V3_Casing"),{FItemAmount(UHWProductPlastic::StaticClass(),160), FItemAmount(UHWProductSteelPipe::StaticClass(),40), FItemAmount(UHWPartValvechest::StaticClass(),10)},{},{UHWPlaceFiller::StaticClass()},78);
+ GetMutableDefault<UHWHub16>()->Setup(TEXT("Outpost 10 / Power conversion"),TEXT("Separate uraninite with water. Keep the ore line shielded and provide a route for the residue."),8,TEXT("P_V3_Veinstone"),{FItemAmount(UHWProductComputerSuper::StaticClass(),24), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),50), FItemAmount(UHWPartCompressor::StaticClass(),24), FItemAmount(UHWPartTriprelay::StaticClass(),60)},{},{UHWMakeGreenWash::StaticClass()},79);
+ GetMutableDefault<UHWHub17>()->Setup(TEXT("Outpost 12 / Control core"),TEXT("Mount the servo drives alongside the timing lattice."),9,TEXT("P_V3_Servodrive"),{FItemAmount(UHWProductTimeCrystal::StaticClass(),24), FItemAmount(UHWProductFicsiteMesh::StaticClass(),100), FItemAmount(UHWPartServodrive::StaticClass(),12), FItemAmount(UHWProductComputerSuper::StaticClass(),40), FItemAmount(UHWPartRack::StaticClass(),8)},{},{UHWMakePrintedServo::StaticClass(), UHWMakePrecisionDrive::StaticClass(), UHWMakePhotoServo::StaticClass()},80);
+ GetMutableDefault<UHWDPMField>()->Setup(TEXT("Field metallurgy"),TEXT("Unlocks iron offcut remelting, coarse copper smelting, copper wire rod casting."),0,TEXT("P_V3_Iron"),{FItemAmount(UHWPartSiderite::StaticClass(),10), FItemAmount(UHWPartChalcopyrite::StaticClass(),5), FItemAmount(UHWPartMarl::StaticClass(),5)},{BaseHub1, UHWDPCField::StaticClass(), UHWWorksTimber::StaticClass(), UHWWorksStone::StaticClass()},{UHWMakeDPMI05::StaticClass(), UHWMakeDPMC01::StaticClass(), UHWMakeDPMC02::StaticClass(), UHWMakeDPMC06::StaticClass(), UHWMakeDPML18::StaticClass(), UHWMakeFineMix::StaticClass(), UHWMakeMatteCampaign::StaticClass(), UHWMakeCopperRecovery::StaticClass(), UHWMakeRecoveredBar::StaticClass()},81);
+ GetMutableDefault<UHWDPMWorkshop>()->Setup(TEXT("General metalworking"),TEXT("Unlocks channel rolling, iron pipe forming, rebar rolling."),0,TEXT("P_V3_Channel"),{FItemAmount(UHWPartSheet::StaticClass(),20), FItemAmount(UHWProductIronRod::StaticClass(),20), FItemAmount(UHWProductWire::StaticClass(),30)},{BaseHub3, UHWDPMField::StaticClass(), UHWWorksRolling::StaticClass()},{UHWMakeDPMI06::StaticClass(), UHWMakeDPMI11::StaticClass(), UHWMakeDPMI12::StaticClass(), UHWMakeDPMC04::StaticClass(), UHWMakeDPMC05a::StaticClass(), UHWMakeDPMQ03::StaticClass()},82);
+ GetMutableDefault<UHWDPMSort>()->Setup(TEXT("Dry mineral recovery"),TEXT("Unlocks mine backfill blending."),0,TEXT("P_V3_Crush"),{FItemAmount(UHWPartSheet::StaticClass(),30), FItemAmount(UHWPartRivets::StaticClass(),20), FItemAmount(UHWProductWire::StaticClass(),20)},{BaseHub3, UHWDPMWorkshop::StaticClass(), UHWWorksSort::StaticClass()},{UHWMakeDPML16::StaticClass()},83);
+ GetMutableDefault<UHWDPMTin>()->Setup(TEXT("Tin and bearing bronze"),TEXT("Unlocks heavy-sand separation, tin reduction, bearing bronze alloy."),0,TEXT("P_V3_Tinfines"),{FItemAmount(UHWPartBlackSand::StaticClass(),10), FItemAmount(UHWPartCopper::StaticClass(),10), FItemAmount(UHWProductIronRod::StaticClass(),10)},{BaseHub4, UHWDPMSort::StaticClass(), UHWDPCGrow::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksTimber::StaticClass(), UHWWorksCasting::StaticClass(), UHWWorksAssembly::StaticClass()},{UHWMakeDPMT01::StaticClass(), UHWMakeDPMT03::StaticClass(), UHWMakeDPMT04::StaticClass(), UHWMakeDPMT05::StaticClass(), UHWMakeDPMT06::StaticClass(), UHWMakeDPMT07::StaticClass(), UHWMakeDPMT08::StaticClass()},84);
+ GetMutableDefault<UHWDPMSteel>()->Setup(TEXT("Workshop steel"),TEXT("Unlocks workshop steel, steel sections, steel plate."),0,TEXT("P_V3_Steel"),{FItemAmount(UHWPartIron::StaticClass(),30), FItemAmount(UHWPartDPCharcoal::StaticClass(),10), FItemAmount(UHWPartRivets::StaticClass(),10)},{BaseHub4, UHWDPMWorkshop::StaticClass(), UHWWorksCasting::StaticClass(), UHWWorksRolling::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksTimber::StaticClass()},{UHWMakeDPMI14::StaticClass(), UHWMakeDPMI15::StaticClass(), UHWMakeDPMI16::StaticClass(), UHWMakeDPMI17::StaticClass(), UHWMakeDPMI18::StaticClass()},85);
+ GetMutableDefault<UHWDPMFurnace>()->Setup(TEXT("Integrated ironworks"),TEXT("Unlocks small hearth pig-iron refining, steel offcut recovery, cassiterite ore concentration."),0,TEXT("P_V3_DPPigIron"),{FItemAmount(UHWPartGirder::StaticClass(),30), FItemAmount(UHWPartGear::StaticClass(),10), FItemAmount(UHWPartFlux::StaticClass(),20)},{BaseHub4, UHWDPMSteel::StaticClass(), UHWDPMSort::StaticClass(), UHWDPUWater::StaticClass(), UHWDPCCarbon::StaticClass(), UHWWorksCasting::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksRolling::StaticClass()},{UHWMakeDPMI20::StaticClass(), UHWMakeDPMI26::StaticClass(), UHWMakeDPMT02::StaticClass(), UHWMakeDPMP01::StaticClass(), UHWMakeDPMI29::StaticClass(), UHWMakeGiltContact::StaticClass()},86);
+ GetMutableDefault<UHWDPMHeavy>()->Setup(TEXT("Rail and heavy forgings"),TEXT("Unlocks axle forging, railway wheel profiling, workshop pressure shells."),0,TEXT("P_V3_DPRail"),{FItemAmount(UHWPartGirder::StaticClass(),50), FItemAmount(UHWPartBearingset::StaticClass(),10), FItemAmount(UHWPartSpindle::StaticClass(),10), FItemAmount(UHWPartDPPreciousConcentrate::StaticClass(),4)},{BaseHub5, UHWDPMFurnace::StaticClass(), UHWDPMTin::StaticClass(), UHWWorksWheels::StaticClass(), UHWWorksGlass::StaticClass()},{UHWMakeDPMI23::StaticClass(), UHWMakeDPMI25::StaticClass(), UHWMakeDPMI30::StaticClass()},87);
+ GetMutableDefault<UHWDPMOxygen>()->Setup(TEXT("Oxygen steelmaking"),TEXT("Unlocks oxygen steel refining."),0,TEXT("P_V3_Steel"),{FItemAmount(UHWPartSteel::StaticClass(),50), FItemAmount(UHWPartCuTube::StaticClass(),20), FItemAmount(UHWPartSeal::StaticClass(),10), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub6, UHWDPMHeavy::StaticClass(), UHWDPUSwing::StaticClass(), UHWArchive::StaticClass(), UHWWorksConverter::StaticClass()},{UHWMakeDPMI21::StaticClass()},88);
+ GetMutableDefault<UHWDPMLime>()->Setup(TEXT("Lime and fired clay"),TEXT("Unlocks foundation lime mix, flux blending, hydrated lime."),0,TEXT("P_V3_Flux"),{FItemAmount(UHWPartQuicklime::StaticClass(),20), FItemAmount(UHWPartSheet::StaticClass(),10), FItemAmount(UHWPartDPWood::StaticClass(),10)},{BaseHub4, UHWDPMField::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksStone::StaticClass(), UHWWorksTimber::StaticClass()},{UHWMakeDPML03::StaticClass(), UHWMakeDPML04::StaticClass(), UHWMakeDPML05::StaticClass(), UHWMakeDPML06::StaticClass(), UHWMakeDPMK02::StaticClass(), UHWMakeDPMK03::StaticClass(), UHWMakeDPMQ01::StaticClass(), UHWMakeDPMQ04::StaticClass()},89);
+ GetMutableDefault<UHWDPMCement>()->Setup(TEXT("Cement works"),TEXT("Unlocks clinker burning, portland cement grinding, blended slag cement."),0,TEXT("P_V3_DPRawMeal"),{FItemAmount(UHWPartRefractory::StaticClass(),30), FItemAmount(UHWPartGirder::StaticClass(),20), FItemAmount(UHWPartGear::StaticClass(),5)},{BaseHub4, UHWDPMLime::StaticClass(), UHWDPMSteel::StaticClass(), UHWDPMSort::StaticClass(), UHWWorksKilns::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksStone::StaticClass()},{UHWMakeDPML08::StaticClass(), UHWMakeDPML10::StaticClass(), UHWMakeDPML11::StaticClass(), UHWMakeDPML12::StaticClass(), UHWMakeDPML15::StaticClass(), UHWMakeDPML17::StaticClass(), UHWMakeDPMK06::StaticClass(), UHWMakeDPBBackfillroad::StaticClass()},90);
+ GetMutableDefault<UHWDPMGlass>()->Setup(TEXT("District glassworks"),TEXT("Unlocks porcelain body, electrical insulators, glass tube drawing."),0,TEXT("P_V3_DPPorcelainBody"),{FItemAmount(UHWPartDPGlass::StaticClass(),20), FItemAmount(UHWPartRefractory::StaticClass(),20), FItemAmount(UHWPartGirder::StaticClass(),10)},{BaseHub4, UHWDPMSteel::StaticClass(), UHWDPCWater::StaticClass(), UHWDPMLime::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksKilns::StaticClass(), UHWWorksGlass::StaticClass()},{UHWMakeDPMK04::StaticClass(), UHWMakeDPMK05::StaticClass(), UHWMakeDPMQ08::StaticClass(), UHWMakeDPMQ09::StaticClass()},91);
+ GetMutableDefault<UHWDPMFibre>()->Setup(TEXT("Glass fibre and conductor finishes"),TEXT("Unlocks enamelled winding wire, glass fibre drawing, enamelled industrial winding."),0,TEXT("P_V3_DPEnamelledWire"),{FItemAmount(UHWPartDPGlass::StaticClass(),40), FItemAmount(UHWProductWire::StaticClass(),50), FItemAmount(UHWPartResin::StaticClass(),10), FItemAmount(UHWPartDPGlassTube::StaticClass(),8)},{BaseHub6, UHWDPMGlass::StaticClass(), UHWDPMCopper::StaticClass(), UHWDPCResin::StaticClass(), UHWDPMCement::StaticClass(), UHWWorksFibre::StaticClass(), UHWWorksCoils::StaticClass()},{UHWMakeDPMC11::StaticClass(), UHWMakeDPMQ10::StaticClass(), UHWMakeDPLEnamelledwindings::StaticClass()},92);
+ GetMutableDefault<UHWDPCField>()->Setup(TEXT("Field fuel and fibre"),TEXT("Unlocks strip a fibre cutting."),0,TEXT("P_V3_DPWood"),{FItemAmount(UHWPartSheet::StaticClass(),8)},{BaseHub1, BaseHub11, UHWWorksTimber::StaticClass()},{UHWMakeDPCFieldFibre::StaticClass(), UHWMakeFibreMealEarly::StaticClass()},93);
+ GetMutableDefault<UHWDPCGrow>()->Setup(TEXT("Cultivated fibre and timber"),TEXT("Unlocks break native sulfur, compost bark and fibre, timber and fibre compost."),0,TEXT("P_V3_DPCoal"),{FItemAmount(UHWPartDPWood::StaticClass(),20), FItemAmount(UHWPartDPFibre::StaticClass(),10)},{BaseHub4, UHWDPCField::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksPulp::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksAssembly::StaticClass()},{UHWMakeDPCSulfur::StaticClass(), UHWMakeDPCCompost::StaticClass(), UHWMakeDPCStartCompost::StaticClass(), UHWMakeDPCTrees::StaticClass(), UHWMakeDPCFibreCrop::StaticClass(), UHWMakeDPCOilCrop::StaticClass(), UHWMakeDPCSeedOil::StaticClass(), UHWMakeDPCSeedCompost::StaticClass(), UHWMakeDPCPlantLube::StaticClass(), UHWMakeDPCPacking::StaticClass(), UHWMakeDPCGreenCompost::StaticClass(), UHWMakeDPCScrapCompost::StaticClass(), UHWMakeDPBPropagateTree::StaticClass(), UHWMakeDPBPropagateFibre::StaticClass()},94);
+ GetMutableDefault<UHWDPCPaper>()->Setup(TEXT("Pulp and paper"),TEXT("Unlocks plain paper web."),0,TEXT("P_V3_DPPulp"),{FItemAmount(UHWPartDPFibre::StaticClass(),20), FItemAmount(UHWPartSheet::StaticClass(),10)},{BaseHub3, UHWDPCGrow::StaticClass(), UHWWorksPulp::StaticClass()},{UHWMakeDPCPaper::StaticClass()},95);
+ GetMutableDefault<UHWDPCResin>()->Setup(TEXT("Forest resins and insulation"),TEXT("Unlocks formulate woodland solvent, pulp short fibre, treat electrical insulation paper."),0,TEXT("P_V3_Resin"),{FItemAmount(UHWPartDPWood::StaticClass(),30), FItemAmount(UHWPartCardstock::StaticClass(),20), FItemAmount(UHWProductWire::StaticClass(),10)},{BaseHub4, UHWDPCPaper::StaticClass(), UHWDPCWater::StaticClass(), UHWWorksChemistry::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksPulp::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksSteam::StaticClass()},{UHWMakeDPCTurpentine::StaticClass(), UHWMakeDPCShortPulp::StaticClass(), UHWMakeDPCInsulationPaper::StaticClass(), UHWMakeDPCCoatedPaper::StaticClass(), UHWMakeDPCLongFilter::StaticClass(), UHWMakeDPCRope::StaticClass(), UHWMakeDPBHeatTurpentine::StaticClass()},96);
+ GetMutableDefault<UHWDPCPulping>()->Setup(TEXT("Chemical pulp recovery"),TEXT("Unlocks digest wood pulp, charge fresh pulping liquor, recover pulp chemicals and heat."),0,TEXT("P_V3_DPWoodChip"),{FItemAmount(UHWPartCardstock::StaticClass(),60), FItemAmount(UHWPartQuicklime::StaticClass(),20), FItemAmount(UHWPartGirder::StaticClass(),10), FItemAmount(UHWPartPattern::StaticClass(),1)},{BaseHub5, UHWDPCWater::StaticClass(), UHWDPCResin::StaticClass(), UHWArchive::StaticClass(), UHWWorksPaper::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksCarbon::StaticClass(), UHWWorksChemistry::StaticClass(), UHWWorksStone::StaticClass()},{UHWMakeDPCKraft::StaticClass(), UHWMakeDPCWhiteLiquorStart::StaticClass(), UHWMakeDPCLiquorRecovery::StaticClass(), UHWMakeDPCRecaustic::StaticClass(), UHWMakeDPCLimeMud::StaticClass()},97);
+ GetMutableDefault<UHWDPCWater>()->Setup(TEXT("Process water and filter media"),TEXT("Unlocks wash used filter cloth, neutral process-water treatment, leach wood ash."),0,TEXT("P_V3_DPProcessWater"),{FItemAmount(UHWPartDPFilterCloth::StaticClass(),6), FItemAmount(UHWPartSheet::StaticClass(),10)},{BaseHub3, UHWDPCGrow::StaticClass(), UHWWorksWash::StaticClass()},{UHWMakeDPCClothWash::StaticClass(), UHWMakeDPCWaterPurge::StaticClass(), UHWMakeDPCPotash::StaticClass(), UHWMakeDPReworkCloth::StaticClass()},98);
+ GetMutableDefault<UHWDPCBoilerFeed>()->Setup(TEXT("Boiler feed preparation"),TEXT("Unlocks polish returned condensate, mineral scale milling."),0,TEXT("P_V3_DPDeminWater"),{FItemAmount(UHWPartCuTube::StaticClass(),20)},{BaseHub5, UHWDPCWater::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksStone::StaticClass()},{UHWMakeDPCCondensate::StaticClass(), UHWMakeDPReworkScale::StaticClass()},99);
+ GetMutableDefault<UHWDPCBrine>()->Setup(TEXT("Brine concentration"),TEXT("Unlocks concentrate raw brine, crystallise salt, finish mother liquor."),0,TEXT("P_V3_DPConcentratedBrine"),{FItemAmount(UHWPartQuicklime::StaticClass(),10), FItemAmount(UHWPartDPGypsumBoard::StaticClass(),10)},{BaseHub6, UHWDPCBoilerFeed::StaticClass(), UHWDPCAcid::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksStone::StaticClass()},{UHWMakeDPCBrineConcentrate::StaticClass(), UHWMakeDPCSalt::StaticClass(), UHWMakeDPCBrinePurge::StaticClass()},100);
+ GetMutableDefault<UHWDPCAlkali>()->Setup(TEXT("Brine electrochemistry"),TEXT("Unlocks brine electrolysis, convert surplus chlorine to treatment reagent, tertiary process-water recovery."),0,TEXT("P_V3_Caustic"),{FItemAmount(UHWPartDPSalt::StaticClass(),40), FItemAmount(UHWPartRibbon::StaticClass(),20), FItemAmount(UHWPartDPCeramic::StaticClass(),10)},{BaseHub6, UHWDPCBrine::StaticClass(), UHWDPMLime::StaticClass(), UHWDPCAcid::StaticClass(), UHWDPUFreight::StaticClass(), UHWWorksChemistry::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksDrums::StaticClass(), UHWWorksGlass::StaticClass(), UHWWorksSort::StaticClass(), BaseHub15},{UHWMakeDPCAlkali::StaticClass(), UHWMakeDPCHypochlorite::StaticClass(), UHWMakeDPCTertiaryWater::StaticClass(), UHWMakeDPCChlorineCapture::StaticClass(), UHWMakeDPCSoda::StaticClass(), UHWMakeDPCDesiccant::StaticClass(), UHWMakeDPCSaltDust::StaticClass(), UHWMakeDPUAciddrum::StaticClass(), UHWMakeDPUAcidunload::StaticClass(), UHWMakeDPLSodaglass::StaticClass(), UHWMakeDPBAlkalineutralise::StaticClass(), UHWMakeDPBSodaneutralise::StaticClass(), UHWMakeDPCarbonation::StaticClass(), UHWMakeDPReworkWaste::StaticClass()},101);
+ GetMutableDefault<UHWDPCCarbon>()->Setup(TEXT("Coke and tar recovery"),TEXT("Unlocks briquette coke fines, steam-activate porous carbon, distil coal tar."),0,TEXT("P_V3_Coke"),{FItemAmount(UHWPartDPCoal::StaticClass(),60), FItemAmount(UHWPartDPCharcoal::StaticClass(),30), FItemAmount(UHWPartRefractory::StaticClass(),10)},{BaseHub4, UHWDPCField::StaticClass(), UHWDPMLime::StaticClass(), UHWDPCPaper::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksStone::StaticClass(), UHWWorksCarbon::StaticClass(), UHWWorksChemistry::StaticClass(), UHWWorksSteam::StaticClass()},{UHWMakeDPCCokeFinish::StaticClass(), UHWMakeDPCActivatedCarbon::StaticClass(), UHWMakeDPCTarDistill::StaticClass(), UHWMakeDPCTarHeat::StaticClass(), UHWMakeDPCCreosote::StaticClass(), UHWMakeDPCPitchCoat::StaticClass(), UHWMakeDPCLightFuel::StaticClass(), UHWMakeDPCHeavyHeat::StaticClass(), UHWMakeDPCPhenolResin::StaticClass(), UHWMakeDPBHeatCreosote::StaticClass(), UHWMakeDPBHeatPhenol::StaticClass(), UHWMakeDPBHeatPitch::StaticClass(), UHWMakeDPBHeatLiquidFuel::StaticClass()},102);
+ GetMutableDefault<UHWDPMCopper>()->Setup(TEXT("District copper smelting"),TEXT("Unlocks copper tube drawing, copper mesh weaving."),0,TEXT("P_V3_CuTube"),{FItemAmount(UHWPartRibbon::StaticClass(),30), FItemAmount(UHWPartGirder::StaticClass(),10), FItemAmount(UHWPartSpindle::StaticClass(),4)},{BaseHub4, UHWDPMSteel::StaticClass(), UHWDPCCarbon::StaticClass(), UHWDPUWater::StaticClass(), UHWWorksRolling::StaticClass(), UHWWorksAssembly::StaticClass()},{UHWMakeDPMC05::StaticClass(), UHWMakeDPMC10::StaticClass()},103);
+ GetMutableDefault<UHWDPCAcid>()->Setup(TEXT("Sulfur gas and mineral acids"),TEXT("Unlocks prepare sulfur burner gas, scrub sulfur-bearing gas with lime, press gypsum board."),0,TEXT("P_V3_SmelterGas"),{FItemAmount(UHWPartDPSulfur::StaticClass(),20), FItemAmount(UHWPartQuicklime::StaticClass(),10), FItemAmount(UHWPartDPCeramic::StaticClass(),8)},{BaseHub4, UHWDPCWater::StaticClass(), UHWDPMCopper::StaticClass(), UHWDPMLime::StaticClass(), UHWWorksCarbon::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksStone::StaticClass()},{UHWMakeDPCSulfurGas::StaticClass(), UHWMakeDPCGasScrub::StaticClass(), UHWMakeDPCGypsum::StaticClass(), UHWMakeDPBDewater::StaticClass(), UHWMakeDPReworkFill::StaticClass()},104);
+ GetMutableDefault<UHWDPCOil>()->Setup(TEXT("Petroleum fractions"),TEXT("Unlocks separate oily water, hydrotreat middle distillate, make lubricating oil."),0,TEXT("P_V3_DPDesaltedCrude"),{FItemAmount(UHWPartGirder::StaticClass(),30), FItemAmount(UHWPartCuTube::StaticClass(),20), FItemAmount(UHWPartDPFilterCloth::StaticClass(),10)},{BaseHub6, UHWDPCBoilerFeed::StaticClass(), UHWDPCAcid::StaticClass(), UHWDPCAlkali::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksChemistry::StaticClass(), UHWWorksCarbon::StaticClass(), UHWWorksCooling::StaticClass(), UHWWorksSort::StaticClass()},{UHWMakeDPCOilyWater::StaticClass(), UHWMakeDPCDiesel::StaticClass(), UHWMakeDPCLube::StaticClass(), UHWMakeDPCCrack::StaticClass(), UHWMakeDPCGasSteam::StaticClass(), UHWMakeDPCNaphthaFuel::StaticClass(), UHWMakeDPBHeatPropylene::StaticClass(), UHWMakeDPBHeatEthylene::StaticClass(), UHWMakeDPBHeatButadiene::StaticClass(), UHWMakeDPReworkSludge::StaticClass()},105);
+ GetMutableDefault<UHWDPCPolymer>()->Setup(TEXT("Industrial polymers"),TEXT("Unlocks neutralise spent acid, polymerise ethylene, make epoxy system."),0,TEXT("P_V3_Gypsum"),{FItemAmount(UHWPartResin::StaticClass(),20), FItemAmount(UHWPartDPSulfur::StaticClass(),20), FItemAmount(UHWPartGirder::StaticClass(),10), FItemAmount(UHWPartDPDustSuppressant::StaticClass(),4), FItemAmount(UHWPartPattern::StaticClass(),2)},{BaseHub6, UHWDPCOil::StaticClass(), UHWDPCAlkali::StaticClass(), UHWDPUFreight::StaticClass(), UHWDPMFibre::StaticClass(), UHWArchive::StaticClass(), UHWWorksChemistry::StaticClass(), UHWWorksOil::StaticClass(), UHWWorksStone::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksWash::StaticClass(), UHWWorksPrinted::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksGlass::StaticClass()},{UHWMakeDPCAcidNeutral::StaticClass(), UHWMakeDPCPlastic::StaticClass(), UHWMakeDPCEpoxy::StaticClass(), UHWMakeDPCRubber::StaticClass(), UHWMakeDPCCarbonBlack::StaticClass(), UHWMakeDPCSeals::StaticClass(), UHWMakeDPCRubberReclaim::StaticClass(), UHWMakeDPCSolvent::StaticClass(), UHWMakeDPCCoolant::StaticClass(), UHWMakeDPCSolventReclaim::StaticClass(), UHWMakeDPCOilReclaim::StaticClass(), UHWMakeDPComposite::StaticClass()},106);
+ GetMutableDefault<UHWDPAField>()->Setup(TEXT("Field instruments"),TEXT("Unlocks mechanical survey compass."),0,TEXT("P_V3_DPSurveyCompass"),{FItemAmount(UHWPartIron::StaticClass(),10), FItemAmount(UHWProductWire::StaticClass(),20)},{BaseHub1, UHWDPMField::StaticClass(), UHWWorksTools::StaticClass()},{UHWMakeDPACompass::StaticClass()},107);
+ GetMutableDefault<UHWDPAControls>()->Setup(TEXT("Coils and contacts"),TEXT("Unlocks workshop repair kit, workshop motor."),0,TEXT("P_V3_ServiceKit"),{FItemAmount(UHWProductWire::StaticClass(),40), FItemAmount(UHWPartSheet::StaticClass(),20), FItemAmount(UHWPartDPFibre::StaticClass(),20)},{BaseHub3, UHWDPAField::StaticClass(), UHWDPMLime::StaticClass()},{UHWMakeDPARepairKit::StaticClass(), UHWMakeDPAMotor::StaticClass()},108);
+ GetMutableDefault<UHWDPAInstruments>()->Setup(TEXT("Process instruments"),TEXT("Unlocks relay panel, bimetal thermostat, paper insulated winding."),0,TEXT("P_V3_DPRelayPanel"),{FItemAmount(UHWPartDPGlass::StaticClass(),20), FItemAmount(UHWPartCuTube::StaticClass(),10), FItemAmount(UHWPartBronze::StaticClass(),10)},{BaseHub4, UHWDPAControls::StaticClass(), UHWDPCResin::StaticClass(), UHWDPMGlass::StaticClass(), UHWDPMTin::StaticClass(), UHWWorksControl::StaticClass(), UHWWorksCoils::StaticClass()},{UHWMakeDPARelayPanel::StaticClass(), UHWMakeDPAThermostat::StaticClass(), UHWMakeDPAInsulatedCoil::StaticClass(), UHWMakeDPAInstrument::StaticClass()},109);
+ GetMutableDefault<UHWDPASwitchgear>()->Setup(TEXT("Industrial distribution"),TEXT("Unlocks mechanical circuit breaker, industrial switch panel, wound alternator."),0,TEXT("P_V3_DPCircuitBreaker"),{FItemAmount(UHWPartTriprelay::StaticClass(),20), FItemAmount(UHWPartInsulator::StaticClass(),20), FItemAmount(UHWPartGirder::StaticClass(),20), FItemAmount(UHWPartDPCoatedPaper::StaticClass(),12)},{BaseHub5, UHWDPAInstruments::StaticClass(), UHWWorksControl::StaticClass()},{UHWMakeDPABreaker::StaticClass(), UHWMakeDPASwitchPanel::StaticClass(), UHWMakeDPAAlternator::StaticClass(), UHWMakeDPATripUnit::StaticClass(), UHWMakeDPAFreightRelay::StaticClass()},110);
+ GetMutableDefault<UHWDPALaminate>()->Setup(TEXT("Laminated circuits"),TEXT("Unlocks copper etchant recovery, etchant rinse conditioning, etch sludge stabilisation."),0,TEXT("P_V3_DPCladPanel"),{FItemAmount(UHWPartDPInsulationPaper::StaticClass(),40), FItemAmount(UHWPartResin::StaticClass(),20), FItemAmount(UHWPartSolderWire::StaticClass(),10), FItemAmount(UHWPartRibbon::StaticClass(),20)},{BaseHub6, UHWDPASwitchgear::StaticClass(), UHWDPMCement::StaticClass(), UHWDPCAcid::StaticClass(), UHWWorksPrinted::StaticClass(), UHWWorksCoils::StaticClass(), UHWWorksControl::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksGlass::StaticClass()},{UHWMakeDPAEtchantRecovery::StaticClass(), UHWMakeDPAEtchantRinse::StaticClass(), UHWMakeDPAEtchSludge::StaticClass(), UHWMakeDPAResistor::StaticClass(), UHWMakeDPAPaperCapacitor::StaticClass(), UHWMakeDPAControlBoard::StaticClass(), UHWMakeDPReworkSlab::StaticClass()},111);
+ GetMutableDefault<UHWDPUField>()->Setup(TEXT("Field utilities"),TEXT("Unlocks mineral-filler roadbed, keep tree seed stock, unpack tree seed."),0,TEXT("P_V3_DPRoadbedFill"),{FItemAmount(UHWPartSheet::StaticClass(),8)},{BaseHub4, UHWDPMField::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksSort::StaticClass(), UHWWorksTools::StaticClass()},{UHWMakeDPUMineralfill::StaticClass(), UHWMakeDPUSeedstore::StaticClass(), UHWMakeDPUSeedunpack::StaticClass(), UHWMakeDPUFibreseedstore::StaticClass(), UHWMakeDPUFibreseedunpack::StaticClass(), UHWMakeDPBAggregateroad::StaticClass(), UHWMakeDPBChalkroad::StaticClass()},112);
+ GetMutableDefault<UHWDPUWater>()->Setup(TEXT("Pumped utilities"),TEXT("Unlocks centrifugal pump, process valve, ropeway carrier."),0,TEXT("P_V3_DPCompressedAir"),{FItemAmount(UHWProductIronRod::StaticClass(),20), FItemAmount(UHWProductWire::StaticClass(),40)},{BaseHub4, UHWDPUField::StaticClass(), UHWDPCWater::StaticClass(), UHWDPMLime::StaticClass(), UHWDPAField::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksAir::StaticClass(), UHWWorksTools::StaticClass()},{UHWMakeDPUPump::StaticClass(), UHWMakeDPUValve::StaticClass(), UHWMakeDPUCablecarrier::StaticClass(), UHWMakeDPURope::StaticClass(), UHWMakeDPUCablesupport::StaticClass(), UHWMakeDPUStructure::StaticClass(), UHWMakeDPUSurveytools::StaticClass(), UHWMakeDPUPpe::StaticClass(), UHWMakeDPBRivetedpump::StaticClass(), UHWMakeDPFilter::StaticClass()},113);
+ GetMutableDefault<UHWDPUSteam>()->Setup(TEXT("Steam plant"),TEXT("Unlocks spent refractory crushing, recycled refractory brick, steel wire rope."),0,TEXT("P_V3_DPGrog"),{FItemAmount(UHWPartGirder::StaticClass(),20), FItemAmount(UHWPartCuTube::StaticClass(),20), FItemAmount(UHWPartDPProtectiveClothing::StaticClass(),2), FItemAmount(UHWPartDPSurveyTool::StaticClass(),1)},{BaseHub4, UHWDPUWater::StaticClass(), UHWDPCResin::StaticClass(), UHWDPMFurnace::StaticClass(), UHWWorksStone::StaticClass(), UHWWorksKilns::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksRoad::StaticClass(), UHWWorksSteam::StaticClass(), UHWWorksTools::StaticClass()},{UHWMakeDPMK07::StaticClass(), UHWMakeDPMK08::StaticClass(), UHWMakeDPUWirerope::StaticClass(), UHWMakeDPULiningreturn::StaticClass(), UHWMakeDPUTrackbelt::StaticClass(), UHWMakeDPUPipesection::StaticClass(), UHWMakeDPUTractor::StaticClass(), UHWMakeDPUTrailer::StaticClass(), UHWMakeDPUDeck::StaticClass(), UHWMakeDPURoadwheel::StaticClass(), UHWMakeDPBSteamdump::StaticClass()},114);
+ GetMutableDefault<UHWDPUFreight>()->Setup(TEXT("District freight"),TEXT("Unlocks bearing relining, bearing endurance test, reusable cargo frame."),0,TEXT("P_V3_Bearingset"),{FItemAmount(UHWPartDPRail::StaticClass(),40), FItemAmount(UHWPartDPRailwayWheel::StaticClass(),8), FItemAmount(UHWPartBearingset::StaticClass(),8), FItemAmount(UHWPartDPHaulTractor::StaticClass(),1), FItemAmount(UHWPartDPCargoTrailer::StaticClass(),1), FItemAmount(UHWPartDPRopewayCarrier::StaticClass(),2)},{BaseHub5, UHWDPUSteam::StaticClass(), UHWDPMHeavy::StaticClass(), UHWWorksCasting::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksRail::StaticClass(), UHWWorksPrecast::StaticClass(), UHWWorksTools::StaticClass()},{UHWMakeDPMT09::StaticClass(), UHWMakeDPUBearingtest::StaticClass(), UHWMakeDPUFrame::StaticClass(), UHWMakeDPUAxleassembly::StaticClass(), UHWMakeDPUSteamloco::StaticClass(), UHWMakeDPUWagon::StaticClass(), UHWMakeDPUUtilitykit::StaticClass(), UHWMakeDPUSitehoist::StaticClass(), UHWMakeDPFoundations::StaticClass(), UHWMakeDPTrack::StaticClass(), UHWMakeDPDrain::StaticClass(), UHWMakeOilPolish::StaticClass(), UHWMakeBearingInspect::StaticClass(), UHWMakeAxleMatched::StaticClass()},115);
+ GetMutableDefault<UHWDPAAssembly1>()->Setup(TEXT("Load qualification"),TEXT("Unlocks tension member, qualified hoist assembly, load-handling qualification module."),0,TEXT("P_V3_DPTensionMember"),{FItemAmount(UHWPartGirder::StaticClass(),50), FItemAmount(UHWPartDPRelayPanel::StaticClass(),5), FItemAmount(UHWPartHaulRope::StaticClass(),20)},{BaseHub5, UHWDPASwitchgear::StaticClass(), UHWDPUFreight::StaticClass(), UHWWorksGlass::StaticClass(), UHWWorksHandling::StaticClass(), UHWWorksControl::StaticClass(), UHWWorksPrecast::StaticClass()},{UHWMakeDPATensionMember::StaticClass(), UHWMakeDPAHoistAssembly::StaticClass(), UHWMakeDPALoadModule::StaticClass(), UHWMakeDPPanel::StaticClass()},116);
+ GetMutableDefault<UHWDPAAssembly2>()->Setup(TEXT("Thermal and drive qualification"),TEXT("Unlocks process thermal skid, automated load-handling module."),0,TEXT("P_V3_DPThermalSkid"),{FItemAmount(UHWPartMotor::StaticClass(),10), FItemAmount(UHWPartGauge::StaticClass(),10), FItemAmount(UHWPartSeal::StaticClass(),20)},{BaseHub6, UHWDPAAssembly1::StaticClass(), UHWDPALaminate::StaticClass(), UHWWorksHandling::StaticClass(), UHWWorksPrecast::StaticClass()},{UHWMakeDPAThermalSkid::StaticClass(), UHWMakeDPAAutomatedLoad::StaticClass()},117);
+}
+static void HWSetupCatalogue1560(UClass* BaseHub0, UClass* BaseHub1, UClass* BaseHub2, UClass* BaseHub3, UClass* BaseHub4, UClass* BaseHub5, UClass* BaseHub6, UClass* BaseHub10, UClass* BaseHub11, UClass* BaseHub12, UClass* BaseHub13)
+{
+ GetMutableDefault<UHWDPUCooling>()->Setup(TEXT("Condensing power"),TEXT("Unlocks startup exhaust condensation, coke boiler, gas boiler."),0,TEXT("P_V3_Steam"),{FItemAmount(UHWPartCuTube::StaticClass(),60), FItemAmount(UHWPartGirder::StaticClass(),40), FItemAmount(UHWPartSeal::StaticClass(),20)},{BaseHub5, UHWDPUSteam::StaticClass(), UHWWorksSteam::StaticClass(), UHWWorksCooling::StaticClass(), UHWWorksWash::StaticClass()},{UHWMakeDPUExhaustvent::StaticClass(), UHWMakeDPUBoilercoke::StaticClass(), UHWMakeDPUBoilergas::StaticClass(), UHWMakeDPUCondensate::StaticClass(), UHWMakeDPUTower::StaticClass(), UHWMakeDPUBlowdown::StaticClass(), UHWMakeDPUDrycooling::StaticClass(), UHWMakeDPUBoilercoal::StaticClass(), UHWMakeDPHx::StaticClass()},118);
+ GetMutableDefault<UHWDPUHeat>()->Setup(TEXT("Regional heat supply"),TEXT("Unlocks regenerate wet desiccant, instrument air drying, flexible hose."),0,TEXT("P_V3_DPDesiccantCartridge"),{FItemAmount(UHWPartDPPressureShell::StaticClass(),10), FItemAmount(UHWPartSeal::StaticClass(),20), FItemAmount(UHWPartLiftpump::StaticClass(),4)},{BaseHub6, UHWDPUCooling::StaticClass(), UHWDPUFreight::StaticClass(), UHWDPCAlkali::StaticClass(), UHWDPAInstruments::StaticClass(), UHWWorksCooling::StaticClass(), UHWWorksAir::StaticClass(), UHWWorksRoad::StaticClass(), UHWWorksAssembly::StaticClass(), UHWWorksRail::StaticClass(), UHWWorksCoils::StaticClass(), UHWWorksGlass::StaticClass(), UHWWorksTools::StaticClass()},{UHWMakeDPCDesiccantRegen::StaticClass(), UHWMakeDPUDesiccantuse::StaticClass(), UHWMakeDPUHose::StaticClass(), UHWMakeDPUTire::StaticClass(), UHWMakeDPUSteelbelt::StaticClass(), UHWMakeDPUTruck::StaticClass(), UHWMakeDPUDieselengine::StaticClass(), UHWMakeDPUTankwagon::StaticClass(), UHWMakeDPUAirfilter::StaticClass(), UHWMakeDPPneumatic::StaticClass()},119);
+ GetMutableDefault<UHWDPUSwing>()->Setup(TEXT("Small industrial gas supply"),TEXT("Unlocks bright annealed wire."),0,TEXT("P_V3_DPOxygen"),{FItemAmount(UHWPartLiftpump::StaticClass(),4), FItemAmount(UHWPartCheckvalve::StaticClass(),8), FItemAmount(UHWPartDPFilterCloth::StaticClass(),12), FItemAmount(UHWPartDPAirFilter::StaticClass(),4)},{BaseHub6, UHWDPUHeat::StaticClass(), UHWWorksCoils::StaticClass()},{UHWMakeDPBlanket::StaticClass()},120);
+ GetMutableDefault<UHWWorksTimber>()->Setup(TEXT("Timber and Charcoal"),TEXT("The Timber Splitter supplies sawn timber. The Smelting Furnace can turn it into charcoal or use charcoal to recover more iron from crushed siderite."),1,TEXT("P_V3_DPCharcoal"),{FItemAmount(UHWPartSheet::StaticClass(),6), FItemAmount(UHWPartRivets::StaticClass(),8), FItemAmount(UHWPartCuRod::StaticClass(),3)},{BaseHub0},{UHWMakeDPCFieldWood::StaticClass(), UHWMakeDPCCharcoal::StaticClass(), UHWMakeDPMI02::StaticClass(), UHWMakeSeedMealEarly::StaticClass(), UHWMakeAshFill::StaticClass(), UHWMakeSlagBase::StaticClass(), UHWMakeBaseMix::StaticClass(), UHWPlaceDPTimberSplitter::StaticClass()},121);
+ GetMutableDefault<UHWWorksRolling>()->Setup(TEXT("Continuous Rolling"),TEXT("The Rolling Mill gains high-yield sheet, round bar and wire recipes. Offcuts leave on the second belt."),1,TEXT("P_V3_Sheet"),{FItemAmount(UHWPartDPCharcoal::StaticClass(),5), FItemAmount(UHWPartIron::StaticClass(),12), FItemAmount(UHWPartGear::StaticClass(),4)},{UHWWorksTimber::StaticClass(), BaseHub1},{UHWMakeDPMI03::StaticClass(), UHWMakeDPMI04::StaticClass(), UHWMakeDPMC03::StaticClass(), UHWMakeReturnBar::StaticClass(), UHWMakeWireEnds::StaticClass()},122);
+ GetMutableDefault<UHWWorksStone>()->Setup(TEXT("Stone and Lime"),TEXT("The Ore Crusher separates chalk into aggregate and ground chalk. The Rotary Kiln burns chalk into quicklime."),1,TEXT("P_V3_LimeMeal"),{FItemAmount(UHWPartLimeMeal::StaticClass(),12), FItemAmount(UHWPartChannel::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),4)},{BaseHub2, UHWWorksTimber::StaticClass()},{UHWMakeDPML01::StaticClass(), UHWMakeDPML02::StaticClass(), UHWMakeDPML14::StaticClass(), UHWPlaceKiln::StaticClass()},123);
+ GetMutableDefault<UHWWorksTools>()->Setup(TEXT("Field Tools"),TEXT("The Workshop Bench handles field repairs and small batches of round bar and wire."),1,TEXT("P_V3_DPSurveyCompass"),{FItemAmount(UHWPartCore::StaticClass(),2), FItemAmount(UHWProductWire::StaticClass(),12), FItemAmount(UHWPartRivets::StaticClass(),12)},{BaseHub11},{UHWMakeDPBHandrod::StaticClass(), UHWMakeDPBHandwire::StaticClass(), UHWPlaceDPWorkshopBench::StaticClass()},124);
+ GetMutableDefault<UHWWorksCasting>()->Setup(TEXT("Pattern Casting"),TEXT("Unlocks Alloy Furnace, Fastener cutting, Small shaft turning, Gear cutting, Cast machine housings, Foundry sand grading."),2,TEXT("P_V3_Casing"),{FItemAmount(UHWPartCasing::StaticClass(),3), FItemAmount(UHWPartFlywheel::StaticClass(),4), FItemAmount(UHWPartSheet::StaticClass(),16)},{BaseHub3, UHWWorksRolling::StaticClass()},{UHWMakeDPMI07::StaticClass(), UHWMakeDPMI08::StaticClass(), UHWMakeDPMI09::StaticClass(), UHWMakeDPMI10::StaticClass(), UHWMakeDPMQ02::StaticClass(), UHWPlaceAlloypot::StaticClass()},125);
+ GetMutableDefault<UHWWorksSort>()->Setup(TEXT("Bulk Screening"),TEXT("The Ore Separator sorts siderite into crushed ore, heavy sand and aggregate. The Industrial Mixer blends mineral batches."),2,TEXT("P_V3_Crush"),{FItemAmount(UHWPartDPAggregate::StaticClass(),10), FItemAmount(UHWPartLimeMeal::StaticClass(),5), FItemAmount(UHWPartGauze::StaticClass(),3)},{UHWWorksStone::StaticClass(), UHWWorksRolling::StaticClass(), BaseHub3},{UHWMakeDPMI13::StaticClass(), UHWPlaceMixer::StaticClass()},126);
+ GetMutableDefault<UHWWorksAssembly>()->Setup(TEXT("Production Tooling"),TEXT("Unlocks Assembly Line, Cargo pallet, Weave filter cloth."),2,TEXT("P_V3_Jig"),{FItemAmount(UHWPartCasing::StaticClass(),4), FItemAmount(UHWPartSpindle::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),6)},{BaseHub3, UHWWorksTools::StaticClass()},{UHWMakeDPUPallet::StaticClass(), UHWMakeDPCCloth::StaticClass(), UHWMakeShortFilter::StaticClass(), UHWPlaceDPMechanicalAssembler::StaticClass()},127);
+ GetMutableDefault<UHWWorksPulp>()->Setup(TEXT("Pulp and Paper"),TEXT("Unlocks Propagation Nursery, Sheet Former, Fibre Grader, Mechanical fibre pulp, Grade plant fibre."),3,TEXT("P_V3_DPPulp"),{FItemAmount(UHWPartDPWood::StaticClass(),20), FItemAmount(UHWPartDPFibre::StaticClass(),20), FItemAmount(UHWPartGear::StaticClass(),5)},{UHWWorksAssembly::StaticClass(), BaseHub4},{UHWMakeDPCPulpSimple::StaticClass(), UHWMakeDPCFibreGrade::StaticClass(), UHWPlaceDPPropagationNursery::StaticClass(), UHWPlaceDPPaperMill::StaticClass(), UHWPlaceDPFibreGrader::StaticClass()},128);
+ GetMutableDefault<UHWWorksWash>()->Setup(TEXT("Water Treatment"),TEXT("Unlocks Filter Press, Clarifier, Lime Slaker, Clarify process water, Press waterworks sludge."),3,TEXT("P_V3_DPProcessWater"),{FItemAmount(UHWPartDPFilterCloth::StaticClass(),6), FItemAmount(UHWPartQuicklime::StaticClass(),10), FItemAmount(UHWPartTube::StaticClass(),12)},{UHWWorksSort::StaticClass(), UHWWorksAssembly::StaticClass(), BaseHub12},{UHWMakeDPCWaterFilter::StaticClass(), UHWMakeDPCSludgePress::StaticClass(), UHWPlaceDPFilterPress::StaticClass(), UHWPlaceDPSettlingTank::StaticClass(), UHWPlaceDPLimeSlaker::StaticClass()},129);
+ GetMutableDefault<UHWWorksAir>()->Setup(TEXT("Compressed Air"),TEXT("Unlocks Air Compressor, Air compression with fibre intake filters."),3,TEXT("P_V3_DPCompressedAir"),{FItemAmount(UHWPartTube::StaticClass(),12), FItemAmount(UHWPartCasing::StaticClass(),4), FItemAmount(UHWPartDPFibre::StaticClass(),10)},{UHWWorksAssembly::StaticClass(), BaseHub4},{UHWMakeDPUAir::StaticClass(), UHWPlaceDPAirCompressor::StaticClass()},130);
+ GetMutableDefault<UHWWorksKilns>()->Setup(TEXT("Cement and Ceramics"),TEXT("Unlocks Clinker Cooler, Cement Mill, Slag Granulator, Tunnel Kiln, Raw cement meal, Clinker cooling."),3,TEXT("P_V3_DPCeramic"),{FItemAmount(UHWPartDPAggregate::StaticClass(),24), FItemAmount(UHWPartQuicklime::StaticClass(),12), FItemAmount(UHWPartGear::StaticClass(),6)},{UHWWorksSort::StaticClass(), BaseHub4},{UHWMakeDPML07::StaticClass(), UHWMakeDPML09::StaticClass(), UHWMakeDPMK01::StaticClass(), UHWPlaceDPClinkerCooler::StaticClass(), UHWPlaceDPCementMill::StaticClass(), UHWPlaceDPSlagGranulator::StaticClass(), UHWPlaceDPTunnelKiln::StaticClass()},131);
+ GetMutableDefault<UHWWorksGlass>()->Setup(TEXT("Float Glass"),TEXT("Unlocks Glass Furnace, Float Bath, Annealing Lehr, Hydraulic Press, Molten glass batch, Glass ribbon forming."),3,TEXT("P_V3_DPGlass"),{FItemAmount(UHWPartQuicklime::StaticClass(),24), FItemAmount(UHWPartSheet::StaticClass(),24), FItemAmount(UHWPartTube::StaticClass(),10)},{UHWWorksKilns::StaticClass(), UHWWorksWash::StaticClass()},{UHWMakeDPMQ05::StaticClass(), UHWMakeDPMQ06::StaticClass(), UHWMakeDPMQ07::StaticClass(), UHWPlaceDPGlassFurnace::StaticClass(), UHWPlaceDPFloatBath::StaticClass(), UHWPlaceDPAnnealingLehr::StaticClass(), UHWPlaceWetassembly::StaticClass()},132);
+ GetMutableDefault<UHWWorksCarbon>()->Setup(TEXT("Coke and Coal Gas"),TEXT("Unlocks Coke Oven Battery, Gas Scrubber, Tar Still, Recovery Boiler, Dry coal preparation, Recover coke-oven products."),3,TEXT("P_V3_DPCoal"),{FItemAmount(UHWPartDPCharcoal::StaticClass(),20), FItemAmount(UHWPartTube::StaticClass(),16), FItemAmount(UHWPartCasing::StaticClass(),4)},{BaseHub4, UHWWorksCasting::StaticClass()},{UHWMakeDPCCoal::StaticClass(), UHWMakeDPCCoke::StaticClass(), UHWMakeDPCGasClean::StaticClass(), UHWPlaceDPCokeOvenBattery::StaticClass(), UHWPlaceDPGasScrubber::StaticClass(), UHWPlaceDPTarStill::StaticClass(), UHWPlaceDPRecoveryBoiler::StaticClass()},133);
+ GetMutableDefault<UHWWorksIron>()->Setup(TEXT("Blast Smelting"),TEXT("Unlocks Blast Furnace, Blast furnace iron."),3,TEXT("P_V3_DPPigIron"),{FItemAmount(UHWPartCoke::StaticClass(),12), FItemAmount(UHWPartFlux::StaticClass(),8), FItemAmount(UHWPartGear::StaticClass(),8)},{UHWWorksCarbon::StaticClass()},{UHWMakeDPMI19::StaticClass(), UHWPlaceDPBlastFurnace::StaticClass()},134);
+ GetMutableDefault<UHWWorksCopper>()->Setup(TEXT("Copper Converting"),TEXT("Unlocks Matte Smelter, Copper Converter, Billet Caster, Copper matte smelting, Matte converting, Fire refining and casting."),3,TEXT("P_V3_CopperMatte"),{FItemAmount(UHWPartCopper::StaticClass(),24), FItemAmount(UHWPartFlux::StaticClass(),10), FItemAmount(UHWPartSpindle::StaticClass(),6)},{UHWWorksCasting::StaticClass(), BaseHub4},{UHWMakeDPMC07::StaticClass(), UHWMakeDPMC08::StaticClass(), UHWMakeDPMC09::StaticClass(), UHWPlaceDPMatteSmelter::StaticClass(), UHWPlaceDPCopperConverter::StaticClass(), UHWPlaceDPContinuousCaster::StaticClass()},135);
+ GetMutableDefault<UHWWorksChemistry>()->Setup(TEXT("Industrial Chemistry"),TEXT("Unlocks Reaction Train, Acid Plant, Extraction Still, Recover acid from sulfur-bearing gas, Recover woodland resin."),3,TEXT("P_V3_Resin"),{FItemAmount(UHWPartTube::StaticClass(),20), FItemAmount(UHWPartGauze::StaticClass(),8), FItemAmount(UHWPartQuicklime::StaticClass(),16)},{UHWWorksCarbon::StaticClass(), UHWWorksWash::StaticClass()},{UHWMakeDPCGasAcid::StaticClass(), UHWMakeDPCWoodResin::StaticClass(), UHWPlaceDPProcessReactor::StaticClass(), UHWPlaceDPAcidPlant::StaticClass(), UHWPlaceDPSolventStill::StaticClass()},136);
+ GetMutableDefault<UHWWorksCoils>()->Setup(TEXT("Coil Winding"),TEXT("Unlocks Coil Winder, Cloth wound coil, Fine contact blanking."),2,TEXT("P_V3_Coil"),{FItemAmount(UHWProductWire::StaticClass(),48), FItemAmount(UHWPartCuRod::StaticClass(),12), FItemAmount(UHWPartSpindle::StaticClass(),6)},{UHWWorksAssembly::StaticClass(), UHWWorksRolling::StaticClass()},{UHWMakeDPAWoundCoil::StaticClass(), UHWMakeDPAContact::StaticClass(), UHWPlaceDPCoilWinder::StaticClass()},137);
+ GetMutableDefault<UHWWorksControl>()->Setup(TEXT("Control Systems"),TEXT("Unlocks Electronics Line, Calibration Bench, Workshop relay, Bourdon pressure gauge."),3,TEXT("P_V3_Gauge"),{FItemAmount(UHWPartCoil::StaticClass(),6), FItemAmount(UHWPartSpring::StaticClass(),8), FItemAmount(UHWPartCasing::StaticClass(),4)},{UHWWorksCoils::StaticClass(), BaseHub4},{UHWMakeDPARelay::StaticClass(), UHWMakeDPAPressureGauge::StaticClass(), UHWPlaceDPPrecisionAssembler::StaticClass(), UHWPlaceDPCalibrationBench::StaticClass()},138);
+ GetMutableDefault<UHWWorksSteam>()->Setup(TEXT("Plant Steam"),TEXT("Unlocks Air Condenser, Workshop steam, Workshop condensate recovery."),3,TEXT("P_V3_Steam"),{FItemAmount(UHWPartTube::StaticClass(),24), FItemAmount(UHWPartDPFilterCloth::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),8)},{BaseHub12, UHWWorksWash::StaticClass(), UHWWorksCarbon::StaticClass()},{UHWMakeDPUHeatstart::StaticClass(), UHWMakeDPUCondensateearly::StaticClass(), UHWPlaceDPAirCondenser::StaticClass()},139);
+ GetMutableDefault<UHWWorksRoad>()->Setup(TEXT("Road Haulage"),TEXT("Unlocks Transport Workshop, Workshop engine, Gearbox assembly."),3,TEXT("P_V3_Gear"),{FItemAmount(UHWPartGear::StaticClass(),12), FItemAmount(UHWPartCasing::StaticClass(),6), FItemAmount(UHWPartSpindle::StaticClass(),10)},{BaseHub13, UHWWorksAir::StaticClass(), UHWWorksCasting::StaticClass()},{UHWMakeDPUSmallengine::StaticClass(), UHWMakeDPUGearbox::StaticClass(), UHWPlaceDPTransportWorkshop::StaticClass()},140);
+ GetMutableDefault<UHWWorksWheels>()->Setup(TEXT("Rail and Wheel Forging"),TEXT("Unlocks Forging Hammer, Wheel Lathe, Rail rolling, Railway wheel forging."),4,TEXT("P_V3_DPRail"),{FItemAmount(UHWPartSteel::StaticClass(),32), FItemAmount(UHWPartGear::StaticClass(),12), FItemAmount(UHWPartSpindle::StaticClass(),8)},{BaseHub5, UHWWorksIron::StaticClass()},{UHWMakeDPMI22::StaticClass(), UHWMakeDPMI24::StaticClass(), UHWPlaceDPForgingHammer::StaticClass(), UHWPlaceDPWheelLathe::StaticClass()},141);
+ GetMutableDefault<UHWWorksPrecast>()->Setup(TEXT("Precast Construction"),TEXT("Unlocks Precast Bed, Assembly Gantry, Reinforced precast sections, Precast structural kit."),4,TEXT("P_V3_DPAggregate"),{FItemAmount(UHWPartDPAggregate::StaticClass(),40), FItemAmount(UHWPartSteel::StaticClass(),24), FItemAmount(UHWPartRivets::StaticClass(),48)},{BaseHub5, UHWWorksKilns::StaticClass()},{UHWMakeDPML13::StaticClass(), UHWMakeDPUPrefab::StaticClass(), UHWPlaceDPPrecastBed::StaticClass(), UHWPlaceGantry::StaticClass()},142);
+ GetMutableDefault<UHWWorksPaper>()->Setup(TEXT("Chemical Pulping"),TEXT("Unlocks Pulp Digester, Chip pulpwood."),4,TEXT("P_V3_DPWood"),{FItemAmount(UHWPartDPWood::StaticClass(),40), FItemAmount(UHWPartQuicklime::StaticClass(),24), FItemAmount(UHWPartTube::StaticClass(),16)},{BaseHub5, UHWWorksPulp::StaticClass(), UHWWorksChemistry::StaticClass()},{UHWMakeDPCWoodChip::StaticClass(), UHWPlaceDPPulpDigester::StaticClass()},143);
+ GetMutableDefault<UHWWorksCooling>()->Setup(TEXT("Condensing Steam"),TEXT("Unlocks Feedwater Evaporator, Surface Condenser, Cooling Tower, Distil boiler feed, Surface condensation."),4,TEXT("P_V3_Tube"),{FItemAmount(UHWPartTube::StaticClass(),40), FItemAmount(UHWPartSteel::StaticClass(),24), FItemAmount(UHWPartGauze::StaticClass(),12)},{BaseHub5, UHWWorksSteam::StaticClass()},{UHWMakeDPCBoilerDistill::StaticClass(), UHWMakeDPUCondenser::StaticClass(), UHWPlaceDPFeedHeater::StaticClass(), UHWPlaceDPSurfaceCondenser::StaticClass(), UHWPlaceDPCoolingTower::StaticClass()},144);
+ GetMutableDefault<UHWWorksDrums>()->Setup(TEXT("Drum Handling"),TEXT("The Mechanical Assembler makes reusable drums. Fluid Packaging unlocks the Filling Station for loading and draining them."),4,TEXT("P_V3_DPEmptyDrum"),{FItemAmount(UHWPartSheet::StaticClass(),24), FItemAmount(UHWPartTube::StaticClass(),10), FItemAmount(UHWPartRivets::StaticClass(),36)},{BaseHub5, UHWWorksChemistry::StaticClass()},{UHWMakeDPUDrum::StaticClass()},145);
+ GetMutableDefault<UHWWorksHandling>()->Setup(TEXT("Heavy Handling"),TEXT("The Assembly Gantry builds load handling frames from tension members, gears and bearings."),4,TEXT("P_V3_DPTensionMember"),{FItemAmount(UHWPartSteel::StaticClass(),30), FItemAmount(UHWPartCasing::StaticClass(),8), FItemAmount(UHWPartCoil::StaticClass(),12)},{BaseHub5, UHWWorksControl::StaticClass(), UHWWorksPrecast::StaticClass()},{UHWMakeDPAHandlingFrame::StaticClass()},146);
+ GetMutableDefault<UHWWorksRail>()->Setup(TEXT("Rail Freight"),TEXT("Unlocks Rail Service Depot, Rail panel."),4,TEXT("P_V3_DPRailwayWheel"),{FItemAmount(UHWPartDPRail::StaticClass(),15), FItemAmount(UHWPartSteel::StaticClass(),24), FItemAmount(UHWPartGear::StaticClass(),8)},{UHWWorksWheels::StaticClass(), UHWWorksRoad::StaticClass()},{UHWMakeDPURailassembly::StaticClass(), UHWPlaceDPRailServiceDepot::StaticClass()},147);
+ GetMutableDefault<UHWWorksGases>()->Setup(TEXT("Air Separation"),TEXT("Unlocks Pressure Swing Separator, Pressure-swing gas separation."),5,TEXT("P_V3_DPOxygen"),{FItemAmount(UHWPartTube::StaticClass(),32), FItemAmount(UHWPartDPFilterCloth::StaticClass(),12), FItemAmount(UHWPartSteel::StaticClass(),24)},{BaseHub6, UHWWorksAir::StaticClass()},{UHWMakeDPUSwing::StaticClass(), UHWPlaceDPPressureSwingSeparator::StaticClass()},148);
+ GetMutableDefault<UHWWorksConverter>()->Setup(TEXT("Oxygen Steelmaking"),TEXT("Unlocks Steel Converter."),5,TEXT("P_V3_Steel"),{FItemAmount(UHWPartDPPigIron::StaticClass(),24), FItemAmount(UHWPartSteel::StaticClass(),32), FItemAmount(UHWPartCasing::StaticClass(),8)},{UHWWorksGases::StaticClass(), UHWWorksIron::StaticClass()},{UHWPlaceDPSteelConverter::StaticClass()},149);
+ GetMutableDefault<UHWWorksFibre>()->Setup(TEXT("Glass Fibre"),TEXT("Unlocks Fibre Bushing."),5,TEXT("P_V3_DPGlassTube"),{FItemAmount(UHWPartDPGlass::StaticClass(),30), FItemAmount(UHWPartTube::StaticClass(),16), FItemAmount(UHWProductWire::StaticClass(),60)},{BaseHub6, UHWWorksGlass::StaticClass()},{UHWPlaceDPFibreBushing::StaticClass()},150);
+ GetMutableDefault<UHWWorksOil>()->Setup(TEXT("Vacuum Distillation"),TEXT("Unlocks Vacuum Column, Rubber Calender, Wash atmospheric residue, Vacuum distillation of washed residue."),5,TEXT("P_V3_DPDiesel"),{FItemAmount(UHWPartTube::StaticClass(),40), FItemAmount(UHWPartSteel::StaticClass(),30), FItemAmount(UHWPartCasing::StaticClass(),10)},{BaseHub6, UHWWorksDrums::StaticClass()},{UHWMakeDPCDesalt::StaticClass(), UHWMakeDPCDistill::StaticClass(), UHWPlaceDPFractionatingColumn::StaticClass(), UHWPlaceDPRubberCalender::StaticClass()},151);
+ GetMutableDefault<UHWWorksPrinted>()->Setup(TEXT("Printed Electronics"),TEXT("Unlocks Etching Line, Electrolytic Recovery Cell, Copper clad relay substrate, Etched relay substrate."),5,TEXT("P_V3_DPCladPanel"),{FItemAmount(UHWPartCoil::StaticClass(),12), FItemAmount(UHWProductWire::StaticClass(),80), FItemAmount(UHWPartSheet::StaticClass(),36)},{BaseHub6, UHWWorksControl::StaticClass(), UHWWorksPaper::StaticClass()},{UHWMakeDPACladPanel::StaticClass(), UHWMakeDPAEtchPanel::StaticClass(), UHWPlaceDPEtchingLine::StaticClass(), UHWPlaceDPElectrolyticRecoveryCell::StaticClass()},152);
+ GetMutableDefault<UHWVeinMetals>()->Setup(TEXT("Sulphide Metallurgy"),TEXT("Separate silver-bearing galena and sphalerite from heavy sand or quartz veins. Cast counterweights, draw brass stock and coat electrical contacts."),5,TEXT("P_V3_MixedSulphides"),{FItemAmount(UHWPartBlackSand::StaticClass(),12), FItemAmount(UHWPartCore::StaticClass(),4), FItemAmount(UHWPartGauze::StaticClass(),8)},{BaseHub6},{UHWMakeMineVein::StaticClass(), UHWMakeVeinSand::StaticClass(), UHWMakeVeinSplit::StaticClass(), UHWMakeVeinLead::StaticClass(), UHWMakeVeinZinc::StaticClass(), UHWMakeVeinBrass::StaticClass(), UHWMakeVeinValve::StaticClass(), UHWMakeVeinShell::StaticClass(), UHWMakeVeinContact::StaticClass(), UHWMakeVeinBallast::StaticClass(), UHWMakeVeinHoist::StaticClass(), UHWMakeVeinPanel::StaticClass(), UHWMakeVeinLiner::StaticClass(), UHWMakeVeinScreen::StaticClass()},153);
+ GetMutableDefault<UHWWorkshopDrives>()->Setup(TEXT("Field Tooling 1"),TEXT("Advanced field tooling unlocks additional portable workshop recipes. The shared pool supports eight stands."),9,TEXT("P_V3_Servoboard"),{FItemAmount(UHWPartServoboard::StaticClass(),1), FItemAmount(UHWPartBearingset::StaticClass(),2), FItemAmount(UHWProductSAMFluctuator::StaticClass(),1)},{BaseHub10},{UHWMakeFieldDPARepairKit::StaticClass(), UHWMakeFieldDPUSurveytools::StaticClass(), UHWMakeFieldGritBond::StaticClass()},154);
+ GetMutableDefault<UHWHub18>()->Setup(TEXT("First heat"),TEXT("Set the Sample Crusher to Crushed Siderite. Run two batches to unlock the Crucible Furnace."),1,TEXT("P_V3_Iron"),{FItemAmount(UHWPartCrush::StaticClass(),6)},{},{UHWMakeFieldIron::StaticClass(), UHWPlaceFieldFurnace::StaticClass()},155);
+ GetMutableDefault<UHWHub19>()->Setup(TEXT("Press tooling"),TEXT("Smelt six Crushed Siderite in the Crucible Furnace to make the billets for the Workshop Press."),1,TEXT("P_V3_Spindle"),{FItemAmount(UHWPartIron::StaticClass(),4)},{},{UHWMakeFieldSheet::StaticClass(), UHWMakeFieldChannel::StaticClass(), UHWMakeFieldSpindle::StaticClass(), UHWMakeFieldGear::StaticClass(), UHWMakeFieldFlywheel::StaticClass(), UHWMakeFieldRivets::StaticClass(), UHWMakeFieldBar::StaticClass(), UHWMakeFieldPlate::StaticClass(), UHWMakeFieldBlankPlate::StaticClass(), UHWMakeFieldOrder::StaticClass(), UHWMakeFieldTools::StaticClass(), UHWPlaceFieldPress::StaticClass()},156);
+ GetMutableDefault<UHWHub20>()->Setup(TEXT("Sample preparation"),TEXT("Place a Field Drill beside a siderite deposit. Collect the ore for the sample crusher upgrade."),1,TEXT("P_V3_Crush"),{FItemAmount(UHWPartSiderite::StaticClass(),4)},{},{UHWMakeFieldCrush::StaticClass(), UHWMakeFieldCutCore::StaticClass(), UHWPlaceFieldCrusher::StaticClass()},157);
+}
+static void HWSetupCatalogue1600()
+{
+ GetMutableDefault<UHWHub21>()->Setup(TEXT("Copper service"),TEXT("Use the Workshop Press. Roll six iron billets into sheet and press two more into rivets."),1,TEXT("P_V3_Sheet"),{FItemAmount(UHWPartSheet::StaticClass(),4), FItemAmount(UHWPartRivets::StaticClass(),8)},{},{UHWMakeFieldCopperBreak::StaticClass(), UHWMakeFieldCopper::StaticClass(), UHWMakeFieldWireRod::StaticClass(), UHWMakeFieldWire::StaticClass(), UHWMakeFieldCable::StaticClass()},158);
+ GetMutableDefault<UHWHub22>()->Setup(TEXT("Mineral preparation"),TEXT("Press iron billets into spindles. Crush and smelt chalcopyrite, then press the copper into rod and draw wire."),1,TEXT("P_V3_Gear"),{FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWProductWire::StaticClass(),12)},{},{UHWMakeFieldMeal::StaticClass(), UHWMakeFieldMix::StaticClass()},159);
+ GetMutableDefault<UHWHub23>()->Setup(TEXT("Factory floor"),TEXT("Crush chalk and press the meal into concrete. Press iron billets into gears and wire into cable."),1,TEXT("P_V3_Channel"),{FItemAmount(UHWPartGear::StaticClass(),4), FItemAmount(UHWProductCement::StaticClass(),10), FItemAmount(UHWProductCable::StaticClass(),8)},{},{UHWMakeCrush::StaticClass(), UHWMakeSheet::StaticClass(), UHWMakeChannel::StaticClass(), UHWMakeSpindle::StaticClass(), UHWMakeGear::StaticClass(), UHWMakeFlywheel::StaticClass(), UHWMakeRivets::StaticClass(), UHWMakeMeal::StaticClass(), UHWMakeWireRod::StaticClass(), UHWMakeCopperBreak::StaticClass(), UHWMakeCutCore::StaticClass(), UHWPlaceBreaker::StaticClass(), UHWPlaceHearth::StaticClass(), UHWPlaceRollstand::StaticClass(), UHWPlaceToolbench::StaticClass(), UHWPlaceFittingtable::StaticClass()},160);
 }
 #include "Foundations.inl"
 #include "Dispatch.inl"
@@ -1023,7 +1881,7 @@ static void HWStockBatch32(HWFoundations::FBatch& StockChanges, UClass* BaseWate
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-3.Schematic_9-3_C"), nullptr, {FItemAmount(UHWProductTemporalProcessor::StaticClass(),20), FItemAmount(UHWProductTimeCrystal::StaticClass(),20), FItemAmount(UHWPartServoboard::StaticClass(),24)});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-4.Schematic_9-4_C"), nullptr, {FItemAmount(UHWProductQuantumOscillator::StaticClass(),24), FItemAmount(UHWProductMotorLightweight::StaticClass(),25), FItemAmount(UHWPartSlewframe::StaticClass(),12)});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-5.Schematic_9-5_C"), nullptr, {FItemAmount(UHWProductFicsiteMesh::StaticClass(),250), FItemAmount(UHWProductAluminumPlate::StaticClass(),400), FItemAmount(UHWPartServodrive::StaticClass(),20)});
-  StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotIron.Recipe_IngotIron_C"), {FItemAmount(UHWPartCrush::StaticClass(),1)}, 0.0f, {FItemAmount(UHWPartIron::StaticClass(),1)});
+  StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotIron.Recipe_IngotIron_C"), {FItemAmount(UHWPartCrush::StaticClass(),3)}, 3.0f, {FItemAmount(UHWPartIron::StaticClass(),2)});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_IronPlate.Recipe_IronPlate_C"), {FItemAmount(UHWPartSheet::StaticClass(),2)}, 6.0f, {FItemAmount(UHWProductIronPlate::StaticClass(),3)});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_IronPlateReinforced.Recipe_IronPlateReinforced_C"), {FItemAmount(UHWProductIronPlate::StaticClass(),4), FItemAmount(UHWPartRivets::StaticClass(),8)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Rotor.Recipe_Rotor_C"), {FItemAmount(UHWPartSpindle::StaticClass(),2), FItemAmount(UHWPartGear::StaticClass(),2)}, 0.0f, {});
@@ -1090,7 +1948,7 @@ static void HWStockBatch96(HWFoundations::FBatch& StockChanges, UClass* BaseWate
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_PipelinePumpMK2.Recipe_PipelinePumpMK2_C"), {FItemAmount(UHWPartManifold::StaticClass(),1), FItemAmount(UHWProductMotor::StaticClass(),1), FItemAmount(UHWPartPackingRing::StaticClass(),2), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),1)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_FrackingSmasher.Recipe_FrackingSmasher_C"), {FItemAmount(UHWProductModularFrameLightweight::StaticClass(),6), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),12), FItemAmount(UHWPartCompressor::StaticClass(),6), FItemAmount(UHWPartPressurebed::StaticClass(),6), FItemAmount(UHWProductAluminumPlate::StaticClass(),32)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_DroneStation.Recipe_DroneStation_C"), {FItemAmount(UHWProductModularFrameHeavy::StaticClass(),12), FItemAmount(UHWProductAluminumPlate::StaticClass(),30), FItemAmount(UHWPartSightpack::StaticClass(),2), FItemAmount(UHWPartPoweredwinch::StaticClass(),2), FItemAmount(UHWPartIdler::StaticClass(),4), FItemAmount(UHWPartDeckPanel::StaticClass(),8)}, 0.0f, {});
-  StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_DroneTransport.Recipe_DroneTransport_C"), {FItemAmount(UHWPartMotor::StaticClass(),4), FItemAmount(UHWPartSightpack::StaticClass(),2), FItemAmount(UHWProductModularFrameLightweight::StaticClass(),1), FItemAmount(UHWProductAluminumPlate::StaticClass(),8), FItemAmount(BaseBP_ItemDescriptorPortableMiner_C,1)}, 0.0f, {});
+  StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_DroneTransport.Recipe_DroneTransport_C"), {FItemAmount(UHWPartMotor::StaticClass(),4), FItemAmount(UHWPartSightpack::StaticClass(),2), FItemAmount(UHWProductModularFrameLightweight::StaticClass(),1), FItemAmount(UHWProductAluminumPlate::StaticClass(),8), FItemAmount(UHWPartJig::StaticClass(),1)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_GeneratorNuclear.Recipe_GeneratorNuclear_C"), {FItemAmount(UHWPartTurbine::StaticClass(),6), FItemAmount(UHWProductComputerSuper::StaticClass(),8), FItemAmount(UHWProductModularFrameHeavy::StaticClass(),16), FItemAmount(UHWPartPressurebed::StaticClass(),12), FItemAmount(UHWPartManifold::StaticClass(),6), FItemAmount(UHWPartDeckPanel::StaticClass(),40)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_MinerMk3.Recipe_MinerMk3_C"), {FItemAmount(BaseBP_ItemDescriptorPortableMiner_C,3), FItemAmount(UHWProductComputerSuper::StaticClass(),4), FItemAmount(UHWProductModularFrameFused::StaticClass(),8), FItemAmount(UHWPartTractionunit::StaticClass(),3), FItemAmount(UHWPartAxlebox::StaticClass(),6)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_BlueprintDesigner_Mk3.Recipe_BlueprintDesigner_Mk3_C"), {FItemAmount(UHWProductTemporalProcessor::StaticClass(),6), FItemAmount(UHWProductModularFrameFused::StaticClass(),12), FItemAmount(UHWProductFicsiteMesh::StaticClass(),60), FItemAmount(UHWPartServoboard::StaticClass(),4), FItemAmount(UHWPartInterferometer::StaticClass(),2)}, 0.0f, {});
@@ -1702,18 +2560,18 @@ static void HWStockBatch640(HWFoundations::FBatch& StockChanges, UClass* BaseDes
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_PressureConversionCube.Recipe_PressureConversionCube_C"), {FItemAmount(UHWProductModularFrameFused::StaticClass(),1), FItemAmount(UHWProductModularFrameLightweight::StaticClass(),2), FItemAmount(UHWPartManifold::StaticClass(),2), FItemAmount(UHWPartHeatstack::StaticClass(),1)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/HadronCollider/Recipe_Diamond.Recipe_Diamond_C"), {FItemAmount(UHWPartGraphiteRod::StaticClass(),3), FItemAmount(UHWPartShale::StaticClass(),6)}, 0.0f, {});
   StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Converter/Recipe_TimeCrystal.Recipe_TimeCrystal_C"), {FItemAmount(UHWProductDiamond::StaticClass(),2), FItemAmount(UHWPartPrism::StaticClass(),1)}, 0.0f, {});
-  StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_TradingPost.Recipe_TradingPost_C"), {FItemAmount(UHWPartSiderite::StaticClass(),20)}, 0.0f, {});
+  StockChanges.Recipe(TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_TradingPost.Recipe_TradingPost_C"), {FItemAmount(UHWOutpostKit::StaticClass(),1)}, 0.0f, {});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-3.Schematic_2-3_C"), nullptr, {FItemAmount(UHWPartSpring::StaticClass(),24), FItemAmount(UHWPartSheet::StaticClass(),16), FItemAmount(UHWProductCable::StaticClass(),25)});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-2.Schematic_4-2_C"), nullptr, {FItemAmount(UHWPartJig::StaticClass(),8), FItemAmount(UHWPartSpindle::StaticClass(),20), FItemAmount(UHWProductWire::StaticClass(),80)});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-2.Schematic_6-2_C"), nullptr, {FItemAmount(UHWPartManifold::StaticClass(),4), FItemAmount(UHWPartLoom::StaticClass(),8), FItemAmount(UHWProductMotor::StaticClass(),16)});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-3.Schematic_7-3_C"), nullptr, {FItemAmount(UHWPartLiner::StaticClass(),6), FItemAmount(UHWPartGauze::StaticClass(),60), FItemAmount(UHWProductAluminumCasing::StaticClass(),32)});
   StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-3.Schematic_8-3_C"), nullptr, {FItemAmount(UHWPartRack::StaticClass(),12), FItemAmount(UHWProductAluminumPlate::StaticClass(),60), FItemAmount(UHWProductComputer::StaticClass(),20)});
-  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1.Schematic_Tutorial1_C"), nullptr, {FItemAmount(UHWPartCrush::StaticClass(),6)});
-  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C"), nullptr, {FItemAmount(UHWPartSheet::StaticClass(),4), FItemAmount(UHWPartRivets::StaticClass(),8)});
-  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C"), nullptr, {FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWProductWire::StaticClass(),12)});
-  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial3.Schematic_Tutorial3_C"), nullptr, {FItemAmount(UHWPartGear::StaticClass(),4), FItemAmount(UHWPartSheet::StaticClass(),8), FItemAmount(UHWProductCable::StaticClass(),6)});
-  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial4.Schematic_Tutorial4_C"), nullptr, {FItemAmount(UHWPartChannel::StaticClass(),6), FItemAmount(UHWProductCement::StaticClass(),10), FItemAmount(UHWProductCable::StaticClass(),8)});
-  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial5.Schematic_Tutorial5_C"), nullptr, {FItemAmount(UHWPartCore::StaticClass(),4), FItemAmount(UHWPartSheet::StaticClass(),16), FItemAmount(UHWPartGear::StaticClass(),8), FItemAmount(UHWProductWire::StaticClass(),30)});
+  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1.Schematic_Tutorial1_C"), UHWHub20::StaticClass(), {FItemAmount(UHWPartSiderite::StaticClass(),4)});
+  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C"), UHWHub18::StaticClass(), {FItemAmount(UHWPartCrush::StaticClass(),6)});
+  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C"), UHWHub19::StaticClass(), {FItemAmount(UHWPartIron::StaticClass(),4)});
+  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial3.Schematic_Tutorial3_C"), UHWHub21::StaticClass(), {FItemAmount(UHWPartSheet::StaticClass(),4), FItemAmount(UHWPartRivets::StaticClass(),8)});
+  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial4.Schematic_Tutorial4_C"), UHWHub22::StaticClass(), {FItemAmount(UHWPartSpindle::StaticClass(),4), FItemAmount(UHWProductWire::StaticClass(),12)});
+  StockChanges.Schematic(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial5.Schematic_Tutorial5_C"), UHWHub23::StaticClass(), {FItemAmount(UHWPartGear::StaticClass(),4), FItemAmount(UHWProductCement::StaticClass(),10), FItemAmount(UHWProductCable::StaticClass(),8)});
 }
 void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -1728,526 +2586,566 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
  if(!SpanMesh.IsValid())return;
  UClass* BaseBandedore=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreIron/Desc_OreIron.Desc_OreIron_C"));
  if(!BaseBandedore){UE_LOG(LogHighwater,Error,TEXT("Missing BaseBandedore")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseBandedore);
+ if(Pins.Num()==0) Pins.Emplace(BaseBandedore);
  UClass* BaseCopperore=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreCopper/Desc_OreCopper.Desc_OreCopper_C"));
  if(!BaseCopperore){UE_LOG(LogHighwater,Error,TEXT("Missing BaseCopperore")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseCopperore);
+ if(Pins.Num()==1) Pins.Emplace(BaseCopperore);
  UClass* BaseWater=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/Water/Desc_Water.Desc_Water_C"));
  if(!BaseWater){UE_LOG(LogHighwater,Error,TEXT("Missing BaseWater")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseWater);
+ if(Pins.Num()==2) Pins.Emplace(BaseWater);
  UClass* BaseCoal=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/Coal/Desc_Coal.Desc_Coal_C"));
  if(!BaseCoal){UE_LOG(LogHighwater,Error,TEXT("Missing BaseCoal")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseCoal);
+ if(Pins.Num()==3) Pins.Emplace(BaseCoal);
  UClass* BaseCrudeoil=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/CrudeOil/Desc_LiquidOil.Desc_LiquidOil_C"));
  if(!BaseCrudeoil){UE_LOG(LogHighwater,Error,TEXT("Missing BaseCrudeoil")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseCrudeoil);
+ if(Pins.Num()==4) Pins.Emplace(BaseCrudeoil);
  UClass* BaseQuartz=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/RawQuartz/Desc_RawQuartz.Desc_RawQuartz_C"));
  if(!BaseQuartz){UE_LOG(LogHighwater,Error,TEXT("Missing BaseQuartz")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseQuartz);
+ if(Pins.Num()==5) Pins.Emplace(BaseQuartz);
  UClass* BaseBauxite=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreBauxite/Desc_OreBauxite.Desc_OreBauxite_C"));
  if(!BaseBauxite){UE_LOG(LogHighwater,Error,TEXT("Missing BaseBauxite")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseBauxite);
+ if(Pins.Num()==6) Pins.Emplace(BaseBauxite);
  UClass* BaseLimestone=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/Stone/Desc_Stone.Desc_Stone_C"));
  if(!BaseLimestone){UE_LOG(LogHighwater,Error,TEXT("Missing BaseLimestone")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseLimestone);
+ if(Pins.Num()==7) Pins.Emplace(BaseLimestone);
  UClass* BaseHardDrive=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Environment/CrashSites/Desc_HardDrive.Desc_HardDrive_C"));
  if(!BaseHardDrive){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHardDrive")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHardDrive);
+ if(Pins.Num()==8) Pins.Emplace(BaseHardDrive);
  UClass* BaseIronPlate=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C"));
  if(!BaseIronPlate){UE_LOG(LogHighwater,Error,TEXT("Missing BaseIronPlate")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseIronPlate);
+ if(Pins.Num()==9) Pins.Emplace(BaseIronPlate);
  UClass* BaseIronRod=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod.Desc_IronRod_C"));
  if(!BaseIronRod){UE_LOG(LogHighwater,Error,TEXT("Missing BaseIronRod")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseIronRod);
+ if(Pins.Num()==10) Pins.Emplace(BaseIronRod);
  UClass* BaseWire=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Wire/Desc_Wire.Desc_Wire_C"));
  if(!BaseWire){UE_LOG(LogHighwater,Error,TEXT("Missing BaseWire")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseWire);
+ if(Pins.Num()==11) Pins.Emplace(BaseWire);
  UClass* BaseCable=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable.Desc_Cable_C"));
  if(!BaseCable){UE_LOG(LogHighwater,Error,TEXT("Missing BaseCable")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseCable);
+ if(Pins.Num()==12) Pins.Emplace(BaseCable);
  UClass* BaseDesc_IronIngot_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronIngot/Desc_IronIngot.Desc_IronIngot_C"));
  if(!BaseDesc_IronIngot_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_IronIngot_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_IronIngot_C);
+ if(Pins.Num()==13) Pins.Emplace(BaseDesc_IronIngot_C);
  UClass* BaseDesc_Rotor_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor.Desc_Rotor_C"));
  if(!BaseDesc_Rotor_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Rotor_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Rotor_C);
+ if(Pins.Num()==14) Pins.Emplace(BaseDesc_Rotor_C);
  UClass* BaseDesc_CopperIngot_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperIngot/Desc_CopperIngot.Desc_CopperIngot_C"));
  if(!BaseDesc_CopperIngot_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CopperIngot_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CopperIngot_C);
+ if(Pins.Num()==15) Pins.Emplace(BaseDesc_CopperIngot_C);
  UClass* BaseDesc_Stator_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Stator/Desc_Stator.Desc_Stator_C"));
  if(!BaseDesc_Stator_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Stator_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Stator_C);
+ if(Pins.Num()==16) Pins.Emplace(BaseDesc_Stator_C);
  UClass* BaseDesc_Motor_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C"));
  if(!BaseDesc_Motor_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Motor_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Motor_C);
+ if(Pins.Num()==17) Pins.Emplace(BaseDesc_Motor_C);
  UClass* BaseDesc_SteelPipe_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe.Desc_SteelPipe_C"));
  if(!BaseDesc_SteelPipe_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SteelPipe_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SteelPipe_C);
+ if(Pins.Num()==18) Pins.Emplace(BaseDesc_SteelPipe_C);
  UClass* BaseDesc_AluminumIngot_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumIngot/Desc_AluminumIngot.Desc_AluminumIngot_C"));
  if(!BaseDesc_AluminumIngot_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_AluminumIngot_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_AluminumIngot_C);
+ if(Pins.Num()==19) Pins.Emplace(BaseDesc_AluminumIngot_C);
  UClass* BaseDesc_SteelIngot_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelIngot/Desc_SteelIngot.Desc_SteelIngot_C"));
  if(!BaseDesc_SteelIngot_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SteelIngot_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SteelIngot_C);
+ if(Pins.Num()==20) Pins.Emplace(BaseDesc_SteelIngot_C);
  UClass* BaseDesc_PetroleumCoke_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PetroleumCoke/Desc_PetroleumCoke.Desc_PetroleumCoke_C"));
  if(!BaseDesc_PetroleumCoke_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_PetroleumCoke_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_PetroleumCoke_C);
+ if(Pins.Num()==21) Pins.Emplace(BaseDesc_PetroleumCoke_C);
  UClass* BaseDesc_CircuitBoard_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CircuitBoard/Desc_CircuitBoard.Desc_CircuitBoard_C"));
  if(!BaseDesc_CircuitBoard_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CircuitBoard_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CircuitBoard_C);
+ if(Pins.Num()==22) Pins.Emplace(BaseDesc_CircuitBoard_C);
  UClass* BaseDesc_QuartzCrystal_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuartzCrystal/Desc_QuartzCrystal.Desc_QuartzCrystal_C"));
  if(!BaseDesc_QuartzCrystal_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_QuartzCrystal_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_QuartzCrystal_C);
+ if(Pins.Num()==23) Pins.Emplace(BaseDesc_QuartzCrystal_C);
  UClass* BaseDesc_ModularFrameLightweight_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameLightweight/Desc_ModularFrameLightweight.Desc_ModularFrameLightweight_C"));
  if(!BaseDesc_ModularFrameLightweight_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_ModularFrameLightweight_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_ModularFrameLightweight_C);
+ if(Pins.Num()==24) Pins.Emplace(BaseDesc_ModularFrameLightweight_C);
  UClass* BaseDesc_PressureConversionCube_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PressureConversionCube/Desc_PressureConversionCube.Desc_PressureConversionCube_C"));
  if(!BaseDesc_PressureConversionCube_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_PressureConversionCube_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_PressureConversionCube_C);
+ if(Pins.Num()==25) Pins.Emplace(BaseDesc_PressureConversionCube_C);
  UClass* BaseDesc_Cement_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cement/Desc_Cement.Desc_Cement_C"));
  if(!BaseDesc_Cement_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Cement_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Cement_C);
+ if(Pins.Num()==26) Pins.Emplace(BaseDesc_Cement_C);
  UClass* BaseDesc_CopperSheet_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperSheet/Desc_CopperSheet.Desc_CopperSheet_C"));
  if(!BaseDesc_CopperSheet_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CopperSheet_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CopperSheet_C);
+ if(Pins.Num()==27) Pins.Emplace(BaseDesc_CopperSheet_C);
  UClass* BaseDesc_Plastic_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Plastic/Desc_Plastic.Desc_Plastic_C"));
  if(!BaseDesc_Plastic_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Plastic_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Plastic_C);
+ if(Pins.Num()==28) Pins.Emplace(BaseDesc_Plastic_C);
  UClass* BaseDesc_HeavyOilResidue_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_HeavyOilResidue.Desc_HeavyOilResidue_C"));
  if(!BaseDesc_HeavyOilResidue_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_HeavyOilResidue_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_HeavyOilResidue_C);
+ if(Pins.Num()==29) Pins.Emplace(BaseDesc_HeavyOilResidue_C);
  UClass* BaseDesc_Fabric_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Fabric.Desc_Fabric_C"));
  if(!BaseDesc_Fabric_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Fabric_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Fabric_C);
+ if(Pins.Num()==30) Pins.Emplace(BaseDesc_Fabric_C);
  UClass* BaseDesc_Filter_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Filter/Desc_Filter.Desc_Filter_C"));
  if(!BaseDesc_Filter_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Filter_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Filter_C);
+ if(Pins.Num()==31) Pins.Emplace(BaseDesc_Filter_C);
  UClass* BaseDesc_ModularFrame_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrame/Desc_ModularFrame.Desc_ModularFrame_C"));
  if(!BaseDesc_ModularFrame_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_ModularFrame_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_ModularFrame_C);
+ if(Pins.Num()==32) Pins.Emplace(BaseDesc_ModularFrame_C);
  UClass* BaseDesc_SteelPlateReinforced_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPlateReinforced/Desc_SteelPlateReinforced.Desc_SteelPlateReinforced_C"));
  if(!BaseDesc_SteelPlateReinforced_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SteelPlateReinforced_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SteelPlateReinforced_C);
+ if(Pins.Num()==33) Pins.Emplace(BaseDesc_SteelPlateReinforced_C);
  UClass* BaseDesc_ModularFrameHeavy_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameHeavy/Desc_ModularFrameHeavy.Desc_ModularFrameHeavy_C"));
  if(!BaseDesc_ModularFrameHeavy_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_ModularFrameHeavy_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_ModularFrameHeavy_C);
+ if(Pins.Num()==34) Pins.Emplace(BaseDesc_ModularFrameHeavy_C);
  UClass* BaseDesc_FluidCanister_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FluidCanister/Desc_FluidCanister.Desc_FluidCanister_C"));
  if(!BaseDesc_FluidCanister_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_FluidCanister_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_FluidCanister_C);
+ if(Pins.Num()==35) Pins.Emplace(BaseDesc_FluidCanister_C);
  UClass* BaseDesc_LiquidFuel_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Fuel/Desc_LiquidFuel.Desc_LiquidFuel_C"));
  if(!BaseDesc_LiquidFuel_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_LiquidFuel_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_LiquidFuel_C);
+ if(Pins.Num()==36) Pins.Emplace(BaseDesc_LiquidFuel_C);
  UClass* BaseDesc_PolymerResin_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PolymerResin/Desc_PolymerResin.Desc_PolymerResin_C"));
  if(!BaseDesc_PolymerResin_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_PolymerResin_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_PolymerResin_C);
+ if(Pins.Num()==37) Pins.Emplace(BaseDesc_PolymerResin_C);
  UClass* BaseDesc_Rubber_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Rubber/Desc_Rubber.Desc_Rubber_C"));
  if(!BaseDesc_Rubber_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Rubber_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Rubber_C);
+ if(Pins.Num()==38) Pins.Emplace(BaseDesc_Rubber_C);
  UClass* BaseDesc_HighSpeedWire_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HighSpeedWire/Desc_HighSpeedWire.Desc_HighSpeedWire_C"));
  if(!BaseDesc_HighSpeedWire_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_HighSpeedWire_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_HighSpeedWire_C);
+ if(Pins.Num()==39) Pins.Emplace(BaseDesc_HighSpeedWire_C);
  UClass* BaseDesc_CircuitBoardHighSpeed_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CircuitBoardHighSpeed/Desc_CircuitBoardHighSpeed.Desc_CircuitBoardHighSpeed_C"));
  if(!BaseDesc_CircuitBoardHighSpeed_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CircuitBoardHighSpeed_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CircuitBoardHighSpeed_C);
+ if(Pins.Num()==40) Pins.Emplace(BaseDesc_CircuitBoardHighSpeed_C);
  UClass* BaseDesc_HighSpeedConnector_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HighSpeedConnector/Desc_HighSpeedConnector.Desc_HighSpeedConnector_C"));
  if(!BaseDesc_HighSpeedConnector_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_HighSpeedConnector_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_HighSpeedConnector_C);
+ if(Pins.Num()==41) Pins.Emplace(BaseDesc_HighSpeedConnector_C);
  UClass* BaseDesc_CrystalOscillator_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CrystalOscillator/Desc_CrystalOscillator.Desc_CrystalOscillator_C"));
  if(!BaseDesc_CrystalOscillator_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CrystalOscillator_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CrystalOscillator_C);
+ if(Pins.Num()==42) Pins.Emplace(BaseDesc_CrystalOscillator_C);
  UClass* BaseDesc_Computer_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Computer/Desc_Computer.Desc_Computer_C"));
  if(!BaseDesc_Computer_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Computer_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Computer_C);
+ if(Pins.Num()==43) Pins.Emplace(BaseDesc_Computer_C);
  UClass* BaseDesc_AluminumCasing_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumCasing/Desc_AluminumCasing.Desc_AluminumCasing_C"));
  if(!BaseDesc_AluminumCasing_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_AluminumCasing_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_AluminumCasing_C);
+ if(Pins.Num()==44) Pins.Emplace(BaseDesc_AluminumCasing_C);
  UClass* BaseDesc_ComputerSuper_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ComputerSuper/Desc_ComputerSuper.Desc_ComputerSuper_C"));
  if(!BaseDesc_ComputerSuper_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_ComputerSuper_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_ComputerSuper_C);
+ if(Pins.Num()==45) Pins.Emplace(BaseDesc_ComputerSuper_C);
  UClass* BaseDesc_AluminumPlate_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumPlate/Desc_AluminumPlate.Desc_AluminumPlate_C"));
  if(!BaseDesc_AluminumPlate_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_AluminumPlate_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_AluminumPlate_C);
+ if(Pins.Num()==46) Pins.Emplace(BaseDesc_AluminumPlate_C);
  UClass* BaseDesc_Silica_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Silica/Desc_Silica.Desc_Silica_C"));
  if(!BaseDesc_Silica_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Silica_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Silica_C);
+ if(Pins.Num()==47) Pins.Emplace(BaseDesc_Silica_C);
  UClass* BaseDesc_AluminumPlateReinforced_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumPlateReinforced/Desc_AluminumPlateReinforced.Desc_AluminumPlateReinforced_C"));
  if(!BaseDesc_AluminumPlateReinforced_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_AluminumPlateReinforced_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_AluminumPlateReinforced_C);
+ if(Pins.Num()==48) Pins.Emplace(BaseDesc_AluminumPlateReinforced_C);
  UClass* BaseDesc_NitrogenGas_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/NitrogenGas/Desc_NitrogenGas.Desc_NitrogenGas_C"));
  if(!BaseDesc_NitrogenGas_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_NitrogenGas_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_NitrogenGas_C);
+ if(Pins.Num()==49) Pins.Emplace(BaseDesc_NitrogenGas_C);
  UClass* BaseDesc_CoolingSystem_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CoolingSystem/Desc_CoolingSystem.Desc_CoolingSystem_C"));
  if(!BaseDesc_CoolingSystem_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CoolingSystem_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CoolingSystem_C);
+ if(Pins.Num()==50) Pins.Emplace(BaseDesc_CoolingSystem_C);
  UClass* BaseDesc_SulfuricAcid_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_SulfuricAcid.Desc_SulfuricAcid_C"));
  if(!BaseDesc_SulfuricAcid_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SulfuricAcid_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SulfuricAcid_C);
+ if(Pins.Num()==51) Pins.Emplace(BaseDesc_SulfuricAcid_C);
  UClass* BaseDesc_AluminumScrap_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumScrap/Desc_AluminumScrap.Desc_AluminumScrap_C"));
  if(!BaseDesc_AluminumScrap_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_AluminumScrap_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_AluminumScrap_C);
+ if(Pins.Num()==52) Pins.Emplace(BaseDesc_AluminumScrap_C);
  UClass* BaseDesc_Battery_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Battery/Desc_Battery.Desc_Battery_C"));
  if(!BaseDesc_Battery_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Battery_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Battery_C);
+ if(Pins.Num()==53) Pins.Emplace(BaseDesc_Battery_C);
  UClass* BaseDesc_ModularFrameFused_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameFused/Desc_ModularFrameFused.Desc_ModularFrameFused_C"));
  if(!BaseDesc_ModularFrameFused_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_ModularFrameFused_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_ModularFrameFused_C);
+ if(Pins.Num()==54) Pins.Emplace(BaseDesc_ModularFrameFused_C);
  UClass* BaseDesc_MotorLightweight_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/MotorLightweight/Desc_MotorLightweight.Desc_MotorLightweight_C"));
  if(!BaseDesc_MotorLightweight_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_MotorLightweight_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_MotorLightweight_C);
+ if(Pins.Num()==55) Pins.Emplace(BaseDesc_MotorLightweight_C);
  UClass* BaseDesc_SteelPlate_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPlate/Desc_SteelPlate.Desc_SteelPlate_C"));
  if(!BaseDesc_SteelPlate_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SteelPlate_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SteelPlate_C);
+ if(Pins.Num()==56) Pins.Emplace(BaseDesc_SteelPlate_C);
  UClass* BaseDesc_Diamond_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Diamond/Desc_Diamond.Desc_Diamond_C"));
  if(!BaseDesc_Diamond_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Diamond_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Diamond_C);
+ if(Pins.Num()==57) Pins.Emplace(BaseDesc_Diamond_C);
  UClass* BaseDesc_Sulfur_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/Sulfur/Desc_Sulfur.Desc_Sulfur_C"));
  if(!BaseDesc_Sulfur_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Sulfur_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Sulfur_C);
+ if(Pins.Num()==58) Pins.Emplace(BaseDesc_Sulfur_C);
  UClass* BaseDesc_GenericBiomass_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C"));
  if(!BaseDesc_GenericBiomass_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_GenericBiomass_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_GenericBiomass_C);
+ if(Pins.Num()==59) Pins.Emplace(BaseDesc_GenericBiomass_C);
  UClass* BaseDesc_AluminaSolution_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Alumina/Desc_AluminaSolution.Desc_AluminaSolution_C"));
  if(!BaseDesc_AluminaSolution_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_AluminaSolution_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_AluminaSolution_C);
+ if(Pins.Num()==60) Pins.Emplace(BaseDesc_AluminaSolution_C);
  UClass* BaseDesc_ElectromagneticControlRod_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ElectromagneticControlRod/Desc_ElectromagneticControlRod.Desc_ElectromagneticControlRod_C"));
  if(!BaseDesc_ElectromagneticControlRod_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_ElectromagneticControlRod_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_ElectromagneticControlRod_C);
+ if(Pins.Num()==61) Pins.Emplace(BaseDesc_ElectromagneticControlRod_C);
  UClass* BaseDesc_IronScrew_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronScrew/Desc_IronScrew.Desc_IronScrew_C"));
  if(!BaseDesc_IronScrew_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_IronScrew_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_IronScrew_C);
+ if(Pins.Num()==62) Pins.Emplace(BaseDesc_IronScrew_C);
  UClass* BaseDesc_IronPlateReinforced_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced.Desc_IronPlateReinforced_C"));
  if(!BaseDesc_IronPlateReinforced_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_IronPlateReinforced_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_IronPlateReinforced_C);
+ if(Pins.Num()==63) Pins.Emplace(BaseDesc_IronPlateReinforced_C);
  UClass* BaseDesc_TimeCrystal_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/TimeCrystal/Desc_TimeCrystal.Desc_TimeCrystal_C"));
  if(!BaseDesc_TimeCrystal_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_TimeCrystal_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_TimeCrystal_C);
+ if(Pins.Num()==64) Pins.Emplace(BaseDesc_TimeCrystal_C);
  UClass* BaseDesc_FicsiteMesh_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FicsiteMesh/Desc_FicsiteMesh.Desc_FicsiteMesh_C"));
  if(!BaseDesc_FicsiteMesh_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_FicsiteMesh_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_FicsiteMesh_C);
+ if(Pins.Num()==65) Pins.Emplace(BaseDesc_FicsiteMesh_C);
  UClass* BaseDesc_TemporalProcessor_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/TemporalProcessor/Desc_TemporalProcessor.Desc_TemporalProcessor_C"));
  if(!BaseDesc_TemporalProcessor_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_TemporalProcessor_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_TemporalProcessor_C);
+ if(Pins.Num()==66) Pins.Emplace(BaseDesc_TemporalProcessor_C);
  UClass* BaseDesc_QuantumOscillator_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuantumOscillator/Desc_QuantumOscillator.Desc_QuantumOscillator_C"));
  if(!BaseDesc_QuantumOscillator_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_QuantumOscillator_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_QuantumOscillator_C);
+ if(Pins.Num()==67) Pins.Emplace(BaseDesc_QuantumOscillator_C);
  UClass* BaseDesc_IronPlate_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C"));
  if(!BaseDesc_IronPlate_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_IronPlate_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_IronPlate_C);
+ if(Pins.Num()==68) Pins.Emplace(BaseDesc_IronPlate_C);
  UClass* BaseDesc_SAMIngot_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SAMIngot/Desc_SAMIngot.Desc_SAMIngot_C"));
  if(!BaseDesc_SAMIngot_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SAMIngot_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SAMIngot_C);
+ if(Pins.Num()==69) Pins.Emplace(BaseDesc_SAMIngot_C);
  UClass* BaseDesc_DarkMatter_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DarkMatter/Desc_DarkMatter.Desc_DarkMatter_C"));
  if(!BaseDesc_DarkMatter_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_DarkMatter_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_DarkMatter_C);
+ if(Pins.Num()==70) Pins.Emplace(BaseDesc_DarkMatter_C);
  UClass* BaseDesc_QuantumEnergy_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuantumEnergy/Desc_QuantumEnergy.Desc_QuantumEnergy_C"));
  if(!BaseDesc_QuantumEnergy_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_QuantumEnergy_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_QuantumEnergy_C);
+ if(Pins.Num()==71) Pins.Emplace(BaseDesc_QuantumEnergy_C);
  UClass* BaseDesc_SpaceElevatorPart_1_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_1.Desc_SpaceElevatorPart_1_C"));
  if(!BaseDesc_SpaceElevatorPart_1_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_1_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_1_C);
+ if(Pins.Num()==72) Pins.Emplace(BaseDesc_SpaceElevatorPart_1_C);
  UClass* BaseDesc_SpaceElevatorPart_3_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_3.Desc_SpaceElevatorPart_3_C"));
  if(!BaseDesc_SpaceElevatorPart_3_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_3_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_3_C);
+ if(Pins.Num()==73) Pins.Emplace(BaseDesc_SpaceElevatorPart_3_C);
  UClass* BaseDesc_SpaceElevatorPart_2_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_2.Desc_SpaceElevatorPart_2_C"));
  if(!BaseDesc_SpaceElevatorPart_2_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_2_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_2_C);
+ if(Pins.Num()==74) Pins.Emplace(BaseDesc_SpaceElevatorPart_2_C);
  UClass* BaseDesc_SpaceElevatorPart_5_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_5.Desc_SpaceElevatorPart_5_C"));
  if(!BaseDesc_SpaceElevatorPart_5_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_5_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_5_C);
+ if(Pins.Num()==75) Pins.Emplace(BaseDesc_SpaceElevatorPart_5_C);
  UClass* BaseDesc_SpaceElevatorPart_4_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_4.Desc_SpaceElevatorPart_4_C"));
  if(!BaseDesc_SpaceElevatorPart_4_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_4_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_4_C);
+ if(Pins.Num()==76) Pins.Emplace(BaseDesc_SpaceElevatorPart_4_C);
  UClass* BaseDesc_CopperDust_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperDust/Desc_CopperDust.Desc_CopperDust_C"));
  if(!BaseDesc_CopperDust_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CopperDust_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CopperDust_C);
+ if(Pins.Num()==77) Pins.Emplace(BaseDesc_CopperDust_C);
  UClass* BaseDesc_SpaceElevatorPart_7_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_7.Desc_SpaceElevatorPart_7_C"));
  if(!BaseDesc_SpaceElevatorPart_7_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_7_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_7_C);
+ if(Pins.Num()==78) Pins.Emplace(BaseDesc_SpaceElevatorPart_7_C);
  UClass* BaseDesc_SpaceElevatorPart_8_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_8.Desc_SpaceElevatorPart_8_C"));
  if(!BaseDesc_SpaceElevatorPart_8_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_8_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_8_C);
+ if(Pins.Num()==79) Pins.Emplace(BaseDesc_SpaceElevatorPart_8_C);
  UClass* BaseDesc_SingularityCell_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SingularityCell/Desc_SingularityCell.Desc_SingularityCell_C"));
  if(!BaseDesc_SingularityCell_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SingularityCell_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SingularityCell_C);
+ if(Pins.Num()==80) Pins.Emplace(BaseDesc_SingularityCell_C);
  UClass* BaseDesc_SpaceElevatorPart_6_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_6.Desc_SpaceElevatorPart_6_C"));
  if(!BaseDesc_SpaceElevatorPart_6_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_6_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_6_C);
+ if(Pins.Num()==81) Pins.Emplace(BaseDesc_SpaceElevatorPart_6_C);
  UClass* BaseBP_ItemDescriptorPortableMiner_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Equipment/PortableMiner/BP_ItemDescriptorPortableMiner.BP_ItemDescriptorPortableMiner_C"));
  if(!BaseBP_ItemDescriptorPortableMiner_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseBP_ItemDescriptorPortableMiner_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseBP_ItemDescriptorPortableMiner_C);
+ if(Pins.Num()==82) Pins.Emplace(BaseBP_ItemDescriptorPortableMiner_C);
  UClass* BaseDesc_CompactedCoal_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CompactedCoal/Desc_CompactedCoal.Desc_CompactedCoal_C"));
  if(!BaseDesc_CompactedCoal_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CompactedCoal_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CompactedCoal_C);
+ if(Pins.Num()==83) Pins.Emplace(BaseDesc_CompactedCoal_C);
  UClass* BaseDesc_PackagedNitrogenGas_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PackagedNitrogen/Desc_PackagedNitrogenGas.Desc_PackagedNitrogenGas_C"));
  if(!BaseDesc_PackagedNitrogenGas_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_PackagedNitrogenGas_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_PackagedNitrogenGas_C);
+ if(Pins.Num()==84) Pins.Emplace(BaseDesc_PackagedNitrogenGas_C);
  UClass* BaseDesc_NitricAcid_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_NitricAcid.Desc_NitricAcid_C"));
  if(!BaseDesc_NitricAcid_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_NitricAcid_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_NitricAcid_C);
+ if(Pins.Num()==85) Pins.Emplace(BaseDesc_NitricAcid_C);
  UClass* BaseDesc_IronRod_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod.Desc_IronRod_C"));
  if(!BaseDesc_IronRod_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_IronRod_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_IronRod_C);
+ if(Pins.Num()==86) Pins.Emplace(BaseDesc_IronRod_C);
  UClass* BaseDesc_XmasWreath_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasWreath.Desc_XmasWreath_C"));
  if(!BaseDesc_XmasWreath_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasWreath_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasWreath_C);
+ if(Pins.Num()==87) Pins.Emplace(BaseDesc_XmasWreath_C);
  UClass* BaseDesc_XmasBow_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasBow.Desc_XmasBow_C"));
  if(!BaseDesc_XmasBow_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasBow_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasBow_C);
+ if(Pins.Num()==88) Pins.Emplace(BaseDesc_XmasBow_C);
  UClass* BaseDesc_CandyCane_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_CandyCane.Desc_CandyCane_C"));
  if(!BaseDesc_CandyCane_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_CandyCane_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_CandyCane_C);
+ if(Pins.Num()==89) Pins.Emplace(BaseDesc_CandyCane_C);
  UClass* BaseDesc_Snow_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_Snow.Desc_Snow_C"));
  if(!BaseDesc_Snow_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Snow_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Snow_C);
+ if(Pins.Num()==90) Pins.Emplace(BaseDesc_Snow_C);
  UClass* BaseDesc_XmasBall4_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasBall4.Desc_XmasBall4_C"));
  if(!BaseDesc_XmasBall4_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasBall4_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasBall4_C);
+ if(Pins.Num()==91) Pins.Emplace(BaseDesc_XmasBall4_C);
  UClass* BaseDesc_XmasBall3_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasBall3.Desc_XmasBall3_C"));
  if(!BaseDesc_XmasBall3_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasBall3_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasBall3_C);
+ if(Pins.Num()==92) Pins.Emplace(BaseDesc_XmasBall3_C);
  UClass* BaseDesc_Gift_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_Gift.Desc_Gift_C"));
  if(!BaseDesc_Gift_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Gift_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Gift_C);
+ if(Pins.Num()==93) Pins.Emplace(BaseDesc_Gift_C);
  UClass* BaseDesc_XmasBranch_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasBranch.Desc_XmasBranch_C"));
  if(!BaseDesc_XmasBranch_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasBranch_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasBranch_C);
+ if(Pins.Num()==94) Pins.Emplace(BaseDesc_XmasBranch_C);
  UClass* BaseDesc_XmasBall1_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasBall1.Desc_XmasBall1_C"));
  if(!BaseDesc_XmasBall1_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasBall1_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasBall1_C);
+ if(Pins.Num()==95) Pins.Emplace(BaseDesc_XmasBall1_C);
  UClass* BaseDesc_XmasBall2_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Events/Christmas/Parts/Desc_XmasBall2.Desc_XmasBall2_C"));
  if(!BaseDesc_XmasBall2_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_XmasBall2_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_XmasBall2_C);
+ if(Pins.Num()==96) Pins.Emplace(BaseDesc_XmasBall2_C);
  UClass* BaseDesc_WAT1_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Prototype/WAT/Desc_WAT1.Desc_WAT1_C"));
  if(!BaseDesc_WAT1_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_WAT1_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_WAT1_C);
+ if(Pins.Num()==97) Pins.Emplace(BaseDesc_WAT1_C);
  UClass* BaseDesc_SAMFluctuator_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SAMFluctuator/Desc_SAMFluctuator.Desc_SAMFluctuator_C"));
  if(!BaseDesc_SAMFluctuator_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SAMFluctuator_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SAMFluctuator_C);
+ if(Pins.Num()==98) Pins.Emplace(BaseDesc_SAMFluctuator_C);
  UClass* BaseDesc_WAT2_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Prototype/WAT/Desc_WAT2.Desc_WAT2_C"));
  if(!BaseDesc_WAT2_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_WAT2_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_WAT2_C);
+ if(Pins.Num()==99) Pins.Emplace(BaseDesc_WAT2_C);
  UClass* BaseDesc_Wire_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Wire/Desc_Wire.Desc_Wire_C"));
  if(!BaseDesc_Wire_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Wire_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Wire_C);
+ if(Pins.Num()==100) Pins.Emplace(BaseDesc_Wire_C);
  UClass* BaseDesc_Cable_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable.Desc_Cable_C"));
  if(!BaseDesc_Cable_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Cable_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_Cable_C);
+ if(Pins.Num()==101) Pins.Emplace(BaseDesc_Cable_C);
  UClass* BaseDesc_SpaceElevatorPart_9_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_9.Desc_SpaceElevatorPart_9_C"));
  if(!BaseDesc_SpaceElevatorPart_9_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_9_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_9_C);
+ if(Pins.Num()==102) Pins.Emplace(BaseDesc_SpaceElevatorPart_9_C);
  UClass* BaseDesc_SpaceElevatorPart_10_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_10.Desc_SpaceElevatorPart_10_C"));
  if(!BaseDesc_SpaceElevatorPart_10_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_10_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_10_C);
+ if(Pins.Num()==103) Pins.Emplace(BaseDesc_SpaceElevatorPart_10_C);
  UClass* BaseDesc_SpaceElevatorPart_11_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_11.Desc_SpaceElevatorPart_11_C"));
  if(!BaseDesc_SpaceElevatorPart_11_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_11_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_11_C);
+ if(Pins.Num()==104) Pins.Emplace(BaseDesc_SpaceElevatorPart_11_C);
  UClass* BaseDesc_SpaceElevatorPart_12_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_12.Desc_SpaceElevatorPart_12_C"));
  if(!BaseDesc_SpaceElevatorPart_12_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SpaceElevatorPart_12_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SpaceElevatorPart_12_C);
+ if(Pins.Num()==105) Pins.Emplace(BaseDesc_SpaceElevatorPart_12_C);
  UClass* BaseDesc_OreGold_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreGold/Desc_OreGold.Desc_OreGold_C"));
  if(!BaseDesc_OreGold_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_OreGold_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_OreGold_C);
+ if(Pins.Num()==106) Pins.Emplace(BaseDesc_OreGold_C);
  UClass* BaseDesc_SAM_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM.Desc_SAM_C"));
  if(!BaseDesc_SAM_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_SAM_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_SAM_C);
+ if(Pins.Num()==107) Pins.Emplace(BaseDesc_SAM_C);
  UClass* BaseDesc_OreUranium_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreUranium/Desc_OreUranium.Desc_OreUranium_C"));
  if(!BaseDesc_OreUranium_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_OreUranium_C")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseDesc_OreUranium_C);
+ if(Pins.Num()==108) Pins.Emplace(BaseDesc_OreUranium_C);
+ UClass* BaseDesc_Wood_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Wood.Desc_Wood_C"));
+ if(!BaseDesc_Wood_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Wood_C")); return;}
+ if(Pins.Num()==109) Pins.Emplace(BaseDesc_Wood_C);
+ UClass* BaseDesc_Leaves_C=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Leaves.Desc_Leaves_C"));
+ if(!BaseDesc_Leaves_C){UE_LOG(LogHighwater,Error,TEXT("Missing BaseDesc_Leaves_C")); return;}
+ if(Pins.Num()==110) Pins.Emplace(BaseDesc_Leaves_C);
  UClass* BaseConstructorMk1=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C"));
  if(!BaseConstructorMk1){UE_LOG(LogHighwater,Error,TEXT("Missing BaseConstructorMk1")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseConstructorMk1);
+ if(Pins.Num()==111) Pins.Emplace(BaseConstructorMk1);
  UClass* BaseFoundryMk1=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/FoundryMk1/Build_FoundryMk1.Build_FoundryMk1_C"));
  if(!BaseFoundryMk1){UE_LOG(LogHighwater,Error,TEXT("Missing BaseFoundryMk1")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseFoundryMk1);
+ if(Pins.Num()==112) Pins.Emplace(BaseFoundryMk1);
  UClass* BaseAssemblerMk1=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C"));
  if(!BaseAssemblerMk1){UE_LOG(LogHighwater,Error,TEXT("Missing BaseAssemblerMk1")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseAssemblerMk1);
+ if(Pins.Num()==113) Pins.Emplace(BaseAssemblerMk1);
  UClass* BaseManufacturerMk1=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/ManufacturerMk1/Build_ManufacturerMk1.Build_ManufacturerMk1_C"));
  if(!BaseManufacturerMk1){UE_LOG(LogHighwater,Error,TEXT("Missing BaseManufacturerMk1")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseManufacturerMk1);
+ if(Pins.Num()==114) Pins.Emplace(BaseManufacturerMk1);
  UClass* BaseOilRefinery=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/OilRefinery/Build_OilRefinery.Build_OilRefinery_C"));
  if(!BaseOilRefinery){UE_LOG(LogHighwater,Error,TEXT("Missing BaseOilRefinery")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseOilRefinery);
+ if(Pins.Num()==115) Pins.Emplace(BaseOilRefinery);
  UClass* BaseBlender=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/Blender/Build_Blender.Build_Blender_C"));
  if(!BaseBlender){UE_LOG(LogHighwater,Error,TEXT("Missing BaseBlender")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseBlender);
+ if(Pins.Num()==116) Pins.Emplace(BaseBlender);
  UClass* BaseHub0=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Schematic_StartingRecipes.Schematic_StartingRecipes_C"));
  if(!BaseHub0){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub0")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub0);
+ if(Pins.Num()==117) Pins.Emplace(BaseHub0);
  UClass* BaseHub1=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-2.Schematic_1-2_C"));
  if(!BaseHub1){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub1")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub1);
+ if(Pins.Num()==118) Pins.Emplace(BaseHub1);
  UClass* BaseHub2=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-1.Schematic_1-1_C"));
  if(!BaseHub2){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub2")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub2);
+ if(Pins.Num()==119) Pins.Emplace(BaseHub2);
  UClass* BaseHub3=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C"));
  if(!BaseHub3){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub3")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub3);
+ if(Pins.Num()==120) Pins.Emplace(BaseHub3);
  UClass* BaseHub4=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C"));
  if(!BaseHub4){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub4")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub4);
+ if(Pins.Num()==121) Pins.Emplace(BaseHub4);
  UClass* BaseHub5=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-1.Schematic_4-1_C"));
  if(!BaseHub5){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub5")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub5);
+ if(Pins.Num()==122) Pins.Emplace(BaseHub5);
  UClass* BaseHub6=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C"));
  if(!BaseHub6){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub6")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub6);
+ if(Pins.Num()==123) Pins.Emplace(BaseHub6);
  UClass* BaseHub7=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C"));
  if(!BaseHub7){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub7")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub7);
+ if(Pins.Num()==124) Pins.Emplace(BaseHub7);
  UClass* BaseHub8=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-1.Schematic_7-1_C"));
  if(!BaseHub8){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub8")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub8);
+ if(Pins.Num()==125) Pins.Emplace(BaseHub8);
  UClass* BaseHub9=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-2.Schematic_8-2_C"));
  if(!BaseHub9){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub9")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub9);
+ if(Pins.Num()==126) Pins.Emplace(BaseHub9);
  UClass* BaseHub10=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C"));
  if(!BaseHub10){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub10")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub10);
+ if(Pins.Num()==127) Pins.Emplace(BaseHub10);
  UClass* BaseHub11=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-3.Schematic_1-3_C"));
  if(!BaseHub11){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub11")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub11);
+ if(Pins.Num()==128) Pins.Emplace(BaseHub11);
  UClass* BaseHub12=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-1.Schematic_3-1_C"));
  if(!BaseHub12){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub12")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub12);
+ if(Pins.Num()==129) Pins.Emplace(BaseHub12);
  UClass* BaseHub13=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-3.Schematic_3-3_C"));
  if(!BaseHub13){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub13")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub13);
+ if(Pins.Num()==130) Pins.Emplace(BaseHub13);
  UClass* BaseHub14=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-2.Schematic_3-2_C"));
  if(!BaseHub14){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub14")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub14);
+ if(Pins.Num()==131) Pins.Emplace(BaseHub14);
  UClass* BaseHub15=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C"));
  if(!BaseHub15){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub15")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub15);
+ if(Pins.Num()==132) Pins.Emplace(BaseHub15);
  UClass* BaseHub16=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-1.Schematic_8-1_C"));
  if(!BaseHub16){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub16")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub16);
+ if(Pins.Num()==133) Pins.Emplace(BaseHub16);
  UClass* BaseHub17=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C"));
  if(!BaseHub17){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub17")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseHub17);
+ if(Pins.Num()==134) Pins.Emplace(BaseHub17);
+ UClass* BaseHub18=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C"));
+ if(!BaseHub18){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub18")); return;}
+ if(Pins.Num()==135) Pins.Emplace(BaseHub18);
+ UClass* BaseHub19=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C"));
+ if(!BaseHub19){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub19")); return;}
+ if(Pins.Num()==136) Pins.Emplace(BaseHub19);
+ UClass* BaseHub20=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1.Schematic_Tutorial1_C"));
+ if(!BaseHub20){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub20")); return;}
+ if(Pins.Num()==137) Pins.Emplace(BaseHub20);
+ UClass* BaseHub21=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial3.Schematic_Tutorial3_C"));
+ if(!BaseHub21){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub21")); return;}
+ if(Pins.Num()==138) Pins.Emplace(BaseHub21);
+ UClass* BaseHub22=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial4.Schematic_Tutorial4_C"));
+ if(!BaseHub22){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub22")); return;}
+ if(Pins.Num()==139) Pins.Emplace(BaseHub22);
+ UClass* BaseHub23=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial5.Schematic_Tutorial5_C"));
+ if(!BaseHub23){UE_LOG(LogHighwater,Error,TEXT("Missing BaseHub23")); return;}
+ if(Pins.Num()==140) Pins.Emplace(BaseHub23);
  UClass* BaseBuildGun=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C"));
  if(!BaseBuildGun){UE_LOG(LogHighwater,Error,TEXT("Missing BaseBuildGun")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseBuildGun);
- UClass* BaseWorkBench=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Buildable/-Shared/WorkBench/BP_WorkBenchComponent.BP_WorkBenchComponent_C"));
- if(!BaseWorkBench){UE_LOG(LogHighwater,Error,TEXT("Missing BaseWorkBench")); return;}
- if(Pins.Num()<135) Pins.Emplace(BaseWorkBench);
+ if(Pins.Num()==141) Pins.Emplace(BaseBuildGun);
  GetMutableDefault<UHWBuildGroup>()->Icon(LoadObject<UTexture2D>(nullptr,TEXT("/Highwater/Works/I_Gantry.I_Gantry")));
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PetroleumCoke/Desc_PetroleumCoke.Desc_PetroleumCoke_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PetroleumCoke_C"));return;} GetMutableDefault<UHWProductPetroleumCoke>()->Fabricate(Origin,TEXT("Petroleum Coke Granules"),TEXT("Carbon-rich granules left after the heaviest oil fractions break down."),TEXT("P_OT_PetroleumCoke")); Products.Add(Origin,UHWProductPetroleumCoke::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CompactedCoal/Desc_CompactedCoal.Desc_CompactedCoal_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CompactedCoal_C"));return;} GetMutableDefault<UHWProductCompactedCoal>()->Fabricate(Origin,TEXT("Coal Briquettes"),TEXT("Densely pressed fuel with a high energy content per unit of volume."),TEXT("P_OT_CompactedCoal")); Products.Add(Origin,UHWProductCompactedCoal::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_HeavyOilResidue.Desc_HeavyOilResidue_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_HeavyOilResidue_C"));return;} GetMutableDefault<UHWProductHeavyOilResidue>()->Fabricate(Origin,TEXT("Distillation Bottoms"),TEXT("The heavy liquid fraction left at the bottom of a distillation column."),TEXT("P_OT_HeavyOilResidue")); Products.Add(Origin,UHWProductHeavyOilResidue::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_SulfuricAcid.Desc_SulfuricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SulfuricAcid_C"));return;} GetMutableDefault<UHWProductSulfuricAcid>()->Fabricate(Origin,TEXT("Process Sulfuric Acid"),TEXT("A strong mineral acid that dissolves metal oxides and conducts ions in solution."),TEXT("P_OT_SulfuricAcid")); Products.Add(Origin,UHWProductSulfuricAcid::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_NitricAcid.Desc_NitricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_NitricAcid_C"));return;} GetMutableDefault<UHWProductNitricAcid>()->Fabricate(Origin,TEXT("Process Nitric Acid"),TEXT("An oxidising mineral acid that forms nitrate salts."),TEXT("P_OT_NitricAcid")); Products.Add(Origin,UHWProductNitricAcid::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Alumina/Desc_AluminaSolution.Desc_AluminaSolution_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminaSolution_C"));return;} GetMutableDefault<UHWProductAluminaSolution>()->Fabricate(Origin,TEXT("Aluminate Liquor"),TEXT("A concentrated alkaline solution carrying dissolved aluminium."),TEXT("P_OT_AluminaSolution")); Products.Add(Origin,UHWProductAluminaSolution::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuantumEnergy/Desc_QuantumEnergy.Desc_QuantumEnergy_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_QuantumEnergy_C"));return;} GetMutableDefault<UHWProductQuantumEnergy>()->Fabricate(Origin,TEXT("Excited Condensate"),TEXT("An energetic condensate that briefly holds particles in an excited state."),TEXT("P_OT_QuantumEnergy")); Products.Add(Origin,UHWProductQuantumEnergy::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DarkEnergy/Desc_DarkEnergy.Desc_DarkEnergy_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_DarkEnergy_C"));return;} GetMutableDefault<UHWProductDarkEnergy>()->Fabricate(Origin,TEXT("Dark Matter Suspension"),TEXT("A suspension of dark matter held in a stable carrier fluid."),TEXT("P_OT_DarkEnergy")); Products.Add(Origin,UHWProductDarkEnergy::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DissolvedSilica/Desc_DissolvedSilica.Desc_DissolvedSilica_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_DissolvedSilica_C"));return;} GetMutableDefault<UHWProductDissolvedSilica>()->Fabricate(Origin,TEXT("Silicate Liquor"),TEXT("A liquid containing soluble silicate compounds."),TEXT("P_OT_DissolvedSilica")); Products.Add(Origin,UHWProductDissolvedSilica::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Fuel/Desc_LiquidFuel.Desc_LiquidFuel_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_LiquidFuel_C"));return;} GetMutableDefault<UHWProductLiquidFuel>()->Fabricate(Origin,TEXT("Distillate Fuel"),TEXT("A combustible blend of refined petroleum fractions."),TEXT("P_OT_LiquidFuel")); Products.Add(Origin,UHWProductLiquidFuel::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PackagedNitrogen/Desc_PackagedNitrogenGas.Desc_PackagedNitrogenGas_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedNitrogenGas_C"));return;} GetMutableDefault<UHWProductPackagedNitrogenGas>()->Fabricate(Origin,TEXT("Nitrogen Cylinder"),TEXT("Compressed nitrogen held in a sealed pressure cylinder."),TEXT("P_OT_PackagedNitrogenGas")); Products.Add(Origin,UHWProductPackagedNitrogenGas::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Alumina/Desc_PackagedAlumina.Desc_PackagedAlumina_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedAlumina_C"));return;} GetMutableDefault<UHWProductPackagedAlumina>()->Fabricate(Origin,TEXT("Aluminate Canister"),TEXT("A sealed container of alkaline aluminate liquor."),TEXT("P_OT_PackagedAlumina")); Products.Add(Origin,UHWProductPackagedAlumina::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_PackagedNitricAcid.Desc_PackagedNitricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedNitricAcid_C"));return;} GetMutableDefault<UHWProductPackagedNitricAcid>()->Fabricate(Origin,TEXT("Nitric Acid Canister"),TEXT("An acid-resistant container of nitric acid."),TEXT("P_OT_PackagedNitricAcid")); Products.Add(Origin,UHWProductPackagedNitricAcid::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_PackagedSulfuricAcid.Desc_PackagedSulfuricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedSulfuricAcid_C"));return;} GetMutableDefault<UHWProductPackagedSulfuricAcid>()->Fabricate(Origin,TEXT("Sulfuric Acid Canister"),TEXT("A sealed chemical canister filled with sulphuric acid."),TEXT("P_OT_PackagedSulfuricAcid")); Products.Add(Origin,UHWProductPackagedSulfuricAcid::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_PackagedOilResidue.Desc_PackagedOilResidue_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedOilResidue_C"));return;} GetMutableDefault<UHWProductPackagedOilResidue>()->Fabricate(Origin,TEXT("Bottoms Canister"),TEXT("A transport container filled with viscous distillation residue."),TEXT("P_OT_PackagedOilResidue")); Products.Add(Origin,UHWProductPackagedOilResidue::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreCopper/Desc_OreCopper.Desc_OreCopper_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreCopper_C"));return;} GetMutableDefault<UHWProductOreCopper>()->Fabricate(Origin,TEXT("Crushed Chalcopyrite"),TEXT("Angular fragments of chalcopyrite with exposed copper-bearing grains."),TEXT("P_OT_OreCopper")); Products.Add(Origin,UHWProductOreCopper::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/RawQuartz/Desc_RawQuartz.Desc_RawQuartz_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_RawQuartz_C"));return;} GetMutableDefault<UHWProductRawQuartz>()->Fabricate(Origin,TEXT("Quartz Sand"),TEXT("Hard quartz grains graded to a fine, even sand."),TEXT("P_OT_RawQuartz")); Products.Add(Origin,UHWProductRawQuartz::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreGold/Desc_OreGold.Desc_OreGold_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreGold_C"));return;} GetMutableDefault<UHWProductOreGold>()->Fabricate(Origin,TEXT("Caterium Concentrate"),TEXT("A dense mineral fraction enriched in caterium from calaverite veins."),TEXT("P_OT_OreGold")); Products.Add(Origin,UHWProductOreGold::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM.Desc_SAM_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SAM_C"));return;} GetMutableDefault<UHWProductSAM>()->Fabricate(Origin,TEXT("SAM Concentrate"),TEXT("A concentrated fraction of the unusual material enclosed in local fluorite."),TEXT("P_OT_SAM")); Products.Add(Origin,UHWProductSAM::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreUranium/Desc_OreUranium.Desc_OreUranium_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreUranium_C"));return;} GetMutableDefault<UHWProductOreUranium>()->Fabricate(Origin,TEXT("Uranium Concentrate"),TEXT("A radioactive mineral concentrate separated from the lighter host rock."),TEXT("P_OT_OreUranium")); Products.Add(Origin,UHWProductOreUranium::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/Sulfur/Desc_Sulfur.Desc_Sulfur_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Sulfur_C"));return;} GetMutableDefault<UHWProductSulfur>()->Fabricate(Origin,TEXT("Refined Sulfur"),TEXT("Purified crystals of sulphur with most mineral inclusions removed."),TEXT("P_OT_Sulfur")); Products.Add(Origin,UHWProductSulfur::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreBauxite/Desc_OreBauxite.Desc_OreBauxite_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreBauxite_C"));return;} GetMutableDefault<UHWProductOreBauxite>()->Fabricate(Origin,TEXT("Washed Laterite"),TEXT("A washed fraction of laterite rich in aluminium hydroxides."),TEXT("P_OT_OreBauxite")); Products.Add(Origin,UHWProductOreBauxite::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronPlate_C"));return;} GetMutableDefault<UHWProductIronPlate>()->Fabricate(Origin,TEXT("Cut Plate"),TEXT("Flat iron blanks cut to standard dimensions from rolled sheet."),TEXT("P_OT_IronPlate")); Products.Add(Origin,UHWProductIronPlate::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod.Desc_IronRod_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronRod_C"));return;} GetMutableDefault<UHWProductIronRod>()->Fabricate(Origin,TEXT("Round Bar"),TEXT("A solid iron bar with a circular cross section and a smooth drawn surface."),TEXT("P_OT_IronRod")); Products.Add(Origin,UHWProductIronRod::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced.Desc_IronPlateReinforced_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronPlateReinforced_C"));return;} GetMutableDefault<UHWProductIronPlateReinforced>()->Fabricate(Origin,TEXT("Riveted Plate"),TEXT("Overlapping metal plates fastened together to distribute loads across the joint."),TEXT("P_OT_IronPlateReinforced")); Products.Add(Origin,UHWProductIronPlateReinforced::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Wire/Desc_Wire.Desc_Wire_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Wire_C"));return;} GetMutableDefault<UHWProductWire>()->Fabricate(Origin,TEXT("Drawn Copper Wire"),TEXT("A slender copper conductor drawn through a series of progressively smaller dies."),TEXT("P_OT_Wire")); Products.Add(Origin,UHWProductWire::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable.Desc_Cable_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Cable_C"));return;} GetMutableDefault<UHWProductCable>()->Fabricate(Origin,TEXT("Insulated Cable"),TEXT("A protective sheath surrounds a bundle of flexible conductors."),TEXT("P_OT_Cable")); Products.Add(Origin,UHWProductCable::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cement/Desc_Cement.Desc_Cement_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Cement_C"));return;} GetMutableDefault<UHWProductCement>()->Fabricate(Origin,TEXT("Chalk Concrete"),TEXT("A dense construction mix based on finely ground chalk."),TEXT("P_OT_Cement")); Products.Add(Origin,UHWProductCement::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor.Desc_Rotor_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Rotor_C"));return;} GetMutableDefault<UHWProductRotor>()->Fabricate(Origin,TEXT("Cage Rotor"),TEXT("A rotating cage of conductors surrounding a central shaft."),TEXT("P_OT_Rotor")); Products.Add(Origin,UHWProductRotor::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronScrew/Desc_IronScrew.Desc_IronScrew_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronScrew_C"));return;} GetMutableDefault<UHWProductIronScrew>()->Fabricate(Origin,TEXT("Machine Screws"),TEXT("Threaded iron fasteners that hold components together under tension."),TEXT("P_OT_IronScrew")); Products.Add(Origin,UHWProductIronScrew::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelIngot/Desc_SteelIngot.Desc_SteelIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelIngot_C"));return;} GetMutableDefault<UHWProductSteelIngot>()->Fabricate(Origin,TEXT("Carbon Steel Billet"),TEXT("Solid carbon steel stock cast to a regular section for further shaping."),TEXT("P_OT_SteelIngot")); Products.Add(Origin,UHWProductSteelIngot::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPlate/Desc_SteelPlate.Desc_SteelPlate_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelPlate_C"));return;} GetMutableDefault<UHWProductSteelPlate>()->Fabricate(Origin,TEXT("Rolled Steel Beam"),TEXT("A structural steel member with a profile that resists bending under load."),TEXT("P_OT_SteelPlate")); Products.Add(Origin,UHWProductSteelPlate::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe.Desc_SteelPipe_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelPipe_C"));return;} GetMutableDefault<UHWProductSteelPipe>()->Fabricate(Origin,TEXT("Steel Pipe"),TEXT("A rigid steel tube formed from strip or rolled from solid stock."),TEXT("P_OT_SteelPipe")); Products.Add(Origin,UHWProductSteelPipe::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrame/Desc_ModularFrame.Desc_ModularFrame_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrame_C"));return;} GetMutableDefault<UHWProductModularFrame>()->Fabricate(Origin,TEXT("Bolted Frame"),TEXT("A rigid framework with bolted joints and standard mounting points."),TEXT("P_OT_ModularFrame")); Products.Add(Origin,UHWProductModularFrame::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Silica/Desc_Silica.Desc_Silica_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Silica_C"));return;} GetMutableDefault<UHWProductSilica>()->Fabricate(Origin,TEXT("Silica Flour"),TEXT("A fine powder of nearly pure silicon dioxide."),TEXT("P_OT_Silica")); Products.Add(Origin,UHWProductSilica::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Plastic/Desc_Plastic.Desc_Plastic_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Plastic_C"));return;} GetMutableDefault<UHWProductPlastic>()->Fabricate(Origin,TEXT("Moulding Stock"),TEXT("A heat-softening polymer that retains its shape after cooling."),TEXT("P_OT_Plastic")); Products.Add(Origin,UHWProductPlastic::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperSheet/Desc_CopperSheet.Desc_CopperSheet_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CopperSheet_C"));return;} GetMutableDefault<UHWProductCopperSheet>()->Fabricate(Origin,TEXT("Copper Plate"),TEXT("Flat copper plate with a broad surface for conducting heat or current."),TEXT("P_OT_CopperSheet")); Products.Add(Origin,UHWProductCopperSheet::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CircuitBoard/Desc_CircuitBoard.Desc_CircuitBoard_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CircuitBoard_C"));return;} GetMutableDefault<UHWProductCircuitBoard>()->Fabricate(Origin,TEXT("Printed Circuit"),TEXT("Copper tracks connect components across an insulating board."),TEXT("P_OT_CircuitBoard")); Products.Add(Origin,UHWProductCircuitBoard::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Motor_C"));return;} GetMutableDefault<UHWProductMotor>()->Fabricate(Origin,TEXT("Induction Motor"),TEXT("A rotating magnetic field induces current in the rotor and turns the shaft."),TEXT("P_OT_Motor")); Products.Add(Origin,UHWProductMotor::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPlateReinforced/Desc_SteelPlateReinforced.Desc_SteelPlateReinforced_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelPlateReinforced_C"));return;} GetMutableDefault<UHWProductSteelPlateReinforced>()->Fabricate(Origin,TEXT("Encased Girder"),TEXT("A steel girder surrounded by a rigid mineral casing."),TEXT("P_OT_SteelPlateReinforced")); Products.Add(Origin,UHWProductSteelPlateReinforced::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Rubber/Desc_Rubber.Desc_Rubber_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Rubber_C"));return;} GetMutableDefault<UHWProductRubber>()->Fabricate(Origin,TEXT("Vulcanised Rubber"),TEXT("Crosslinked polymer chains let this material recover its shape after stretching."),TEXT("P_OT_Rubber")); Products.Add(Origin,UHWProductRubber::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PolymerResin/Desc_PolymerResin.Desc_PolymerResin_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PolymerResin_C"));return;} GetMutableDefault<UHWProductPolymerResin>()->Fabricate(Origin,TEXT("Polymer Granules"),TEXT("Grains of synthetic resin with a consistent melting range."),TEXT("P_OT_PolymerResin")); Products.Add(Origin,UHWProductPolymerResin::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HighSpeedWire/Desc_HighSpeedWire.Desc_HighSpeedWire_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_HighSpeedWire_C"));return;} GetMutableDefault<UHWProductHighSpeedWire>()->Fabricate(Origin,TEXT("Caterium Filament"),TEXT("A fine caterium conductor for compact electrical connections."),TEXT("P_OT_HighSpeedWire")); Products.Add(Origin,UHWProductHighSpeedWire::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HighSpeedConnector/Desc_HighSpeedConnector.Desc_HighSpeedConnector_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_HighSpeedConnector_C"));return;} GetMutableDefault<UHWProductHighSpeedConnector>()->Fabricate(Origin,TEXT("Signal Connector"),TEXT("A shielded connector that limits interference between adjacent signal paths."),TEXT("P_OT_HighSpeedConnector")); Products.Add(Origin,UHWProductHighSpeedConnector::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Stator/Desc_Stator.Desc_Stator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Stator_C"));return;} GetMutableDefault<UHWProductStator>()->Fabricate(Origin,TEXT("Motor Stator"),TEXT("The fixed portion of a motor that surrounds the spinning rotor."),TEXT("P_OT_Stator")); Products.Add(Origin,UHWProductStator::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GoldIngot/Desc_GoldIngot.Desc_GoldIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_GoldIngot_C"));return;} GetMutableDefault<UHWProductGoldIngot>()->Fabricate(Origin,TEXT("Refined Caterium"),TEXT("A cast bar of refined caterium with high electrical conductivity."),TEXT("P_OT_GoldIngot")); Products.Add(Origin,UHWProductGoldIngot::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameHeavy/Desc_ModularFrameHeavy.Desc_ModularFrameHeavy_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrameHeavy_C"));return;} GetMutableDefault<UHWProductModularFrameHeavy>()->Fabricate(Origin,TEXT("Braced Frame"),TEXT("Diagonal braces keep this rigid frame square under heavy loads."),TEXT("P_OT_ModularFrameHeavy")); Products.Add(Origin,UHWProductModularFrameHeavy::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CircuitBoardHighSpeed/Desc_CircuitBoardHighSpeed.Desc_CircuitBoardHighSpeed_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CircuitBoardHighSpeed_C"));return;} GetMutableDefault<UHWProductCircuitBoardHighSpeed>()->Fabricate(Origin,TEXT("Control Circuit"),TEXT("A dense circuit board that coordinates multiple high-speed signals."),TEXT("P_OT_CircuitBoardHighSpeed")); Products.Add(Origin,UHWProductCircuitBoardHighSpeed::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuartzCrystal/Desc_QuartzCrystal.Desc_QuartzCrystal_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_QuartzCrystal_C"));return;} GetMutableDefault<UHWProductQuartzCrystal>()->Fabricate(Origin,TEXT("Cut Quartz"),TEXT("A clean quartz crystal with a stable natural vibration frequency."),TEXT("P_OT_QuartzCrystal")); Products.Add(Origin,UHWProductQuartzCrystal::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CrystalOscillator/Desc_CrystalOscillator.Desc_CrystalOscillator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CrystalOscillator_C"));return;} GetMutableDefault<UHWProductCrystalOscillator>()->Fabricate(Origin,TEXT("Quartz Resonator"),TEXT("A quartz resonator provides a precise timing signal for electronic circuits."),TEXT("P_OT_CrystalOscillator")); Products.Add(Origin,UHWProductCrystalOscillator::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ElectromagneticControlRod/Desc_ElectromagneticControlRod.Desc_ElectromagneticControlRod_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ElectromagneticControlRod_C"));return;} GetMutableDefault<UHWProductElectromagneticControlRod>()->Fabricate(Origin,TEXT("Magnetic Control Assembly"),TEXT("A magnetic control element that regulates field strength."),TEXT("P_OT_ElectromagneticControlRod")); Products.Add(Origin,UHWProductElectromagneticControlRod::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumPlateReinforced/Desc_AluminumPlateReinforced.Desc_AluminumPlateReinforced_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumPlateReinforced_C"));return;} GetMutableDefault<UHWProductAluminumPlateReinforced>()->Fabricate(Origin,TEXT("Finned Heat Sink"),TEXT("Thin aluminium fins conduct heat away from a broad contact plate."),TEXT("P_OT_AluminumPlateReinforced")); Products.Add(Origin,UHWProductAluminumPlateReinforced::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameFused/Desc_ModularFrameFused.Desc_ModularFrameFused_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrameFused_C"));return;} GetMutableDefault<UHWProductModularFrameFused>()->Fabricate(Origin,TEXT("Welded Pressure Frame"),TEXT("A welded frame with continuous joints that distribute pressure loads."),TEXT("P_OT_ModularFrameFused")); Products.Add(Origin,UHWProductModularFrameFused::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameLightweight/Desc_ModularFrameLightweight.Desc_ModularFrameLightweight_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrameLightweight_C"));return;} GetMutableDefault<UHWProductModularFrameLightweight>()->Fabricate(Origin,TEXT("Radio Receiver"),TEXT("A shielded radio receiver with a crystal reference and a tuned aerial."),TEXT("P_OT_ModularFrameLightweight")); Products.Add(Origin,UHWProductModularFrameLightweight::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PressureConversionCube/Desc_PressureConversionCube.Desc_PressureConversionCube_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PressureConversionCube_C"));return;} GetMutableDefault<UHWProductPressureConversionCube>()->Fabricate(Origin,TEXT("Pressure Converter"),TEXT("A compact assembly that concentrates force within a reinforced enclosure."),TEXT("P_OT_PressureConversionCube")); Products.Add(Origin,UHWProductPressureConversionCube::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperDust/Desc_CopperDust.Desc_CopperDust_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CopperDust_C"));return;} GetMutableDefault<UHWProductCopperDust>()->Fabricate(Origin,TEXT("Atomised Copper"),TEXT("Fine particles of metallic copper with a large exposed surface."),TEXT("P_OT_CopperDust")); Products.Add(Origin,UHWProductCopperDust::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GasTank/Desc_GasTank.Desc_GasTank_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_GasTank_C"));return;} GetMutableDefault<UHWProductGasTank>()->Fabricate(Origin,TEXT("Pressure Cylinder"),TEXT("A thick-walled cylinder with a sealed connection for compressed gas."),TEXT("P_OT_GasTank")); Products.Add(Origin,UHWProductGasTank::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/MotorLightweight/Desc_MotorLightweight.Desc_MotorLightweight_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_MotorLightweight_C"));return;} GetMutableDefault<UHWProductMotorLightweight>()->Fabricate(Origin,TEXT("High Speed Motor"),TEXT("A compact motor with a low-inertia rotor for rapid acceleration."),TEXT("P_OT_MotorLightweight")); Products.Add(Origin,UHWProductMotorLightweight::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ComputerSuper/Desc_ComputerSuper.Desc_ComputerSuper_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ComputerSuper_C"));return;} GetMutableDefault<UHWProductComputerSuper>()->Fabricate(Origin,TEXT("Process Mainframe"),TEXT("A parallel computing system that coordinates several industrial processes at once."),TEXT("P_OT_ComputerSuper")); Products.Add(Origin,UHWProductComputerSuper::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CoolingSystem/Desc_CoolingSystem.Desc_CoolingSystem_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CoolingSystem_C"));return;} GetMutableDefault<UHWProductCoolingSystem>()->Fabricate(Origin,TEXT("Cooling Pack"),TEXT("A closed assembly of pumps and heat exchangers that regulates operating temperature."),TEXT("P_OT_CoolingSystem")); Products.Add(Origin,UHWProductCoolingSystem::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Diamond/Desc_Diamond.Desc_Diamond_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Diamond_C"));return;} GetMutableDefault<UHWProductDiamond>()->Fabricate(Origin,TEXT("Industrial Diamond"),TEXT("A dense carbon crystal with exceptionally hard cutting faces."),TEXT("P_OT_Diamond")); Products.Add(Origin,UHWProductDiamond::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/TimeCrystal/Desc_TimeCrystal.Desc_TimeCrystal_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_TimeCrystal_C"));return;} GetMutableDefault<UHWProductTimeCrystal>()->Fabricate(Origin,TEXT("Resonant Crystal"),TEXT("A crystalline structure that repeats its internal state at regular intervals."),TEXT("P_OT_TimeCrystal")); Products.Add(Origin,UHWProductTimeCrystal::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumPlate/Desc_AluminumPlate.Desc_AluminumPlate_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumPlate_C"));return;} GetMutableDefault<UHWProductAluminumPlate>()->Fabricate(Origin,TEXT("Aluminium Sheet"),TEXT("A thin, corrosion-resistant sheet of aluminium."),TEXT("P_OT_AluminumPlate")); Products.Add(Origin,UHWProductAluminumPlate::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SAMIngot/Desc_SAMIngot.Desc_SAMIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SAMIngot_C"));return;} GetMutableDefault<UHWProductSAMIngot>()->Fabricate(Origin,TEXT("Refined SAM"),TEXT("A compact mass of refined SAM that responds to changes in its surroundings."),TEXT("P_OT_SAMIngot")); Products.Add(Origin,UHWProductSAMIngot::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SAMFluctuator/Desc_SAMFluctuator.Desc_SAMFluctuator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SAMFluctuator_C"));return;} GetMutableDefault<UHWProductSAMFluctuator>()->Fabricate(Origin,TEXT("Field Modulator"),TEXT("A control assembly that varies the field around a SAM core."),TEXT("P_OT_SAMFluctuator")); Products.Add(Origin,UHWProductSAMFluctuator::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FicsiteIngot/Desc_FicsiteIngot.Desc_FicsiteIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_FicsiteIngot_C"));return;} GetMutableDefault<UHWProductFicsiteIngot>()->Fabricate(Origin,TEXT("Field Alloy Billet"),TEXT("A cast billet of synthetic alloy formed through matter conversion."),TEXT("P_OT_FicsiteIngot")); Products.Add(Origin,UHWProductFicsiteIngot::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FicsiteMesh/Desc_FicsiteMesh.Desc_FicsiteMesh_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_FicsiteMesh_C"));return;} GetMutableDefault<UHWProductFicsiteMesh>()->Fabricate(Origin,TEXT("Field Alloy Lattice"),TEXT("A fine lattice that distributes mechanical loads across a lightweight alloy structure."),TEXT("P_OT_FicsiteMesh")); Products.Add(Origin,UHWProductFicsiteMesh::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumIngot/Desc_AluminumIngot.Desc_AluminumIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumIngot_C"));return;} GetMutableDefault<UHWProductAluminumIngot>()->Fabricate(Origin,TEXT("Primary Aluminium"),TEXT("Refined aluminium cast into solid stock before alloying or rolling."),TEXT("P_OT_AluminumIngot")); Products.Add(Origin,UHWProductAluminumIngot::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DarkMatter/Desc_DarkMatter.Desc_DarkMatter_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_DarkMatter_C"));return;} GetMutableDefault<UHWProductDarkMatter>()->Fabricate(Origin,TEXT("Dark Matter Lattice"),TEXT("A stabilised lattice that holds dark matter in a compact form."),TEXT("P_OT_DarkMatter")); Products.Add(Origin,UHWProductDarkMatter::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuantumOscillator/Desc_QuantumOscillator.Desc_QuantumOscillator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_QuantumOscillator_C"));return;} GetMutableDefault<UHWProductQuantumOscillator>()->Fabricate(Origin,TEXT("Phase Resonator"),TEXT("A precision resonator that synchronises changes in quantum state."),TEXT("P_OT_QuantumOscillator")); Products.Add(Origin,UHWProductQuantumOscillator::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/TemporalProcessor/Desc_TemporalProcessor.Desc_TemporalProcessor_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_TemporalProcessor_C"));return;} GetMutableDefault<UHWProductTemporalProcessor>()->Fabricate(Origin,TEXT("Timing Processor"),TEXT("A processor that coordinates calculations across tightly controlled time intervals."),TEXT("P_OT_TemporalProcessor")); Products.Add(Origin,UHWProductTemporalProcessor::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumCasing/Desc_AluminumCasing.Desc_AluminumCasing_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumCasing_C"));return;} GetMutableDefault<UHWProductAluminumCasing>()->Fabricate(Origin,TEXT("Pressed Aluminium Shell"),TEXT("A thin aluminium enclosure formed under pressure."),TEXT("P_OT_AluminumCasing")); Products.Add(Origin,UHWProductAluminumCasing::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/UraniumCell/Desc_UraniumCell.Desc_UraniumCell_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_UraniumCell_C"));return;} GetMutableDefault<UHWProductUraniumCell>()->Fabricate(Origin,TEXT("Sealed Uranium Cell"),TEXT("A sealed ceramic enclosure isolates radioactive uranium from its surroundings."),TEXT("P_OT_UraniumCell")); Products.Add(Origin,UHWProductUraniumCell::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Computer/Desc_Computer.Desc_Computer_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Computer_C"));return;} GetMutableDefault<UHWProductComputer>()->Fabricate(Origin,TEXT("Process Computer"),TEXT("A programmable controller that interprets signals and coordinates machinery."),TEXT("P_OT_Computer")); Products.Add(Origin,UHWProductComputer::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumScrap/Desc_AluminumScrap.Desc_AluminumScrap_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumScrap_C"));return;} GetMutableDefault<UHWProductAluminumScrap>()->Fabricate(Origin,TEXT("Aluminium Granules"),TEXT("Loose aluminium fragments with a large surface area for remelting."),TEXT("P_OT_AluminumScrap")); Products.Add(Origin,UHWProductAluminumScrap::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FluidCanister/Desc_FluidCanister.Desc_FluidCanister_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_FluidCanister_C"));return;} GetMutableDefault<UHWProductFluidCanister>()->Fabricate(Origin,TEXT("Returnable Canister"),TEXT("A lightweight container with a resealable filling port."),TEXT("P_OT_FluidCanister")); Products.Add(Origin,UHWProductFluidCanister::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Fabric.Desc_Fabric_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Fabric_C"));return;} GetMutableDefault<UHWProductFabric>()->Fabricate(Origin,TEXT("Woven Cloth"),TEXT("Interlaced fibres form a flexible sheet that resists tearing."),TEXT("P_OT_Fabric")); Products.Add(Origin,UHWProductFabric::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SingularityCell/Desc_SingularityCell.Desc_SingularityCell_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SingularityCell_C"));return;} GetMutableDefault<UHWProductSingularityCell>()->Fabricate(Origin,TEXT("Containment Cell"),TEXT("A compact containment field confines a microscopic singularity."),TEXT("P_OT_SingularityCell")); Products.Add(Origin,UHWProductSingularityCell::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PlutoniumCell/Desc_PlutoniumCell.Desc_PlutoniumCell_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PlutoniumCell_C"));return;} GetMutableDefault<UHWProductPlutoniumCell>()->Fabricate(Origin,TEXT("Sealed Plutonium Cell"),TEXT("A sealed enclosure holding radioactive plutonium pellets."),TEXT("P_OT_PlutoniumCell")); Products.Add(Origin,UHWProductPlutoniumCell::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PlutoniumPellet/Desc_PlutoniumPellet.Desc_PlutoniumPellet_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PlutoniumPellet_C"));return;} GetMutableDefault<UHWProductPlutoniumPellet>()->Fabricate(Origin,TEXT("Sintered Pellet"),TEXT("A dense pellet of plutonium-bearing material consolidated under heat."),TEXT("P_OT_PlutoniumPellet")); Products.Add(Origin,UHWProductPlutoniumPellet::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Non-FissibleUranium/Desc_NonFissibleUranium.Desc_NonFissibleUranium_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_NonFissibleUranium_C"));return;} GetMutableDefault<UHWProductNonFissibleUranium>()->Fabricate(Origin,TEXT("Conditioned Uranium"),TEXT("A conditioned uranium residue that retains significant radioactivity."),TEXT("P_OT_NonFissibleUranium")); Products.Add(Origin,UHWProductNonFissibleUranium::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Ficsonium/Desc_Ficsonium.Desc_Ficsonium_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Ficsonium_C"));return;} GetMutableDefault<UHWProductFicsonium>()->Fabricate(Origin,TEXT("Ficsonium Charge"),TEXT("An unstable synthetic material held in a confined charge."),TEXT("P_OT_Ficsonium")); Products.Add(Origin,UHWProductFicsonium::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_1.Desc_SpaceElevatorPart_1_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_1_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_1>()->Fabricate(Origin,TEXT("Actuator Plate"),TEXT("A rotor mounted on a reinforced plate provides a compact point of actuation."),TEXT("P_OT_SpaceElevatorPart_1")); Products.Add(Origin,UHWProductSpaceElevatorPart_1::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_2.Desc_SpaceElevatorPart_2_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_2_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_2>()->Fabricate(Origin,TEXT("Drive Frame"),TEXT("A braced drive frame carries mechanical loads between mounting points."),TEXT("P_OT_SpaceElevatorPart_2")); Products.Add(Origin,UHWProductSpaceElevatorPart_2::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_3.Desc_SpaceElevatorPart_3_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_3_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_3>()->Fabricate(Origin,TEXT("Control Harness"),TEXT("A prewired harness links switching contacts to stationary windings."),TEXT("P_OT_SpaceElevatorPart_3")); Products.Add(Origin,UHWProductSpaceElevatorPart_3::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_4.Desc_SpaceElevatorPart_4_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_4_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_4>()->Fabricate(Origin,TEXT("Adaptive Console"),TEXT("A powered actuator assembly adjusts cable tension as loads change."),TEXT("P_OT_SpaceElevatorPart_4")); Products.Add(Origin,UHWProductSpaceElevatorPart_4::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_5.Desc_SpaceElevatorPart_5_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_5_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_5>()->Fabricate(Origin,TEXT("Flight Control Unit"),TEXT("A protected control computer coordinates several independent flight systems."),TEXT("P_OT_SpaceElevatorPart_5")); Products.Add(Origin,UHWProductSpaceElevatorPart_5::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_6.Desc_SpaceElevatorPart_6_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_6_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_6>()->Fabricate(Origin,TEXT("Orbital Frame"),TEXT("A rigid orbital support structure with integrated magnetic controls."),TEXT("P_OT_SpaceElevatorPart_6")); Products.Add(Origin,UHWProductSpaceElevatorPart_6::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_7.Desc_SpaceElevatorPart_7_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_7_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_7>()->Fabricate(Origin,TEXT("Field Generator"),TEXT("A computer-regulated field generator maintains a stable operating envelope."),TEXT("P_OT_SpaceElevatorPart_7")); Products.Add(Origin,UHWProductSpaceElevatorPart_7::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_8.Desc_SpaceElevatorPart_8_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_8_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_8>()->Fabricate(Origin,TEXT("Turbine Module"),TEXT("A high-speed drive module built around a pressure-resistant frame."),TEXT("P_OT_SpaceElevatorPart_8")); Products.Add(Origin,UHWProductSpaceElevatorPart_8::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_9.Desc_SpaceElevatorPart_9_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_9_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_9>()->Fabricate(Origin,TEXT("Propulsion Charge"),TEXT("A compressed copper charge contained within a pressure converter."),TEXT("P_OT_SpaceElevatorPart_9")); Products.Add(Origin,UHWProductSpaceElevatorPart_9::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_10.Desc_SpaceElevatorPart_10_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_10_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_10>()->Fabricate(Origin,TEXT("Orbital Server"),TEXT("A liquid-cooled orbital computing assembly supported by a lightweight lattice."),TEXT("P_OT_SpaceElevatorPart_10")); Products.Add(Origin,UHWProductSpaceElevatorPart_10::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_11.Desc_SpaceElevatorPart_11_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_11_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_11>()->Fabricate(Origin,TEXT("Power Router"),TEXT("A synchronised power distribution unit that directs energy between orbital systems."),TEXT("P_OT_SpaceElevatorPart_11")); Products.Add(Origin,UHWProductSpaceElevatorPart_11::StaticClass()); }
- { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_12.Desc_SpaceElevatorPart_12_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_12_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_12>()->Fabricate(Origin,TEXT("Warp Assembly"),TEXT("A field assembly that synchronises a resonator and timing processor around an excited core."),TEXT("P_OT_SpaceElevatorPart_12")); Products.Add(Origin,UHWProductSpaceElevatorPart_12::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PetroleumCoke/Desc_PetroleumCoke.Desc_PetroleumCoke_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PetroleumCoke_C"));return;} GetMutableDefault<UHWProductPetroleumCoke>()->Fabricate(Origin,TEXT("Petroleum Coke Granules"),TEXT("Carbon-rich granules left after the heaviest oil fractions break down."),TEXT("P_V3_OT_PetroleumCoke")); Products.Add(Origin,UHWProductPetroleumCoke::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CompactedCoal/Desc_CompactedCoal.Desc_CompactedCoal_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CompactedCoal_C"));return;} GetMutableDefault<UHWProductCompactedCoal>()->Fabricate(Origin,TEXT("Coal Briquettes"),TEXT("Densely pressed fuel with a high energy content per unit of volume."),TEXT("P_V3_OT_CompactedCoal")); Products.Add(Origin,UHWProductCompactedCoal::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_HeavyOilResidue.Desc_HeavyOilResidue_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_HeavyOilResidue_C"));return;} GetMutableDefault<UHWProductHeavyOilResidue>()->Fabricate(Origin,TEXT("Distillation Bottoms"),TEXT("The heavy liquid fraction left at the bottom of a distillation column."),TEXT("P_V3_OT_HeavyOilResidue")); Products.Add(Origin,UHWProductHeavyOilResidue::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_SulfuricAcid.Desc_SulfuricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SulfuricAcid_C"));return;} GetMutableDefault<UHWProductSulfuricAcid>()->Fabricate(Origin,TEXT("Process Sulfuric Acid"),TEXT("A strong mineral acid that dissolves metal oxides and conducts ions in solution."),TEXT("P_V3_OT_SulfuricAcid")); Products.Add(Origin,UHWProductSulfuricAcid::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_NitricAcid.Desc_NitricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_NitricAcid_C"));return;} GetMutableDefault<UHWProductNitricAcid>()->Fabricate(Origin,TEXT("Process Nitric Acid"),TEXT("An oxidising mineral acid that forms nitrate salts."),TEXT("P_V3_OT_NitricAcid")); Products.Add(Origin,UHWProductNitricAcid::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Alumina/Desc_AluminaSolution.Desc_AluminaSolution_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminaSolution_C"));return;} GetMutableDefault<UHWProductAluminaSolution>()->Fabricate(Origin,TEXT("Aluminate Liquor"),TEXT("A concentrated alkaline solution carrying dissolved aluminium."),TEXT("P_V3_OT_AluminaSolution")); Products.Add(Origin,UHWProductAluminaSolution::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuantumEnergy/Desc_QuantumEnergy.Desc_QuantumEnergy_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_QuantumEnergy_C"));return;} GetMutableDefault<UHWProductQuantumEnergy>()->Fabricate(Origin,TEXT("Excited Condensate"),TEXT("An energetic condensate that briefly holds particles in an excited state."),TEXT("P_V3_OT_QuantumEnergy")); Products.Add(Origin,UHWProductQuantumEnergy::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DarkEnergy/Desc_DarkEnergy.Desc_DarkEnergy_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_DarkEnergy_C"));return;} GetMutableDefault<UHWProductDarkEnergy>()->Fabricate(Origin,TEXT("Dark Matter Suspension"),TEXT("A suspension of dark matter held in a stable carrier fluid."),TEXT("P_V3_OT_DarkEnergy")); Products.Add(Origin,UHWProductDarkEnergy::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DissolvedSilica/Desc_DissolvedSilica.Desc_DissolvedSilica_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_DissolvedSilica_C"));return;} GetMutableDefault<UHWProductDissolvedSilica>()->Fabricate(Origin,TEXT("Silicate Liquor"),TEXT("A liquid containing soluble silicate compounds."),TEXT("P_V3_OT_DissolvedSilica")); Products.Add(Origin,UHWProductDissolvedSilica::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Fuel/Desc_LiquidFuel.Desc_LiquidFuel_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_LiquidFuel_C"));return;} GetMutableDefault<UHWProductLiquidFuel>()->Fabricate(Origin,TEXT("Distillate Fuel"),TEXT("A combustible blend of refined petroleum fractions."),TEXT("P_V3_OT_LiquidFuel")); Products.Add(Origin,UHWProductLiquidFuel::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PackagedNitrogen/Desc_PackagedNitrogenGas.Desc_PackagedNitrogenGas_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedNitrogenGas_C"));return;} GetMutableDefault<UHWProductPackagedNitrogenGas>()->Fabricate(Origin,TEXT("Nitrogen Cylinder"),TEXT("Compressed nitrogen held in a sealed pressure cylinder."),TEXT("P_V3_OT_PackagedNitrogenGas")); Products.Add(Origin,UHWProductPackagedNitrogenGas::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Alumina/Desc_PackagedAlumina.Desc_PackagedAlumina_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedAlumina_C"));return;} GetMutableDefault<UHWProductPackagedAlumina>()->Fabricate(Origin,TEXT("Aluminate Canister"),TEXT("A sealed container of alkaline aluminate liquor."),TEXT("P_V3_OT_PackagedAlumina")); Products.Add(Origin,UHWProductPackagedAlumina::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/NitricAcid/Desc_PackagedNitricAcid.Desc_PackagedNitricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedNitricAcid_C"));return;} GetMutableDefault<UHWProductPackagedNitricAcid>()->Fabricate(Origin,TEXT("Nitric Acid Canister"),TEXT("An acid-resistant container of nitric acid."),TEXT("P_V3_OT_PackagedNitricAcid")); Products.Add(Origin,UHWProductPackagedNitricAcid::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SulfuricAcid/Desc_PackagedSulfuricAcid.Desc_PackagedSulfuricAcid_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedSulfuricAcid_C"));return;} GetMutableDefault<UHWProductPackagedSulfuricAcid>()->Fabricate(Origin,TEXT("Sulfuric Acid Canister"),TEXT("A sealed chemical canister filled with sulphuric acid."),TEXT("P_V3_OT_PackagedSulfuricAcid")); Products.Add(Origin,UHWProductPackagedSulfuricAcid::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HeavyOilResidue/Desc_PackagedOilResidue.Desc_PackagedOilResidue_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PackagedOilResidue_C"));return;} GetMutableDefault<UHWProductPackagedOilResidue>()->Fabricate(Origin,TEXT("Bottoms Canister"),TEXT("A transport container filled with viscous distillation residue."),TEXT("P_V3_OT_PackagedOilResidue")); Products.Add(Origin,UHWProductPackagedOilResidue::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreCopper/Desc_OreCopper.Desc_OreCopper_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreCopper_C"));return;} GetMutableDefault<UHWProductOreCopper>()->Fabricate(Origin,TEXT("Crushed Chalcopyrite"),TEXT("Angular fragments of chalcopyrite with exposed copper-bearing grains."),TEXT("P_V3_OT_OreCopper")); Products.Add(Origin,UHWProductOreCopper::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/RawQuartz/Desc_RawQuartz.Desc_RawQuartz_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_RawQuartz_C"));return;} GetMutableDefault<UHWProductRawQuartz>()->Fabricate(Origin,TEXT("Quartz Sand"),TEXT("Hard quartz grains graded to a fine, even sand."),TEXT("P_V3_OT_RawQuartz")); Products.Add(Origin,UHWProductRawQuartz::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreGold/Desc_OreGold.Desc_OreGold_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreGold_C"));return;} GetMutableDefault<UHWProductOreGold>()->Fabricate(Origin,TEXT("Caterium Concentrate"),TEXT("A dense mineral fraction enriched in caterium from calaverite veins."),TEXT("P_V3_OT_OreGold")); Products.Add(Origin,UHWProductOreGold::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM.Desc_SAM_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SAM_C"));return;} GetMutableDefault<UHWProductSAM>()->Fabricate(Origin,TEXT("SAM Concentrate"),TEXT("A concentrated fraction of the unusual material enclosed in local fluorite."),TEXT("P_V3_OT_SAM")); Products.Add(Origin,UHWProductSAM::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreUranium/Desc_OreUranium.Desc_OreUranium_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreUranium_C"));return;} GetMutableDefault<UHWProductOreUranium>()->Fabricate(Origin,TEXT("Uranium Concentrate"),TEXT("A radioactive mineral concentrate separated from the lighter host rock."),TEXT("P_V3_OT_OreUranium")); Products.Add(Origin,UHWProductOreUranium::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/Sulfur/Desc_Sulfur.Desc_Sulfur_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Sulfur_C"));return;} GetMutableDefault<UHWProductSulfur>()->Fabricate(Origin,TEXT("Refined Sulfur"),TEXT("Purified crystals of sulphur with most mineral inclusions removed."),TEXT("P_V3_OT_Sulfur")); Products.Add(Origin,UHWProductSulfur::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/RawResources/OreBauxite/Desc_OreBauxite.Desc_OreBauxite_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_OreBauxite_C"));return;} GetMutableDefault<UHWProductOreBauxite>()->Fabricate(Origin,TEXT("Washed Laterite"),TEXT("A washed fraction of laterite rich in aluminium hydroxides."),TEXT("P_V3_OT_OreBauxite")); Products.Add(Origin,UHWProductOreBauxite::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronPlate_C"));return;} GetMutableDefault<UHWProductIronPlate>()->Fabricate(Origin,TEXT("Cut Plate"),TEXT("Flat iron blanks cut to standard dimensions from rolled sheet."),TEXT("P_V3_OT_IronPlate")); Products.Add(Origin,UHWProductIronPlate::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod.Desc_IronRod_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronRod_C"));return;} GetMutableDefault<UHWProductIronRod>()->Fabricate(Origin,TEXT("Round Bar"),TEXT("A solid iron bar with a circular cross section and a smooth drawn surface."),TEXT("P_V3_OT_IronRod")); Products.Add(Origin,UHWProductIronRod::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced.Desc_IronPlateReinforced_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronPlateReinforced_C"));return;} GetMutableDefault<UHWProductIronPlateReinforced>()->Fabricate(Origin,TEXT("Riveted Plate"),TEXT("Overlapping metal plates fastened together to distribute loads across the joint."),TEXT("P_V3_OT_IronPlateReinforced")); Products.Add(Origin,UHWProductIronPlateReinforced::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Wire/Desc_Wire.Desc_Wire_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Wire_C"));return;} GetMutableDefault<UHWProductWire>()->Fabricate(Origin,TEXT("Drawn Copper Wire"),TEXT("A slender copper conductor drawn through a series of progressively smaller dies."),TEXT("P_V3_OT_Wire")); Products.Add(Origin,UHWProductWire::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable.Desc_Cable_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Cable_C"));return;} GetMutableDefault<UHWProductCable>()->Fabricate(Origin,TEXT("Insulated Cable"),TEXT("A protective sheath surrounds a bundle of flexible conductors."),TEXT("P_V3_OT_Cable")); Products.Add(Origin,UHWProductCable::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Cement/Desc_Cement.Desc_Cement_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Cement_C"));return;} GetMutableDefault<UHWProductCement>()->Fabricate(Origin,TEXT("Chalk Concrete"),TEXT("A dense construction mix based on finely ground chalk."),TEXT("P_V3_OT_Cement")); Products.Add(Origin,UHWProductCement::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor.Desc_Rotor_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Rotor_C"));return;} GetMutableDefault<UHWProductRotor>()->Fabricate(Origin,TEXT("Cage Rotor"),TEXT("A rotating cage of conductors surrounding a central shaft."),TEXT("P_V3_OT_Rotor")); Products.Add(Origin,UHWProductRotor::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/IronScrew/Desc_IronScrew.Desc_IronScrew_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_IronScrew_C"));return;} GetMutableDefault<UHWProductIronScrew>()->Fabricate(Origin,TEXT("Machine Screws"),TEXT("Threaded iron fasteners that hold components together under tension."),TEXT("P_V3_OT_IronScrew")); Products.Add(Origin,UHWProductIronScrew::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelIngot/Desc_SteelIngot.Desc_SteelIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelIngot_C"));return;} GetMutableDefault<UHWProductSteelIngot>()->Fabricate(Origin,TEXT("Carbon Steel Billet"),TEXT("Solid carbon steel stock cast to a regular section for further shaping."),TEXT("P_V3_OT_SteelIngot")); Products.Add(Origin,UHWProductSteelIngot::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPlate/Desc_SteelPlate.Desc_SteelPlate_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelPlate_C"));return;} GetMutableDefault<UHWProductSteelPlate>()->Fabricate(Origin,TEXT("Rolled Steel Beam"),TEXT("A structural steel member with a profile that resists bending under load."),TEXT("P_V3_OT_SteelPlate")); Products.Add(Origin,UHWProductSteelPlate::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe.Desc_SteelPipe_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelPipe_C"));return;} GetMutableDefault<UHWProductSteelPipe>()->Fabricate(Origin,TEXT("Steel Pipe"),TEXT("A rigid steel tube formed from strip or rolled from solid stock."),TEXT("P_V3_OT_SteelPipe")); Products.Add(Origin,UHWProductSteelPipe::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrame/Desc_ModularFrame.Desc_ModularFrame_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrame_C"));return;} GetMutableDefault<UHWProductModularFrame>()->Fabricate(Origin,TEXT("Bolted Frame"),TEXT("A rigid framework with bolted joints and standard mounting points."),TEXT("P_V3_OT_ModularFrame")); Products.Add(Origin,UHWProductModularFrame::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Silica/Desc_Silica.Desc_Silica_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Silica_C"));return;} GetMutableDefault<UHWProductSilica>()->Fabricate(Origin,TEXT("Silica Flour"),TEXT("A fine powder of nearly pure silicon dioxide."),TEXT("P_V3_OT_Silica")); Products.Add(Origin,UHWProductSilica::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Plastic/Desc_Plastic.Desc_Plastic_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Plastic_C"));return;} GetMutableDefault<UHWProductPlastic>()->Fabricate(Origin,TEXT("Moulding Stock"),TEXT("A heat-softening polymer that retains its shape after cooling."),TEXT("P_V3_OT_Plastic")); Products.Add(Origin,UHWProductPlastic::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperSheet/Desc_CopperSheet.Desc_CopperSheet_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CopperSheet_C"));return;} GetMutableDefault<UHWProductCopperSheet>()->Fabricate(Origin,TEXT("Copper Plate"),TEXT("Flat copper plate with a broad surface for conducting heat or current."),TEXT("P_V3_OT_CopperSheet")); Products.Add(Origin,UHWProductCopperSheet::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CircuitBoard/Desc_CircuitBoard.Desc_CircuitBoard_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CircuitBoard_C"));return;} GetMutableDefault<UHWProductCircuitBoard>()->Fabricate(Origin,TEXT("Printed Circuit"),TEXT("Copper tracks connect components across an insulating board."),TEXT("P_V3_OT_CircuitBoard")); Products.Add(Origin,UHWProductCircuitBoard::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Motor_C"));return;} GetMutableDefault<UHWProductMotor>()->Fabricate(Origin,TEXT("Induction Motor"),TEXT("A rotating magnetic field induces current in the rotor and turns the shaft."),TEXT("P_V3_OT_Motor")); Products.Add(Origin,UHWProductMotor::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SteelPlateReinforced/Desc_SteelPlateReinforced.Desc_SteelPlateReinforced_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SteelPlateReinforced_C"));return;} GetMutableDefault<UHWProductSteelPlateReinforced>()->Fabricate(Origin,TEXT("Encased Girder"),TEXT("A steel girder surrounded by a rigid mineral casing."),TEXT("P_V3_OT_SteelPlateReinforced")); Products.Add(Origin,UHWProductSteelPlateReinforced::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Rubber/Desc_Rubber.Desc_Rubber_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Rubber_C"));return;} GetMutableDefault<UHWProductRubber>()->Fabricate(Origin,TEXT("Vulcanised Rubber"),TEXT("Crosslinked polymer chains let this material recover its shape after stretching."),TEXT("P_V3_OT_Rubber")); Products.Add(Origin,UHWProductRubber::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PolymerResin/Desc_PolymerResin.Desc_PolymerResin_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PolymerResin_C"));return;} GetMutableDefault<UHWProductPolymerResin>()->Fabricate(Origin,TEXT("Polymer Granules"),TEXT("Grains of synthetic resin with a consistent melting range."),TEXT("P_V3_OT_PolymerResin")); Products.Add(Origin,UHWProductPolymerResin::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HighSpeedWire/Desc_HighSpeedWire.Desc_HighSpeedWire_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_HighSpeedWire_C"));return;} GetMutableDefault<UHWProductHighSpeedWire>()->Fabricate(Origin,TEXT("Caterium Filament"),TEXT("A fine caterium conductor for compact electrical connections."),TEXT("P_V3_OT_HighSpeedWire")); Products.Add(Origin,UHWProductHighSpeedWire::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/HighSpeedConnector/Desc_HighSpeedConnector.Desc_HighSpeedConnector_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_HighSpeedConnector_C"));return;} GetMutableDefault<UHWProductHighSpeedConnector>()->Fabricate(Origin,TEXT("Signal Connector"),TEXT("A shielded connector that limits interference between adjacent signal paths."),TEXT("P_V3_OT_HighSpeedConnector")); Products.Add(Origin,UHWProductHighSpeedConnector::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Stator/Desc_Stator.Desc_Stator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Stator_C"));return;} GetMutableDefault<UHWProductStator>()->Fabricate(Origin,TEXT("Motor Stator"),TEXT("The fixed portion of a motor that surrounds the spinning rotor."),TEXT("P_V3_OT_Stator")); Products.Add(Origin,UHWProductStator::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GoldIngot/Desc_GoldIngot.Desc_GoldIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_GoldIngot_C"));return;} GetMutableDefault<UHWProductGoldIngot>()->Fabricate(Origin,TEXT("Refined Caterium"),TEXT("A cast bar of refined caterium with high electrical conductivity."),TEXT("P_V3_OT_GoldIngot")); Products.Add(Origin,UHWProductGoldIngot::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameHeavy/Desc_ModularFrameHeavy.Desc_ModularFrameHeavy_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrameHeavy_C"));return;} GetMutableDefault<UHWProductModularFrameHeavy>()->Fabricate(Origin,TEXT("Braced Frame"),TEXT("Diagonal braces keep this rigid frame square under heavy loads."),TEXT("P_V3_OT_ModularFrameHeavy")); Products.Add(Origin,UHWProductModularFrameHeavy::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CircuitBoardHighSpeed/Desc_CircuitBoardHighSpeed.Desc_CircuitBoardHighSpeed_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CircuitBoardHighSpeed_C"));return;} GetMutableDefault<UHWProductCircuitBoardHighSpeed>()->Fabricate(Origin,TEXT("Control Circuit"),TEXT("A dense circuit board that coordinates multiple high-speed signals."),TEXT("P_V3_OT_CircuitBoardHighSpeed")); Products.Add(Origin,UHWProductCircuitBoardHighSpeed::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuartzCrystal/Desc_QuartzCrystal.Desc_QuartzCrystal_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_QuartzCrystal_C"));return;} GetMutableDefault<UHWProductQuartzCrystal>()->Fabricate(Origin,TEXT("Cut Quartz"),TEXT("A clean quartz crystal with a stable natural vibration frequency."),TEXT("P_V3_OT_QuartzCrystal")); Products.Add(Origin,UHWProductQuartzCrystal::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CrystalOscillator/Desc_CrystalOscillator.Desc_CrystalOscillator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CrystalOscillator_C"));return;} GetMutableDefault<UHWProductCrystalOscillator>()->Fabricate(Origin,TEXT("Quartz Resonator"),TEXT("A quartz resonator provides a precise timing signal for electronic circuits."),TEXT("P_V3_OT_CrystalOscillator")); Products.Add(Origin,UHWProductCrystalOscillator::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ElectromagneticControlRod/Desc_ElectromagneticControlRod.Desc_ElectromagneticControlRod_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ElectromagneticControlRod_C"));return;} GetMutableDefault<UHWProductElectromagneticControlRod>()->Fabricate(Origin,TEXT("Magnetic Control Assembly"),TEXT("A magnetic control element that regulates field strength."),TEXT("P_V3_OT_ElectromagneticControlRod")); Products.Add(Origin,UHWProductElectromagneticControlRod::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumPlateReinforced/Desc_AluminumPlateReinforced.Desc_AluminumPlateReinforced_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumPlateReinforced_C"));return;} GetMutableDefault<UHWProductAluminumPlateReinforced>()->Fabricate(Origin,TEXT("Finned Heat Sink"),TEXT("Thin aluminium fins conduct heat away from a broad contact plate."),TEXT("P_V3_OT_AluminumPlateReinforced")); Products.Add(Origin,UHWProductAluminumPlateReinforced::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameFused/Desc_ModularFrameFused.Desc_ModularFrameFused_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrameFused_C"));return;} GetMutableDefault<UHWProductModularFrameFused>()->Fabricate(Origin,TEXT("Welded Pressure Frame"),TEXT("A welded frame with continuous joints that distribute pressure loads."),TEXT("P_V3_OT_ModularFrameFused")); Products.Add(Origin,UHWProductModularFrameFused::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ModularFrameLightweight/Desc_ModularFrameLightweight.Desc_ModularFrameLightweight_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ModularFrameLightweight_C"));return;} GetMutableDefault<UHWProductModularFrameLightweight>()->Fabricate(Origin,TEXT("Radio Receiver"),TEXT("A shielded radio receiver with a crystal reference and a tuned aerial."),TEXT("P_V3_OT_ModularFrameLightweight")); Products.Add(Origin,UHWProductModularFrameLightweight::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PressureConversionCube/Desc_PressureConversionCube.Desc_PressureConversionCube_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PressureConversionCube_C"));return;} GetMutableDefault<UHWProductPressureConversionCube>()->Fabricate(Origin,TEXT("Pressure Converter"),TEXT("A compact assembly that concentrates force within a reinforced enclosure."),TEXT("P_V3_OT_PressureConversionCube")); Products.Add(Origin,UHWProductPressureConversionCube::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CopperDust/Desc_CopperDust.Desc_CopperDust_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CopperDust_C"));return;} GetMutableDefault<UHWProductCopperDust>()->Fabricate(Origin,TEXT("Atomised Copper"),TEXT("Fine particles of metallic copper with a large exposed surface."),TEXT("P_V3_OT_CopperDust")); Products.Add(Origin,UHWProductCopperDust::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GasTank/Desc_GasTank.Desc_GasTank_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_GasTank_C"));return;} GetMutableDefault<UHWProductGasTank>()->Fabricate(Origin,TEXT("Pressure Cylinder"),TEXT("A thick-walled cylinder with a sealed connection for compressed gas."),TEXT("P_V3_OT_GasTank")); Products.Add(Origin,UHWProductGasTank::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/MotorLightweight/Desc_MotorLightweight.Desc_MotorLightweight_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_MotorLightweight_C"));return;} GetMutableDefault<UHWProductMotorLightweight>()->Fabricate(Origin,TEXT("High Speed Motor"),TEXT("A compact motor with a low-inertia rotor for rapid acceleration."),TEXT("P_V3_OT_MotorLightweight")); Products.Add(Origin,UHWProductMotorLightweight::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/ComputerSuper/Desc_ComputerSuper.Desc_ComputerSuper_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_ComputerSuper_C"));return;} GetMutableDefault<UHWProductComputerSuper>()->Fabricate(Origin,TEXT("Process Mainframe"),TEXT("A parallel computing system that coordinates several industrial processes at once."),TEXT("P_V3_OT_ComputerSuper")); Products.Add(Origin,UHWProductComputerSuper::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/CoolingSystem/Desc_CoolingSystem.Desc_CoolingSystem_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_CoolingSystem_C"));return;} GetMutableDefault<UHWProductCoolingSystem>()->Fabricate(Origin,TEXT("Cooling Pack"),TEXT("A closed assembly of pumps and heat exchangers that regulates operating temperature."),TEXT("P_V3_OT_CoolingSystem")); Products.Add(Origin,UHWProductCoolingSystem::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Diamond/Desc_Diamond.Desc_Diamond_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Diamond_C"));return;} GetMutableDefault<UHWProductDiamond>()->Fabricate(Origin,TEXT("Industrial Diamond"),TEXT("A dense carbon crystal with exceptionally hard cutting faces."),TEXT("P_V3_OT_Diamond")); Products.Add(Origin,UHWProductDiamond::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/TimeCrystal/Desc_TimeCrystal.Desc_TimeCrystal_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_TimeCrystal_C"));return;} GetMutableDefault<UHWProductTimeCrystal>()->Fabricate(Origin,TEXT("Resonant Crystal"),TEXT("A crystalline structure that repeats its internal state at regular intervals."),TEXT("P_V3_OT_TimeCrystal")); Products.Add(Origin,UHWProductTimeCrystal::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumPlate/Desc_AluminumPlate.Desc_AluminumPlate_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumPlate_C"));return;} GetMutableDefault<UHWProductAluminumPlate>()->Fabricate(Origin,TEXT("Aluminium Sheet"),TEXT("A thin, corrosion-resistant sheet of aluminium."),TEXT("P_V3_OT_AluminumPlate")); Products.Add(Origin,UHWProductAluminumPlate::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SAMIngot/Desc_SAMIngot.Desc_SAMIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SAMIngot_C"));return;} GetMutableDefault<UHWProductSAMIngot>()->Fabricate(Origin,TEXT("Refined SAM"),TEXT("A compact mass of refined SAM that responds to changes in its surroundings."),TEXT("P_V3_OT_SAMIngot")); Products.Add(Origin,UHWProductSAMIngot::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SAMFluctuator/Desc_SAMFluctuator.Desc_SAMFluctuator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SAMFluctuator_C"));return;} GetMutableDefault<UHWProductSAMFluctuator>()->Fabricate(Origin,TEXT("Field Modulator"),TEXT("A control assembly that varies the field around a SAM core."),TEXT("P_V3_OT_SAMFluctuator")); Products.Add(Origin,UHWProductSAMFluctuator::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FicsiteIngot/Desc_FicsiteIngot.Desc_FicsiteIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_FicsiteIngot_C"));return;} GetMutableDefault<UHWProductFicsiteIngot>()->Fabricate(Origin,TEXT("Field Alloy Billet"),TEXT("A cast billet of synthetic alloy formed through matter conversion."),TEXT("P_V3_OT_FicsiteIngot")); Products.Add(Origin,UHWProductFicsiteIngot::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FicsiteMesh/Desc_FicsiteMesh.Desc_FicsiteMesh_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_FicsiteMesh_C"));return;} GetMutableDefault<UHWProductFicsiteMesh>()->Fabricate(Origin,TEXT("Field Alloy Lattice"),TEXT("A fine lattice that distributes mechanical loads across a lightweight alloy structure."),TEXT("P_V3_OT_FicsiteMesh")); Products.Add(Origin,UHWProductFicsiteMesh::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumIngot/Desc_AluminumIngot.Desc_AluminumIngot_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumIngot_C"));return;} GetMutableDefault<UHWProductAluminumIngot>()->Fabricate(Origin,TEXT("Primary Aluminium"),TEXT("Refined aluminium cast into solid stock before alloying or rolling."),TEXT("P_V3_OT_AluminumIngot")); Products.Add(Origin,UHWProductAluminumIngot::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/DarkMatter/Desc_DarkMatter.Desc_DarkMatter_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_DarkMatter_C"));return;} GetMutableDefault<UHWProductDarkMatter>()->Fabricate(Origin,TEXT("Dark Matter Lattice"),TEXT("A stabilised lattice that holds dark matter in a compact form."),TEXT("P_V3_OT_DarkMatter")); Products.Add(Origin,UHWProductDarkMatter::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/QuantumOscillator/Desc_QuantumOscillator.Desc_QuantumOscillator_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_QuantumOscillator_C"));return;} GetMutableDefault<UHWProductQuantumOscillator>()->Fabricate(Origin,TEXT("Phase Resonator"),TEXT("A precision resonator that synchronises changes in quantum state."),TEXT("P_V3_OT_QuantumOscillator")); Products.Add(Origin,UHWProductQuantumOscillator::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/TemporalProcessor/Desc_TemporalProcessor.Desc_TemporalProcessor_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_TemporalProcessor_C"));return;} GetMutableDefault<UHWProductTemporalProcessor>()->Fabricate(Origin,TEXT("Timing Processor"),TEXT("A processor that coordinates calculations across tightly controlled time intervals."),TEXT("P_V3_OT_TemporalProcessor")); Products.Add(Origin,UHWProductTemporalProcessor::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumCasing/Desc_AluminumCasing.Desc_AluminumCasing_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumCasing_C"));return;} GetMutableDefault<UHWProductAluminumCasing>()->Fabricate(Origin,TEXT("Pressed Aluminium Shell"),TEXT("A thin aluminium enclosure formed under pressure."),TEXT("P_V3_OT_AluminumCasing")); Products.Add(Origin,UHWProductAluminumCasing::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/UraniumCell/Desc_UraniumCell.Desc_UraniumCell_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_UraniumCell_C"));return;} GetMutableDefault<UHWProductUraniumCell>()->Fabricate(Origin,TEXT("Sealed Uranium Cell"),TEXT("A sealed ceramic enclosure isolates radioactive uranium from its surroundings."),TEXT("P_V3_OT_UraniumCell")); Products.Add(Origin,UHWProductUraniumCell::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Computer/Desc_Computer.Desc_Computer_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Computer_C"));return;} GetMutableDefault<UHWProductComputer>()->Fabricate(Origin,TEXT("Process Computer"),TEXT("A programmable controller that interprets signals and coordinates machinery."),TEXT("P_V3_OT_Computer")); Products.Add(Origin,UHWProductComputer::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/AluminumScrap/Desc_AluminumScrap.Desc_AluminumScrap_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_AluminumScrap_C"));return;} GetMutableDefault<UHWProductAluminumScrap>()->Fabricate(Origin,TEXT("Aluminium Granules"),TEXT("Loose aluminium fragments with a large surface area for remelting."),TEXT("P_V3_OT_AluminumScrap")); Products.Add(Origin,UHWProductAluminumScrap::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/FluidCanister/Desc_FluidCanister.Desc_FluidCanister_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_FluidCanister_C"));return;} GetMutableDefault<UHWProductFluidCanister>()->Fabricate(Origin,TEXT("Returnable Canister"),TEXT("A lightweight container with a resealable filling port."),TEXT("P_V3_OT_FluidCanister")); Products.Add(Origin,UHWProductFluidCanister::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Fabric.Desc_Fabric_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Fabric_C"));return;} GetMutableDefault<UHWProductFabric>()->Fabricate(Origin,TEXT("Woven Cloth"),TEXT("Interlaced fibres form a flexible sheet that resists tearing."),TEXT("P_V3_OT_Fabric")); Products.Add(Origin,UHWProductFabric::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SingularityCell/Desc_SingularityCell.Desc_SingularityCell_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SingularityCell_C"));return;} GetMutableDefault<UHWProductSingularityCell>()->Fabricate(Origin,TEXT("Containment Cell"),TEXT("A compact containment field confines a microscopic singularity."),TEXT("P_V3_OT_SingularityCell")); Products.Add(Origin,UHWProductSingularityCell::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PlutoniumCell/Desc_PlutoniumCell.Desc_PlutoniumCell_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PlutoniumCell_C"));return;} GetMutableDefault<UHWProductPlutoniumCell>()->Fabricate(Origin,TEXT("Sealed Plutonium Cell"),TEXT("A sealed enclosure holding radioactive plutonium pellets."),TEXT("P_V3_OT_PlutoniumCell")); Products.Add(Origin,UHWProductPlutoniumCell::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/PlutoniumPellet/Desc_PlutoniumPellet.Desc_PlutoniumPellet_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_PlutoniumPellet_C"));return;} GetMutableDefault<UHWProductPlutoniumPellet>()->Fabricate(Origin,TEXT("Sintered Pellet"),TEXT("A dense pellet of plutonium-bearing material consolidated under heat."),TEXT("P_V3_OT_PlutoniumPellet")); Products.Add(Origin,UHWProductPlutoniumPellet::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Non-FissibleUranium/Desc_NonFissibleUranium.Desc_NonFissibleUranium_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_NonFissibleUranium_C"));return;} GetMutableDefault<UHWProductNonFissibleUranium>()->Fabricate(Origin,TEXT("Conditioned Uranium"),TEXT("A conditioned uranium residue that retains significant radioactivity."),TEXT("P_V3_OT_NonFissibleUranium")); Products.Add(Origin,UHWProductNonFissibleUranium::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/Ficsonium/Desc_Ficsonium.Desc_Ficsonium_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_Ficsonium_C"));return;} GetMutableDefault<UHWProductFicsonium>()->Fabricate(Origin,TEXT("Ficsonium Charge"),TEXT("An unstable synthetic material held in a confined charge."),TEXT("P_V3_OT_Ficsonium")); Products.Add(Origin,UHWProductFicsonium::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_1.Desc_SpaceElevatorPart_1_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_1_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_1>()->Fabricate(Origin,TEXT("Actuator Plate"),TEXT("A rotor mounted on a reinforced plate provides a compact point of actuation."),TEXT("P_V3_OT_SpaceElevatorPart_1")); Products.Add(Origin,UHWProductSpaceElevatorPart_1::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_2.Desc_SpaceElevatorPart_2_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_2_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_2>()->Fabricate(Origin,TEXT("Drive Frame"),TEXT("A braced drive frame carries mechanical loads between mounting points."),TEXT("P_V3_OT_SpaceElevatorPart_2")); Products.Add(Origin,UHWProductSpaceElevatorPart_2::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_3.Desc_SpaceElevatorPart_3_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_3_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_3>()->Fabricate(Origin,TEXT("Control Harness"),TEXT("A prewired harness links switching contacts to stationary windings."),TEXT("P_V3_OT_SpaceElevatorPart_3")); Products.Add(Origin,UHWProductSpaceElevatorPart_3::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_4.Desc_SpaceElevatorPart_4_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_4_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_4>()->Fabricate(Origin,TEXT("Adaptive Console"),TEXT("A powered actuator assembly adjusts cable tension as loads change."),TEXT("P_V3_OT_SpaceElevatorPart_4")); Products.Add(Origin,UHWProductSpaceElevatorPart_4::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_5.Desc_SpaceElevatorPart_5_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_5_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_5>()->Fabricate(Origin,TEXT("Flight Control Unit"),TEXT("A protected control computer coordinates several independent flight systems."),TEXT("P_V3_OT_SpaceElevatorPart_5")); Products.Add(Origin,UHWProductSpaceElevatorPart_5::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_6.Desc_SpaceElevatorPart_6_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_6_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_6>()->Fabricate(Origin,TEXT("Orbital Frame"),TEXT("A rigid orbital support structure with integrated magnetic controls."),TEXT("P_V3_OT_SpaceElevatorPart_6")); Products.Add(Origin,UHWProductSpaceElevatorPart_6::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_7.Desc_SpaceElevatorPart_7_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_7_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_7>()->Fabricate(Origin,TEXT("Field Generator"),TEXT("A computer-regulated field generator maintains a stable operating envelope."),TEXT("P_V3_OT_SpaceElevatorPart_7")); Products.Add(Origin,UHWProductSpaceElevatorPart_7::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_8.Desc_SpaceElevatorPart_8_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_8_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_8>()->Fabricate(Origin,TEXT("Turbine Module"),TEXT("A high-speed drive module built around a pressure-resistant frame."),TEXT("P_V3_OT_SpaceElevatorPart_8")); Products.Add(Origin,UHWProductSpaceElevatorPart_8::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_9.Desc_SpaceElevatorPart_9_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_9_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_9>()->Fabricate(Origin,TEXT("Propulsion Charge"),TEXT("A compressed copper charge contained within a pressure converter."),TEXT("P_V3_OT_SpaceElevatorPart_9")); Products.Add(Origin,UHWProductSpaceElevatorPart_9::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_10.Desc_SpaceElevatorPart_10_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_10_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_10>()->Fabricate(Origin,TEXT("Orbital Server"),TEXT("A liquid-cooled orbital computing assembly supported by a lightweight lattice."),TEXT("P_V3_OT_SpaceElevatorPart_10")); Products.Add(Origin,UHWProductSpaceElevatorPart_10::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_11.Desc_SpaceElevatorPart_11_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_11_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_11>()->Fabricate(Origin,TEXT("Power Router"),TEXT("A synchronised power distribution unit that directs energy between orbital systems."),TEXT("P_V3_OT_SpaceElevatorPart_11")); Products.Add(Origin,UHWProductSpaceElevatorPart_11::StaticClass()); }
+ { UClass* Origin=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Resource/Parts/SpaceElevatorParts/Desc_SpaceElevatorPart_12.Desc_SpaceElevatorPart_12_C")); if(!Origin){ UE_LOG(LogHighwater,Error,TEXT("Missing Desc_SpaceElevatorPart_12_C"));return;} GetMutableDefault<UHWProductSpaceElevatorPart_12>()->Fabricate(Origin,TEXT("Warp Assembly"),TEXT("A field assembly that synchronises a resonator and timing processor around an excited core."),TEXT("P_V3_OT_SpaceElevatorPart_12")); Products.Add(Origin,UHWProductSpaceElevatorPart_12::StaticClass()); }
  HWSetupCatalogue0(BaseBandedore,BaseWater,BaseIronPlate,BaseWire,BaseDesc_Rotor_C,BaseDesc_CopperIngot_C,BaseDesc_CircuitBoard_C,BaseDesc_Cement_C);
  HWSetupCatalogue40(BaseBandedore,BaseWater,BaseHardDrive,BaseDesc_Rotor_C,BaseDesc_CopperIngot_C,BaseDesc_CircuitBoard_C,BaseDesc_QuartzCrystal_C,BaseDesc_Cement_C,BaseDesc_Plastic_C,BaseDesc_Fabric_C,BaseDesc_CrystalOscillator_C,BaseDesc_SpaceElevatorPart_1_C);
  HWSetupCatalogue80(BaseIronPlate,BaseWire,BaseDesc_Rotor_C,BaseDesc_CopperIngot_C,BaseDesc_CircuitBoard_C,BaseDesc_QuartzCrystal_C,BaseDesc_Cement_C,BaseDesc_Plastic_C,BaseDesc_Fabric_C,BaseDesc_Filter_C,BaseDesc_ModularFrame_C,BaseDesc_CrystalOscillator_C,BaseDesc_AluminumScrap_C);
  HWSetupCatalogue120(BaseWater,BaseCoal,BaseIronPlate,BaseWire,BaseDesc_CopperIngot_C,BaseDesc_PetroleumCoke_C,BaseDesc_CircuitBoard_C,BaseDesc_Cement_C,BaseDesc_Plastic_C,BaseDesc_Filter_C);
  HWSetupCatalogue160(BaseBandedore,BaseWater,BaseIronPlate,BaseWire,BaseDesc_Rotor_C,BaseDesc_CircuitBoard_C,BaseDesc_Cement_C,BaseDesc_Plastic_C,BaseDesc_AluminumScrap_C,BaseDesc_SpaceElevatorPart_1_C);
  HWSetupCatalogue200(BaseBandedore,BaseCopperore,BaseCoal,BaseQuartz,BaseBauxite,BaseLimestone,BaseHardDrive,BaseIronPlate,BaseWire,BaseDesc_Rotor_C,BaseDesc_PetroleumCoke_C,BaseDesc_CircuitBoard_C,BaseDesc_QuartzCrystal_C,BaseDesc_Cement_C,BaseDesc_CrystalOscillator_C,BaseDesc_Sulfur_C,BaseDesc_OreGold_C,BaseDesc_SAM_C,BaseDesc_OreUranium_C);
- HWSetupCatalogue240(BaseWater,BaseHardDrive,BaseIronPlate,BaseWire,BaseDesc_CopperIngot_C,BaseDesc_ModularFrame_C,BaseDesc_AluminumScrap_C,BaseBuildGun);
- HWSetupCatalogue280(BaseDesc_Battery_C,BaseBuildGun,BaseWorkBench);
- HWSetupCatalogue320(BaseWater,BaseWorkBench);
- HWSetupCatalogue360(BaseWater);
- HWSetupCatalogue400(BaseWater,BaseHardDrive,BaseDesc_Filter_C,BaseDesc_NitrogenGas_C,BaseWorkBench);
- HWSetupCatalogue440(BaseWater,BaseDesc_NitrogenGas_C,BaseDesc_Battery_C,BaseDesc_GenericBiomass_C);
- HWSetupCatalogue480(BaseWater);
- HWSetupCatalogue520(BaseWater);
- HWSetupCatalogue560(BaseWater);
- HWSetupCatalogue600(BaseWater,BaseCrudeoil,BaseWorkBench);
+ HWSetupCatalogue240(BaseWater,BaseHardDrive,BaseIronPlate,BaseWire,BaseDesc_Rotor_C,BaseDesc_CopperIngot_C,BaseDesc_PetroleumCoke_C,BaseDesc_Cement_C,BaseDesc_ModularFrame_C,BaseDesc_AluminumScrap_C);
+ HWSetupCatalogue280(BaseWater,BaseIronPlate,BaseWire,BaseDesc_PetroleumCoke_C,BaseDesc_QuartzCrystal_C,BaseDesc_Cement_C,BaseDesc_Fabric_C,BaseDesc_Filter_C,BaseDesc_ModularFrame_C,BaseDesc_AluminumScrap_C,BaseDesc_Wood_C);
+ HWSetupCatalogue320(BaseWater,BaseIronPlate,BaseDesc_PetroleumCoke_C,BaseDesc_Cement_C,BaseDesc_Fabric_C,BaseDesc_AluminumScrap_C,BaseDesc_Wood_C);
+ HWSetupCatalogue360(BaseWater,BaseIronPlate,BaseWire,BaseDesc_Rotor_C,BaseDesc_CircuitBoard_C,BaseDesc_Cement_C,BaseDesc_Plastic_C,BaseDesc_Fabric_C,BaseDesc_Filter_C,BaseDesc_ModularFrame_C,BaseDesc_AluminumScrap_C,BaseDesc_SpaceElevatorPart_1_C);
+ HWSetupCatalogue400(BaseWater,BaseIronPlate,BaseDesc_Rotor_C,BaseDesc_CircuitBoard_C,BaseDesc_Cement_C,BaseDesc_Plastic_C,BaseDesc_Fabric_C,BaseDesc_Filter_C,BaseDesc_ModularFrame_C,BaseDesc_AluminumScrap_C,BaseDesc_SpaceElevatorPart_1_C,BaseDesc_Wood_C,BaseBuildGun);
+ HWSetupCatalogue440(BaseDesc_Battery_C,BaseBuildGun);
+ HWSetupCatalogue480(BaseBuildGun);
+ HWSetupCatalogue520(BaseBuildGun);
+ HWSetupCatalogue560(BaseBuildGun);
+ HWSetupCatalogue600(BaseWater,BaseBuildGun);
  HWSetupCatalogue640(BaseWater);
- HWSetupCatalogue680(BaseWater);
- HWSetupCatalogue720(BaseWater,BaseDesc_NitrogenGas_C,BaseWorkBench);
- HWSetupCatalogue760(BaseWater,BaseWorkBench);
- HWSetupCatalogue800(BaseHub3,BaseHub4,BaseHub5,BaseHub6,BaseHub7,BaseHub8,BaseHub9,BaseHub10);
- HWSetupCatalogue840(BaseHardDrive,BaseHub1,BaseHub6,BaseHub7,BaseHub8,BaseHub9,BaseHub10,BaseHub11);
+ HWSetupCatalogue680(BaseWater,BaseHardDrive,BaseDesc_Filter_C);
+ HWSetupCatalogue720(BaseWater,BaseDesc_NitrogenGas_C,BaseDesc_Battery_C,BaseDesc_GenericBiomass_C);
+ HWSetupCatalogue760(BaseWater,BaseDesc_Battery_C);
+ HWSetupCatalogue800(BaseWater);
+ HWSetupCatalogue840(BaseWater);
+ HWSetupCatalogue880(BaseWater,BaseCrudeoil);
+ HWSetupCatalogue920(BaseWater);
+ HWSetupCatalogue960(BaseWater);
+ HWSetupCatalogue1000(BaseWater,BaseDesc_NitrogenGas_C);
+ HWSetupCatalogue1040(BaseWater);
+ HWSetupCatalogue1080();
+ HWSetupCatalogue1120(BaseWater);
+ HWSetupCatalogue1160(BaseWater,BaseDesc_Wood_C,BaseDesc_Leaves_C);
+ HWSetupCatalogue1200(BaseWater);
+ HWSetupCatalogue1240(BaseWater);
+ HWSetupCatalogue1280(BaseWater);
+ HWSetupCatalogue1320(BaseWater);
+ HWSetupCatalogue1360(BaseWater,BaseDesc_GenericBiomass_C);
+ HWSetupCatalogue1400(BaseWater);
+ HWSetupCatalogue1440(BaseHub3,BaseHub4,BaseHub5,BaseHub6,BaseHub7,BaseHub8,BaseHub9,BaseHub10);
+ HWSetupCatalogue1480(BaseHardDrive,BaseHub1,BaseHub4,BaseHub6,BaseHub7,BaseHub8,BaseHub9,BaseHub10,BaseHub11);
+ HWSetupCatalogue1520(BaseHub1,BaseHub3,BaseHub4,BaseHub5,BaseHub6,BaseHub11,BaseHub15);
+ HWSetupCatalogue1560(BaseHub0,BaseHub1,BaseHub2,BaseHub3,BaseHub4,BaseHub5,BaseHub6,BaseHub10,BaseHub11,BaseHub12,BaseHub13);
+ HWSetupCatalogue1600();
  SeamTypes.Add(BaseBandedore,UHWPartSiderite::StaticClass());
  SeamTypes.Add(BaseCopperore,UHWPartChalcopyrite::StaticClass());
  SeamTypes.Add(BaseLimestone,UHWPartMarl::StaticClass());
@@ -2264,6 +3162,7 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
  Products.Add(BaseDesc_IronIngot_C,UHWPartIron::StaticClass());
  Products.Add(BaseDesc_CopperIngot_C,UHWPartCopper::StaticClass());
  PatchProducts();
+ GetMutableDefault<UHWOutpostKit>()->Prepare(BaseDesc_ModularFrame_C);
  {
    HWFoundations::FBatch StockChanges;
  HWStockBatch0(StockChanges);
@@ -2290,80 +3189,111 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
    if (!StockChanges.Apply(World)) return;
   }
  PatchProducts();
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Schematic_StartingRecipes.Schematic_StartingRecipes_C"),TEXT("Starting Blueprints"),TEXT("Unlocks Ore Crusher, Smelting Furnace, Rolling Mill, Machining Center, Mechanical Assembler, Crushed Siderite."),TEXT("/Highwater/Works/I_P_Siderite.I_P_Siderite"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_StartingRecipes_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-1.Schematic_1-1_C"),TEXT("Base Building"),TEXT("Unlocks Iron Tube, Machine Casing, Spring, Wire Mesh, Check Valve, Lift Pump."),TEXT("/Highwater/Works/I_P_Channel.I_P_Channel"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_1-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-2.Schematic_1-2_C"),TEXT("Logistics"),TEXT("Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Punching Remelt."),TEXT("/Highwater/Works/I_P_Gear.I_P_Gear"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_1-2_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-3.Schematic_1-3_C"),TEXT("Field Research"),TEXT("Unlocks Quartz Sand, Refined Sulfur, Caterium Concentrate, SAM Concentrate, Mount a Polished Section."),TEXT("/Highwater/Works/I_P_Core.I_P_Core"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_1-3_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C"),TEXT("Part Assembly"),TEXT("Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."),TEXT("/Highwater/Works/I_P_Jig.I_P_Jig"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_2-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-2.Schematic_3-2_C"),TEXT("Logistics Mk.2"),TEXT("Unlocks Mine Head, Siderite Extraction, Chalcopyrite Extraction, Chalk Extraction, Bituminous Coal Extraction."),TEXT("/Highwater/Works/I_P_Drum.I_P_Drum"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-2_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-1.Schematic_3-1_C"),TEXT("Coal Power"),TEXT("Unlocks Water-Tube Boiler, Steam Turbine, Coal Screening, Coal Firing, Mixed Coke Firing, Steam Expansion."),TEXT("/Highwater/Works/I_P_Sumppack.I_P_Sumppack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C"),TEXT("Basic Steel Production"),TEXT("Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot."),TEXT("/Highwater/Works/I_P_Liner.I_P_Liner"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-4_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-3.Schematic_3-3_C"),TEXT("Vehicular Transport"),TEXT("Unlocks Ropeway Terminal, Cable Sheave, Winding Rope, Siderite - Loading, Siderite - Receiving, Chalcopyrite - Loading."),TEXT("/Highwater/Works/I_P_Cablehoist.I_P_Cablehoist"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-3_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-1.Schematic_4-1_C"),TEXT("Advanced Steel Production"),TEXT("Unlocks Wind Turbine Mk.1, Field Winding, Speed Governor, Powered Winch, Crush Washer, Fibre Gland Packing."),TEXT("/Highwater/Works/I_P_Bearingset.I_P_Bearingset"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_4-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C"),TEXT("Oil Processing"),TEXT("Unlocks Solvent Still, Industrial Mixer, Precision Assembler, Hydraulic Press, Settling Tank, Feed Heater."),TEXT("/Highwater/Works/I_P_Manifold.I_P_Manifold"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C"),TEXT("Fluid Packaging"),TEXT("Unlocks Filling Station."),TEXT("/Highwater/Works/I_P_Casing.I_P_Casing"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-4_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C"),TEXT("Industrial Manufacturing"),TEXT("Unlocks Assembly Gantry, Paper Mill, Pressure Plate, Safety Relay, Compressor, Mineral Pulp."),TEXT("/Highwater/Works/I_P_Rack.I_P_Rack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-2_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-1.Schematic_7-1_C"),TEXT("Bauxite Refinement"),TEXT("Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation."),TEXT("/Highwater/Works/I_P_Laterite.I_P_Laterite"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_7-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-2.Schematic_8-2_C"),TEXT("Advanced Aluminum Production"),TEXT("Unlocks Wind Turbine Mk.2, Cold Head, Line Condenser, Switched AI Limiter, High-Speed Relay Connector, Calibrated Radio Control Unit."),TEXT("/Highwater/Works/I_P_Jacket.I_P_Jacket"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-2_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-1.Schematic_8-1_C"),TEXT("Nuclear Power"),TEXT("Unlocks Uranium Concentrate."),TEXT("/Highwater/Works/I_P_Veinstone.I_P_Veinstone"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C"),TEXT("Matter Conversion"),TEXT("Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound."),TEXT("/Highwater/Works/I_P_Mirror.I_P_Mirror"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-1_C"));return;}
- if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C"),TEXT("Quantum Encoding"),TEXT("Unlocks Printed Servo Board, Servo Turbo Motor, Photolithographic Servo Board."),TEXT("/Highwater/Works/I_P_Servodrive.I_P_Servodrive"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-2_C"));return;}
- UE_LOG(LogHighwater,Display,TEXT("Highwater dispatch 18 contracts applied"));
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Schematic_StartingRecipes.Schematic_StartingRecipes_C"),TEXT("Landing kit"),TEXT("Place the Outpost on clear ground with the Build Gun under Production, Field Workshop."),TEXT("/Highwater/Works/I_P_V3_Siderite.I_P_V3_Siderite"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_StartingRecipes_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-1.Schematic_1-1_C"),TEXT("Outpost 4 / Structural deck"),TEXT("Roll channels and crush chalk for the concrete crew. Use Tubular stock and Wire cloth for pump components. Combine Wire cloth with Cable termination to unlock Harness loom."),TEXT("/Highwater/Works/I_P_V3_Channel.I_P_V3_Channel"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_1-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-2.Schematic_1-2_C"),TEXT("Outpost 3 / Mechanical handling"),TEXT("Build the Ore Separator and make a Cable Drum. Unlock Strip punching to make support frames. Heavy sand separation recovers grit and black sand."),TEXT("/Highwater/Works/I_P_V3_Gear.I_P_V3_Gear"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_1-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_1-3.Schematic_1-3_C"),TEXT("Outpost 4 / Sample laboratory"),TEXT("Bring a cut core. The MAM can compare polished sections with samples from a copper seam."),TEXT("/Highwater/Works/I_P_V3_Core.I_P_V3_Core"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_1-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C"),TEXT("Outpost 4 / Assembly line"),TEXT("Fit the first pump and commission the mechanical shop. Interchangeable fittings adds alternative production routes."),TEXT("/Highwater/Works/I_P_V3_Jig.I_P_V3_Jig"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_2-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-2.Schematic_2-2_C"),TEXT("Outpost / Clearing Detail"),TEXT("Prepare replacement cutters to open a path for longer belt runs."),TEXT("/Highwater/Works/I_P_V3_Gear.I_P_V3_Gear"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_2-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-5.Schematic_2-5_C"),TEXT("Outpost / Surplus Depot"),TEXT("Collect excess material from a second outlet before it backs up a separator."),TEXT("/Highwater/Works/I_P_V3_Sheet.I_P_V3_Sheet"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_2-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-2.Schematic_3-2_C"),TEXT("Outpost 4 / Powered conveyors"),TEXT("Build drives and frames for the next belt speed. Unlocks Mine Head blueprints. Build with steel and bearings after Basic Steel Production. Supply water from Coal Power and keep both outputs clear."),TEXT("/Highwater/Works/I_P_V3_Drum.I_P_V3_Drum"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-1.Schematic_3-1_C"),TEXT("Outpost 5 / Steam plant"),TEXT("Prime the coal supply with graded bituminous coal. Keep water flowing while the first fuel arrives."),TEXT("/Highwater/Works/I_P_V3_Sumppack.I_P_V3_Sumppack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C"),TEXT("Outpost 5 / Ironworks"),TEXT("Use Gravity concentration and Bearing bronze for bearings. Switch contacts supplies the next rolling upgrade."),TEXT("/Highwater/Works/I_P_V3_Liner.I_P_V3_Liner"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-3.Schematic_3-3_C"),TEXT("Outpost 6 / Freight handling"),TEXT("Send heavy parts to an outlying mine. Bring back graded mineral loads."),TEXT("/Highwater/Works/I_P_V3_Cablehoist.I_P_V3_Cablehoist"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_3-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-1.Schematic_4-1_C"),TEXT("Outpost 6 / Heavy rolling"),TEXT("Smelt tin from sand and alloy it with copper. Machine the races before assembling the bearings."),TEXT("/Highwater/Works/I_P_V3_Bearingset.I_P_V3_Bearingset"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_4-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-3.Schematic_4-3_C"),TEXT("Outpost / Grid Protection"),TEXT("Fit the switchgear into relay racks before extending the grid."),TEXT("/Highwater/Works/I_P_V3_Rack.I_P_V3_Rack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_4-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-4.Schematic_4-4_C"),TEXT("Outpost / Pneumatic Transit"),TEXT("Turn seamless tube into a fast connection between the yards."),TEXT("/Highwater/Works/I_P_V3_Tube.I_P_V3_Tube"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_4-4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-5.Schematic_4-5_C"),TEXT("Outpost / Jig Shop"),TEXT("Set out a repeatable production bay and record its spacing."),TEXT("/Highwater/Works/I_P_V3_Jig.I_P_V3_Jig"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_4-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-3.Schematic_5-3_C"),TEXT("Outpost / Steel Beltways"),TEXT("Move a full mine load over a steel-framed trunk line."),TEXT("/Highwater/Works/I_P_V3_Ribbon.I_P_V3_Ribbon"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C"),TEXT("Outpost 7 / Chemical works"),TEXT("Settle the crude, recover heat and feed the column. Reserve space for both fractions."),TEXT("/Highwater/Works/I_P_V3_Manifold.I_P_V3_Manifold"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C"),TEXT("Outpost 7 / Fluid handling"),TEXT("Fill and empty drums at opposite ends of a freight line. Allow space for the return belt."),TEXT("/Highwater/Works/I_P_V3_Casing.I_P_V3_Casing"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C"),TEXT("Outpost 8 / Heavy industry"),TEXT("Interlock the gantry drives and plumb the manifold before lifting heavy frames."),TEXT("/Highwater/Works/I_P_V3_Rack.I_P_V3_Rack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-5.Schematic_5-5_C"),TEXT("Outpost / Fuel Manifolds"),TEXT("Meter fuel to a bank of generators and split off a reserve."),TEXT("/Highwater/Works/I_P_V3_Valvechest.I_P_V3_Valvechest"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_5-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-1.Schematic_6-1_C"),TEXT("Outpost / Governor Drives"),TEXT("Synchronise high-speed belts with the downstream buffers."),TEXT("/Highwater/Works/I_P_V3_Governor.I_P_V3_Governor"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_6-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-3.Schematic_6-3_C"),TEXT("Outpost / Rope and Rail"),TEXT("Bring bulk freight down the hill by ropeway. Marshal the long haul by rail."),TEXT("/Highwater/Works/I_P_V3_HaulRope.I_P_V3_HaulRope"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_6-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-5.Schematic_6-5_C"),TEXT("Outpost / Pressure Mains"),TEXT("Complete the manifold and move more fluid through the main."),TEXT("/Highwater/Works/I_P_V3_Manifold.I_P_V3_Manifold"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_6-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-7.Schematic_6-7_C"),TEXT("Outpost / Block Signals"),TEXT("Protect junctions with relays and keep the control circuit independent of traction power."),TEXT("/Highwater/Works/I_P_V3_Triprelay.I_P_V3_Triprelay"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_6-7_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-6.Schematic_6-6_C"),TEXT("Outpost / Drawing Office"),TEXT("Record the interfaces of an entire process cell before duplicating it."),TEXT("/Highwater/Works/I_P_V3_Surveyroll.I_P_V3_Surveyroll"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_6-6_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-1.Schematic_7-1_C"),TEXT("Outpost 9 / Alloy casting"),TEXT("Screen laterite into bauxite and grit. Route the grit back to the kiln and wash the bauxite separately."),TEXT("/Highwater/Works/I_P_V3_Laterite.I_P_V3_Laterite"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_7-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-2.Schematic_7-2_C"),TEXT("Outpost / Lightweight Conveyors"),TEXT("Fit low-mass belt frames with high-speed bearings."),TEXT("/Highwater/Works/I_P_V3_Bearingset.I_P_V3_Bearingset"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_7-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-5.Schematic_7-5_C"),TEXT("Outpost / Optical Controls"),TEXT("Wire an inspection station with a separate safety circuit."),TEXT("/Highwater/Works/I_P_V3_Sightpack.I_P_V3_Sightpack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_7-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-4.Schematic_7-4_C"),TEXT("Outpost / Flight Instruments"),TEXT("Test the optical assemblies before fitting airborne equipment."),TEXT("/Highwater/Works/I_P_V3_Sightglass.I_P_V3_Sightglass"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_7-4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-2.Schematic_8-2_C"),TEXT("Outpost 9 / Precision works"),TEXT("Fit a cooling jacket around the hot end. Keep the return circuit clear."),TEXT("/Highwater/Works/I_P_V3_Jacket.I_P_V3_Jacket"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-1.Schematic_8-1_C"),TEXT("Outpost 10 / Power conversion"),TEXT("Separate uraninite with water. Keep the ore line shielded and provide a route for the residue."),TEXT("/Highwater/Works/I_P_V3_Veinstone.I_P_V3_Veinstone"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-4.Schematic_8-4_C"),TEXT("Outpost / Cryogenic Works"),TEXT("Couple the cold heads to the precision line. Leave room for the return manifold."),TEXT("/Highwater/Works/I_P_V3_Coldhead.I_P_V3_Coldhead"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-5.Schematic_8-5_C"),TEXT("Outpost / Beam Cooling"),TEXT("Fit condensers along the beam line before bringing the ring up to power."),TEXT("/Highwater/Works/I_P_V3_Linecondenser.I_P_V3_Linecondenser"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C"),TEXT("Outpost 11 / Matter processing"),TEXT("Align the optics and supply the final process cells with power and cooling."),TEXT("/Highwater/Works/I_P_V3_Mirror.I_P_V3_Mirror"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C"),TEXT("Outpost 12 / Control core"),TEXT("Mount the servo drives alongside the timing lattice."),TEXT("/Highwater/Works/I_P_V3_Servodrive.I_P_V3_Servodrive"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-3.Schematic_9-3_C"),TEXT("Outpost / Master Patterns"),TEXT("Record an entire final assembly with its service connections."),TEXT("/Highwater/Works/I_P_V3_Servoboard.I_P_V3_Servoboard"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-4.Schematic_9-4_C"),TEXT("Outpost / Phase Alignment"),TEXT("Align the slew frame to the oscillator before loading the drive."),TEXT("/Highwater/Works/I_P_V3_Slewframe.I_P_V3_Slewframe"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-5.Schematic_9-5_C"),TEXT("Outpost / Final Calibration"),TEXT("Synchronise mesh production with the last servo assemblies."),TEXT("/Highwater/Works/I_P_V3_Servodrive.I_P_V3_Servodrive"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_9-5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-3.Schematic_2-3_C"),TEXT("Outpost / Spring Launchers"),TEXT("Wind the springs and fit the stops before connecting the launch pads."),TEXT("/Highwater/Works/I_P_V3_Spring.I_P_V3_Spring"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_2-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_4-2.Schematic_4-2_C"),TEXT("Outpost / Secured Stores"),TEXT("Drill matching locks for remote inventory access."),TEXT("/Highwater/Works/I_P_V3_Jig.I_P_V3_Jig"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_4-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_6-2.Schematic_6-2_C"),TEXT("Outpost / Personal Thrusters"),TEXT("Fit a compact fuel manifold and test the harness."),TEXT("/Highwater/Works/I_P_V3_Manifold.I_P_V3_Manifold"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_6-2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-3.Schematic_7-3_C"),TEXT("Outpost / Sealed Workwear"),TEXT("Prepare insulation and fine filters before handling uraninite."),TEXT("/Highwater/Works/I_P_V3_Liner.I_P_V3_Liner"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_7-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-3.Schematic_8-3_C"),TEXT("Outpost / Lift Controls"),TEXT("Fit a local regulator to the aerial work platform."),TEXT("/Highwater/Works/I_P_V3_Rack.I_P_V3_Rack"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_8-3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1.Schematic_Tutorial1_C"),TEXT("Sample preparation"),TEXT("Place a Field Drill beside a siderite deposit. Collect the ore for the sample crusher upgrade."),TEXT("/Highwater/Works/I_P_V3_Crush.I_P_V3_Crush"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_Tutorial1_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C"),TEXT("First heat"),TEXT("Set the Sample Crusher to Crushed Siderite. Run two batches to unlock the Crucible Furnace."),TEXT("/Highwater/Works/I_P_V3_Iron.I_P_V3_Iron"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_Tutorial1_5_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C"),TEXT("Press tooling"),TEXT("Smelt six Crushed Siderite in the Crucible Furnace to make the billets for the Workshop Press."),TEXT("/Highwater/Works/I_P_V3_Spindle.I_P_V3_Spindle"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_Tutorial2_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial3.Schematic_Tutorial3_C"),TEXT("Copper service"),TEXT("Use the Workshop Press. Roll six iron billets into sheet and press two more into rivets."),TEXT("/Highwater/Works/I_P_V3_Sheet.I_P_V3_Sheet"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_Tutorial3_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial4.Schematic_Tutorial4_C"),TEXT("Mineral preparation"),TEXT("Press iron billets into spindles. Crush and smelt chalcopyrite, then press the copper into rod and draw wire."),TEXT("/Highwater/Works/I_P_V3_Gear.I_P_V3_Gear"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_Tutorial4_C"));return;}
+ if(!HWContract(TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial5.Schematic_Tutorial5_C"),TEXT("Factory floor"),TEXT("Crush chalk and press the meal into concrete. Press iron billets into gears and wire into cable."),TEXT("/Highwater/Works/I_P_V3_Channel.I_P_V3_Channel"))){UE_LOG(LogHighwater,Error,TEXT("Failed HUB order Schematic_Tutorial5_C"));return;}
+ UE_LOG(LogHighwater,Display,TEXT("Highwater dispatch 49 contracts applied"));
  {
   const TArray<HWFoundations::FRouteDefinition> RoutingPlans={
-   {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_IronPlate.Recipe_IronPlate_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_IronRod.Recipe_IronRod_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotIron.Recipe_IngotIron_C"),TEXT("Build_SmelterMk1_C"),AHWPlantHearth::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_Leaves.Recipe_Biomass_Leaves_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_Wood.Recipe_Biomass_Wood_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Cable.Recipe_Cable_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Wire.Recipe_Wire_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotCopper.Recipe_IngotCopper_C"),TEXT("Build_SmelterMk1_C"),AHWPlantHearth::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Concrete.Recipe_Concrete_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_IronPlateReinforced.Recipe_IronPlateReinforced_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Screw.Recipe_Screw_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_SteelBeam.Recipe_SteelBeam_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_SteelPipe.Recipe_SteelPipe_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotSteel.Recipe_IngotSteel_C"),TEXT("Build_FoundryMk1_C"),AHWPlantAlloypot::StaticClass()},
+   {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_IronPlate.Recipe_IronPlate_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_IronRod.Recipe_IronRod_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotIron.Recipe_IngotIron_C"),TEXT("Build_SmelterMk1_C"),AHWPlantHearth::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_Leaves.Recipe_Biomass_Leaves_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_Wood.Recipe_Biomass_Wood_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Cable.Recipe_Cable_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Wire.Recipe_Wire_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotCopper.Recipe_IngotCopper_C"),TEXT("Build_SmelterMk1_C"),AHWPlantHearth::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Concrete.Recipe_Concrete_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantFittingtable::StaticClass(),true,nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_IronPlateReinforced.Recipe_IronPlateReinforced_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Screw.Recipe_Screw_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_SteelBeam.Recipe_SteelBeam_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_SteelPipe.Recipe_SteelPipe_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotSteel.Recipe_IngotSteel_C"),TEXT("Build_FoundryMk1_C"),AHWPlantAlloypot::StaticClass(),true,AHWPlantFieldFurnace::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_2.Recipe_SpaceElevatorPart_2_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Silica.Recipe_Silica_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Silica.Recipe_Silica_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_ResidualFuel.Recipe_ResidualFuel_C"),TEXT("Build_OilRefinery_C"),AHWPlantReactor::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_Plastic.Recipe_Plastic_C"),TEXT("Build_OilRefinery_C"),AHWPlantRollstand::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_CircuitBoard.Recipe_CircuitBoard_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantCleanbench::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_CircuitBoard.Recipe_CircuitBoard_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_Rubber.Recipe_Rubber_C"),TEXT("Build_OilRefinery_C"),AHWPlantKiln::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_ResidualRubber.Recipe_ResidualRubber_C"),TEXT("Build_OilRefinery_C"),AHWPlantMixer::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_LiquidFuel.Recipe_LiquidFuel_C"),TEXT("Build_OilRefinery_C"),AHWPlantStill::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_ResidualPlastic.Recipe_ResidualPlastic_C"),TEXT("Build_OilRefinery_C"),AHWPlantMixer::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_PetroleumCoke.Recipe_PetroleumCoke_C"),TEXT("Build_OilRefinery_C"),AHWPlantKiln::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_EncasedIndustrialBeam.Recipe_EncasedIndustrialBeam_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Motor.Recipe_Motor_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Stator.Recipe_Stator_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_EncasedIndustrialBeam.Recipe_EncasedIndustrialBeam_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Motor.Recipe_Motor_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Stator.Recipe_Stator_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_3.Recipe_SpaceElevatorPart_3_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Quickwire.Recipe_Quickwire_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_QuartzCrystal.Recipe_QuartzCrystal_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_CrystalOscillator.Recipe_CrystalOscillator_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Quickwire.Recipe_Quickwire_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_QuartzCrystal.Recipe_QuartzCrystal_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_CrystalOscillator.Recipe_CrystalOscillator_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Equipment/Recipe_SpikedRebar.Recipe_SpikedRebar_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Blender/Recipe_NitricAcid.Recipe_NitricAcid_C"),TEXT("Build_Blender_C"),AHWPlantReactor::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Equipment/Recipe_Nobelisk.Recipe_Nobelisk_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_PlutoniumFuelRod.Recipe_PlutoniumFuelRod_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_PlutoniumCell.Recipe_PlutoniumCell_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_PressureConversionCube.Recipe_PressureConversionCube_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantGantry::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_PlutoniumCell.Recipe_PlutoniumCell_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_PressureConversionCube.Recipe_PressureConversionCube_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantGantry::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/HadronCollider/Recipe_Plutonium.Recipe_Plutonium_C"),TEXT("Build_HadronCollider_C"),AHWPlantAccelerator::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Blender/Recipe_NonFissileUranium.Recipe_NonFissileUranium_C"),TEXT("Build_Blender_C"),AHWPlantReactor::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_CopperDust.Recipe_CopperDust_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_CopperDust.Recipe_CopperDust_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_9.Recipe_SpaceElevatorPart_9_C"),TEXT("Build_HadronCollider_C"),AHWPlantAccelerator::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_PackagedNitricAcid.Recipe_PackagedNitricAcid_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_UnpackageNitricAcid.Recipe_UnpackageNitricAcid_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/Recipe_TimeCrystal.Recipe_TimeCrystal_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/HadronCollider/Recipe_Diamond.Recipe_Diamond_C"),TEXT("Build_HadronCollider_C"),AHWPlantAccelerator::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_SAMFluctuator.Recipe_SAMFluctuator_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotSAM.Recipe_IngotSAM_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_SAMFluctuator.Recipe_SAMFluctuator_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotSAM.Recipe_IngotSAM_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/ResourceConversion/Recipe_Coal_Iron.Recipe_Coal_Iron_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/ResourceConversion/Recipe_Coal_Limestone.Recipe_Coal_Limestone_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/ResourceConversion/Recipe_Copper_Quartz.Recipe_Copper_Quartz_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/ResourceConversion/Recipe_Iron_Limestone.Recipe_Iron_Limestone_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/ResourceConversion/Recipe_Quartz_Coal.Recipe_Quartz_Coal_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_FicsiteMesh.Recipe_FicsiteMesh_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_FicsiteMesh.Recipe_FicsiteMesh_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/Recipe_FicsiteIngot_Iron.Recipe_FicsiteIngot_Iron_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/Recipe_FicsiteIngot_AL.Recipe_FicsiteIngot_AL_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/Recipe_FicsiteIngot_CAT.Recipe_FicsiteIngot_CAT_C"),TEXT("Build_Converter_C"),AHWPlantTransmuter::StaticClass()},
@@ -2393,28 +3323,28 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_IonizedFuel.Recipe_IonizedFuel_C"),TEXT("Build_OilRefinery_C"),AHWPlantReactor::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_PackagedIonizedFuel.Recipe_PackagedIonizedFuel_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_UnpackageIonizedFuel.Recipe_UnpackageIonizedFuel_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_HeatSink.Recipe_HeatSink_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantWetassembly::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_HeatSink.Recipe_HeatSink_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantWetassembly::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Blender/Recipe_CoolingSystem.Recipe_CoolingSystem_C"),TEXT("Build_Blender_C"),AHWPlantMixer::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Blender/Recipe_FusedModularFrame.Recipe_FusedModularFrame_C"),TEXT("Build_Blender_C"),AHWPlantWetassembly::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_GasTank.Recipe_GasTank_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_GasTank.Recipe_GasTank_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_PackagedNitrogen.Recipe_PackagedNitrogen_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_UnpackageNitrogen.Recipe_UnpackageNitrogen_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_ElectromagneticControlRod.Recipe_ElectromagneticControlRod_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantCleanbench::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_ElectromagneticControlRod.Recipe_ElectromagneticControlRod_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_6.Recipe_SpaceElevatorPart_6_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantGantry::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_UraniumCell.Recipe_UraniumCell_C"),TEXT("Build_Blender_C"),AHWPlantReactor::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_NuclearFuelRod.Recipe_NuclearFuelRod_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_MotorTurbo.Recipe_MotorTurbo_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_MotorTurbo.Recipe_MotorTurbo_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_8.Recipe_SpaceElevatorPart_8_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_ComputerSuper.Recipe_ComputerSuper_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_AluminumCasing.Recipe_AluminumCasing_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_AluminumSheet.Recipe_AluminumSheet_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantWetassembly::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotAluminum.Recipe_IngotAluminum_C"),TEXT("Build_FoundryMk1_C"),AHWPlantAlloypot::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_ComputerSuper.Recipe_ComputerSuper_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_AluminumCasing.Recipe_AluminumCasing_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_AluminumSheet.Recipe_AluminumSheet_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantWetassembly::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotAluminum.Recipe_IngotAluminum_C"),TEXT("Build_FoundryMk1_C"),AHWPlantAlloypot::StaticClass(),true,AHWPlantFieldFurnace::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_AluminaSolution.Recipe_AluminaSolution_C"),TEXT("Build_OilRefinery_C"),AHWPlantMixer::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_AluminumScrap.Recipe_AluminumScrap_C"),TEXT("Build_OilRefinery_C"),AHWPlantReactor::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_PackagedAlumina.Recipe_PackagedAlumina_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Packager/Recipe_UnpackageAlumina.Recipe_UnpackageAlumina_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_RadioControlUnit.Recipe_RadioControlUnit_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_FluidCanister.Recipe_FluidCanister_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_RadioControlUnit.Recipe_RadioControlUnit_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_FluidCanister.Recipe_FluidCanister_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_Fuel.Recipe_Fuel_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/AlternateRecipes/Parts/Recipe_Alternate_Turbofuel.Recipe_Alternate_Turbofuel_C"),TEXT("Build_OilRefinery_C"),AHWPlantMixer::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/OilRefinery/Recipe_PackagedTurboFuel.Recipe_PackagedTurboFuel_C"),TEXT("Build_Packager_C"),AHWPlantFiller::StaticClass()},
@@ -2432,20 +3362,20 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
   {TEXT("/Game/FactoryGame/Recipes/AlternateRecipes/Parts/Recipe_Alternate_Coal_1.Recipe_Alternate_Coal_1_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantHearth::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/AlternateRecipes/Parts/Recipe_Alternate_Coal_2.Recipe_Alternate_Coal_2_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantHearth::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/AlternateRecipes/Parts/Recipe_Alternate_EnrichedCoal.Recipe_Alternate_EnrichedCoal_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_Computer.Recipe_Computer_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_ModularFrameHeavy.Recipe_ModularFrameHeavy_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_Computer.Recipe_Computer_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_ModularFrameHeavy.Recipe_ModularFrameHeavy_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_4.Recipe_SpaceElevatorPart_4_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_5.Recipe_SpaceElevatorPart_5_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Equipment/Recipe_GunpowderMK2.Recipe_GunpowderMK2_C"),TEXT("Build_OilRefinery_C"),AHWPlantReactor::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_HighSpeedConnector.Recipe_HighSpeedConnector_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Manufacturer/Recipe_HighSpeedConnector.Recipe_HighSpeedConnector_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantCleanbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Equipment/Recipe_Gunpowder.Recipe_Gunpowder_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_ModularFrame.Recipe_ModularFrame_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Rotor.Recipe_Rotor_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_CopperSheet.Recipe_CopperSheet_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_ModularFrame.Recipe_ModularFrame_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_Rotor.Recipe_Rotor_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_CopperSheet.Recipe_CopperSheet_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/SpaceElevatorParts/Recipe_SpaceElevatorPart_1.Recipe_SpaceElevatorPart_1_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Fabric.Recipe_Fabric_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biofuel.Recipe_Biofuel_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_AILimiter.Recipe_AILimiter_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Fabric.Recipe_Fabric_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biofuel.Recipe_Biofuel_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantRollstand::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Assembler/Recipe_AILimiter.Recipe_AILimiter_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Equipment/Rifle/Ammo/Recipe_CartridgeChaos.Recipe_CartridgeChaos_C"),TEXT("Build_Blender_C"),AHWPlantReactor::StaticClass()},
   {TEXT("/Game/FactoryGame/Equipment/Rifle/Ammo/Recipe_CartridgeChaos_Packaged.Recipe_CartridgeChaos_Packaged_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantFittingtable::StaticClass()},
   {TEXT("/Game/FactoryGame/Equipment/Rifle/Ammo/Recipe_CartridgeSmart.Recipe_CartridgeSmart_C"),TEXT("Build_AssemblerMk1_C"),AHWPlantFittingtable::StaticClass()},
@@ -2471,19 +3401,19 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
   {TEXT("/Game/FactoryGame/Events/Christmas/Parts/Recipe_XmasBow.Recipe_XmasBow_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
   {TEXT("/Game/FactoryGame/Events/Christmas/Parts/Recipe_CandyCane.Recipe_CandyCane_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
   {TEXT("/Game/FactoryGame/Equipment/NobeliskDetonator/Ammo/Recipe_NobeliskNuke.Recipe_NobeliskNuke_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantFittingtable::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_PowerCrystalShard_3.Recipe_PowerCrystalShard_3_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_PowerCrystalShard_2.Recipe_PowerCrystalShard_2_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_PowerCrystalShard_1.Recipe_PowerCrystalShard_1_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_PowerCrystalShard_3.Recipe_PowerCrystalShard_3_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_PowerCrystalShard_2.Recipe_PowerCrystalShard_2_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_PowerCrystalShard_1.Recipe_PowerCrystalShard_1_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/AlternateRecipes/New_Update3/Recipe_Alternate_PolyesterFabric.Recipe_Alternate_PolyesterFabric_C"),TEXT("Build_OilRefinery_C"),AHWPlantWashdeck::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_Mycelia.Recipe_Biomass_Mycelia_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotCaterium.Recipe_IngotCaterium_C"),TEXT("Build_SmelterMk1_C"),AHWPlantHearth::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_Mycelia.Recipe_Biomass_Mycelia_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Smelter/Recipe_IngotCaterium.Recipe_IngotCaterium_C"),TEXT("Build_SmelterMk1_C"),AHWPlantHearth::StaticClass(),true,AHWPlantFieldFurnace::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/QuantumEncoder/Recipe_AlienPowerFuel.Recipe_AlienPowerFuel_C"),TEXT("Build_QuantumEncoder_C"),AHWPlantImprinter::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Stinger.Recipe_Protein_Stinger_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Crab.Recipe_Protein_Crab_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_AlienDNACapsule.Recipe_AlienDNACapsule_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_AlienProtein.Recipe_Biomass_AlienProtein_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Spitter.Recipe_Protein_Spitter_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
-  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Hog.Recipe_Protein_Hog_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Stinger.Recipe_Protein_Stinger_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Crab.Recipe_Protein_Crab_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_AlienDNACapsule.Recipe_AlienDNACapsule_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantToolbench::StaticClass(),true,AHWPlantFieldPress::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Biomass_AlienProtein.Recipe_Biomass_AlienProtein_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Spitter.Recipe_Protein_Spitter_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
+  {TEXT("/Game/FactoryGame/Recipes/Constructor/Recipe_Protein_Hog.Recipe_Protein_Hog_C"),TEXT("Build_ConstructorMk1_C"),AHWPlantBreaker::StaticClass(),true,AHWPlantFieldCrusher::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/Converter/Recipe_Ficsonium.Recipe_Ficsonium_C"),TEXT("Build_HadronCollider_C"),AHWPlantAccelerator::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/HadronCollider/Recipe_FicsoniumFuelRod.Recipe_FicsoniumFuelRod_C"),TEXT("Build_QuantumEncoder_C"),AHWPlantImprinter::StaticClass()},
   {TEXT("/Game/FactoryGame/Recipes/HadronCollider/Recipe_SingularityCell.Recipe_SingularityCell_C"),TEXT("Build_ManufacturerMk1_C"),AHWPlantGantry::StaticClass()},
@@ -2612,11 +3542,47 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
   {TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_Packager.Recipe_Packager_C"),TEXT("BP_BuildGun_C"),nullptr},
   {TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_HadronCollider.Recipe_HadronCollider_C"),TEXT("BP_BuildGun_C"),nullptr},
   {TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_Converter.Recipe_Converter_C"),TEXT("BP_BuildGun_C"),nullptr},
-  {TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_QuantumEncoder.Recipe_QuantumEncoder_C"),TEXT("BP_BuildGun_C"),nullptr}
+  {TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_QuantumEncoder.Recipe_QuantumEncoder_C"),TEXT("BP_BuildGun_C"),nullptr},
+  {TEXT("/Game/FactoryGame/Recipes/Buildings/Recipe_WorkBench.Recipe_WorkBench_C"),TEXT("BP_BuildGun_C"),nullptr}
   };
-  const TArray<const TCHAR*> RoutingGrants={TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C"),TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-5.Schematic_7-5_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-5.Schematic_8-5_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C")};
+  const TArray<const TCHAR*> RoutingGrants={TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C"),TEXT("/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_7-5.Schematic_7-5_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_8-5.Schematic_8-5_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C"),TEXT("/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C"),TEXT("/Game/FactoryGame/Schematics/Schematic_StartingRecipes.Schematic_StartingRecipes_C")};
   if(!HWFoundations::ApplyRoutes(World, RoutingPlans, RoutingGrants)) return;
  }
+ HWRegisterOutpostOrders(Registry);
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksTimber::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksRolling::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksStone::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksTools::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksCasting::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksSort::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksAssembly::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksPulp::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksWash::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksAir::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksKilns::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksGlass::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksCarbon::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksIron::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksCopper::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksChemistry::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksCoils::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksControl::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksSteam::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksRoad::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksWheels::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksPrecast::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksPaper::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksCooling::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksDrums::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksHandling::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksRail::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksGases::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksConverter::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksFibre::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksOil::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorksPrinted::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWVeinMetals::StaticClass());
+ Registry->RegisterSchematic(TEXT("Highwater"),UHWWorkshopDrives::StaticClass());
  if(!GetMutableDefault<UHWTree0>()->Layout(TEXT("Factory Diagnostics"),TEXT("Aim at a production machine and press F7 to inspect it."),TEXT("Toolbench"),{{UHWStudy01::StaticClass(), 3, 0, {}}, {UHWStudy02::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWStudy03::StaticClass(), 4, 2, {FIntPoint(3,1)}}, {UHWFailure::StaticClass(), 2, 2, {FIntPoint(3,1)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 0"));return;}
  Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree0::StaticClass());
  if(!GetMutableDefault<UHWTree1>()->Layout(TEXT("Fluid Processing"),TEXT("Read elevation, capture surplus kiln gas and collect water on a ridge."),TEXT("Wetassembly"),{{UHWStudy04::StaticClass(), 3, 0, {}}, {UHWStudy05::StaticClass(), 4, 2, {FIntPoint(3,1)}}, {UHWStudy06::StaticClass(), 5, 4, {FIntPoint(4,2)}}, {UHWExchange::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWPolishWater::StaticClass(), 2, 2, {FIntPoint(3,1)}}, {UHWTailWater::StaticClass(), 3, 4, {FIntPoint(2,2), FIntPoint(4,2)}}, {UHWGasWorks::StaticClass(), 4, 3, {FIntPoint(4,2)}}, {UHWTankhouse::StaticClass(), 4, 4, {FIntPoint(4,3)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 1"));return;}
@@ -2635,13 +3601,31 @@ void UHighwaterWorld::Initialize(FSubsystemCollectionBase& Collection)
  Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree7::StaticClass());
  if(!GetMutableDefault<UHWTree8>()->Layout(TEXT("Vacuum Systems"),TEXT("Hold a vacuum, coat precision optics and analyse the light from a sample."),TEXT("Cleanbench"),{{UHWFormSeal::StaticClass(), 3, 0, {}}, {UHWPump::StaticClass(), 2, 1, {FIntPoint(3,0)}}, {UHWWindow::StaticClass(), 4, 1, {FIntPoint(3,0)}}, {UHWTrap::StaticClass(), 2, 2, {FIntPoint(2,1)}}, {UHWOpticalTools::StaticClass(), 4, 2, {FIntPoint(4,1)}}, {UHWCoating::StaticClass(), 3, 4, {FIntPoint(2,2), FIntPoint(4,2)}}, {UHWEmission::StaticClass(), 6, 0, {}}, {UHWOpticalSort::StaticClass(), 6, 1, {FIntPoint(6,0)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 8"));return;}
  Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree8::StaticClass());
- AdaptPhase(1,TEXT("Load handling"),{FItemAmount(UHWProductSpaceElevatorPart_1::StaticClass(),50), FItemAmount(UHWPartCablehoist::StaticClass(),20), FItemAmount(UHWPartSumppack::StaticClass(),10)});
- AdaptPhase(2,TEXT("Grid connection"),{FItemAmount(UHWProductSpaceElevatorPart_2::StaticClass(),250), FItemAmount(UHWProductSpaceElevatorPart_3::StaticClass(),100), FItemAmount(UHWPartPoweredwinch::StaticClass(),40), FItemAmount(UHWPartSwitchblock::StaticClass(),80), FItemAmount(UHWPartLeafChain::StaticClass(),40)});
- AdaptPhase(3,TEXT("Freight terminals"),{FItemAmount(UHWProductSpaceElevatorPart_4::StaticClass(),100), FItemAmount(UHWProductSpaceElevatorPart_5::StaticClass(),50), FItemAmount(UHWPartTractionunit::StaticClass(),30), FItemAmount(UHWPartSurveyroll::StaticClass(),120), FItemAmount(UHWPartCubicle::StaticClass(),20)});
- AdaptPhase(4,TEXT("Orbital assembly"),{FItemAmount(UHWProductSpaceElevatorPart_6::StaticClass(),200), FItemAmount(UHWProductSpaceElevatorPart_7::StaticClass(),80), FItemAmount(UHWProductSpaceElevatorPart_8::StaticClass(),50), FItemAmount(UHWProductSpaceElevatorPart_9::StaticClass(),40), FItemAmount(UHWPartLinecondenser::StaticClass(),24), FItemAmount(UHWPartBackingPump::StaticClass(),8), FItemAmount(UHWPartViewport::StaticClass(),24)});
- AdaptPhase(5,TEXT("Project Assembly"),{FItemAmount(UHWProductSpaceElevatorPart_10::StaticClass(),120), FItemAmount(UHWProductSpaceElevatorPart_11::StaticClass(),60), FItemAmount(UHWProductSpaceElevatorPart_12::StaticClass(),100), FItemAmount(UHWPartCloudengine::StaticClass(),24), FItemAmount(UHWPartSpectrometer::StaticClass(),12), FItemAmount(UHWPartAssay::StaticClass(),60)});
+ if(!GetMutableDefault<UHWTree9>()->Layout(TEXT("Mineral Dressing"),TEXT("Field metallurgy, General metalworking, Dry mineral recovery, Tin and bearing bronze."),TEXT("Shaker"),{{UHWDPMField::StaticClass(), 3, 0, {}}, {UHWDPMWorkshop::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPMSort::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPMTin::StaticClass(), 3, 3, {FIntPoint(3,2)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 9"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree9::StaticClass());
+ if(!GetMutableDefault<UHWTree10>()->Layout(TEXT("Steelworks"),TEXT("Workshop steel, Integrated ironworks, Rail and heavy forgings, Oxygen steelmaking."),TEXT("Rollstand"),{{UHWDPMSteel::StaticClass(), 3, 0, {}}, {UHWDPMFurnace::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPMHeavy::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPMOxygen::StaticClass(), 3, 3, {FIntPoint(3,2)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 10"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree10::StaticClass());
+ if(!GetMutableDefault<UHWTree11>()->Layout(TEXT("Building Materials"),TEXT("Lime and fired clay, Cement works, District glassworks, Glass fibre and conductor finishes."),TEXT("Kiln"),{{UHWDPMLime::StaticClass(), 3, 0, {}}, {UHWDPMCement::StaticClass(), 2, 1, {FIntPoint(3,0)}}, {UHWDPMGlass::StaticClass(), 4, 1, {FIntPoint(3,0)}}, {UHWDPMFibre::StaticClass(), 3, 3, {FIntPoint(4,1), FIntPoint(2,1)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 11"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree11::StaticClass());
+ if(!GetMutableDefault<UHWTree12>()->Layout(TEXT("Forest Products"),TEXT("Field fuel and fibre, Cultivated fibre and timber, Pulp and paper, Forest resins and insulation, Chemical pulp recovery."),TEXT("Cylindermill"),{{UHWDPCField::StaticClass(), 3, 0, {}}, {UHWDPCGrow::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPCPaper::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPCResin::StaticClass(), 3, 3, {FIntPoint(3,2)}}, {UHWDPCPulping::StaticClass(), 3, 4, {FIntPoint(3,3)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 12"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree12::StaticClass());
+ if(!GetMutableDefault<UHWTree13>()->Layout(TEXT("Water Treatment"),TEXT("Process water and filter media, Boiler feed preparation, Brine concentration, Brine electrochemistry."),TEXT("Settler"),{{UHWDPCWater::StaticClass(), 3, 0, {}}, {UHWDPCBoilerFeed::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPCBrine::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPCAlkali::StaticClass(), 3, 3, {FIntPoint(3,2)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 13"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree13::StaticClass());
+ if(!GetMutableDefault<UHWTree14>()->Layout(TEXT("Smelting and Chemicals"),TEXT("Coke and tar recovery, District copper smelting, Sulfur gas and mineral acids, Petroleum fractions, Industrial polymers."),TEXT("Reactor"),{{UHWDPCCarbon::StaticClass(), 3, 0, {}}, {UHWDPMCopper::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPCAcid::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPCOil::StaticClass(), 3, 3, {FIntPoint(3,2)}}, {UHWDPCPolymer::StaticClass(), 3, 4, {FIntPoint(3,3)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 14"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree14::StaticClass());
+ if(!GetMutableDefault<UHWTree15>()->Layout(TEXT("Instrumentation"),TEXT("Field instruments, Coils and contacts, Process instruments, Industrial distribution, Laminated circuits."),TEXT("Cleanbench"),{{UHWDPAField::StaticClass(), 3, 0, {}}, {UHWDPAControls::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPAInstruments::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPASwitchgear::StaticClass(), 3, 3, {FIntPoint(3,2)}}, {UHWDPALaminate::StaticClass(), 3, 4, {FIntPoint(3,3)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 15"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree15::StaticClass());
+ if(!GetMutableDefault<UHWTree16>()->Layout(TEXT("Site Engineering"),TEXT("Field utilities, Pumped utilities, Steam plant, District freight, Load qualification, Thermal and drive qualification."),TEXT("Gantry"),{{UHWDPUField::StaticClass(), 3, 0, {}}, {UHWDPUWater::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPUSteam::StaticClass(), 3, 2, {FIntPoint(3,1)}}, {UHWDPUFreight::StaticClass(), 3, 3, {FIntPoint(3,2)}}, {UHWDPAAssembly1::StaticClass(), 3, 4, {FIntPoint(3,3)}}, {UHWDPAAssembly2::StaticClass(), 3, 5, {FIntPoint(3,4)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 16"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree16::StaticClass());
+ if(!GetMutableDefault<UHWTree17>()->Layout(TEXT("Heat and Gas"),TEXT("Condensing power, Regional heat supply, Small industrial gas supply."),TEXT("Boiler"),{{UHWDPUCooling::StaticClass(), 3, 0, {}}, {UHWDPUHeat::StaticClass(), 3, 1, {FIntPoint(3,0)}}, {UHWDPUSwing::StaticClass(), 3, 2, {FIntPoint(3,1)}}})){UE_LOG(LogHighwater,Error,TEXT("Cannot populate tree 17"));return;}
+ Registry->RegisterResearchTree(TEXT("Highwater"),UHWTree17::StaticClass());
+ AdaptPhase(1,TEXT("Load handling"),{FItemAmount(UHWProductSpaceElevatorPart_1::StaticClass(),50), FItemAmount(UHWPartCablehoist::StaticClass(),20), FItemAmount(UHWPartSumppack::StaticClass(),10), FItemAmount(UHWPartDPBackfill::StaticClass(),24), FItemAmount(UHWPartDPRebar::StaticClass(),30)});
+ AdaptPhase(2,TEXT("Grid connection"),{FItemAmount(UHWProductSpaceElevatorPart_2::StaticClass(),250), FItemAmount(UHWProductSpaceElevatorPart_3::StaticClass(),100), FItemAmount(UHWPartPoweredwinch::StaticClass(),40), FItemAmount(UHWPartSwitchblock::StaticClass(),80), FItemAmount(UHWPartLeafChain::StaticClass(),40), FItemAmount(UHWPartDPLoadHandlingModule::StaticClass(),10), FItemAmount(UHWPartDPUtilityKit::StaticClass(),10), FItemAmount(UHWPartDPSiteHoist::StaticClass(),2)});
+ AdaptPhase(3,TEXT("Freight terminals"),{FItemAmount(UHWProductSpaceElevatorPart_4::StaticClass(),100), FItemAmount(UHWProductSpaceElevatorPart_5::StaticClass(),50), FItemAmount(UHWPartTractionunit::StaticClass(),30), FItemAmount(UHWPartSurveyroll::StaticClass(),120), FItemAmount(UHWPartCubicle::StaticClass(),20), FItemAmount(UHWPartDPSteamLocomotive::StaticClass(),2), FItemAmount(UHWPartDPHopperWagon::StaticClass(),6), FItemAmount(UHWPartDPFreightTruck::StaticClass(),4), FItemAmount(UHWPartDPAutomatedLoadModule::StaticClass(),20)});
+ AdaptPhase(4,TEXT("Orbital assembly"),{FItemAmount(UHWProductSpaceElevatorPart_6::StaticClass(),200), FItemAmount(UHWProductSpaceElevatorPart_7::StaticClass(),80), FItemAmount(UHWProductSpaceElevatorPart_8::StaticClass(),50), FItemAmount(UHWProductSpaceElevatorPart_9::StaticClass(),40), FItemAmount(UHWPartLinecondenser::StaticClass(),24), FItemAmount(UHWPartBackingPump::StaticClass(),8), FItemAmount(UHWPartViewport::StaticClass(),24), FItemAmount(UHWPartDPIndustrialBeltSection::StaticClass(),30), FItemAmount(UHWPartDPTankWagon::StaticClass(),6)});
+ AdaptPhase(5,TEXT("Project Assembly"),{FItemAmount(UHWProductSpaceElevatorPart_10::StaticClass(),120), FItemAmount(UHWProductSpaceElevatorPart_11::StaticClass(),60), FItemAmount(UHWProductSpaceElevatorPart_12::StaticClass(),100), FItemAmount(UHWPartCloudengine::StaticClass(),24), FItemAmount(UHWPartSpectrometer::StaticClass(),12), FItemAmount(UHWPartAssay::StaticClass(),60), FItemAmount(UHWPartDPGlassFibre::StaticClass(),100), FItemAmount(UHWPartDPHose::StaticClass(),40), FItemAmount(UHWPartDPThermalSkid::StaticClass(),20)});
  bReady=Original.Num()==5;
- UE_LOG(LogHighwater,Display,TEXT("Loaded 474 processes, 32 plants, 81 schematics and %d orders"),Original.Num());
+ UE_LOG(LogHighwater,Display,TEXT("Loaded 838 processes, 83 plants, 161 schematics and %d orders"),Original.Num());
 }
 void UHighwaterWorld::SelfCheck()
 {
@@ -3120,6 +4104,370 @@ void UHighwaterWorld::SelfCheck()
  if(GetMutableDefault<UHWMakeAnodeRecovery>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWMakeCathodeRod>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWMakeCathodeFoil>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI02>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI03>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI04>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI05>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI06>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI07>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI08>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI09>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI10>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI11>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI12>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI13>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI14>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI15>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI16>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI17>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI18>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI19>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI20>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI21>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI22>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI23>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI24>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI25>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI26>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC01>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC02>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC03>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC04>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC05>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC05a>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC06>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC07>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC08>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC09>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC10>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMC11>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT01>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT02>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT03>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT04>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT05>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT06>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT07>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT08>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMT09>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML01>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML02>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML03>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML04>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML05>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML06>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML07>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML08>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML09>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML10>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML11>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML12>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML13>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML14>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML15>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML16>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML17>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK01>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK02>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK03>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK04>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK05>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK06>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK07>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMK08>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ01>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ02>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ03>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ04>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ05>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ06>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ07>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ08>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ09>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMQ10>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMP01>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPML18>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI29>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPMI30>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCFieldWood>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCFieldFibre>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCharcoal>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCoal>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSulfur>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCompost>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCStartCompost>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCTrees>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCFibreCrop>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCOilCrop>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSeedOil>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSeedCompost>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPlantLube>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPacking>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCGreenCompost>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCloth>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCScrapCompost>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPulpSimple>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPaper>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCWaterFilter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCClothWash>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSludgePress>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCWaterPurge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPotash>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCoke>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCokeFinish>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCActivatedCarbon>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCGasClean>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCTarDistill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCTarHeat>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCreosote>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPitchCoat>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCLightFuel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCHeavyHeat>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPhenolResin>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSulfurGas>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCGasAcid>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCGasScrub>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCGypsum>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCAcidNeutral>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCWoodResin>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCTurpentine>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCFibreGrade>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCShortPulp>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCInsulationPaper>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCoatedPaper>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCLongFilter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCRope>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCBrineConcentrate>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSalt>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCBrinePurge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCWoodChip>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCKraft>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCWhiteLiquorStart>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCLiquorRecovery>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCRecaustic>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCLimeMud>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCBoilerDistill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCondensate>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCDesalt>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCDistill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCOilyWater>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCDiesel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCLube>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCrack>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCGasSteam>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCNaphthaFuel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCAlkali>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCHypochlorite>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCTertiaryWater>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCChlorineCapture>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSoda>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCDesiccant>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCDesiccantRegen>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSaltDust>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCPlastic>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCEpoxy>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCRubber>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCarbonBlack>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSeals>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCRubberReclaim>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSolvent>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCCoolant>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCSolventReclaim>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCOilReclaim>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPACompass>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPARepairKit>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAWoundCoil>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAContact>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPARelay>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAMotor>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPARelayPanel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAPressureGauge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAThermostat>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAInsulatedCoil>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAInstrument>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPABreaker>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPASwitchPanel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAAlternator>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPATripUnit>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAFreightRelay>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPACladPanel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAEtchPanel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAEtchantRecovery>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAEtchantRinse>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAEtchSludge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAResistor>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAPaperCapacitor>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAControlBoard>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPATensionMember>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAHandlingFrame>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAHoistAssembly>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPALoadModule>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAThermalSkid>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPAAutomatedLoad>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUAir>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUHeatstart>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUExhaustvent>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUBoilercoke>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUBoilergas>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUCondenser>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUCondensate>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTower>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUBlowdown>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUDrycooling>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSwing>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUWirerope>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUBearingtest>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPULiningreturn>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUDesiccantuse>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUPump>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUValve>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUHose>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUPallet>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUFrame>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUDrum>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUAciddrum>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUAcidunload>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUCablecarrier>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPURope>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTire>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTrackbelt>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSteelbelt>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUPipesection>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUCablesupport>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPURailassembly>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUAxleassembly>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTruck>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTractor>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTrailer>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUDeck>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSmallengine>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUDieselengine>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUGearbox>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSteamloco>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUWagon>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUTankwagon>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUStructure>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUPrefab>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUUtilitykit>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSitehoist>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSurveytools>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUPpe>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUAirfilter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUCondensateearly>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUMineralfill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSeedstore>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUSeedunpack>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUFibreseedstore>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUFibreseedunpack>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPURoadwheel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPUBoilercoal>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPLEnamelledwindings>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPLSodaglass>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBAggregateroad>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBChalkroad>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHandrod>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHandwire>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBPropagateTree>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBPropagateFibre>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBRivetedpump>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBAlkalineutralise>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBSodaneutralise>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBBackfillroad>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBSteamdump>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatPropylene>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatEthylene>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatButadiene>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatTurpentine>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatCreosote>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatPhenol>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatPitch>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBHeatLiquidFuel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBDewater>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPHx>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPFilter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPCarbonation>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPBlanket>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPPneumatic>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPComposite>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPFoundations>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPTrack>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPPanel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPDrain>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPReworkSludge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPReworkScale>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPReworkWaste>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPReworkFill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPReworkCloth>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDPReworkSlab>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeStarterScreen>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeDryMix>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFineMix>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeSeedMealEarly>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFibreMealEarly>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeAshFill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeSlagBase>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeBaseMix>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeReturnBar>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeWireEnds>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeShortFilter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeOilPolish>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeGiltContact>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeGritMix>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeMatteCampaign>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeCopperRecovery>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeRecoveredBar>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeTinStarter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeTinBatch>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeTinnedWire>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeGradedSand>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeSectionStandard>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeSortedCharge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeClothCartridge>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeGritBond>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeBlendedBinder>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeMineVein>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinSand>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinSplit>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinLead>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinZinc>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinBrass>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinValve>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinShell>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinContact>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinBallast>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinHoist>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinPanel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinLiner>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinScreen>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinMirror>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeVeinSlime>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeBearingInspect>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeAxleMatched>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldCrush>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldCopperBreak>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldMeal>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldCutCore>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldSheet>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldChannel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldSpindle>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldGear>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldFlywheel>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldRivets>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldWireRod>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldIron>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldCopper>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldBar>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldPlate>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldWire>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldCable>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldMix>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldBlankPlate>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldOrder>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldTools>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldDPARepairKit>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldDPUSurveytools>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldGritBond>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWMakeFieldGauze>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWPlaceBreaker>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWPlaceHearth>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWPlaceRollstand>()->GetProducts().IsEmpty())++Failures;
@@ -3152,387 +4500,672 @@ void UHighwaterWorld::SelfCheck()
  if(GetMutableDefault<UHWPlaceBoiler>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWPlaceSteamTurbine>()->GetProducts().IsEmpty())++Failures;
  if(GetMutableDefault<UHWPlaceRopeway>()->GetProducts().IsEmpty())++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Crush.SM_P_Crush")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Iron.SM_P_Iron")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Tin.SM_P_Tin")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Richiron.SM_P_Richiron")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Tinfines.SM_P_Tinfines")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Liquidiron.SM_P_Liquidiron")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Sheet.SM_P_Sheet")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Channel.SM_P_Channel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Tube.SM_P_Tube")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Spindle.SM_P_Spindle")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Gear.SM_P_Gear")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Flywheel.SM_P_Flywheel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Casing.SM_P_Casing")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Spring.SM_P_Spring")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Gauze.SM_P_Gauze")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Rivets.SM_P_Rivets")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Trestle.SM_P_Trestle")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Drum.SM_P_Drum")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Checkvalve.SM_P_Checkvalve")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Liftpump.SM_P_Liftpump")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Cablehoist.SM_P_Cablehoist")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Sumppack.SM_P_Sumppack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Copper.SM_P_Copper")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Bronze.SM_P_Bronze")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Bearingset.SM_P_Bearingset")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Coil.SM_P_Coil")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Ribbon.SM_P_Ribbon")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Contact.SM_P_Contact")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Switchblock.SM_P_Switchblock")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Escapement.SM_P_Escapement")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Fieldcage.SM_P_Fieldcage")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Governor.SM_P_Governor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Poweredwinch.SM_P_Poweredwinch")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Clinker.SM_P_Clinker")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Kilngas.SM_P_Kilngas")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Insulator.SM_P_Insulator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Pressurebed.SM_P_Pressurebed")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Motor.SM_P_Motor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Valvechest.SM_P_Valvechest")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Manifold.SM_P_Manifold")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Tripplate.SM_P_Tripplate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Triprelay.SM_P_Triprelay")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Compressor.SM_P_Compressor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Tractionunit.SM_P_Tractionunit")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Mineralpulp.SM_P_Mineralpulp")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Cardstock.SM_P_Cardstock")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Felt.SM_P_Felt")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Surveyroll.SM_P_Surveyroll")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Resin.SM_P_Resin")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Lightoil.SM_P_Lightoil")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Coolant.SM_P_Coolant")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Seal.SM_P_Seal")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Sightglass.SM_P_Sightglass")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Sightpack.SM_P_Sightpack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Jacket.SM_P_Jacket")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Heatstack.SM_P_Heatstack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Coldhead.SM_P_Coldhead")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Linecondenser.SM_P_Linecondenser")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Alumina.SM_P_Alumina")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Redsand.SM_P_Redsand")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Aluminium.SM_P_Aluminium")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Steel.SM_P_Steel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Slewring.SM_P_Slewring")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Wafer.SM_P_Wafer")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Potting.SM_P_Potting")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Servoboard.SM_P_Servoboard")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Prism.SM_P_Prism")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Servodrive.SM_P_Servodrive")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Slewframe.SM_P_Slewframe")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Trimvane.SM_P_Trimvane")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Skyrudder.SM_P_Skyrudder")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Cloudlouvre.SM_P_Cloudlouvre")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Cloudengine.SM_P_Cloudengine")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Surveystamp.SM_P_Surveystamp")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Cassiterite.SM_P_Cassiterite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Mineralfiller.SM_P_Mineralfiller")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Hoistcrate.SM_P_Hoistcrate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Compressorskid.SM_P_Compressorskid")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Gauge.SM_P_Gauge")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Testrecord.SM_P_Testrecord")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Die.SM_P_Die")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_WornDie.SM_P_WornDie")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_PressKit.SM_P_PressKit")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_BearingBlank.SM_P_BearingBlank")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_BearingTray.SM_P_BearingTray")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_EmptyTray.SM_P_EmptyTray")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_FilterFrame.SM_P_FilterFrame")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_LoadedFilter.SM_P_LoadedFilter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_FilterCake.SM_P_FilterCake")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CeramicBed.SM_P_CeramicBed")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CopperSludge.SM_P_CopperSludge")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_MineralSalt.SM_P_MineralSalt")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_PackingRing.SM_P_PackingRing")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_ServiceKit.SM_P_ServiceKit")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CellStack.SM_P_CellStack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentCell.SM_P_SpentCell")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_ChargedCell.SM_P_ChargedCell")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_RotorCore.SM_P_RotorCore")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Strap.SM_P_Strap")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SlugBlank.SM_P_SlugBlank")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Slab.SM_P_Slab")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_MillScale.SM_P_MillScale")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_StripCoil.SM_P_StripCoil")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Scrap.SM_P_Scrap")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_GrindingWheel.SM_P_GrindingWheel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Broach.SM_P_Broach")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_LoadedBroach.SM_P_LoadedBroach")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_DullBroach.SM_P_OT_DullBroach")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Grindings.SM_P_Grindings")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_DriveShaft.SM_P_DriveShaft")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Axlebox.SM_P_Axlebox")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Wheelset.SM_P_Wheelset")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Ferrite.SM_P_Ferrite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Magnet.SM_P_Magnet")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_RotorStack.SM_P_RotorStack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_PolishingPad.SM_P_PolishingPad")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentPad.SM_P_SpentPad")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OpticalFlat.SM_P_OpticalFlat")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_LensBlank.SM_P_LensBlank")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Interferometer.SM_P_Interferometer")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Inverter.SM_P_Inverter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_BearingSteel.SM_P_BearingSteel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Emulsion.SM_P_Emulsion")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SumpOil.SM_P_OT_SumpOil")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CokingCoal.SM_P_CokingCoal")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CoalFines.SM_P_CoalFines")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Coke.SM_P_Coke")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CoalTar.SM_P_CoalTar")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Creosote.SM_P_Creosote")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Pitch.SM_P_Pitch")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CarbonBlack.SM_P_CarbonBlack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CarbonBlock.SM_P_CarbonBlock")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_GraphiteRod.SM_P_GraphiteRod")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CarbonBrush.SM_P_CarbonBrush")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Refractory.SM_P_Refractory")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_ActivatedCarbon.SM_P_ActivatedCarbon")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Catalyst.SM_P_Catalyst")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentCatalyst.SM_P_SpentCatalyst")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentFilter.SM_P_SpentFilter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Brine.SM_P_Brine")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Caustic.SM_P_Caustic")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Solvent.SM_P_Solvent")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentSolvent.SM_P_SpentSolvent")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Etchant.SM_P_Etchant")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentEtchant.SM_P_SpentEtchant")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_DigestLiquor.SM_P_DigestLiquor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpentLiquor.SM_P_OT_SpentLiquor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Quicklime.SM_P_Quicklime")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Bleach.SM_P_Bleach")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Gypsum.SM_P_Gypsum")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CopperFlake.SM_P_CopperFlake")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Laminate.SM_P_Laminate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_EtchedPanel.SM_P_EtchedPanel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_MaskFilm.SM_P_MaskFilm")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CleanWafer.SM_P_CleanWafer")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_FilterMedia.SM_P_FilterMedia")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_DryCrude.SM_P_DryCrude")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_HotCrude.SM_P_HotCrude")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Naphtha.SM_P_Naphtha")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Pellet.SM_P_Pellet")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Gum.SM_P_Gum")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Idler.SM_P_Idler")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_TapBox.SM_P_TapBox")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Girder.SM_P_Girder")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Pallet.SM_P_Pallet")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_BeltLoad.SM_P_BeltLoad")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_GridLoad.SM_P_GridLoad")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_TrussLoad.SM_P_TrussLoad")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_LimeMeal.SM_P_LimeMeal")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_DrawnBars.SM_P_DrawnBars")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Armoured.SM_P_Armoured")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Turbine.SM_P_Turbine")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Steam.SM_P_Steam")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Condensate.SM_P_OT_Condensate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_FlyAsh.SM_P_FlyAsh")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AshBinder.SM_P_OT_AshBinder")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_DeckPanel.SM_P_DeckPanel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Sheave.SM_P_Sheave")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_HaulRope.SM_P_HaulRope")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_HaulSkip.SM_P_HaulSkip")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Clay.SM_P_Clay")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Greenware.SM_P_Greenware")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Fireclay.SM_P_Fireclay")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Saggar.SM_P_Saggar")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_HotCase.SM_P_HotCase")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentCase.SM_P_SpentCase")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_HardenedPin.SM_P_HardenedPin")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_LeafChain.SM_P_LeafChain")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Zeolite.SM_P_Zeolite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_WetZeolite.SM_P_OT_WetZeolite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SoftWater.SM_P_SoftWater")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_BitterWater.SM_P_BitterWater")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SaltBlock.SM_P_SaltBlock")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Glaze.SM_P_Glaze")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Porcelain.SM_P_Porcelain")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Bushing.SM_P_Bushing")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Foil.SM_P_Foil")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Varnish.SM_P_Varnish")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Dielectric.SM_P_OT_Dielectric")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_WoundFoil.SM_P_WoundFoil")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Capacitor.SM_P_Capacitor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Contactor.SM_P_Contactor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Cubicle.SM_P_Cubicle")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_DrivePack.SM_P_DrivePack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Bellows.SM_P_Bellows")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_BackingPump.SM_P_BackingPump")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Viewport.SM_P_Viewport")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_ColdTrap.SM_P_ColdTrap")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_VacuumBench.SM_P_VacuumBench")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_MirrorBlank.SM_P_MirrorBlank")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Mirror.SM_P_Mirror")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Spectrometer.SM_P_Spectrometer")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_LoadedChamber.SM_P_LoadedChamber")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Getter.SM_P_Getter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_SpentGetter.SM_P_SpentGetter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Crucible.SM_P_Crucible")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Charge.SM_P_Charge")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Sample.SM_P_Sample")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Assay.SM_P_Assay")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Standard.SM_P_Standard")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Siderite.SM_P_Siderite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Chalcopyrite.SM_P_Chalcopyrite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Marl.SM_P_Marl")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Shale.SM_P_Shale")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Quartzite.SM_P_Quartzite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Laterite.SM_P_Laterite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Brimstone.SM_P_Brimstone")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Auriferite.SM_P_Auriferite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Breccia.SM_P_Breccia")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Veinstone.SM_P_Veinstone")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Grit.SM_P_Grit")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Gangue.SM_P_OT_Gangue")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Flux.SM_P_OT_Flux")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_BlackSand.SM_P_OT_BlackSand")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_CopperMatte.SM_P_CopperMatte")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Liner.SM_P_Liner")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Lead.SM_P_Lead")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Loom.SM_P_Loom")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Rack.SM_P_Rack")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Core.SM_P_Core")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Section.SM_P_Section")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Log.SM_P_Log")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Pattern.SM_P_Pattern")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_Jig.SM_P_Jig")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuTube.SM_P_OT_CuTube")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuMesh.SM_P_OT_CuMesh")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SolderWire.SM_P_OT_SolderWire")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuTrim.SM_P_OT_CuTrim")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ConverterTap.SM_P_OT_ConverterTap")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuSlag.SM_P_OT_CuSlag")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SmelterGas.SM_P_OT_SmelterGas")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuAnode.SM_P_OT_CuAnode")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuCathode.SM_P_OT_CuCathode")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuResidue.SM_P_OT_CuResidue")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CuHarvest.SM_P_OT_CuHarvest")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PetroleumCoke.SM_P_OT_PetroleumCoke")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CompactedCoal.SM_P_OT_CompactedCoal")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_HeavyOilResidue.SM_P_OT_HeavyOilResidue")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SulfuricAcid.SM_P_OT_SulfuricAcid")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_NitricAcid.SM_P_OT_NitricAcid")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AluminaSolution.SM_P_OT_AluminaSolution")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_QuantumEnergy.SM_P_OT_QuantumEnergy")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_DarkEnergy.SM_P_OT_DarkEnergy")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_DissolvedSilica.SM_P_OT_DissolvedSilica")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_LiquidFuel.SM_P_OT_LiquidFuel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PackagedNitrogenGas.SM_P_OT_PackagedNitrogenGas")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PackagedAlumina.SM_P_OT_PackagedAlumina")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PackagedNitricAcid.SM_P_OT_PackagedNitricAcid")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PackagedSulfuricAcid.SM_P_OT_PackagedSulfuricAcid")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PackagedOilResidue.SM_P_OT_PackagedOilResidue")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_OreCopper.SM_P_OT_OreCopper")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_RawQuartz.SM_P_OT_RawQuartz")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_OreGold.SM_P_OT_OreGold")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SAM.SM_P_OT_SAM")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_OreUranium.SM_P_OT_OreUranium")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Sulfur.SM_P_OT_Sulfur")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_OreBauxite.SM_P_OT_OreBauxite")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_IronPlate.SM_P_OT_IronPlate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_IronRod.SM_P_OT_IronRod")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_IronPlateReinforced.SM_P_OT_IronPlateReinforced")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Wire.SM_P_OT_Wire")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Cable.SM_P_OT_Cable")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Cement.SM_P_OT_Cement")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Rotor.SM_P_OT_Rotor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_IronScrew.SM_P_OT_IronScrew")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SteelIngot.SM_P_OT_SteelIngot")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SteelPlate.SM_P_OT_SteelPlate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SteelPipe.SM_P_OT_SteelPipe")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ModularFrame.SM_P_OT_ModularFrame")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Silica.SM_P_OT_Silica")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Plastic.SM_P_OT_Plastic")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CopperSheet.SM_P_OT_CopperSheet")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CircuitBoard.SM_P_OT_CircuitBoard")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Motor.SM_P_OT_Motor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SteelPlateReinforced.SM_P_OT_SteelPlateReinforced")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Rubber.SM_P_OT_Rubber")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PolymerResin.SM_P_OT_PolymerResin")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_HighSpeedWire.SM_P_OT_HighSpeedWire")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_HighSpeedConnector.SM_P_OT_HighSpeedConnector")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Stator.SM_P_OT_Stator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_GoldIngot.SM_P_OT_GoldIngot")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ModularFrameHeavy.SM_P_OT_ModularFrameHeavy")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CircuitBoardHighSpeed.SM_P_OT_CircuitBoardHighSpeed")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_QuartzCrystal.SM_P_OT_QuartzCrystal")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CrystalOscillator.SM_P_OT_CrystalOscillator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ElectromagneticControlRod.SM_P_OT_ElectromagneticControlRod")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AluminumPlateReinforced.SM_P_OT_AluminumPlateReinforced")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ModularFrameFused.SM_P_OT_ModularFrameFused")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ModularFrameLightweight.SM_P_OT_ModularFrameLightweight")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PressureConversionCube.SM_P_OT_PressureConversionCube")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CopperDust.SM_P_OT_CopperDust")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_GasTank.SM_P_OT_GasTank")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_MotorLightweight.SM_P_OT_MotorLightweight")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_ComputerSuper.SM_P_OT_ComputerSuper")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_CoolingSystem.SM_P_OT_CoolingSystem")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Diamond.SM_P_OT_Diamond")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_TimeCrystal.SM_P_OT_TimeCrystal")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AluminumPlate.SM_P_OT_AluminumPlate")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SAMIngot.SM_P_OT_SAMIngot")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SAMFluctuator.SM_P_OT_SAMFluctuator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_FicsiteIngot.SM_P_OT_FicsiteIngot")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_FicsiteMesh.SM_P_OT_FicsiteMesh")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AluminumIngot.SM_P_OT_AluminumIngot")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_DarkMatter.SM_P_OT_DarkMatter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_QuantumOscillator.SM_P_OT_QuantumOscillator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_TemporalProcessor.SM_P_OT_TemporalProcessor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AluminumCasing.SM_P_OT_AluminumCasing")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_UraniumCell.SM_P_OT_UraniumCell")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Computer.SM_P_OT_Computer")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_AluminumScrap.SM_P_OT_AluminumScrap")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_FluidCanister.SM_P_OT_FluidCanister")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Fabric.SM_P_OT_Fabric")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SingularityCell.SM_P_OT_SingularityCell")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PlutoniumCell.SM_P_OT_PlutoniumCell")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_PlutoniumPellet.SM_P_OT_PlutoniumPellet")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_NonFissibleUranium.SM_P_OT_NonFissibleUranium")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_Ficsonium.SM_P_OT_Ficsonium")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_1.SM_P_OT_SpaceElevatorPart_1")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_2.SM_P_OT_SpaceElevatorPart_2")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_3.SM_P_OT_SpaceElevatorPart_3")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_4.SM_P_OT_SpaceElevatorPart_4")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_5.SM_P_OT_SpaceElevatorPart_5")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_6.SM_P_OT_SpaceElevatorPart_6")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_7.SM_P_OT_SpaceElevatorPart_7")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_8.SM_P_OT_SpaceElevatorPart_8")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_9.SM_P_OT_SpaceElevatorPart_9")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_10.SM_P_OT_SpaceElevatorPart_10")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_11.SM_P_OT_SpaceElevatorPart_11")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_OT_SpaceElevatorPart_12.SM_P_OT_SpaceElevatorPart_12")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Breaker.SM_Breaker")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Hearth.SM_Hearth")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Rollstand.SM_Rollstand")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Toolbench.SM_Toolbench")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Fittingtable.SM_Fittingtable")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Shaker.SM_Shaker")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Alloypot.SM_Alloypot")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Kiln.SM_Kiln")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Gantry.SM_Gantry")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Melttower.SM_Melttower")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Castingwheel.SM_Castingwheel")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Still.SM_Still")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Mixer.SM_Mixer")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Cleanbench.SM_Cleanbench")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Wetassembly.SM_Wetassembly")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Washdeck.SM_Washdeck")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Cylindermill.SM_Cylindermill")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_RidgeRotor.SM_RidgeRotor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_HighMast.SM_HighMast")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Settler.SM_Settler")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Preheater.SM_Preheater")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Fractionator.SM_Fractionator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Reactor.SM_Reactor")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Filler.SM_Filler")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_OilMill.SM_OilMill")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Accelerator.SM_Accelerator")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Transmuter.SM_Transmuter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Imprinter.SM_Imprinter")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_MineHead.SM_MineHead")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Boiler.SM_Boiler")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_SteamTurbine.SM_SteamTurbine")))++Failures;
- if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Ropeway.SM_Ropeway")))++Failures;
+ if(GetMutableDefault<UHWPlaceDPMechanicalAssembler>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPBlastFurnace>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPSteelConverter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPForgingHammer>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPWheelLathe>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPMatteSmelter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPCopperConverter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPContinuousCaster>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPLimeSlaker>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPClinkerCooler>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPCementMill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPPrecastBed>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPSlagGranulator>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPTunnelKiln>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPGlassFurnace>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPFloatBath>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPAnnealingLehr>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPFibreBushing>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPTimberSplitter>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPPropagationNursery>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPPaperMill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPFilterPress>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPSettlingTank>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPCokeOvenBattery>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPGasScrubber>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPTarStill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPRecoveryBoiler>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPProcessReactor>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPAcidPlant>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPSolventStill>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPFibreGrader>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPPulpDigester>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPFeedHeater>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPFractionatingColumn>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPRubberCalender>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPCoilWinder>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPPrecisionAssembler>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPCalibrationBench>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPEtchingLine>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPElectrolyticRecoveryCell>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPAirCompressor>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPAirCondenser>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPSurfaceCondenser>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPCoolingTower>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPPressureSwingSeparator>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPWorkshopBench>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPTransportWorkshop>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceDPRailServiceDepot>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceFieldCrusher>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceFieldFurnace>()->GetProducts().IsEmpty())++Failures;
+ if(GetMutableDefault<UHWPlaceFieldPress>()->GetProducts().IsEmpty())++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Crush.SM_P_V3_Crush")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Iron.SM_P_V3_Iron")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Tin.SM_P_V3_Tin")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Richiron.SM_P_V3_Richiron")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Tinfines.SM_P_V3_Tinfines")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Liquidiron.SM_P_V3_Liquidiron")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sheet.SM_P_V3_Sheet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Channel.SM_P_V3_Channel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Tube.SM_P_V3_Tube")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Spindle.SM_P_V3_Spindle")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Gear.SM_P_V3_Gear")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Flywheel.SM_P_V3_Flywheel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Casing.SM_P_V3_Casing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Spring.SM_P_V3_Spring")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Gauze.SM_P_V3_Gauze")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Rivets.SM_P_V3_Rivets")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Trestle.SM_P_V3_Trestle")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Drum.SM_P_V3_Drum")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Checkvalve.SM_P_V3_Checkvalve")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Liftpump.SM_P_V3_Liftpump")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Cablehoist.SM_P_V3_Cablehoist")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sumppack.SM_P_V3_Sumppack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Copper.SM_P_V3_Copper")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Bronze.SM_P_V3_Bronze")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Bearingset.SM_P_V3_Bearingset")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Coil.SM_P_V3_Coil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Ribbon.SM_P_V3_Ribbon")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Contact.SM_P_V3_Contact")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Switchblock.SM_P_V3_Switchblock")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Escapement.SM_P_V3_Escapement")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Fieldcage.SM_P_V3_Fieldcage")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Governor.SM_P_V3_Governor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Poweredwinch.SM_P_V3_Poweredwinch")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Clinker.SM_P_V3_Clinker")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Kilngas.SM_P_V3_Kilngas")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Insulator.SM_P_V3_Insulator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Pressurebed.SM_P_V3_Pressurebed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Motor.SM_P_V3_Motor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Valvechest.SM_P_V3_Valvechest")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Manifold.SM_P_V3_Manifold")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Tripplate.SM_P_V3_Tripplate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Triprelay.SM_P_V3_Triprelay")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Compressor.SM_P_V3_Compressor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Tractionunit.SM_P_V3_Tractionunit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Mineralpulp.SM_P_V3_Mineralpulp")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Cardstock.SM_P_V3_Cardstock")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Felt.SM_P_V3_Felt")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Surveyroll.SM_P_V3_Surveyroll")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Resin.SM_P_V3_Resin")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Lightoil.SM_P_V3_Lightoil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Coolant.SM_P_V3_Coolant")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Seal.SM_P_V3_Seal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sightglass.SM_P_V3_Sightglass")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sightpack.SM_P_V3_Sightpack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Jacket.SM_P_V3_Jacket")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Heatstack.SM_P_V3_Heatstack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Coldhead.SM_P_V3_Coldhead")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Linecondenser.SM_P_V3_Linecondenser")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Alumina.SM_P_V3_Alumina")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Redsand.SM_P_V3_Redsand")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Aluminium.SM_P_V3_Aluminium")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Steel.SM_P_V3_Steel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Slewring.SM_P_V3_Slewring")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Wafer.SM_P_V3_Wafer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Potting.SM_P_V3_Potting")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Servoboard.SM_P_V3_Servoboard")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Prism.SM_P_V3_Prism")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Servodrive.SM_P_V3_Servodrive")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Slewframe.SM_P_V3_Slewframe")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Trimvane.SM_P_V3_Trimvane")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Skyrudder.SM_P_V3_Skyrudder")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Cloudlouvre.SM_P_V3_Cloudlouvre")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Cloudengine.SM_P_V3_Cloudengine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Surveystamp.SM_P_V3_Surveystamp")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Cassiterite.SM_P_V3_Cassiterite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Mineralfiller.SM_P_V3_Mineralfiller")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Hoistcrate.SM_P_V3_Hoistcrate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Compressorskid.SM_P_V3_Compressorskid")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Gauge.SM_P_V3_Gauge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Testrecord.SM_P_V3_Testrecord")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Die.SM_P_V3_Die")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_WornDie.SM_P_V3_WornDie")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_PressKit.SM_P_V3_PressKit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BearingBlank.SM_P_V3_BearingBlank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BearingTray.SM_P_V3_BearingTray")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_EmptyTray.SM_P_V3_EmptyTray")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_FilterFrame.SM_P_V3_FilterFrame")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LoadedFilter.SM_P_V3_LoadedFilter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_FilterCake.SM_P_V3_FilterCake")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CeramicBed.SM_P_V3_CeramicBed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CopperSludge.SM_P_V3_CopperSludge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_MineralSalt.SM_P_V3_MineralSalt")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_PackingRing.SM_P_V3_PackingRing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_ServiceKit.SM_P_V3_ServiceKit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CellStack.SM_P_V3_CellStack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentCell.SM_P_V3_SpentCell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_ChargedCell.SM_P_V3_ChargedCell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_RotorCore.SM_P_V3_RotorCore")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Strap.SM_P_V3_Strap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SlugBlank.SM_P_V3_SlugBlank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Slab.SM_P_V3_Slab")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_MillScale.SM_P_V3_MillScale")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_StripCoil.SM_P_V3_StripCoil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Scrap.SM_P_V3_Scrap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_GrindingWheel.SM_P_V3_GrindingWheel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Broach.SM_P_V3_Broach")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LoadedBroach.SM_P_V3_LoadedBroach")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DullBroach.SM_P_V3_DullBroach")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Grindings.SM_P_V3_Grindings")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DriveShaft.SM_P_V3_DriveShaft")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Axlebox.SM_P_V3_Axlebox")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Wheelset.SM_P_V3_Wheelset")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Ferrite.SM_P_V3_Ferrite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Magnet.SM_P_V3_Magnet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_RotorStack.SM_P_V3_RotorStack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_PolishingPad.SM_P_V3_PolishingPad")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentPad.SM_P_V3_SpentPad")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OpticalFlat.SM_P_V3_OpticalFlat")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LensBlank.SM_P_V3_LensBlank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Interferometer.SM_P_V3_Interferometer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Inverter.SM_P_V3_Inverter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BearingSteel.SM_P_V3_BearingSteel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Emulsion.SM_P_V3_Emulsion")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SumpOil.SM_P_V3_SumpOil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CokingCoal.SM_P_V3_CokingCoal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CoalFines.SM_P_V3_CoalFines")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Coke.SM_P_V3_Coke")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CoalTar.SM_P_V3_CoalTar")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Creosote.SM_P_V3_Creosote")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Pitch.SM_P_V3_Pitch")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CarbonBlack.SM_P_V3_CarbonBlack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CarbonBlock.SM_P_V3_CarbonBlock")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_GraphiteRod.SM_P_V3_GraphiteRod")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CarbonBrush.SM_P_V3_CarbonBrush")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Refractory.SM_P_V3_Refractory")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_ActivatedCarbon.SM_P_V3_ActivatedCarbon")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Catalyst.SM_P_V3_Catalyst")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentCatalyst.SM_P_V3_SpentCatalyst")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentFilter.SM_P_V3_SpentFilter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Brine.SM_P_V3_Brine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Caustic.SM_P_V3_Caustic")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Solvent.SM_P_V3_Solvent")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentSolvent.SM_P_V3_SpentSolvent")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Etchant.SM_P_V3_Etchant")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentEtchant.SM_P_V3_SpentEtchant")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DigestLiquor.SM_P_V3_DigestLiquor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentLiquor.SM_P_V3_SpentLiquor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Quicklime.SM_P_V3_Quicklime")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Bleach.SM_P_V3_Bleach")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Gypsum.SM_P_V3_Gypsum")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CopperFlake.SM_P_V3_CopperFlake")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Laminate.SM_P_V3_Laminate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_EtchedPanel.SM_P_V3_EtchedPanel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_MaskFilm.SM_P_V3_MaskFilm")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CleanWafer.SM_P_V3_CleanWafer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_FilterMedia.SM_P_V3_FilterMedia")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DryCrude.SM_P_V3_DryCrude")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_HotCrude.SM_P_V3_HotCrude")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Naphtha.SM_P_V3_Naphtha")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Pellet.SM_P_V3_Pellet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Gum.SM_P_V3_Gum")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Idler.SM_P_V3_Idler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_TapBox.SM_P_V3_TapBox")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Girder.SM_P_V3_Girder")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Pallet.SM_P_V3_Pallet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BeltLoad.SM_P_V3_BeltLoad")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_GridLoad.SM_P_V3_GridLoad")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_TrussLoad.SM_P_V3_TrussLoad")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LimeMeal.SM_P_V3_LimeMeal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuRod.SM_P_V3_CuRod")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Armoured.SM_P_V3_Armoured")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Turbine.SM_P_V3_Turbine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Steam.SM_P_V3_Steam")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Condensate.SM_P_V3_Condensate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_FlyAsh.SM_P_V3_FlyAsh")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_AshBinder.SM_P_V3_AshBinder")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DeckPanel.SM_P_V3_DeckPanel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sheave.SM_P_V3_Sheave")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_HaulRope.SM_P_V3_HaulRope")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_HaulSkip.SM_P_V3_HaulSkip")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Clay.SM_P_V3_Clay")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Greenware.SM_P_V3_Greenware")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Fireclay.SM_P_V3_Fireclay")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Saggar.SM_P_V3_Saggar")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_HotCase.SM_P_V3_HotCase")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentCase.SM_P_V3_SpentCase")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_HardenedPin.SM_P_V3_HardenedPin")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LeafChain.SM_P_V3_LeafChain")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Zeolite.SM_P_V3_Zeolite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_WetZeolite.SM_P_V3_WetZeolite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SoftWater.SM_P_V3_SoftWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BitterWater.SM_P_V3_BitterWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SaltBlock.SM_P_V3_SaltBlock")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Glaze.SM_P_V3_Glaze")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Porcelain.SM_P_V3_Porcelain")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Bushing.SM_P_V3_Bushing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Foil.SM_P_V3_Foil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Varnish.SM_P_V3_Varnish")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Dielectric.SM_P_V3_Dielectric")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_WoundFoil.SM_P_V3_WoundFoil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Capacitor.SM_P_V3_Capacitor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Contactor.SM_P_V3_Contactor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Cubicle.SM_P_V3_Cubicle")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DrivePack.SM_P_V3_DrivePack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Bellows.SM_P_V3_Bellows")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BackingPump.SM_P_V3_BackingPump")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Viewport.SM_P_V3_Viewport")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_ColdTrap.SM_P_V3_ColdTrap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_VacuumBench.SM_P_V3_VacuumBench")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_MirrorBlank.SM_P_V3_MirrorBlank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Mirror.SM_P_V3_Mirror")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Spectrometer.SM_P_V3_Spectrometer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LoadedChamber.SM_P_V3_LoadedChamber")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Getter.SM_P_V3_Getter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SpentGetter.SM_P_V3_SpentGetter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Crucible.SM_P_V3_Crucible")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Charge.SM_P_V3_Charge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sample.SM_P_V3_Sample")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Assay.SM_P_V3_Assay")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Standard.SM_P_V3_Standard")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Siderite.SM_P_V3_Siderite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Chalcopyrite.SM_P_V3_Chalcopyrite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Marl.SM_P_V3_Marl")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Shale.SM_P_V3_Shale")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Quartzite.SM_P_V3_Quartzite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Laterite.SM_P_V3_Laterite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Brimstone.SM_P_V3_Brimstone")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Auriferite.SM_P_V3_Auriferite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Breccia.SM_P_V3_Breccia")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Veinstone.SM_P_V3_Veinstone")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Grit.SM_P_V3_Grit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Gangue.SM_P_V3_Gangue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Flux.SM_P_V3_Flux")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BlackSand.SM_P_V3_BlackSand")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CopperMatte.SM_P_V3_CopperMatte")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Liner.SM_P_V3_Liner")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Lead.SM_P_V3_Lead")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Loom.SM_P_V3_Loom")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Rack.SM_P_V3_Rack")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Core.SM_P_V3_Core")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Section.SM_P_V3_Section")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Log.SM_P_V3_Log")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Pattern.SM_P_V3_Pattern")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Jig.SM_P_V3_Jig")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuTube.SM_P_V3_CuTube")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuMesh.SM_P_V3_CuMesh")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SolderWire.SM_P_V3_SolderWire")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuTrim.SM_P_V3_CuTrim")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_ConverterTap.SM_P_V3_ConverterTap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuSlag.SM_P_V3_CuSlag")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SmelterGas.SM_P_V3_SmelterGas")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuAnode.SM_P_V3_CuAnode")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuCathode.SM_P_V3_CuCathode")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuResidue.SM_P_V3_CuResidue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_CuHarvest.SM_P_V3_CuHarvest")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCharcoal.SM_P_V3_DPCharcoal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFurnaceSlag.SM_P_V3_DPFurnaceSlag")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPIronScrap.SM_P_V3_DPIronScrap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFoundrySand.SM_P_V3_DPFoundrySand")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSpentFoundrySand.SM_P_V3_DPSpentFoundrySand")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRebar.SM_P_V3_DPRebar")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAggregate.SM_P_V3_DPAggregate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSteelPlate.SM_P_V3_DPSteelPlate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPigIron.SM_P_V3_DPPigIron")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCoalGas.SM_P_V3_DPCoalGas")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCompressedAir.SM_P_V3_DPCompressedAir")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPOxygen.SM_P_V3_DPOxygen")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRail.SM_P_V3_DPRail")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAxle.SM_P_V3_DPAxle")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWheelBlank.SM_P_V3_DPWheelBlank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRailwayWheel.SM_P_V3_DPRailwayWheel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPLubricatingOil.SM_P_V3_DPLubricatingOil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBlisterCopper.SM_P_V3_DPBlisterCopper")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPEnamelledWire.SM_P_V3_DPEnamelledWire")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBearingShell.SM_P_V3_DPBearingShell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBronzeSwarf.SM_P_V3_DPBronzeSwarf")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWornBearing.SM_P_V3_DPWornBearing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHydratedLime.SM_P_V3_DPHydratedLime")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRawMeal.SM_P_V3_DPRawMeal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHotClinker.SM_P_V3_DPHotClinker")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCement.SM_P_V3_DPCement")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGranulatedSlag.SM_P_V3_DPGranulatedSlag")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPrecastSection.SM_P_V3_DPPrecastSection")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWasteWater.SM_P_V3_DPWasteWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBackfill.SM_P_V3_DPBackfill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSulfur.SM_P_V3_DPSulfur")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPreparedClay.SM_P_V3_DPPreparedClay")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCeramic.SM_P_V3_DPCeramic")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPorcelainBody.SM_P_V3_DPPorcelainBody")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCeramicPipe.SM_P_V3_DPCeramicPipe")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSpentRefractory.SM_P_V3_DPSpentRefractory")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGrog.SM_P_V3_DPGrog")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGlass.SM_P_V3_DPGlass")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPotash.SM_P_V3_DPPotash")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPMoltenGlass.SM_P_V3_DPMoltenGlass")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHotGlass.SM_P_V3_DPHotGlass")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGlassTube.SM_P_V3_DPGlassTube")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCullet.SM_P_V3_DPCullet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPProcessWater.SM_P_V3_DPProcessWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGlassFibre.SM_P_V3_DPGlassFibre")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPreciousConcentrate.SM_P_V3_DPPreciousConcentrate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSteelWire.SM_P_V3_DPSteelWire")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPressureShell.SM_P_V3_DPPressureShell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWood.SM_P_V3_DPWood")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTreeSeed.SM_P_V3_DPTreeSeed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFibre.SM_P_V3_DPFibre")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFibreSeed.SM_P_V3_DPFibreSeed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAsh.SM_P_V3_DPAsh")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCoal.SM_P_V3_DPCoal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBark.SM_P_V3_DPBark")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCompost.SM_P_V3_DPCompost")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGreenWaste.SM_P_V3_DPGreenWaste")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPOilSeed.SM_P_V3_DPOilSeed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPVegetableOil.SM_P_V3_DPVegetableOil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSeedMeal.SM_P_V3_DPSeedMeal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFilterCloth.SM_P_V3_DPFilterCloth")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPClothScrap.SM_P_V3_DPClothScrap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPulp.SM_P_V3_DPPulp")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWaterSludge.SM_P_V3_DPWaterSludge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSpentFilterCloth.SM_P_V3_DPSpentFilterCloth")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPContaminatedCloth.SM_P_V3_DPContaminatedCloth")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPMineralSludge.SM_P_V3_DPMineralSludge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRawCoalGas.SM_P_V3_DPRawCoalGas")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCokeFines.SM_P_V3_DPCokeFines")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPhenol.SM_P_V3_DPPhenol")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHeavyOil.SM_P_V3_DPHeavyOil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTreatedTimber.SM_P_V3_DPTreatedTimber")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWaterproofSheet.SM_P_V3_DPWaterproofSheet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPLiquidFuel.SM_P_V3_DPLiquidFuel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGypsumBoard.SM_P_V3_DPGypsumBoard")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPMetalSludge.SM_P_V3_DPMetalSludge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTurpentine.SM_P_V3_DPTurpentine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPLongFibre.SM_P_V3_DPLongFibre")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPShortFibre.SM_P_V3_DPShortFibre")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPInsulationPaper.SM_P_V3_DPInsulationPaper")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCoatedPaper.SM_P_V3_DPCoatedPaper")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRope.SM_P_V3_DPRope")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPConcentratedBrine.SM_P_V3_DPConcentratedBrine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSalt.SM_P_V3_DPSalt")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPMotherLiquor.SM_P_V3_DPMotherLiquor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWoodChip.SM_P_V3_DPWoodChip")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWhiteLiquor.SM_P_V3_DPWhiteLiquor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBlackLiquor.SM_P_V3_DPBlackLiquor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGreenLiquor.SM_P_V3_DPGreenLiquor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPLimeMud.SM_P_V3_DPLimeMud")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDeminWater.SM_P_V3_DPDeminWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPMineralScale.SM_P_V3_DPMineralScale")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDesaltedCrude.SM_P_V3_DPDesaltedCrude")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPOilyWater.SM_P_V3_DPOilyWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPNaphtha.SM_P_V3_DPNaphtha")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPMiddleOil.SM_P_V3_DPMiddleOil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRefineryGas.SM_P_V3_DPRefineryGas")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHydrogen.SM_P_V3_DPHydrogen")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDiesel.SM_P_V3_DPDiesel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPEthylene.SM_P_V3_DPEthylene")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPropylene.SM_P_V3_DPPropylene")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPButadiene.SM_P_V3_DPButadiene")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPChlorine.SM_P_V3_DPChlorine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTreatmentReagent.SM_P_V3_DPTreatmentReagent")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHazardousResidue.SM_P_V3_DPHazardousResidue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSodaAsh.SM_P_V3_DPSodaAsh")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCalciumChloride.SM_P_V3_DPCalciumChloride")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDesiccantCartridge.SM_P_V3_DPDesiccantCartridge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWetDesiccant.SM_P_V3_DPWetDesiccant")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDustSuppressant.SM_P_V3_DPDustSuppressant")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPEpoxy.SM_P_V3_DPEpoxy")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRubberScrap.SM_P_V3_DPRubberScrap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDirtyLubricatingOil.SM_P_V3_DPDirtyLubricatingOil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSurveyCompass.SM_P_V3_DPSurveyCompass")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRelayPanel.SM_P_V3_DPRelayPanel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPThermostat.SM_P_V3_DPThermostat")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPInsulatedCoil.SM_P_V3_DPInsulatedCoil")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPProcessInstrument.SM_P_V3_DPProcessInstrument")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCircuitBreaker.SM_P_V3_DPCircuitBreaker")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSwitchPanel.SM_P_V3_DPSwitchPanel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAlternator.SM_P_V3_DPAlternator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFreightInterlock.SM_P_V3_DPFreightInterlock")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCladPanel.SM_P_V3_DPCladPanel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPEtchantWaste.SM_P_V3_DPEtchantWaste")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSpentRinse.SM_P_V3_DPSpentRinse")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPEtchSludge.SM_P_V3_DPEtchSludge")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPStabilisedEtchResidue.SM_P_V3_DPStabilisedEtchResidue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPResistor.SM_P_V3_DPResistor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPaperCapacitor.SM_P_V3_DPPaperCapacitor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTensionMember.SM_P_V3_DPTensionMember")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHandlingFrame.SM_P_V3_DPHandlingFrame")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHoistAssembly.SM_P_V3_DPHoistAssembly")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPLoadHandlingModule.SM_P_V3_DPLoadHandlingModule")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPThermalSkid.SM_P_V3_DPThermalSkid")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAutomatedLoadModule.SM_P_V3_DPAutomatedLoadModule")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPExhaustSteam.SM_P_V3_DPExhaustSteam")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPWarmCoolingWater.SM_P_V3_DPWarmCoolingWater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCoolingBlowdown.SM_P_V3_DPCoolingBlowdown")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPNitrogen.SM_P_V3_DPNitrogen")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDryInstrumentAir.SM_P_V3_DPDryInstrumentAir")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHose.SM_P_V3_DPHose")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCargoFrame.SM_P_V3_DPCargoFrame")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPEmptyDrum.SM_P_V3_DPEmptyDrum")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAcidDrum.SM_P_V3_DPAcidDrum")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRopewayCarrier.SM_P_V3_DPRopewayCarrier")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTire.SM_P_V3_DPTire")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPBeltSection.SM_P_V3_DPBeltSection")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPIndustrialBeltSection.SM_P_V3_DPIndustrialBeltSection")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPipeSection.SM_P_V3_DPPipeSection")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRailPanel.SM_P_V3_DPRailPanel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPDieselEngine.SM_P_V3_DPDieselEngine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPGearbox.SM_P_V3_DPGearbox")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFreightTruck.SM_P_V3_DPFreightTruck")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSmallEngine.SM_P_V3_DPSmallEngine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHaulTractor.SM_P_V3_DPHaulTractor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCargoDeck.SM_P_V3_DPCargoDeck")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRoadWheel.SM_P_V3_DPRoadWheel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCargoTrailer.SM_P_V3_DPCargoTrailer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSteamLocomotive.SM_P_V3_DPSteamLocomotive")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPHopperWagon.SM_P_V3_DPHopperWagon")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPTankWagon.SM_P_V3_DPTankWagon")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPStructuralKit.SM_P_V3_DPStructuralKit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPPrecastKit.SM_P_V3_DPPrecastKit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPUtilityKit.SM_P_V3_DPUtilityKit")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSiteHoist.SM_P_V3_DPSiteHoist")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSurveyTool.SM_P_V3_DPSurveyTool")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPProtectiveClothing.SM_P_V3_DPProtectiveClothing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPAirFilter.SM_P_V3_DPAirFilter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPRoadbedFill.SM_P_V3_DPRoadbedFill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPSeedPacket.SM_P_V3_DPSeedPacket")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPFibreSeedPacket.SM_P_V3_DPFibreSeedPacket")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPCarbonDioxide.SM_P_V3_DPCarbonDioxide")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_DPInertResidue.SM_P_V3_DPInertResidue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_MixedSulphides.SM_P_V3_MixedSulphides")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Galena.SM_P_V3_Galena")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_Sphalerite.SM_P_V3_Sphalerite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LeadMetal.SM_P_V3_LeadMetal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_ZincMetal.SM_P_V3_ZincMetal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_SilverMetal.SM_P_V3_SilverMetal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_BrassStock.SM_P_V3_BrassStock")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_HoistBallast.SM_P_V3_HoistBallast")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_LeadApron.SM_P_V3_LeadApron")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_InspectedSet.SM_P_V3_InspectedSet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PetroleumCoke.SM_P_V3_OT_PetroleumCoke")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CompactedCoal.SM_P_V3_OT_CompactedCoal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_HeavyOilResidue.SM_P_V3_OT_HeavyOilResidue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SulfuricAcid.SM_P_V3_OT_SulfuricAcid")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_NitricAcid.SM_P_V3_OT_NitricAcid")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_AluminaSolution.SM_P_V3_OT_AluminaSolution")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_QuantumEnergy.SM_P_V3_OT_QuantumEnergy")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_DarkEnergy.SM_P_V3_OT_DarkEnergy")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_DissolvedSilica.SM_P_V3_OT_DissolvedSilica")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_LiquidFuel.SM_P_V3_OT_LiquidFuel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PackagedNitrogenGas.SM_P_V3_OT_PackagedNitrogenGas")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PackagedAlumina.SM_P_V3_OT_PackagedAlumina")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PackagedNitricAcid.SM_P_V3_OT_PackagedNitricAcid")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PackagedSulfuricAcid.SM_P_V3_OT_PackagedSulfuricAcid")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PackagedOilResidue.SM_P_V3_OT_PackagedOilResidue")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_OreCopper.SM_P_V3_OT_OreCopper")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_RawQuartz.SM_P_V3_OT_RawQuartz")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_OreGold.SM_P_V3_OT_OreGold")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SAM.SM_P_V3_OT_SAM")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_OreUranium.SM_P_V3_OT_OreUranium")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Sulfur.SM_P_V3_OT_Sulfur")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_OreBauxite.SM_P_V3_OT_OreBauxite")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_IronPlate.SM_P_V3_OT_IronPlate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_IronRod.SM_P_V3_OT_IronRod")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_IronPlateReinforced.SM_P_V3_OT_IronPlateReinforced")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Wire.SM_P_V3_OT_Wire")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Cable.SM_P_V3_OT_Cable")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Cement.SM_P_V3_OT_Cement")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Rotor.SM_P_V3_OT_Rotor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_IronScrew.SM_P_V3_OT_IronScrew")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SteelIngot.SM_P_V3_OT_SteelIngot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SteelPlate.SM_P_V3_OT_SteelPlate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SteelPipe.SM_P_V3_OT_SteelPipe")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_ModularFrame.SM_P_V3_OT_ModularFrame")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Silica.SM_P_V3_OT_Silica")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Plastic.SM_P_V3_OT_Plastic")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CopperSheet.SM_P_V3_OT_CopperSheet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CircuitBoard.SM_P_V3_OT_CircuitBoard")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Motor.SM_P_V3_OT_Motor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SteelPlateReinforced.SM_P_V3_OT_SteelPlateReinforced")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Rubber.SM_P_V3_OT_Rubber")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PolymerResin.SM_P_V3_OT_PolymerResin")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_HighSpeedWire.SM_P_V3_OT_HighSpeedWire")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_HighSpeedConnector.SM_P_V3_OT_HighSpeedConnector")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Stator.SM_P_V3_OT_Stator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_GoldIngot.SM_P_V3_OT_GoldIngot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_ModularFrameHeavy.SM_P_V3_OT_ModularFrameHeavy")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CircuitBoardHighSpeed.SM_P_V3_OT_CircuitBoardHighSpeed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_QuartzCrystal.SM_P_V3_OT_QuartzCrystal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CrystalOscillator.SM_P_V3_OT_CrystalOscillator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_ElectromagneticControlRod.SM_P_V3_OT_ElectromagneticControlRod")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_AluminumPlateReinforced.SM_P_V3_OT_AluminumPlateReinforced")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_ModularFrameFused.SM_P_V3_OT_ModularFrameFused")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_ModularFrameLightweight.SM_P_V3_OT_ModularFrameLightweight")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PressureConversionCube.SM_P_V3_OT_PressureConversionCube")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CopperDust.SM_P_V3_OT_CopperDust")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_GasTank.SM_P_V3_OT_GasTank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_MotorLightweight.SM_P_V3_OT_MotorLightweight")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_ComputerSuper.SM_P_V3_OT_ComputerSuper")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_CoolingSystem.SM_P_V3_OT_CoolingSystem")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Diamond.SM_P_V3_OT_Diamond")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_TimeCrystal.SM_P_V3_OT_TimeCrystal")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_AluminumPlate.SM_P_V3_OT_AluminumPlate")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SAMIngot.SM_P_V3_OT_SAMIngot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SAMFluctuator.SM_P_V3_OT_SAMFluctuator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_FicsiteIngot.SM_P_V3_OT_FicsiteIngot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_FicsiteMesh.SM_P_V3_OT_FicsiteMesh")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_AluminumIngot.SM_P_V3_OT_AluminumIngot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_DarkMatter.SM_P_V3_OT_DarkMatter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_QuantumOscillator.SM_P_V3_OT_QuantumOscillator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_TemporalProcessor.SM_P_V3_OT_TemporalProcessor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_AluminumCasing.SM_P_V3_OT_AluminumCasing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_UraniumCell.SM_P_V3_OT_UraniumCell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Computer.SM_P_V3_OT_Computer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_AluminumScrap.SM_P_V3_OT_AluminumScrap")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_FluidCanister.SM_P_V3_OT_FluidCanister")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Fabric.SM_P_V3_OT_Fabric")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SingularityCell.SM_P_V3_OT_SingularityCell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PlutoniumCell.SM_P_V3_OT_PlutoniumCell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_PlutoniumPellet.SM_P_V3_OT_PlutoniumPellet")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_NonFissibleUranium.SM_P_V3_OT_NonFissibleUranium")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_Ficsonium.SM_P_V3_OT_Ficsonium")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_1.SM_P_V3_OT_SpaceElevatorPart_1")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_2.SM_P_V3_OT_SpaceElevatorPart_2")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_3.SM_P_V3_OT_SpaceElevatorPart_3")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_4.SM_P_V3_OT_SpaceElevatorPart_4")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_5.SM_P_V3_OT_SpaceElevatorPart_5")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_6.SM_P_V3_OT_SpaceElevatorPart_6")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_7.SM_P_V3_OT_SpaceElevatorPart_7")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_8.SM_P_V3_OT_SpaceElevatorPart_8")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_9.SM_P_V3_OT_SpaceElevatorPart_9")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_10.SM_P_V3_OT_SpaceElevatorPart_10")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_11.SM_P_V3_OT_SpaceElevatorPart_11")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_P_V3_OT_SpaceElevatorPart_12.SM_P_V3_OT_SpaceElevatorPart_12")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitBreaker.SM_DPRefitBreaker")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitHearth.SM_DPRefitHearth")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitRollstand.SM_DPRefitRollstand")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitToolbench.SM_DPRefitToolbench")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Fittingtable.SM_Grid9_Fittingtable")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitShaker.SM_DPRefitShaker")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitAlloypot.SM_DPRefitAlloypot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitKiln.SM_DPRefitKiln")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Gantry.SM_Grid9_Gantry")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Melttower.SM_Grid9_Melttower")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Castingwheel.SM_Grid9_Castingwheel")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Still.SM_Grid9_Still")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitMixer.SM_DPRefitMixer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Cleanbench.SM_Grid9_Cleanbench")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitWetassembly.SM_DPRefitWetassembly")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitWashdeck.SM_DPRefitWashdeck")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Cylindermill.SM_Grid9_Cylindermill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_RidgeRotor.SM_Grid9_RidgeRotor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_HighMast.SM_Grid9_HighMast")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Settler.SM_Grid9_Settler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Preheater.SM_Grid9_Preheater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Fractionator.SM_Grid9_Fractionator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Reactor.SM_Grid9_Reactor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Filler.SM_Grid9_Filler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_OilMill.SM_Grid9_OilMill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Accelerator.SM_Grid9_Accelerator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Transmuter.SM_Grid9_Transmuter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Imprinter.SM_Grid9_Imprinter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_MineHead.SM_Grid9_MineHead")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRefitBoiler.SM_DPRefitBoiler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_SteamTurbine.SM_Grid9_SteamTurbine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Grid9_Ropeway.SM_Grid9_Ropeway")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPMechanicalAssembler.SM_DPMechanicalAssembler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPBlastFurnace.SM_DPBlastFurnace")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPSteelConverter.SM_DPSteelConverter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPForgingHammer.SM_DPForgingHammer")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPWheelLathe.SM_DPWheelLathe")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPMatteSmelter.SM_DPMatteSmelter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPCopperConverter.SM_DPCopperConverter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPContinuousCaster.SM_DPContinuousCaster")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPLimeSlaker.SM_DPLimeSlaker")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPClinkerCooler.SM_DPClinkerCooler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPCementMill.SM_DPCementMill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPPrecastBed.SM_DPPrecastBed")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPSlagGranulator.SM_DPSlagGranulator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPTunnelKiln.SM_DPTunnelKiln")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPGlassFurnace.SM_DPGlassFurnace")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPFloatBath.SM_DPFloatBath")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPAnnealingLehr.SM_DPAnnealingLehr")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPFibreBushing.SM_DPFibreBushing")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPTimberSplitter.SM_DPTimberSplitter")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPPropagationNursery.SM_DPPropagationNursery")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPPaperMill.SM_DPPaperMill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPFilterPress.SM_DPFilterPress")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPSettlingTank.SM_DPSettlingTank")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPCokeOvenBattery.SM_DPCokeOvenBattery")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPGasScrubber.SM_DPGasScrubber")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPTarStill.SM_DPTarStill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRecoveryBoiler.SM_DPRecoveryBoiler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPProcessReactor.SM_DPProcessReactor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPAcidPlant.SM_DPAcidPlant")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPSolventStill.SM_DPSolventStill")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPFibreGrader.SM_DPFibreGrader")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPPulpDigester.SM_DPPulpDigester")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPFeedHeater.SM_DPFeedHeater")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPFractionatingColumn.SM_DPFractionatingColumn")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRubberCalender.SM_DPRubberCalender")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPCoilWinder.SM_DPCoilWinder")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPPrecisionAssembler.SM_DPPrecisionAssembler")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPCalibrationBench.SM_DPCalibrationBench")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPEtchingLine.SM_DPEtchingLine")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPElectrolyticRecoveryCell.SM_DPElectrolyticRecoveryCell")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPAirCompressor.SM_DPAirCompressor")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPAirCondenser.SM_DPAirCondenser")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPSurfaceCondenser.SM_DPSurfaceCondenser")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPCoolingTower.SM_DPCoolingTower")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPPressureSwingSeparator.SM_DPPressureSwingSeparator")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPWorkshopBench.SM_DPWorkshopBench")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPTransportWorkshop.SM_DPTransportWorkshop")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_DPRailServiceDepot.SM_DPRailServiceDepot")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_FieldCrusher.SM_FieldCrusher")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_FieldFurnace.SM_FieldFurnace")))++Failures;
+ if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_FieldPress.SM_FieldPress")))++Failures;
  if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Outcrop.SM_Outcrop")))++Failures;
  if(!LoadObject<UObject>(nullptr,TEXT("/Highwater/Works/SM_Span.SM_Span")))++Failures;
  UE_LOG(LogHighwater,Display,TEXT("HighwaterCheck orders=%d errors=%d"),Original.Num(), Failures);

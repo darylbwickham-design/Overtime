@@ -115,36 +115,7 @@ function bundle(){
  box(0,-20.15,24,24,1.3,8.9,1,.34);
  plate([0,-20.89,24],X,Z,20,6,43)
 }
-function meal(){
- // Woven bulk bag. Radius and corner folds vary with fill depth.
- const sections=[[0,21],[3,25],[14,27],[34,26],[43,24],[50,11],[52,7],[58,7],[63,11]];
- const n=32,rows=sections.map(([z,r],i)=>Array.from({length:n},(_,j)=>{
-  const a=j*T/n,fold=cos(a*8+.27*i)*.41+sin(a*7-.3*i)*.44;
-  const scale=(r+fold)/Math.pow(cos(a)**4+sin(a)**4,.25);
-  return [scale*cos(a),scale*sin(a),z+(i>1?.61*cos(4*a)+.3*sin(9*a):0)]
- }));
- for(let j=0;j<n;j++)face([O,rows[0][j],rows[0][(j+1)%n]],5,[0,0,-1]);
- for(let i=1;i<rows.length;i++)for(let j=0;j<n;j++){
-  const k=(j+1)%n,A=rows[i-1],B=rows[i],c=i===2&&j%8===4?19:5;
-  face([A[j],A[k],B[k]],c);face([A[j],B[k],B[j]],c)
- }
- for(let j=0;j<n;j++)face([[0,0,63.5],rows.at(-1)[j],rows.at(-1)[(j+1)%n]],5,Z);
- for(const s of sides){
-  for(const d of sides){
-   pipe([[21*s,23*d,33],[21*s,23*d,55],[18*s,20*d,60],[15*s,17*d,60],[12*s,15*d,43]],1.6,17,2.6);
-   const seam=[[19,1],[22.4,9],[23,16],[22,37],[20,44],[17,45]];
-   for(let j=1;j<seam.length;j++){
-    const [a,z]=seam[j-1],[b,h]=seam[j];
-    beam([a*s,a*d,z],[b*s,b*d,h],3.2,2.4,17,.15)
-   }
-  }
-  box(0,26.36*s,24,21,2.7,17,17,.83);
-  plate([0,27.84*s,24],mul(X,-s),Z,18,14,44)
- }
- ring([0,0,54],Z,8.2,1.15,1,24,7);
- ring([0,0,56.1],Z,8.3,.9,6,24,6);
- box(0,-8,55.3,6,4,4.6,3,.7)
-}
+function meal(){require('./chalk-sack.cjs').sack()}
 function rod(){
  // A strapped hexagonal stack of straight drawn bars, with sheared ends.
  for(let j=0;j<3;j++)for(let i=0;i<5-j;i++){
@@ -152,11 +123,7 @@ function rod(){
   cyl([0,y,z],3.64,78+((i+2*j)%3)*.55,10,X,24,0,.32);
  }
  for(const x of [-24,24]){
-  box(x,0,1,4.2,39,1.8,2,.23);
-  box(x,0,22.4,4.2,21,1.28,2,.18);
-  for(const d of sides)beam([x,d*19,1],[x,d*10,22.4],4.2,1.2,2);
-  box(x,0,23.45,5,6,1.2,4,.22);
-  for(const y of [-1.8,1.8])cyl([x,y,24.2],.55,.4,1,Z,10);
+  require('./strapping.cjs').wrapBars(x,4.2,2,[[-14.7,5.3],[14.7,5.3],[7.35,18.06],[-7.35,18.06]],3.64);
  }
 }
 function stator(){

@@ -76,3 +76,5 @@ module.exports=({stock,schematics,items,siteKits})=>{
   if(x.grant)Object.assign(schematics.find(s=>s.id===x.grant),{title,icon,text,...(x.i?{i:x.i}:{})});
  }
 };
+
+module.exports.orders=orders;

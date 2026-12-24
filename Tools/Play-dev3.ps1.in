@@ -1,0 +1,91 @@
+# Local Steam launcher. The upload ZIP contains only the Windows mod.
+param([switch]$CheckOnly,[switch]$PrepareOnly)
+try {
+$ErrorActionPreference='Stop'
+$game='D:\Program Files\steam\steamapps\common\Satisfactory'
+$steam='D:\Program Files\steam\steam.exe'
+$mods=Join-Path $game 'FactoryGame\Mods'
+$parking=Join-Path $game 'Overtime-8.0.0-dev.3-session'
+$live=Join-Path $mods 'Highwater'
+$rest=Join-Path $parking 'Windows'
+$release=Join-Path $PSScriptRoot 'SMM-8.0.0-dev.3\Highwater.zip'
+$expected='@SHA256@'
+function Test-PlainFolder([string]$Folder){
+ $d=Get-Item -LiteralPath $Folder
+ if(!$d.PSIsContainer -or $d.FullName -ne $Folder -or ($d.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw "Unexpected folder $Folder"}
+}
+function Test-HighwaterPackage([string]$Path){
+ Test-PlainFolder $Path
+ if(Get-ChildItem -LiteralPath $Path -Force -Recurse -Attributes ReparsePoint){throw "Links in $Path"}
+ $files=@(Get-ChildItem -LiteralPath $Path -Force -Recurse -File)
+ if($files.Count -ne $checks.Count){throw "File count mismatch. Left $Path in place."}
+ foreach($f in $files){
+  $k=$f.FullName.Substring($Path.Length+1)
+  if($checks[$k] -ne (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash){throw "Changed file $k. Left $Path in place."}
+ }
+}
+function Get-HighwaterSession {
+ Get-Process -Name 'FactoryGameSteam-Win64-Shipping' -ErrorAction SilentlyContinue | Where-Object {$_.Path -eq "$game\Engine\Binaries\Win64\FactoryGameSteam-Win64-Shipping.exe"}
+}
+$build=(Get-Content -LiteralPath "$game\FactoryGame\Binaries\Win64\FactoryGameSteam-Win64-Shipping.modules" -Raw | ConvertFrom-Json).BuildId
+if($build -ne '588266'){throw "Overtime 8.0.0-dev.3 requires Steam CL588266. Found $build."}
+if(!(Test-Path -LiteralPath $steam -PathType Leaf)){throw 'This launcher is configured for the local Steam installation.'}
+foreach($p in @($game,"$game\FactoryGame",$mods)){Test-PlainFolder $p}
+if((Get-Content -LiteralPath "$mods\SML\SML.uplugin" -Raw|ConvertFrom-Json).SemVersion -ne '3.12.1'){throw 'Expected SML 3.12.1.'}
+Write-Host 'Checking Overtime 8.0.0-dev.3 ...'
+if($CheckOnly -or $PrepareOnly -or !(Test-Path -LiteralPath $rest)){
+ if((Get-FileHash -LiteralPath $release -Algorithm SHA256).Hash -ne $expected){throw 'Missing or changed file in SMM-8.0.0-dev.3. Expected the original Highwater.zip.'}
+}
+if(Test-Path -LiteralPath $live){throw 'Overtime is already installed. Wait for the other session to close or select a profile without Overtime in SMM.'}
+$enabled=@(Get-ChildItem -LiteralPath $mods -Recurse -File -Filter '*.uplugin'|ForEach-Object {$_.BaseName}|Where-Object {$_ -ne 'SML' -and !($CheckOnly -and $_ -eq 'Highwater')})
+foreach($item in $enabled){if($item -notin @('InfiniteZoop','TracktorLeaguePlus','LivestreamIntegration')){throw "Unexpected mod $item. Select an SML-only profile first."}}
+$checks=@{}
+$manifest='@FILES@' | ConvertFrom-Json
+foreach($entry in $manifest.PSObject.Properties){$checks[$entry.Name.Replace('/','\')]=$entry.Value}
+if($checks.Count -ne 38 -or !$checks.ContainsKey('Highwater.uplugin')){throw 'Incomplete manifest.'}
+if(Test-Path -LiteralPath $parking){Test-PlainFolder $parking}
+if($CheckOnly){
+ if(Test-Path -LiteralPath $rest){Test-HighwaterPackage $rest}
+ Write-Output 'Launcher check passed. No installation or game launch.'
+ return
+}
+if(Get-Process -Name 'FactoryGameSteam*' -ErrorAction SilentlyContinue){throw 'Close Satisfactory before launching.'}
+if(!(Test-Path -LiteralPath $parking)){New-Item -ItemType Directory -Path $parking|Out-Null}
+Test-PlainFolder $parking
+if(!(Test-Path -LiteralPath $rest)){
+ Write-Host 'Unpacking the Windows build ...'
+ Add-Type -AssemblyName System.IO.Compression.FileSystem
+ [IO.Compression.ZipFile]::ExtractToDirectory($release,$parking)
+}
+Test-HighwaterPackage $rest
+if($PrepareOnly){Write-Output 'Verified all 38 files. Overtime is parked outside the live profile.'; return}
+$argsList=@('-applaunch','526870','-nosplash','-NoStartupMovies','-sound')
+if($enabled.Count){$argsList+=('-DisablePlugins='+($enabled -join ','))}
+if(Get-Process -Name 'FactoryGameSteam*' -ErrorAction SilentlyContinue){throw 'A different session has just started.'}
+[IO.Directory]::Move($rest,$live)
+try{
+ Write-Host 'Overtime 8.0.0-dev.3  /  Start a fresh world. Leave this window open until Satisfactory closes.'
+ Start-Process -FilePath $steam -ArgumentList $argsList -WindowStyle Hidden
+ $until=(Get-Date).AddMinutes(6)
+ do{Start-Sleep -Seconds 1;$session=Get-HighwaterSession}while(!$session -and (Get-Date) -lt $until)
+ if(!$session){throw 'Steam did not launch Satisfactory.'}
+ do{
+  foreach($g in $session){$g.WaitForExit()}
+  Start-Sleep -Seconds 3
+  $session=Get-HighwaterSession
+ }while($session)
+}finally{
+ if((Test-Path -LiteralPath $live) -and !(Test-Path -LiteralPath $rest) -and !(Get-Process -Name 'FactoryGameSteam*' -ErrorAction SilentlyContinue)){
+  foreach($p in @($game,"$game\FactoryGame",$mods,$parking)){Test-PlainFolder $p}
+  Test-HighwaterPackage $live
+  [IO.Directory]::Move($live,$rest)
+  Write-Host 'Overtime is parked. The regular Steam profile is available again.'
+ }
+}
+} catch {
+ if(!$CheckOnly -and !$PrepareOnly){
+  Write-Host $_.Exception.Message -ForegroundColor Yellow
+  Read-Host 'Press Enter to close' | Out-Null
+ }
+ throw
+}

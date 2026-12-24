@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highwater 3.3 · Machine and part inspection</title>
+<style>
+*{box-sizing:border-box}html{background:#0f1c20;color:#f2f0e4;font:16px/1.4 'Segoe UI',sans-serif}
+body{max-width:1600px;margin:auto;padding:clamp(10px,2vw,32px)}header,nav,footer,.controls,.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.strip{justify-content:space-between}header{border-bottom:1px solid #415458;padding-bottom:14px}
+.logo{font-weight:750;letter-spacing:.14em;color:#ffb653}.logo span{color:#b8c8c8;font-size:12px}button,select,a{font:inherit;color:inherit}
+button,select{background:#203236;border:1px solid #506865;padding:9px 14px;border-radius:4px;cursor:pointer}
+:focus-visible{outline:3px solid #f8b657;outline-offset:2px}button.active{background:#ffb653;color:#172629;border-color:#ffb653;font-weight:600}
+select{max-width:100%;text-overflow:ellipsis;min-width:0;flex:1}a{color:#a2cfcc;text-underline-offset:4px}
+nav a{margin-left:8px}.controls{margin:18px 0 14px}strong{font:600 14px Consolas,monospace;color:#ffbd69}
+figure{margin:0;background:#1a2b2e;border:1px solid #435554;border-radius:6px;overflow:hidden}
+.frame{display:block;background:#132324;text-align:center}img{width:100%;display:block;max-width:100%;max-height:calc(100vh - 265px);object-fit:contain;margin:auto;aspect-ratio:16/9}
+.labels{display:grid;grid-template-columns:repeat(2,1fr);background:#24393b;gap:1px}
+.labels b{text-align:center;padding:12px 3px;min-width:0;overflow-wrap:anywhere;font-size:clamp(13px,1.4vw,19px);background:#1c3133}
+.labels b:first-child{color:#ffbd69}.parts{grid-template-columns:repeat(5,1fr);padding-inline:5%;background:#1c3133}
+.parts b:first-child{color:#afc7c3}footer{margin-top:12px;font-size:14px;color:#adc2bf}#note{max-width:80ch}
+@media(max-width:700px){header,nav{gap:9px}nav a{font-size:14px}button{padding:7px 10px}.controls{margin:12px 0}select{flex-basis:100%;order:-1} .controls strong{margin-left:auto}.parts{grid-template-columns:none;display:flex;flex-direction:column;text-align:left;padding:7px 3%;counter-reset:col}.parts b{padding:3px;text-align:left;font-size:14px}.parts b:before{counter-increment:col;content:counter(col) "  /  ";color:#92aba8;white-space:pre}img{max-height:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">HIGHWATER <span> &nbsp; 3.3 &nbsp; / &nbsp; INSPECTION</span></div>
+<nav><button id="build" class="active">Machines</button><button id="part">Parts</button><a href="On%20the%20belts.mp4">Conveyor test ↗</a><a href="Highwater.html#machines">Cycles ↗</a></nav></header>
+<main>
+<div class="controls"><button id="back" aria-label="Previous photograph">←</button><select aria-label="Select photograph" id="choose"></select><button id="next" aria-label="Next photograph">→</button><strong id="count"></strong></div>
+<figure><a class="frame" title="Open full resolution" target="_blank" rel="noopener" id="full"><img id="photo" alt=""></a><figcaption class="labels" aria-live="polite" id="names"></figcaption></figure>
+</main>
+<footer><span id="note"></span><span>In game &nbsp; / &nbsp; 1920 × 1080 &nbsp; / &nbsp; Select photo to enlarge</span></footer>
+<script>
+const data=/*PHOTOS*/,get=id=>document.getElementById(id),pick=get('choose');
+const set=[get('build'),get('part')],indices=[0,0];let group,rows;
+function show(i){
+ i=(i+rows.length)%rows.length;
+ pick.selectedIndex=indices[group]=i;
+ const a=rows[i],link='Inspection/'+a.image+'.jpg';
+ get('photo').alt=a.names.join(', ');get('photo').src=get('full').href=link;
+ get('count').textContent=(i+1)+' / '+rows.length;
+ get('names').replaceChildren(...a.names.map(s=>{const b=document.createElement('b');b.textContent=s;return b}));
+ get('names').className='labels'+(group?' parts':'');
+ history.replaceState(null,'','#'+a.image);
+}
+function select(g,initial){
+ group=g;rows=data.filter(a=>a.group===g);
+ set.forEach((b,i)=>{b.classList.toggle('active',i===g);b.setAttribute('aria-pressed',i===g)});
+ pick.replaceChildren(...rows.map(a=>new Option(a.title)));
+ get('note').textContent=g?'The vanilla iron plate on the left gives the scale. All four Highwater mesh previews use the same camera.':'Highwater on the left, vanilla on the right. Both machines stand on the same foundations.';
+ show(initial?Math.max(0,rows.indexOf(initial)):indices[g])
+}
+set.forEach((b,i)=>b.onclick=()=>select(i));
+get('back').onclick=()=>show(indices[group]-1);get('next').onclick=()=>show(indices[group]+1);
+pick.onchange=()=>show(pick.selectedIndex);
+document.onkeydown=e=>{if(e.target===pick||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(indices[group]+(e.key==='ArrowLeft'?-1:1))}};
+const first=data.find(a=>'#'+a.image===location.hash);
+select(first?.group||0,first)
+</script>
+</body></html>

@@ -1,0 +1,154 @@
+[
+  {
+    "title": "Broaches",
+    "seed": "Broach",
+    "end": "DriveShaft",
+    "jobs": [
+      "MountBroach",
+      "DrawShaft",
+      "WetGrind"
+    ],
+    "tools": [
+      "Broach",
+      "LoadedBroach",
+      "DullBroach"
+    ],
+    "i": {
+      "StripCoil": 6,
+      "Water": 6
+    },
+    "o": {
+      "DriveShaft": 4,
+      "Grindings": 1
+    },
+    "period": 12,
+    "duration": 36,
+    "note": "A fixture cuts four shafts from six coils. Wet grinding sends the broach back clean and releases grinding swarf. Sinter it with bronze, or blend it with steel offcuts.",
+    "fill": "ToolGrind"
+  },
+  {
+    "title": "Lapping",
+    "seed": "PolishingPad",
+    "end": "OpticalFlat",
+    "jobs": [
+      "UsedPad",
+      "SplitPad"
+    ],
+    "tools": [
+      "PolishingPad",
+      "SpentPad"
+    ],
+    "i": {
+      "LensBlank": 3
+    },
+    "o": {
+      "OpticalFlat": 3
+    },
+    "period": 12,
+    "duration": 24,
+    "note": "A single pad carries three blanks at a time. Route the pad back to the Assembler. The flats can travel directly to the interferometer shop.",
+    "fill": "LapPad"
+  },
+  {
+    "title": "Dies",
+    "seed": "Die",
+    "end": "Gear",
+    "jobs": [
+      "ChargeDie",
+      "StampGears",
+      "DressDie"
+    ],
+    "tools": [
+      "Die",
+      "PressKit",
+      "WornDie"
+    ],
+    "i": {
+      "Iron": 6,
+      "Desc_Cement_C": 1
+    },
+    "o": {
+      "Gear": 6
+    },
+    "period": 12,
+    "duration": 36,
+    "note": "Machining one gear takes two billets. Each pressed gear takes one billet, plus abrasive at the dressing station. A small cutter can run on its own.",
+    "fill": "DieCut"
+  },
+  {
+    "title": "Racks",
+    "seed": "EmptyTray",
+    "end": "Bearing set",
+    "jobs": [
+      "LoadTray",
+      "Immerse"
+    ],
+    "tools": [
+      "EmptyTray",
+      "BearingTray"
+    ],
+    "i": {
+      "BearingBlank": 6,
+      "Water": 12
+    },
+    "o": {
+      "Bearing set": 6
+    },
+    "period": 12,
+    "duration": 24,
+    "note": "Dry bronze bearings consume tin. The quench route uses water at the washer and can run on steel alone. Send empty racks back to the works.",
+    "fill": "BendTray"
+  },
+  {
+    "title": "Filters",
+    "seed": "FilterFrame",
+    "end": "FilterCake",
+    "jobs": [
+      "PackFilter",
+      "StripFilter"
+    ],
+    "tools": [
+      "FilterFrame",
+      "LoadedFilter"
+    ],
+    "i": {
+      "CopperSludge": 4
+    },
+    "o": {
+      "FilterCake": 4
+    },
+    "period": 8,
+    "duration": 16,
+    "note": "Wet copper produces a cake you can ship away from the river. Washing it recovers salts for ceramics and twelve ordinary ingots from eight ore. Include both water draws when sizing pumps.",
+    "fill": "FilterPress"
+  },
+  {
+    "title": "Cells",
+    "seed": "SpentCell",
+    "end": "Desc_Motor_C",
+    "jobs": [
+      "ChargeCell",
+      "FitCore",
+      "ElectroMotor"
+    ],
+    "tools": [
+      "SpentCell",
+      "ChargedCell",
+      "RotorCore"
+    ],
+    "i": {
+      "Desc_SulfuricAcid_C": 3,
+      "Desc_Rotor_C": 4,
+      "Desc_Stator_C": 2,
+      "Coil": 2
+    },
+    "o": {
+      "Water": 2,
+      "Desc_Motor_C": 4
+    },
+    "period": 12,
+    "duration": 36,
+    "note": "The refinery takes acid and returns water. Charging can stay near the acid supply while motors are assembled elsewhere. One missing cell reduces the available work in transit.",
+    "fill": "NewCell"
+  }
+]

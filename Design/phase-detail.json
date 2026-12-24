@@ -1,0 +1,6597 @@
+{
+  "version": "3.0.0",
+  "method": "One production route per delivery, using the same tier limits and lowest-depth producer choices as the Plus comparison. Each recipe is counted once per phase. The union counts it once across all phases. The calculation excludes optional Highwater research, vanilla alternates, construction costs, transport, material quantities and by-product handling. Other routes can use different recipes.",
+  "labels": {
+    "added": "New Highwater recipes",
+    "changed": "Changed vanilla recipes",
+    "stock": "Unchanged vanilla recipes"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Load handling",
+      "maxTier": 2,
+      "depth": 6,
+      "counts": {
+        "total": 26,
+        "added": 18,
+        "changed": 5,
+        "stock": 3
+      },
+      "targets": [
+        "Desc_SpaceElevatorPart_1_C",
+        "Cable hoist",
+        "Sump pack"
+      ],
+      "resources": [
+        "Desc_OreIron_C",
+        "Desc_OreCopper_C"
+      ],
+      "producer": {
+        "Desc_SpaceElevatorPart_1_C": "Recipe_SpaceElevatorPart_1_C",
+        "Desc_IronPlateReinforced_C": "Recipe_IronPlateReinforced_C",
+        "Desc_IronPlate_C": "Recipe_IronPlate_C",
+        "Sheet": "Sheet",
+        "Desc_IronIngot_C": "Recipe_IngotIron_C",
+        "Crush": "Crush",
+        "Rivets": "Rivets",
+        "Desc_Rotor_C": "Recipe_Rotor_C",
+        "Spindle": "Spindle",
+        "Iron": "Directiron",
+        "Gear": "Gear",
+        "Cable hoist": "Cablehoist",
+        "Trestle": "BeltBush",
+        "Channel": "Channel",
+        "Drum": "Drum",
+        "Flywheel": "Flywheel",
+        "Desc_Cable_C": "Recipe_Cable_C",
+        "Desc_Wire_C": "Recipe_Wire_C",
+        "Desc_CopperIngot_C": "Recipe_IngotCopper_C",
+        "Sump pack": "Sumppack",
+        "Lift pump": "Liftpump",
+        "Check valve": "Checkvalve",
+        "Tube": "Tube",
+        "Spring": "Spring",
+        "Gauze": "Gauze",
+        "Casing": "Casing"
+      },
+      "recipes": [
+        {
+          "id": "Crush",
+          "name": "Crushed Iron Ore",
+          "kind": "added",
+          "inputs": [
+            "Desc_OreIron_C"
+          ],
+          "outputs": [
+            "Crush"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCopper_C",
+          "name": "Copper Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreCopper_C"
+          ],
+          "outputs": [
+            "Desc_CopperIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotIron_C",
+          "name": "Iron Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Desc_IronIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Wire_C",
+          "name": "Wire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_Wire_C"
+          ]
+        },
+        {
+          "id": "Channel",
+          "name": "Iron Channel",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Channel"
+          ]
+        },
+        {
+          "id": "Directiron",
+          "name": "Iron Billet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Iron"
+          ]
+        },
+        {
+          "id": "Gauze",
+          "name": "Wire Mesh",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Gauze"
+          ]
+        },
+        {
+          "id": "Recipe_Cable_C",
+          "name": "Cable",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Wire_C"
+          ],
+          "outputs": [
+            "Desc_Cable_C"
+          ]
+        },
+        {
+          "id": "Rivets",
+          "name": "Rivets",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Rivets"
+          ]
+        },
+        {
+          "id": "Sheet",
+          "name": "Rolled Sheet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Sheet"
+          ]
+        },
+        {
+          "id": "Spring",
+          "name": "Spring",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Spring"
+          ]
+        },
+        {
+          "id": "Tube",
+          "name": "Iron Tube",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Tube"
+          ]
+        },
+        {
+          "id": "Casing",
+          "name": "Machine Casing",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Casing"
+          ]
+        },
+        {
+          "id": "Checkvalve",
+          "name": "Check Valve",
+          "kind": "added",
+          "inputs": [
+            "Tube",
+            "Spring",
+            "Gauze",
+            "Rivets"
+          ],
+          "outputs": [
+            "Check valve"
+          ]
+        },
+        {
+          "id": "Flywheel",
+          "name": "Flywheel",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Flywheel"
+          ]
+        },
+        {
+          "id": "Gear",
+          "name": "Gear",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Gear"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlate_C",
+          "name": "Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Sheet"
+          ],
+          "outputs": [
+            "Desc_IronPlate_C"
+          ]
+        },
+        {
+          "id": "Spindle",
+          "name": "Spindle",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Spindle"
+          ]
+        },
+        {
+          "id": "BeltBush",
+          "name": "Riveted Support",
+          "kind": "added",
+          "inputs": [
+            "Channel",
+            "Desc_IronPlate_C"
+          ],
+          "outputs": [
+            "Trestle"
+          ]
+        },
+        {
+          "id": "Drum",
+          "name": "Cable Drum",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spindle",
+            "Gear",
+            "Desc_Cable_C"
+          ],
+          "outputs": [
+            "Drum"
+          ]
+        },
+        {
+          "id": "Liftpump",
+          "name": "Lift Pump",
+          "kind": "added",
+          "inputs": [
+            "Check valve",
+            "Casing",
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Lift pump"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlateReinforced_C",
+          "name": "Reinforced Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlate_C",
+            "Rivets"
+          ],
+          "outputs": [
+            "Desc_IronPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rotor_C",
+          "name": "Rotor",
+          "kind": "changed",
+          "inputs": [
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Desc_Rotor_C"
+          ]
+        },
+        {
+          "id": "Cablehoist",
+          "name": "Cable Hoist",
+          "kind": "added",
+          "inputs": [
+            "Trestle",
+            "Drum"
+          ],
+          "outputs": [
+            "Cable hoist"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_1_C",
+          "name": "Smart Plating",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Desc_Rotor_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_1_C"
+          ]
+        },
+        {
+          "id": "Sumppack",
+          "name": "Pump Kit",
+          "kind": "added",
+          "inputs": [
+            "Lift pump",
+            "Check valve",
+            "Desc_Rotor_C"
+          ],
+          "outputs": [
+            "Sump pack"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Grid connection",
+      "maxTier": 4,
+      "depth": 10,
+      "counts": {
+        "total": 46,
+        "added": 33,
+        "changed": 10,
+        "stock": 3
+      },
+      "targets": [
+        "Desc_SpaceElevatorPart_2_C",
+        "Desc_SpaceElevatorPart_3_C",
+        "Powered winch",
+        "Switch block"
+      ],
+      "resources": [
+        "Desc_OreIron_C",
+        "Desc_Coal_C",
+        "Desc_OreCopper_C"
+      ],
+      "producer": {
+        "Desc_SpaceElevatorPart_2_C": "Recipe_SpaceElevatorPart_2_C",
+        "Desc_ModularFrame_C": "Recipe_ModularFrame_C",
+        "Desc_IronPlateReinforced_C": "Recipe_IronPlateReinforced_C",
+        "Desc_IronPlate_C": "Recipe_IronPlate_C",
+        "Sheet": "Sheet",
+        "Desc_IronIngot_C": "Recipe_IngotIron_C",
+        "Crush": "Crush",
+        "Rivets": "Rivets",
+        "Channel": "Channel",
+        "Trestle": "BeltBush",
+        "Desc_SpaceElevatorPart_3_C": "Recipe_SpaceElevatorPart_3_C",
+        "Desc_Stator_C": "WindCore",
+        "Desc_SteelPipe_C": "Recipe_SteelPipe_C",
+        "StripCoil": "Skelp",
+        "Slab": "HotRoll",
+        "Desc_SteelIngot_C": "Recipe_IngotSteel_C",
+        "Coke": "BakeCoke",
+        "CokingCoal": "ScreenCoal",
+        "Ribbon": "Ribbon",
+        "Desc_CopperIngot_C": "Recipe_IngotCopper_C",
+        "Switch block": "Switchblock",
+        "Contact": "Contact",
+        "Copper": "Copper",
+        "Tin": "Leantin",
+        "Powered winch": "Poweredwinch",
+        "Cable hoist": "Cablehoist",
+        "Drum": "Drum",
+        "Flywheel": "Flywheel",
+        "Iron": "Directiron",
+        "Spindle": "CastPin",
+        "Gear": "Gear",
+        "Desc_Cable_C": "Recipe_Cable_C",
+        "Desc_Wire_C": "Recipe_Wire_C",
+        "Governor": "Governor",
+        "Escapement": "Escapement",
+        "Spring": "Spring",
+        "Field cage": "Fieldcage",
+        "Bearing set": "Bearingset",
+        "Bronze": "Bronze",
+        "Coil": "Coil",
+        "Magnet": "Magnetise",
+        "Ferrite": "DirectFerrite",
+        "Rich iron": "Gravitysplit",
+        "CoalFines": "ScreenCoal",
+        "Desc_Motor_C": "Recipe_Motor_C",
+        "Desc_Rotor_C": "Recipe_Rotor_C",
+        "DriveShaft": "RoughShaft"
+      },
+      "recipes": [
+        {
+          "id": "Crush",
+          "name": "Crushed Iron Ore",
+          "kind": "added",
+          "inputs": [
+            "Desc_OreIron_C"
+          ],
+          "outputs": [
+            "Crush"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCopper_C",
+          "name": "Copper Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreCopper_C"
+          ],
+          "outputs": [
+            "Desc_CopperIngot_C"
+          ]
+        },
+        {
+          "id": "ScreenCoal",
+          "name": "Coal Screening",
+          "kind": "added",
+          "inputs": [
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "CokingCoal",
+            "CoalFines"
+          ]
+        },
+        {
+          "id": "BakeCoke",
+          "name": "Foundry Coke",
+          "kind": "added",
+          "inputs": [
+            "CokingCoal"
+          ],
+          "outputs": [
+            "Coke"
+          ]
+        },
+        {
+          "id": "Copper",
+          "name": "Copper Anode",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Copper"
+          ]
+        },
+        {
+          "id": "Gravitysplit",
+          "name": "Ore Separation",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Rich iron",
+            "Tin fines"
+          ]
+        },
+        {
+          "id": "Leantin",
+          "name": "Tin from Crushed Ore",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Tin"
+          ]
+        },
+        {
+          "id": "Recipe_IngotIron_C",
+          "name": "Iron Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Desc_IronIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Wire_C",
+          "name": "Wire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_Wire_C"
+          ]
+        },
+        {
+          "id": "Ribbon",
+          "name": "Copper Strip",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Ribbon"
+          ]
+        },
+        {
+          "id": "Bronze",
+          "name": "Bronze Ingot",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C",
+            "Tin"
+          ],
+          "outputs": [
+            "Bronze"
+          ]
+        },
+        {
+          "id": "Channel",
+          "name": "Iron Channel",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Channel"
+          ]
+        },
+        {
+          "id": "Coil",
+          "name": "Copper Coil",
+          "kind": "added",
+          "inputs": [
+            "Copper"
+          ],
+          "outputs": [
+            "Coil"
+          ]
+        },
+        {
+          "id": "Contact",
+          "name": "Electrical Contact",
+          "kind": "added",
+          "inputs": [
+            "Copper",
+            "Tin"
+          ],
+          "outputs": [
+            "Contact"
+          ]
+        },
+        {
+          "id": "DirectFerrite",
+          "name": "Roasted Ferrite",
+          "kind": "added",
+          "inputs": [
+            "Rich iron",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Ferrite"
+          ]
+        },
+        {
+          "id": "Directiron",
+          "name": "Iron Billet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Iron"
+          ]
+        },
+        {
+          "id": "Recipe_Cable_C",
+          "name": "Cable",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Wire_C"
+          ],
+          "outputs": [
+            "Desc_Cable_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotSteel_C",
+          "name": "Steel Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush",
+            "Coke"
+          ],
+          "outputs": [
+            "Desc_SteelIngot_C"
+          ]
+        },
+        {
+          "id": "Rivets",
+          "name": "Rivets",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Rivets"
+          ]
+        },
+        {
+          "id": "Sheet",
+          "name": "Rolled Sheet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Sheet"
+          ]
+        },
+        {
+          "id": "Spring",
+          "name": "Spring",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Spring"
+          ]
+        },
+        {
+          "id": "Bearingset",
+          "name": "Bearing Set",
+          "kind": "added",
+          "inputs": [
+            "Bronze"
+          ],
+          "outputs": [
+            "Bearing set"
+          ]
+        },
+        {
+          "id": "CastPin",
+          "name": "Steel Spindles",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Spindle"
+          ]
+        },
+        {
+          "id": "Flywheel",
+          "name": "Flywheel",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Flywheel"
+          ]
+        },
+        {
+          "id": "Gear",
+          "name": "Gear",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Gear"
+          ]
+        },
+        {
+          "id": "HotRoll",
+          "name": "Hot Rolling",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Slab",
+            "MillScale"
+          ]
+        },
+        {
+          "id": "Magnetise",
+          "name": "Permanent Magnet",
+          "kind": "added",
+          "inputs": [
+            "Ferrite",
+            "Coil"
+          ],
+          "outputs": [
+            "Magnet"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlate_C",
+          "name": "Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Sheet"
+          ],
+          "outputs": [
+            "Desc_IronPlate_C"
+          ]
+        },
+        {
+          "id": "Switchblock",
+          "name": "Switch Module",
+          "kind": "added",
+          "inputs": [
+            "Contact",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Switch block"
+          ]
+        },
+        {
+          "id": "BeltBush",
+          "name": "Riveted Support",
+          "kind": "added",
+          "inputs": [
+            "Channel",
+            "Desc_IronPlate_C"
+          ],
+          "outputs": [
+            "Trestle"
+          ]
+        },
+        {
+          "id": "Drum",
+          "name": "Cable Drum",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spindle",
+            "Gear",
+            "Desc_Cable_C"
+          ],
+          "outputs": [
+            "Drum"
+          ]
+        },
+        {
+          "id": "Escapement",
+          "name": "Escapement",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spring",
+            "Spindle"
+          ],
+          "outputs": [
+            "Escapement"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlateReinforced_C",
+          "name": "Reinforced Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlate_C",
+            "Rivets"
+          ],
+          "outputs": [
+            "Desc_IronPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rotor_C",
+          "name": "Rotor",
+          "kind": "changed",
+          "inputs": [
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Desc_Rotor_C"
+          ]
+        },
+        {
+          "id": "RoughShaft",
+          "name": "Splined Shaft",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "DriveShaft"
+          ]
+        },
+        {
+          "id": "Skelp",
+          "name": "Steel Coil",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "StripCoil",
+            "Scrap"
+          ]
+        },
+        {
+          "id": "Cablehoist",
+          "name": "Cable Hoist",
+          "kind": "added",
+          "inputs": [
+            "Trestle",
+            "Drum"
+          ],
+          "outputs": [
+            "Cable hoist"
+          ]
+        },
+        {
+          "id": "Recipe_ModularFrame_C",
+          "name": "Modular Frame",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Channel"
+          ],
+          "outputs": [
+            "Desc_ModularFrame_C"
+          ]
+        },
+        {
+          "id": "Recipe_SteelPipe_C",
+          "name": "Steel Pipe",
+          "kind": "changed",
+          "inputs": [
+            "StripCoil"
+          ],
+          "outputs": [
+            "Desc_SteelPipe_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_2_C",
+          "name": "Versatile Framework",
+          "kind": "changed",
+          "inputs": [
+            "Desc_ModularFrame_C",
+            "Trestle"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_2_C"
+          ]
+        },
+        {
+          "id": "WindCore",
+          "name": "Wound Stator",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelPipe_C",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Desc_Stator_C"
+          ]
+        },
+        {
+          "id": "Fieldcage",
+          "name": "Field Winding",
+          "kind": "added",
+          "inputs": [
+            "Bearing set",
+            "Coil",
+            "Desc_Stator_C",
+            "Magnet"
+          ],
+          "outputs": [
+            "Field cage"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_3_C",
+          "name": "Automated Wiring",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Stator_C",
+            "Switch block"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_3_C"
+          ]
+        },
+        {
+          "id": "Governor",
+          "name": "Speed Governor",
+          "kind": "added",
+          "inputs": [
+            "Switch block",
+            "Escapement",
+            "Field cage"
+          ],
+          "outputs": [
+            "Governor"
+          ]
+        },
+        {
+          "id": "Recipe_Motor_C",
+          "name": "Motor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Rotor_C",
+            "Field cage"
+          ],
+          "outputs": [
+            "Desc_Motor_C"
+          ]
+        },
+        {
+          "id": "Poweredwinch",
+          "name": "Powered Winch",
+          "kind": "added",
+          "inputs": [
+            "Cable hoist",
+            "Governor",
+            "Desc_Motor_C",
+            "DriveShaft"
+          ],
+          "outputs": [
+            "Powered winch"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Freight terminals",
+      "maxTier": 6,
+      "depth": 11,
+      "counts": {
+        "total": 94,
+        "added": 72,
+        "changed": 13,
+        "stock": 9
+      },
+      "targets": [
+        "Desc_SpaceElevatorPart_4_C",
+        "Desc_SpaceElevatorPart_5_C",
+        "Traction unit",
+        "Survey roll"
+      ],
+      "resources": [
+        "Desc_OreIron_C",
+        "Desc_Coal_C",
+        "Desc_OreCopper_C",
+        "Desc_Stone_C",
+        "Desc_Sulfur_C",
+        "Desc_LiquidOil_C",
+        "Desc_Water_C",
+        "Desc_RawQuartz_C"
+      ],
+      "producer": {
+        "Desc_SpaceElevatorPart_4_C": "Recipe_SpaceElevatorPart_4_C",
+        "Desc_Motor_C": "Recipe_Motor_C",
+        "Desc_Rotor_C": "Recipe_Rotor_C",
+        "Spindle": "CastPin",
+        "Desc_SteelIngot_C": "Recipe_IngotSteel_C",
+        "Crush": "Crush",
+        "Coke": "BakeCoke",
+        "CokingCoal": "ScreenCoal",
+        "Gear": "Gear",
+        "Iron": "Directiron",
+        "Desc_IronIngot_C": "Recipe_IngotIron_C",
+        "Field cage": "Fieldcage",
+        "Bearing set": "Bearingset",
+        "Bronze": "Bronze",
+        "Desc_CopperIngot_C": "Recipe_IngotCopper_C",
+        "Tin": "Leantin",
+        "Coil": "Coil",
+        "Copper": "Copper",
+        "Desc_Stator_C": "WindCore",
+        "Desc_SteelPipe_C": "Extrude",
+        "Slab": "HotRoll",
+        "Emulsion": "MachineOil",
+        "MineralSalt": "SaltRoast",
+        "Creosote": "PetroleumPitch",
+        "Desc_PetroleumCoke_C": "Recipe_PetroleumCoke_C",
+        "Desc_HeavyOilResidue_C": "Recipe_Plastic_C",
+        "Ribbon": "Ribbon",
+        "Magnet": "Magnetise",
+        "Ferrite": "DirectFerrite",
+        "Rich iron": "Gravitysplit",
+        "CoalFines": "ScreenCoal",
+        "Desc_SpaceElevatorPart_1_C": "Recipe_SpaceElevatorPart_1_C",
+        "Desc_IronPlateReinforced_C": "Recipe_IronPlateReinforced_C",
+        "Desc_IronPlate_C": "Recipe_IronPlate_C",
+        "Sheet": "Sheet",
+        "Rivets": "Rivets",
+        "Cable hoist": "Cablehoist",
+        "Trestle": "BeltBush",
+        "Channel": "Channel",
+        "Drum": "Drum",
+        "Flywheel": "Flywheel",
+        "Desc_Cable_C": "Recipe_Cable_C",
+        "Desc_Wire_C": "Recipe_Wire_C",
+        "Desc_Rubber_C": "Recipe_Rubber_C",
+        "Desc_SpaceElevatorPart_5_C": "Recipe_SpaceElevatorPart_5_C",
+        "Desc_SpaceElevatorPart_3_C": "Recipe_SpaceElevatorPart_3_C",
+        "Switch block": "Switchblock",
+        "Contact": "Contact",
+        "Desc_Computer_C": "Recipe_Computer_C",
+        "Desc_CircuitBoard_C": "PaperCircuitBoard",
+        "Card stock": "Cardstock",
+        "Mineral pulp": "Mineralpulp",
+        "Kiln gas": "Clinker",
+        "Desc_CopperSheet_C": "Recipe_CopperSheet_C",
+        "Desc_Plastic_C": "Recipe_Plastic_C",
+        "CleanWafer": "WaferPolish",
+        "Wafer": "Wafer",
+        "CarbonBlack": "Lampblack",
+        "Solvent": "SolventCut",
+        "Trip plate": "Tripplate",
+        "Spring": "Spring",
+        "CarbonBrush": "BrushPair",
+        "GraphiteRod": "Graphitise",
+        "CarbonBlock": "PressCarbon",
+        "Pitch": "PetroleumPitch",
+        "Desc_ModularFrameHeavy_C": "WeldedHeavyFrame",
+        "Desc_ModularFrame_C": "Recipe_ModularFrame_C",
+        "Desc_SteelPlateReinforced_C": "Recipe_EncasedIndustrialBeam_C",
+        "Desc_SteelPlate_C": "Recipe_SteelBeam_C",
+        "Desc_Cement_C": "Recipe_Concrete_C",
+        "Pressure bed": "Pressurebed",
+        "Refractory": "LiningBrick",
+        "Clinker": "Clinker",
+        "Trip relay": "Triprelay",
+        "Insulator": "Insulator",
+        "Traction unit": "Tractionunit",
+        "Powered winch": "Poweredwinch",
+        "Governor": "Governor",
+        "Escapement": "Escapement",
+        "DriveShaft": "RoughShaft",
+        "Compressor": "Compressor",
+        "Motor": "Motor",
+        "Casing": "Casing",
+        "Manifold": "Manifold",
+        "Valve chest": "Valvechest",
+        "Lift pump": "Liftpump",
+        "Check valve": "Checkvalve",
+        "Tube": "Tube",
+        "Gauze": "Gauze",
+        "PackingRing": "Braid",
+        "Wheelset": "WheelForge",
+        "Axlebox": "Journal",
+        "StripCoil": "Skelp",
+        "Inverter": "CompactInverter",
+        "CeramicBed": "Sintered",
+        "RotorStack": "WindRotor",
+        "Survey roll": "Surveyroll",
+        "Felt": "Felt"
+      },
+      "recipes": [
+        {
+          "id": "Clinker",
+          "name": "Clinker",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "Clinker",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Crush",
+          "name": "Crushed Iron Ore",
+          "kind": "added",
+          "inputs": [
+            "Desc_OreIron_C"
+          ],
+          "outputs": [
+            "Crush"
+          ]
+        },
+        {
+          "id": "Recipe_Concrete_C",
+          "name": "Concrete",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Stone_C"
+          ],
+          "outputs": [
+            "Desc_Cement_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCopper_C",
+          "name": "Copper Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreCopper_C"
+          ],
+          "outputs": [
+            "Desc_CopperIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Plastic_C",
+          "name": "Plastic",
+          "kind": "stock",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Desc_Plastic_C",
+            "Desc_HeavyOilResidue_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rubber_C",
+          "name": "Rubber",
+          "kind": "stock",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Desc_Rubber_C",
+            "Desc_HeavyOilResidue_C"
+          ]
+        },
+        {
+          "id": "SaltRoast",
+          "name": "Mineral Salts",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Desc_Sulfur_C"
+          ],
+          "outputs": [
+            "MineralSalt"
+          ]
+        },
+        {
+          "id": "ScreenCoal",
+          "name": "Coal Screening",
+          "kind": "added",
+          "inputs": [
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "CokingCoal",
+            "CoalFines"
+          ]
+        },
+        {
+          "id": "BakeCoke",
+          "name": "Foundry Coke",
+          "kind": "added",
+          "inputs": [
+            "CokingCoal"
+          ],
+          "outputs": [
+            "Coke"
+          ]
+        },
+        {
+          "id": "Copper",
+          "name": "Copper Anode",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Copper"
+          ]
+        },
+        {
+          "id": "Gravitysplit",
+          "name": "Ore Separation",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Rich iron",
+            "Tin fines"
+          ]
+        },
+        {
+          "id": "Insulator",
+          "name": "Ceramic Insulator",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "Desc_Coal_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Insulator"
+          ]
+        },
+        {
+          "id": "Leantin",
+          "name": "Tin from Crushed Ore",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Tin"
+          ]
+        },
+        {
+          "id": "LiningBrick",
+          "name": "Firebrick",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Refractory",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Mineralpulp",
+          "name": "Mineral Pulp",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Kiln gas",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Mineral pulp"
+          ]
+        },
+        {
+          "id": "Recipe_CopperSheet_C",
+          "name": "Copper Sheet",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_CopperSheet_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotIron_C",
+          "name": "Iron Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Desc_IronIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_PetroleumCoke_C",
+          "name": "Petroleum Coke",
+          "kind": "stock",
+          "inputs": [
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Desc_PetroleumCoke_C"
+          ]
+        },
+        {
+          "id": "Recipe_Wire_C",
+          "name": "Wire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_Wire_C"
+          ]
+        },
+        {
+          "id": "Ribbon",
+          "name": "Copper Strip",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Ribbon"
+          ]
+        },
+        {
+          "id": "Sintered",
+          "name": "Salt-fired Ceramic",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "MineralSalt"
+          ],
+          "outputs": [
+            "CeramicBed"
+          ]
+        },
+        {
+          "id": "SolventCut",
+          "name": "Solvent Cracking",
+          "kind": "added",
+          "inputs": [
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Desc_PetroleumCoke_C",
+            "Solvent"
+          ]
+        },
+        {
+          "id": "Bronze",
+          "name": "Bronze Ingot",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C",
+            "Tin"
+          ],
+          "outputs": [
+            "Bronze"
+          ]
+        },
+        {
+          "id": "Cardstock",
+          "name": "Cardstock",
+          "kind": "added",
+          "inputs": [
+            "Mineral pulp"
+          ],
+          "outputs": [
+            "Card stock"
+          ]
+        },
+        {
+          "id": "Channel",
+          "name": "Iron Channel",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Channel"
+          ]
+        },
+        {
+          "id": "Coil",
+          "name": "Copper Coil",
+          "kind": "added",
+          "inputs": [
+            "Copper"
+          ],
+          "outputs": [
+            "Coil"
+          ]
+        },
+        {
+          "id": "Contact",
+          "name": "Electrical Contact",
+          "kind": "added",
+          "inputs": [
+            "Copper",
+            "Tin"
+          ],
+          "outputs": [
+            "Contact"
+          ]
+        },
+        {
+          "id": "DirectFerrite",
+          "name": "Roasted Ferrite",
+          "kind": "added",
+          "inputs": [
+            "Rich iron",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Ferrite"
+          ]
+        },
+        {
+          "id": "Directiron",
+          "name": "Iron Billet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Iron"
+          ]
+        },
+        {
+          "id": "Felt",
+          "name": "Felt",
+          "kind": "added",
+          "inputs": [
+            "Mineral pulp"
+          ],
+          "outputs": [
+            "Felt"
+          ]
+        },
+        {
+          "id": "Gauze",
+          "name": "Wire Mesh",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Gauze"
+          ]
+        },
+        {
+          "id": "PetroleumPitch",
+          "name": "Petroleum Pitch",
+          "kind": "added",
+          "inputs": [
+            "Desc_PetroleumCoke_C",
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Pitch",
+            "Creosote"
+          ]
+        },
+        {
+          "id": "Pressurebed",
+          "name": "Pressure Plate",
+          "kind": "added",
+          "inputs": [
+            "Refractory",
+            "Coke",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Pressure bed"
+          ]
+        },
+        {
+          "id": "Recipe_Cable_C",
+          "name": "Cable",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Wire_C"
+          ],
+          "outputs": [
+            "Desc_Cable_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotSteel_C",
+          "name": "Steel Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush",
+            "Coke"
+          ],
+          "outputs": [
+            "Desc_SteelIngot_C"
+          ]
+        },
+        {
+          "id": "Rivets",
+          "name": "Rivets",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Rivets"
+          ]
+        },
+        {
+          "id": "Sheet",
+          "name": "Rolled Sheet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Sheet"
+          ]
+        },
+        {
+          "id": "Spring",
+          "name": "Spring",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Spring"
+          ]
+        },
+        {
+          "id": "Tube",
+          "name": "Iron Tube",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Tube"
+          ]
+        },
+        {
+          "id": "Bearingset",
+          "name": "Bearing Set",
+          "kind": "added",
+          "inputs": [
+            "Bronze"
+          ],
+          "outputs": [
+            "Bearing set"
+          ]
+        },
+        {
+          "id": "Braid",
+          "name": "Gland Packing",
+          "kind": "added",
+          "inputs": [
+            "Gauze",
+            "Desc_Rubber_C"
+          ],
+          "outputs": [
+            "PackingRing"
+          ]
+        },
+        {
+          "id": "Casing",
+          "name": "Machine Casing",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Casing"
+          ]
+        },
+        {
+          "id": "CastPin",
+          "name": "Steel Spindles",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Spindle"
+          ]
+        },
+        {
+          "id": "Checkvalve",
+          "name": "Check Valve",
+          "kind": "added",
+          "inputs": [
+            "Tube",
+            "Spring",
+            "Gauze",
+            "Rivets"
+          ],
+          "outputs": [
+            "Check valve"
+          ]
+        },
+        {
+          "id": "Flywheel",
+          "name": "Flywheel",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Flywheel"
+          ]
+        },
+        {
+          "id": "Gear",
+          "name": "Gear",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Gear"
+          ]
+        },
+        {
+          "id": "HotRoll",
+          "name": "Hot Rolling",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Slab",
+            "MillScale"
+          ]
+        },
+        {
+          "id": "Lampblack",
+          "name": "Carbon Black",
+          "kind": "added",
+          "inputs": [
+            "Creosote"
+          ],
+          "outputs": [
+            "CarbonBlack",
+            "Desc_LiquidFuel_C"
+          ]
+        },
+        {
+          "id": "MachineOil",
+          "name": "Cutting Fluid",
+          "kind": "added",
+          "inputs": [
+            "MineralSalt",
+            "Creosote"
+          ],
+          "outputs": [
+            "Emulsion",
+            "ActivatedCarbon"
+          ]
+        },
+        {
+          "id": "Magnetise",
+          "name": "Permanent Magnet",
+          "kind": "added",
+          "inputs": [
+            "Ferrite",
+            "Coil"
+          ],
+          "outputs": [
+            "Magnet"
+          ]
+        },
+        {
+          "id": "PaperCircuitBoard",
+          "name": "Laminated Circuit Board",
+          "kind": "added",
+          "inputs": [
+            "Card stock",
+            "Desc_CopperSheet_C",
+            "Desc_Plastic_C",
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Desc_CircuitBoard_C"
+          ]
+        },
+        {
+          "id": "PressCarbon",
+          "name": "Carbon Block",
+          "kind": "added",
+          "inputs": [
+            "Coke",
+            "Pitch"
+          ],
+          "outputs": [
+            "CarbonBlock"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlate_C",
+          "name": "Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Sheet"
+          ],
+          "outputs": [
+            "Desc_IronPlate_C"
+          ]
+        },
+        {
+          "id": "Surveyroll",
+          "name": "Survey Roll",
+          "kind": "added",
+          "inputs": [
+            "Card stock",
+            "Felt"
+          ],
+          "outputs": [
+            "Survey roll"
+          ]
+        },
+        {
+          "id": "Switchblock",
+          "name": "Switch Module",
+          "kind": "added",
+          "inputs": [
+            "Contact",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Switch block"
+          ]
+        },
+        {
+          "id": "BeltBush",
+          "name": "Riveted Support",
+          "kind": "added",
+          "inputs": [
+            "Channel",
+            "Desc_IronPlate_C"
+          ],
+          "outputs": [
+            "Trestle"
+          ]
+        },
+        {
+          "id": "Drum",
+          "name": "Cable Drum",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spindle",
+            "Gear",
+            "Desc_Cable_C"
+          ],
+          "outputs": [
+            "Drum"
+          ]
+        },
+        {
+          "id": "Escapement",
+          "name": "Escapement",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spring",
+            "Spindle"
+          ],
+          "outputs": [
+            "Escapement"
+          ]
+        },
+        {
+          "id": "Extrude",
+          "name": "Continuous Steel Pipe",
+          "kind": "added",
+          "inputs": [
+            "Slab",
+            "Emulsion"
+          ],
+          "outputs": [
+            "Desc_SteelPipe_C",
+            "SumpOil"
+          ]
+        },
+        {
+          "id": "Graphitise",
+          "name": "Graphite Electrode",
+          "kind": "added",
+          "inputs": [
+            "CarbonBlock"
+          ],
+          "outputs": [
+            "GraphiteRod",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Liftpump",
+          "name": "Lift Pump",
+          "kind": "added",
+          "inputs": [
+            "Check valve",
+            "Casing",
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Lift pump"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlateReinforced_C",
+          "name": "Reinforced Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlate_C",
+            "Rivets"
+          ],
+          "outputs": [
+            "Desc_IronPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rotor_C",
+          "name": "Rotor",
+          "kind": "changed",
+          "inputs": [
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Desc_Rotor_C"
+          ]
+        },
+        {
+          "id": "Recipe_SteelBeam_C",
+          "name": "Steel Beam",
+          "kind": "changed",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "Desc_SteelPlate_C"
+          ]
+        },
+        {
+          "id": "RoughShaft",
+          "name": "Splined Shaft",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "DriveShaft"
+          ]
+        },
+        {
+          "id": "Skelp",
+          "name": "Steel Coil",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "StripCoil",
+            "Scrap"
+          ]
+        },
+        {
+          "id": "Wafer",
+          "name": "Silicon Wafer",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "CarbonBlack"
+          ],
+          "outputs": [
+            "Wafer"
+          ]
+        },
+        {
+          "id": "BrushPair",
+          "name": "Carbon Brush",
+          "kind": "added",
+          "inputs": [
+            "GraphiteRod",
+            "Desc_Wire_C",
+            "Spring"
+          ],
+          "outputs": [
+            "CarbonBrush"
+          ]
+        },
+        {
+          "id": "Cablehoist",
+          "name": "Cable Hoist",
+          "kind": "added",
+          "inputs": [
+            "Trestle",
+            "Drum"
+          ],
+          "outputs": [
+            "Cable hoist"
+          ]
+        },
+        {
+          "id": "Journal",
+          "name": "Axle Box",
+          "kind": "added",
+          "inputs": [
+            "DriveShaft",
+            "Bearing set",
+            "PackingRing"
+          ],
+          "outputs": [
+            "Axlebox"
+          ]
+        },
+        {
+          "id": "Recipe_EncasedIndustrialBeam_C",
+          "name": "Encased Industrial Beam",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SteelPlate_C",
+            "Desc_Cement_C"
+          ],
+          "outputs": [
+            "Desc_SteelPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_ModularFrame_C",
+          "name": "Modular Frame",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Channel"
+          ],
+          "outputs": [
+            "Desc_ModularFrame_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_1_C",
+          "name": "Smart Plating",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Desc_Rotor_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_1_C"
+          ]
+        },
+        {
+          "id": "Valvechest",
+          "name": "Valve Block",
+          "kind": "added",
+          "inputs": [
+            "Lift pump",
+            "Desc_SteelPipe_C",
+            "PackingRing"
+          ],
+          "outputs": [
+            "Valve chest"
+          ]
+        },
+        {
+          "id": "WaferPolish",
+          "name": "Wafer Polishing",
+          "kind": "added",
+          "inputs": [
+            "Wafer",
+            "Solvent"
+          ],
+          "outputs": [
+            "CleanWafer",
+            "SpentSolvent"
+          ]
+        },
+        {
+          "id": "WindCore",
+          "name": "Wound Stator",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelPipe_C",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Desc_Stator_C"
+          ]
+        },
+        {
+          "id": "WindRotor",
+          "name": "Magnetic Rotor",
+          "kind": "added",
+          "inputs": [
+            "Magnet",
+            "DriveShaft",
+            "Ribbon"
+          ],
+          "outputs": [
+            "RotorStack"
+          ]
+        },
+        {
+          "id": "CompactInverter",
+          "name": "Ceramic Inverter",
+          "kind": "added",
+          "inputs": [
+            "CeramicBed",
+            "RotorStack",
+            "Desc_CircuitBoard_C",
+            "Solvent"
+          ],
+          "outputs": [
+            "Inverter"
+          ]
+        },
+        {
+          "id": "Fieldcage",
+          "name": "Field Winding",
+          "kind": "added",
+          "inputs": [
+            "Bearing set",
+            "Coil",
+            "Desc_Stator_C",
+            "Magnet"
+          ],
+          "outputs": [
+            "Field cage"
+          ]
+        },
+        {
+          "id": "Manifold",
+          "name": "Manifold",
+          "kind": "added",
+          "inputs": [
+            "Valve chest",
+            "Contact",
+            "Bearing set"
+          ],
+          "outputs": [
+            "Manifold"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_3_C",
+          "name": "Automated Wiring",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Stator_C",
+            "Switch block"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_3_C"
+          ]
+        },
+        {
+          "id": "Tripplate",
+          "name": "Pressure Switch",
+          "kind": "added",
+          "inputs": [
+            "Sheet",
+            "Spring",
+            "Rivets",
+            "CarbonBrush"
+          ],
+          "outputs": [
+            "Trip plate"
+          ]
+        },
+        {
+          "id": "WeldedHeavyFrame",
+          "name": "Welded Heavy Modular Frame",
+          "kind": "added",
+          "inputs": [
+            "Desc_ModularFrame_C",
+            "Desc_SteelPipe_C",
+            "Desc_SteelPlateReinforced_C",
+            "Pressure bed"
+          ],
+          "outputs": [
+            "Desc_ModularFrameHeavy_C"
+          ]
+        },
+        {
+          "id": "WheelForge",
+          "name": "Wheelset",
+          "kind": "added",
+          "inputs": [
+            "Axlebox",
+            "Desc_SteelPlate_C",
+            "StripCoil"
+          ],
+          "outputs": [
+            "Wheelset"
+          ]
+        },
+        {
+          "id": "Governor",
+          "name": "Speed Governor",
+          "kind": "added",
+          "inputs": [
+            "Switch block",
+            "Escapement",
+            "Field cage"
+          ],
+          "outputs": [
+            "Governor"
+          ]
+        },
+        {
+          "id": "Recipe_Computer_C",
+          "name": "Computer",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CircuitBoard_C",
+            "Desc_Cable_C",
+            "CleanWafer",
+            "Trip plate"
+          ],
+          "outputs": [
+            "Desc_Computer_C"
+          ]
+        },
+        {
+          "id": "Recipe_Motor_C",
+          "name": "Motor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Rotor_C",
+            "Field cage"
+          ],
+          "outputs": [
+            "Desc_Motor_C"
+          ]
+        },
+        {
+          "id": "Triprelay",
+          "name": "Safety Relay",
+          "kind": "added",
+          "inputs": [
+            "Trip plate",
+            "Contact",
+            "Ribbon",
+            "Insulator"
+          ],
+          "outputs": [
+            "Trip relay"
+          ]
+        },
+        {
+          "id": "Motor",
+          "name": "Geared Motor",
+          "kind": "added",
+          "inputs": [
+            "Desc_Motor_C",
+            "Gear",
+            "Casing",
+            "Bearing set"
+          ],
+          "outputs": [
+            "Motor"
+          ]
+        },
+        {
+          "id": "Poweredwinch",
+          "name": "Powered Winch",
+          "kind": "added",
+          "inputs": [
+            "Cable hoist",
+            "Governor",
+            "Desc_Motor_C",
+            "DriveShaft"
+          ],
+          "outputs": [
+            "Powered winch"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_4_C",
+          "name": "Modular Engine",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Motor_C",
+            "Desc_SpaceElevatorPart_1_C",
+            "Cable hoist",
+            "Desc_Rubber_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_4_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_5_C",
+          "name": "Adaptive Control Unit",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_3_C",
+            "Desc_Computer_C",
+            "Desc_ModularFrameHeavy_C",
+            "Trip relay"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_5_C"
+          ]
+        },
+        {
+          "id": "Compressor",
+          "name": "Compressor",
+          "kind": "added",
+          "inputs": [
+            "Motor",
+            "Manifold",
+            "Trip relay",
+            "Pressure bed"
+          ],
+          "outputs": [
+            "Compressor"
+          ]
+        },
+        {
+          "id": "Tractionunit",
+          "name": "Traction Unit",
+          "kind": "added",
+          "inputs": [
+            "Powered winch",
+            "Compressor",
+            "Wheelset",
+            "Inverter"
+          ],
+          "outputs": [
+            "Traction unit"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Orbital assembly",
+      "maxTier": 8,
+      "depth": 12,
+      "counts": {
+        "total": 137,
+        "added": 93,
+        "changed": 24,
+        "stock": 20
+      },
+      "targets": [
+        "Desc_SpaceElevatorPart_6_C",
+        "Desc_SpaceElevatorPart_7_C",
+        "Desc_SpaceElevatorPart_8_C",
+        "Desc_SpaceElevatorPart_9_C",
+        "Line condenser"
+      ],
+      "resources": [
+        "Desc_OreIron_C",
+        "Desc_Coal_C",
+        "Desc_Stone_C",
+        "Desc_Sulfur_C",
+        "Desc_LiquidOil_C",
+        "Desc_OreCopper_C",
+        "Desc_OreGold_C",
+        "Desc_Water_C",
+        "Desc_RawQuartz_C",
+        "Desc_OreBauxite_C",
+        "Desc_NitrogenGas_C"
+      ],
+      "producer": {
+        "Desc_SpaceElevatorPart_6_C": "Recipe_SpaceElevatorPart_6_C",
+        "Desc_SpaceElevatorPart_2_C": "Recipe_SpaceElevatorPart_2_C",
+        "Desc_ModularFrame_C": "Recipe_ModularFrame_C",
+        "Desc_IronPlateReinforced_C": "Recipe_IronPlateReinforced_C",
+        "Desc_IronPlate_C": "Recipe_IronPlate_C",
+        "Sheet": "Sheet",
+        "Desc_IronIngot_C": "Recipe_IngotIron_C",
+        "Crush": "Crush",
+        "Rivets": "Rivets",
+        "Channel": "Channel",
+        "Trestle": "BeltBush",
+        "Desc_ElectromagneticControlRod_C": "Recipe_ElectromagneticControlRod_C",
+        "Desc_Stator_C": "WindCore",
+        "Desc_SteelPipe_C": "Extrude",
+        "Slab": "HotRoll",
+        "Desc_SteelIngot_C": "Recipe_IngotSteel_C",
+        "Coke": "BakeCoke",
+        "CokingCoal": "ScreenCoal",
+        "Emulsion": "MachineOil",
+        "MineralSalt": "SaltRoast",
+        "Creosote": "PetroleumPitch",
+        "Desc_PetroleumCoke_C": "LightOilCoking",
+        "Light oil": "Oilsplit",
+        "Desc_HeavyOilResidue_C": "Recipe_Plastic_C",
+        "Ribbon": "Ribbon",
+        "Desc_CopperIngot_C": "Recipe_IngotCopper_C",
+        "Desc_CircuitBoardHighSpeed_C": "Recipe_AILimiter_C",
+        "Desc_CopperSheet_C": "Recipe_CopperSheet_C",
+        "Desc_HighSpeedWire_C": "Recipe_Quickwire_C",
+        "Desc_GoldIngot_C": "Recipe_IngotCaterium_C",
+        "Desc_SpaceElevatorPart_7_C": "Recipe_SpaceElevatorPart_7_C",
+        "Desc_SpaceElevatorPart_5_C": "Recipe_SpaceElevatorPart_5_C",
+        "Desc_SpaceElevatorPart_3_C": "Recipe_SpaceElevatorPart_3_C",
+        "Switch block": "Switchblock",
+        "Contact": "Contact",
+        "Copper": "Copper",
+        "Tin": "Leantin",
+        "Desc_Computer_C": "Recipe_Computer_C",
+        "Desc_CircuitBoard_C": "PaperCircuitBoard",
+        "Card stock": "Cardstock",
+        "Mineral pulp": "Mineralpulp",
+        "Kiln gas": "Clinker",
+        "Desc_Plastic_C": "Recipe_Plastic_C",
+        "Desc_Cable_C": "Recipe_Cable_C",
+        "Desc_Wire_C": "Recipe_Wire_C",
+        "CleanWafer": "WaferPolish",
+        "Wafer": "Wafer",
+        "CarbonBlack": "Lampblack",
+        "Solvent": "OilSolvent",
+        "Trip plate": "Tripplate",
+        "Spring": "Spring",
+        "CarbonBrush": "BrushPair",
+        "GraphiteRod": "Graphitise",
+        "CarbonBlock": "PressCarbon",
+        "Pitch": "PetroleumPitch",
+        "Desc_ModularFrameHeavy_C": "WeldedHeavyFrame",
+        "Desc_SteelPlateReinforced_C": "Recipe_EncasedIndustrialBeam_C",
+        "Desc_SteelPlate_C": "Recipe_SteelBeam_C",
+        "Desc_Cement_C": "Recipe_Concrete_C",
+        "Pressure bed": "GraphiteLining",
+        "Refractory": "LiningBrick",
+        "Clinker": "Clinker",
+        "CoalFines": "ScreenCoal",
+        "Trip relay": "Triprelay",
+        "Insulator": "Insulator",
+        "Desc_ComputerSuper_C": "OpticalComputer",
+        "Sight pack": "Sightpack",
+        "Sight glass": "DepositGlass",
+        "Seal": "Seal",
+        "Resin": "Oilsplit",
+        "Desc_HighSpeedConnector_C": "Recipe_HighSpeedConnector_C",
+        "Desc_SpaceElevatorPart_8_C": "Recipe_SpaceElevatorPart_8_C",
+        "Desc_SpaceElevatorPart_4_C": "Recipe_SpaceElevatorPart_4_C",
+        "Desc_Motor_C": "Recipe_Motor_C",
+        "Desc_Rotor_C": "Recipe_Rotor_C",
+        "Spindle": "CastPin",
+        "Gear": "Gear",
+        "Iron": "Directiron",
+        "Field cage": "Fieldcage",
+        "Bearing set": "Bearingset",
+        "Bronze": "Bronze",
+        "Coil": "Coil",
+        "Magnet": "Magnetise",
+        "Ferrite": "DirectFerrite",
+        "Rich iron": "Gravitysplit",
+        "Desc_SpaceElevatorPart_1_C": "Recipe_SpaceElevatorPart_1_C",
+        "Cable hoist": "Cablehoist",
+        "Drum": "Drum",
+        "Flywheel": "Flywheel",
+        "Desc_Rubber_C": "Recipe_Rubber_C",
+        "Desc_MotorLightweight_C": "Recipe_MotorTurbo_C",
+        "Desc_CoolingSystem_C": "Recipe_CoolingSystem_C",
+        "Desc_AluminumPlateReinforced_C": "Recipe_HeatSink_C",
+        "Desc_AluminumPlate_C": "Recipe_AluminumSheet_C",
+        "Desc_AluminumIngot_C": "Recipe_IngotAluminum_C",
+        "Desc_AluminumScrap_C": "Recipe_AluminumScrap_C",
+        "Desc_AluminaSolution_C": "Recipe_AluminaSolution_C",
+        "DigestLiquor": "BayerCharge",
+        "Caustic": "ChlorAlkali",
+        "Quicklime": "LimeBurn",
+        "Brine": "BrineLeach",
+        "Desc_Silica_C": "DepositGlass",
+        "Desc_ModularFrameLightweight_C": "SurveyRadio",
+        "Survey roll": "Surveyroll",
+        "Felt": "Felt",
+        "Desc_CrystalOscillator_C": "Recipe_CrystalOscillator_C",
+        "Desc_QuartzCrystal_C": "Recipe_QuartzCrystal_C",
+        "Desc_AluminumCasing_C": "Recipe_AluminumCasing_C",
+        "Cold head": "Coldhead",
+        "Jacket": "Jacket",
+        "Tube": "Tube",
+        "Gauze": "Gauze",
+        "Casing": "Casing",
+        "Heat stack": "Heatstack",
+        "Coolant": "Coolant",
+        "Traction unit": "Tractionunit",
+        "Powered winch": "Poweredwinch",
+        "Governor": "Governor",
+        "Escapement": "Escapement",
+        "DriveShaft": "RoughShaft",
+        "Compressor": "Compressor",
+        "Motor": "Motor",
+        "Manifold": "Manifold",
+        "Valve chest": "Valvechest",
+        "Lift pump": "Liftpump",
+        "Check valve": "Checkvalve",
+        "PackingRing": "SinterRing",
+        "Wheelset": "WheelForge",
+        "Axlebox": "Journal",
+        "StripCoil": "Skelp",
+        "Inverter": "CompactInverter",
+        "CeramicBed": "Permeable",
+        "RotorStack": "WindRotor",
+        "Desc_ModularFrameFused_C": "Recipe_FusedModularFrame_C",
+        "Desc_SpaceElevatorPart_9_C": "Recipe_SpaceElevatorPart_9_C",
+        "Desc_CopperDust_C": "Recipe_CopperDust_C",
+        "Desc_PressureConversionCube_C": "Recipe_PressureConversionCube_C",
+        "Line condenser": "Linecondenser",
+        "ServiceKit": "Maintenance",
+        "Interferometer": "OpticalGauge",
+        "OpticalFlat": "CutLens",
+        "LensBlank": "GlassCast",
+        "GrindingWheel": "Hone",
+        "MillScale": "HotRoll"
+      },
+      "recipes": [
+        {
+          "id": "Clinker",
+          "name": "Clinker",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "Clinker",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Crush",
+          "name": "Crushed Iron Ore",
+          "kind": "added",
+          "inputs": [
+            "Desc_OreIron_C"
+          ],
+          "outputs": [
+            "Crush"
+          ]
+        },
+        {
+          "id": "DepositGlass",
+          "name": "Wash Quartz",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Sight glass",
+            "Desc_Silica_C"
+          ]
+        },
+        {
+          "id": "LimeBurn",
+          "name": "Lime Burning",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C"
+          ],
+          "outputs": [
+            "Quicklime",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Oilsplit",
+          "name": "Oil Distillation",
+          "kind": "added",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Resin",
+            "Light oil"
+          ]
+        },
+        {
+          "id": "Recipe_Concrete_C",
+          "name": "Concrete",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Stone_C"
+          ],
+          "outputs": [
+            "Desc_Cement_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCaterium_C",
+          "name": "Caterium Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreGold_C"
+          ],
+          "outputs": [
+            "Desc_GoldIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCopper_C",
+          "name": "Copper Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreCopper_C"
+          ],
+          "outputs": [
+            "Desc_CopperIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Plastic_C",
+          "name": "Plastic",
+          "kind": "stock",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Desc_Plastic_C",
+            "Desc_HeavyOilResidue_C"
+          ]
+        },
+        {
+          "id": "Recipe_QuartzCrystal_C",
+          "name": "Quartz Crystal",
+          "kind": "stock",
+          "inputs": [
+            "Desc_RawQuartz_C"
+          ],
+          "outputs": [
+            "Desc_QuartzCrystal_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rubber_C",
+          "name": "Rubber",
+          "kind": "stock",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Desc_Rubber_C",
+            "Desc_HeavyOilResidue_C"
+          ]
+        },
+        {
+          "id": "SaltRoast",
+          "name": "Mineral Salts",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Desc_Sulfur_C"
+          ],
+          "outputs": [
+            "MineralSalt"
+          ]
+        },
+        {
+          "id": "ScreenCoal",
+          "name": "Coal Screening",
+          "kind": "added",
+          "inputs": [
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "CokingCoal",
+            "CoalFines"
+          ]
+        },
+        {
+          "id": "BakeCoke",
+          "name": "Foundry Coke",
+          "kind": "added",
+          "inputs": [
+            "CokingCoal"
+          ],
+          "outputs": [
+            "Coke"
+          ]
+        },
+        {
+          "id": "BrineLeach",
+          "name": "Salt Leaching",
+          "kind": "added",
+          "inputs": [
+            "MineralSalt",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Gypsum",
+            "Brine"
+          ]
+        },
+        {
+          "id": "Coolant",
+          "name": "Coolant",
+          "kind": "added",
+          "inputs": [
+            "Light oil",
+            "Kiln gas",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Coolant"
+          ]
+        },
+        {
+          "id": "Copper",
+          "name": "Copper Anode",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Copper"
+          ]
+        },
+        {
+          "id": "GlassCast",
+          "name": "Lens Blank",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "Quicklime"
+          ],
+          "outputs": [
+            "LensBlank",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Gravitysplit",
+          "name": "Ore Separation",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Rich iron",
+            "Tin fines"
+          ]
+        },
+        {
+          "id": "Insulator",
+          "name": "Ceramic Insulator",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "Desc_Coal_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Insulator"
+          ]
+        },
+        {
+          "id": "Leantin",
+          "name": "Tin from Crushed Ore",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Tin"
+          ]
+        },
+        {
+          "id": "LightOilCoking",
+          "name": "Light Oil Coking",
+          "kind": "added",
+          "inputs": [
+            "Light oil"
+          ],
+          "outputs": [
+            "Desc_PetroleumCoke_C"
+          ]
+        },
+        {
+          "id": "LiningBrick",
+          "name": "Firebrick",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Refractory",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Mineralpulp",
+          "name": "Mineral Pulp",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Kiln gas",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Mineral pulp"
+          ]
+        },
+        {
+          "id": "OilSolvent",
+          "name": "Light Oil Fractionation",
+          "kind": "added",
+          "inputs": [
+            "Light oil"
+          ],
+          "outputs": [
+            "Resin",
+            "Solvent"
+          ]
+        },
+        {
+          "id": "Permeable",
+          "name": "Porous Ceramic",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "Desc_Silica_C"
+          ],
+          "outputs": [
+            "CeramicBed"
+          ]
+        },
+        {
+          "id": "Recipe_CopperDust_C",
+          "name": "Copper Powder",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_CopperDust_C"
+          ]
+        },
+        {
+          "id": "Recipe_CopperSheet_C",
+          "name": "Copper Sheet",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_CopperSheet_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotIron_C",
+          "name": "Iron Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Desc_IronIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Quickwire_C",
+          "name": "Quickwire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_GoldIngot_C"
+          ],
+          "outputs": [
+            "Desc_HighSpeedWire_C"
+          ]
+        },
+        {
+          "id": "Recipe_Wire_C",
+          "name": "Wire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_Wire_C"
+          ]
+        },
+        {
+          "id": "Ribbon",
+          "name": "Copper Strip",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Ribbon"
+          ]
+        },
+        {
+          "id": "Seal",
+          "name": "Rubber Seal",
+          "kind": "added",
+          "inputs": [
+            "Resin",
+            "Light oil"
+          ],
+          "outputs": [
+            "Seal"
+          ]
+        },
+        {
+          "id": "Bronze",
+          "name": "Bronze Ingot",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C",
+            "Tin"
+          ],
+          "outputs": [
+            "Bronze"
+          ]
+        },
+        {
+          "id": "Cardstock",
+          "name": "Cardstock",
+          "kind": "added",
+          "inputs": [
+            "Mineral pulp"
+          ],
+          "outputs": [
+            "Card stock"
+          ]
+        },
+        {
+          "id": "Channel",
+          "name": "Iron Channel",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Channel"
+          ]
+        },
+        {
+          "id": "ChlorAlkali",
+          "name": "Brine Electrolysis",
+          "kind": "added",
+          "inputs": [
+            "Quicklime",
+            "Brine"
+          ],
+          "outputs": [
+            "Bleach",
+            "Caustic"
+          ]
+        },
+        {
+          "id": "Coil",
+          "name": "Copper Coil",
+          "kind": "added",
+          "inputs": [
+            "Copper"
+          ],
+          "outputs": [
+            "Coil"
+          ]
+        },
+        {
+          "id": "Contact",
+          "name": "Electrical Contact",
+          "kind": "added",
+          "inputs": [
+            "Copper",
+            "Tin"
+          ],
+          "outputs": [
+            "Contact"
+          ]
+        },
+        {
+          "id": "DirectFerrite",
+          "name": "Roasted Ferrite",
+          "kind": "added",
+          "inputs": [
+            "Rich iron",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Ferrite"
+          ]
+        },
+        {
+          "id": "Directiron",
+          "name": "Iron Billet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Iron"
+          ]
+        },
+        {
+          "id": "Felt",
+          "name": "Felt",
+          "kind": "added",
+          "inputs": [
+            "Mineral pulp"
+          ],
+          "outputs": [
+            "Felt"
+          ]
+        },
+        {
+          "id": "Gauze",
+          "name": "Wire Mesh",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Gauze"
+          ]
+        },
+        {
+          "id": "GraphiteLining",
+          "name": "Carbon Lining",
+          "kind": "added",
+          "inputs": [
+            "Refractory",
+            "Coke"
+          ],
+          "outputs": [
+            "Pressure bed",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "PetroleumPitch",
+          "name": "Petroleum Pitch",
+          "kind": "added",
+          "inputs": [
+            "Desc_PetroleumCoke_C",
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Pitch",
+            "Creosote"
+          ]
+        },
+        {
+          "id": "Recipe_AILimiter_C",
+          "name": "AI Limiter",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperSheet_C",
+            "Desc_HighSpeedWire_C"
+          ],
+          "outputs": [
+            "Desc_CircuitBoardHighSpeed_C"
+          ]
+        },
+        {
+          "id": "Recipe_Cable_C",
+          "name": "Cable",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Wire_C"
+          ],
+          "outputs": [
+            "Desc_Cable_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotSteel_C",
+          "name": "Steel Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush",
+            "Coke"
+          ],
+          "outputs": [
+            "Desc_SteelIngot_C"
+          ]
+        },
+        {
+          "id": "Rivets",
+          "name": "Rivets",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Rivets"
+          ]
+        },
+        {
+          "id": "Sheet",
+          "name": "Rolled Sheet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Sheet"
+          ]
+        },
+        {
+          "id": "Sightpack",
+          "name": "Optical Sensor",
+          "kind": "added",
+          "inputs": [
+            "Sight glass",
+            "Seal"
+          ],
+          "outputs": [
+            "Sight pack"
+          ]
+        },
+        {
+          "id": "SinterRing",
+          "name": "Machined Packing",
+          "kind": "added",
+          "inputs": [
+            "Seal"
+          ],
+          "outputs": [
+            "PackingRing"
+          ]
+        },
+        {
+          "id": "Spring",
+          "name": "Spring",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Spring"
+          ]
+        },
+        {
+          "id": "Tube",
+          "name": "Iron Tube",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Tube"
+          ]
+        },
+        {
+          "id": "BayerCharge",
+          "name": "Digestion Liquor",
+          "kind": "added",
+          "inputs": [
+            "Caustic",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "DigestLiquor"
+          ]
+        },
+        {
+          "id": "Bearingset",
+          "name": "Bearing Set",
+          "kind": "added",
+          "inputs": [
+            "Bronze"
+          ],
+          "outputs": [
+            "Bearing set"
+          ]
+        },
+        {
+          "id": "Casing",
+          "name": "Machine Casing",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Casing"
+          ]
+        },
+        {
+          "id": "CastPin",
+          "name": "Steel Spindles",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Spindle"
+          ]
+        },
+        {
+          "id": "Checkvalve",
+          "name": "Check Valve",
+          "kind": "added",
+          "inputs": [
+            "Tube",
+            "Spring",
+            "Gauze",
+            "Rivets"
+          ],
+          "outputs": [
+            "Check valve"
+          ]
+        },
+        {
+          "id": "Flywheel",
+          "name": "Flywheel",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Flywheel"
+          ]
+        },
+        {
+          "id": "Gear",
+          "name": "Gear",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Gear"
+          ]
+        },
+        {
+          "id": "HotRoll",
+          "name": "Hot Rolling",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Slab",
+            "MillScale"
+          ]
+        },
+        {
+          "id": "Lampblack",
+          "name": "Carbon Black",
+          "kind": "added",
+          "inputs": [
+            "Creosote"
+          ],
+          "outputs": [
+            "CarbonBlack",
+            "Desc_LiquidFuel_C"
+          ]
+        },
+        {
+          "id": "MachineOil",
+          "name": "Cutting Fluid",
+          "kind": "added",
+          "inputs": [
+            "MineralSalt",
+            "Creosote"
+          ],
+          "outputs": [
+            "Emulsion",
+            "ActivatedCarbon"
+          ]
+        },
+        {
+          "id": "Magnetise",
+          "name": "Permanent Magnet",
+          "kind": "added",
+          "inputs": [
+            "Ferrite",
+            "Coil"
+          ],
+          "outputs": [
+            "Magnet"
+          ]
+        },
+        {
+          "id": "PaperCircuitBoard",
+          "name": "Laminated Circuit Board",
+          "kind": "added",
+          "inputs": [
+            "Card stock",
+            "Desc_CopperSheet_C",
+            "Desc_Plastic_C",
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Desc_CircuitBoard_C"
+          ]
+        },
+        {
+          "id": "PressCarbon",
+          "name": "Carbon Block",
+          "kind": "added",
+          "inputs": [
+            "Coke",
+            "Pitch"
+          ],
+          "outputs": [
+            "CarbonBlock"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlate_C",
+          "name": "Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Sheet"
+          ],
+          "outputs": [
+            "Desc_IronPlate_C"
+          ]
+        },
+        {
+          "id": "Surveyroll",
+          "name": "Survey Roll",
+          "kind": "added",
+          "inputs": [
+            "Card stock",
+            "Felt"
+          ],
+          "outputs": [
+            "Survey roll"
+          ]
+        },
+        {
+          "id": "Switchblock",
+          "name": "Switch Module",
+          "kind": "added",
+          "inputs": [
+            "Contact",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Switch block"
+          ]
+        },
+        {
+          "id": "BeltBush",
+          "name": "Riveted Support",
+          "kind": "added",
+          "inputs": [
+            "Channel",
+            "Desc_IronPlate_C"
+          ],
+          "outputs": [
+            "Trestle"
+          ]
+        },
+        {
+          "id": "Drum",
+          "name": "Cable Drum",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spindle",
+            "Gear",
+            "Desc_Cable_C"
+          ],
+          "outputs": [
+            "Drum"
+          ]
+        },
+        {
+          "id": "Escapement",
+          "name": "Escapement",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spring",
+            "Spindle"
+          ],
+          "outputs": [
+            "Escapement"
+          ]
+        },
+        {
+          "id": "Extrude",
+          "name": "Continuous Steel Pipe",
+          "kind": "added",
+          "inputs": [
+            "Slab",
+            "Emulsion"
+          ],
+          "outputs": [
+            "Desc_SteelPipe_C",
+            "SumpOil"
+          ]
+        },
+        {
+          "id": "Graphitise",
+          "name": "Graphite Electrode",
+          "kind": "added",
+          "inputs": [
+            "CarbonBlock"
+          ],
+          "outputs": [
+            "GraphiteRod",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Hone",
+          "name": "Grinding Wheel",
+          "kind": "added",
+          "inputs": [
+            "MillScale",
+            "Desc_Cement_C"
+          ],
+          "outputs": [
+            "GrindingWheel"
+          ]
+        },
+        {
+          "id": "Jacket",
+          "name": "Cooling Jacket",
+          "kind": "added",
+          "inputs": [
+            "Tube",
+            "Sheet",
+            "Gauze",
+            "Casing"
+          ],
+          "outputs": [
+            "Jacket"
+          ]
+        },
+        {
+          "id": "Liftpump",
+          "name": "Lift Pump",
+          "kind": "added",
+          "inputs": [
+            "Check valve",
+            "Casing",
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Lift pump"
+          ]
+        },
+        {
+          "id": "Maintenance",
+          "name": "Maintenance Kit",
+          "kind": "added",
+          "inputs": [
+            "Bearing set",
+            "Check valve",
+            "PackingRing"
+          ],
+          "outputs": [
+            "ServiceKit"
+          ]
+        },
+        {
+          "id": "Recipe_AluminaSolution_C",
+          "name": "Alumina Solution",
+          "kind": "changed",
+          "inputs": [
+            "Desc_OreBauxite_C",
+            "DigestLiquor"
+          ],
+          "outputs": [
+            "Desc_AluminaSolution_C",
+            "Desc_Silica_C"
+          ]
+        },
+        {
+          "id": "Recipe_HighSpeedConnector_C",
+          "name": "High-Speed Connector",
+          "kind": "stock",
+          "inputs": [
+            "Desc_HighSpeedWire_C",
+            "Desc_Cable_C",
+            "Desc_CircuitBoard_C"
+          ],
+          "outputs": [
+            "Desc_HighSpeedConnector_C"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlateReinforced_C",
+          "name": "Reinforced Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlate_C",
+            "Rivets"
+          ],
+          "outputs": [
+            "Desc_IronPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rotor_C",
+          "name": "Rotor",
+          "kind": "changed",
+          "inputs": [
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Desc_Rotor_C"
+          ]
+        },
+        {
+          "id": "Recipe_SteelBeam_C",
+          "name": "Steel Beam",
+          "kind": "changed",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "Desc_SteelPlate_C"
+          ]
+        },
+        {
+          "id": "RoughShaft",
+          "name": "Splined Shaft",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "DriveShaft"
+          ]
+        },
+        {
+          "id": "Skelp",
+          "name": "Steel Coil",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "StripCoil",
+            "Scrap"
+          ]
+        },
+        {
+          "id": "Wafer",
+          "name": "Silicon Wafer",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "CarbonBlack"
+          ],
+          "outputs": [
+            "Wafer"
+          ]
+        },
+        {
+          "id": "BrushPair",
+          "name": "Carbon Brush",
+          "kind": "added",
+          "inputs": [
+            "GraphiteRod",
+            "Desc_Wire_C",
+            "Spring"
+          ],
+          "outputs": [
+            "CarbonBrush"
+          ]
+        },
+        {
+          "id": "Cablehoist",
+          "name": "Cable Hoist",
+          "kind": "added",
+          "inputs": [
+            "Trestle",
+            "Drum"
+          ],
+          "outputs": [
+            "Cable hoist"
+          ]
+        },
+        {
+          "id": "CutLens",
+          "name": "Ground Optical Flat",
+          "kind": "added",
+          "inputs": [
+            "LensBlank",
+            "GrindingWheel",
+            "Felt"
+          ],
+          "outputs": [
+            "OpticalFlat"
+          ]
+        },
+        {
+          "id": "Heatstack",
+          "name": "Heat Exchanger",
+          "kind": "added",
+          "inputs": [
+            "Coil",
+            "Ribbon",
+            "GraphiteRod"
+          ],
+          "outputs": [
+            "Heat stack"
+          ]
+        },
+        {
+          "id": "Journal",
+          "name": "Axle Box",
+          "kind": "added",
+          "inputs": [
+            "DriveShaft",
+            "Bearing set",
+            "PackingRing"
+          ],
+          "outputs": [
+            "Axlebox"
+          ]
+        },
+        {
+          "id": "Recipe_AluminumScrap_C",
+          "name": "Aluminum Scrap",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Coal_C",
+            "Desc_AluminaSolution_C"
+          ],
+          "outputs": [
+            "Desc_AluminumScrap_C",
+            "SpentLiquor"
+          ]
+        },
+        {
+          "id": "Recipe_CrystalOscillator_C",
+          "name": "Crystal Oscillator",
+          "kind": "stock",
+          "inputs": [
+            "Desc_QuartzCrystal_C",
+            "Desc_Cable_C",
+            "Desc_IronPlateReinforced_C"
+          ],
+          "outputs": [
+            "Desc_CrystalOscillator_C"
+          ]
+        },
+        {
+          "id": "Recipe_EncasedIndustrialBeam_C",
+          "name": "Encased Industrial Beam",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SteelPlate_C",
+            "Desc_Cement_C"
+          ],
+          "outputs": [
+            "Desc_SteelPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_ModularFrame_C",
+          "name": "Modular Frame",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Channel"
+          ],
+          "outputs": [
+            "Desc_ModularFrame_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_1_C",
+          "name": "Smart Plating",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Desc_Rotor_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_1_C"
+          ]
+        },
+        {
+          "id": "Valvechest",
+          "name": "Valve Block",
+          "kind": "added",
+          "inputs": [
+            "Lift pump",
+            "Desc_SteelPipe_C",
+            "PackingRing"
+          ],
+          "outputs": [
+            "Valve chest"
+          ]
+        },
+        {
+          "id": "WaferPolish",
+          "name": "Wafer Polishing",
+          "kind": "added",
+          "inputs": [
+            "Wafer",
+            "Solvent"
+          ],
+          "outputs": [
+            "CleanWafer",
+            "SpentSolvent"
+          ]
+        },
+        {
+          "id": "WindCore",
+          "name": "Wound Stator",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelPipe_C",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Desc_Stator_C"
+          ]
+        },
+        {
+          "id": "WindRotor",
+          "name": "Magnetic Rotor",
+          "kind": "added",
+          "inputs": [
+            "Magnet",
+            "DriveShaft",
+            "Ribbon"
+          ],
+          "outputs": [
+            "RotorStack"
+          ]
+        },
+        {
+          "id": "Coldhead",
+          "name": "Cold Head",
+          "kind": "added",
+          "inputs": [
+            "Jacket",
+            "Heat stack",
+            "Sight pack",
+            "Coolant"
+          ],
+          "outputs": [
+            "Cold head"
+          ]
+        },
+        {
+          "id": "CompactInverter",
+          "name": "Ceramic Inverter",
+          "kind": "added",
+          "inputs": [
+            "CeramicBed",
+            "RotorStack",
+            "Desc_CircuitBoard_C",
+            "Solvent"
+          ],
+          "outputs": [
+            "Inverter"
+          ]
+        },
+        {
+          "id": "Fieldcage",
+          "name": "Field Winding",
+          "kind": "added",
+          "inputs": [
+            "Bearing set",
+            "Coil",
+            "Desc_Stator_C",
+            "Magnet"
+          ],
+          "outputs": [
+            "Field cage"
+          ]
+        },
+        {
+          "id": "Manifold",
+          "name": "Manifold",
+          "kind": "added",
+          "inputs": [
+            "Valve chest",
+            "Contact",
+            "Bearing set"
+          ],
+          "outputs": [
+            "Manifold"
+          ]
+        },
+        {
+          "id": "Recipe_ElectromagneticControlRod_C",
+          "name": "Electromagnetic Control Rod",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Stator_C",
+            "Desc_CircuitBoardHighSpeed_C"
+          ],
+          "outputs": [
+            "Desc_ElectromagneticControlRod_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotAluminum_C",
+          "name": "Aluminum Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_AluminumScrap_C",
+            "Desc_Silica_C"
+          ],
+          "outputs": [
+            "Desc_AluminumIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_2_C",
+          "name": "Versatile Framework",
+          "kind": "changed",
+          "inputs": [
+            "Desc_ModularFrame_C",
+            "Trestle"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_2_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_3_C",
+          "name": "Automated Wiring",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Stator_C",
+            "Switch block"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_3_C"
+          ]
+        },
+        {
+          "id": "Tripplate",
+          "name": "Pressure Switch",
+          "kind": "added",
+          "inputs": [
+            "Sheet",
+            "Spring",
+            "Rivets",
+            "CarbonBrush"
+          ],
+          "outputs": [
+            "Trip plate"
+          ]
+        },
+        {
+          "id": "WeldedHeavyFrame",
+          "name": "Welded Heavy Modular Frame",
+          "kind": "added",
+          "inputs": [
+            "Desc_ModularFrame_C",
+            "Desc_SteelPipe_C",
+            "Desc_SteelPlateReinforced_C",
+            "Pressure bed"
+          ],
+          "outputs": [
+            "Desc_ModularFrameHeavy_C"
+          ]
+        },
+        {
+          "id": "WheelForge",
+          "name": "Wheelset",
+          "kind": "added",
+          "inputs": [
+            "Axlebox",
+            "Desc_SteelPlate_C",
+            "StripCoil"
+          ],
+          "outputs": [
+            "Wheelset"
+          ]
+        },
+        {
+          "id": "Governor",
+          "name": "Speed Governor",
+          "kind": "added",
+          "inputs": [
+            "Switch block",
+            "Escapement",
+            "Field cage"
+          ],
+          "outputs": [
+            "Governor"
+          ]
+        },
+        {
+          "id": "OpticalGauge",
+          "name": "Interferometer",
+          "kind": "added",
+          "inputs": [
+            "OpticalFlat",
+            "CleanWafer",
+            "Sight pack",
+            "Inverter"
+          ],
+          "outputs": [
+            "Interferometer"
+          ]
+        },
+        {
+          "id": "Recipe_AluminumCasing_C",
+          "name": "Aluminum Casing",
+          "kind": "stock",
+          "inputs": [
+            "Desc_AluminumIngot_C"
+          ],
+          "outputs": [
+            "Desc_AluminumCasing_C"
+          ]
+        },
+        {
+          "id": "Recipe_AluminumSheet_C",
+          "name": "Alclad Aluminum Sheet",
+          "kind": "stock",
+          "inputs": [
+            "Desc_AluminumIngot_C",
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_AluminumPlate_C"
+          ]
+        },
+        {
+          "id": "Recipe_Computer_C",
+          "name": "Computer",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CircuitBoard_C",
+            "Desc_Cable_C",
+            "CleanWafer",
+            "Trip plate"
+          ],
+          "outputs": [
+            "Desc_Computer_C"
+          ]
+        },
+        {
+          "id": "Recipe_Motor_C",
+          "name": "Motor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Rotor_C",
+            "Field cage"
+          ],
+          "outputs": [
+            "Desc_Motor_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_6_C",
+          "name": "Magnetic Field Generator",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_2_C",
+            "Desc_ElectromagneticControlRod_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_6_C"
+          ]
+        },
+        {
+          "id": "Triprelay",
+          "name": "Safety Relay",
+          "kind": "added",
+          "inputs": [
+            "Trip plate",
+            "Contact",
+            "Ribbon",
+            "Insulator"
+          ],
+          "outputs": [
+            "Trip relay"
+          ]
+        },
+        {
+          "id": "Motor",
+          "name": "Geared Motor",
+          "kind": "added",
+          "inputs": [
+            "Desc_Motor_C",
+            "Gear",
+            "Casing",
+            "Bearing set"
+          ],
+          "outputs": [
+            "Motor"
+          ]
+        },
+        {
+          "id": "OpticalComputer",
+          "name": "Optical Supercomputer",
+          "kind": "added",
+          "inputs": [
+            "Sight pack",
+            "Desc_Computer_C",
+            "Desc_CircuitBoardHighSpeed_C",
+            "Desc_HighSpeedConnector_C"
+          ],
+          "outputs": [
+            "Desc_ComputerSuper_C"
+          ]
+        },
+        {
+          "id": "Poweredwinch",
+          "name": "Powered Winch",
+          "kind": "added",
+          "inputs": [
+            "Cable hoist",
+            "Governor",
+            "Desc_Motor_C",
+            "DriveShaft"
+          ],
+          "outputs": [
+            "Powered winch"
+          ]
+        },
+        {
+          "id": "Recipe_FusedModularFrame_C",
+          "name": "Fused Modular Frame",
+          "kind": "changed",
+          "inputs": [
+            "Desc_ModularFrameHeavy_C",
+            "Desc_AluminumCasing_C",
+            "Coolant",
+            "Desc_NitrogenGas_C"
+          ],
+          "outputs": [
+            "Desc_ModularFrameFused_C"
+          ]
+        },
+        {
+          "id": "Recipe_HeatSink_C",
+          "name": "Heat Sink",
+          "kind": "changed",
+          "inputs": [
+            "Desc_AluminumPlate_C",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Desc_AluminumPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_4_C",
+          "name": "Modular Engine",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Motor_C",
+            "Desc_SpaceElevatorPart_1_C",
+            "Cable hoist",
+            "Desc_Rubber_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_4_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_5_C",
+          "name": "Adaptive Control Unit",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_3_C",
+            "Desc_Computer_C",
+            "Desc_ModularFrameHeavy_C",
+            "Trip relay"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_5_C"
+          ]
+        },
+        {
+          "id": "SurveyRadio",
+          "name": "Calibrated Radio Control Unit",
+          "kind": "added",
+          "inputs": [
+            "Survey roll",
+            "Desc_CrystalOscillator_C",
+            "Desc_Computer_C",
+            "Desc_AluminumCasing_C"
+          ],
+          "outputs": [
+            "Desc_ModularFrameLightweight_C"
+          ]
+        },
+        {
+          "id": "Compressor",
+          "name": "Compressor",
+          "kind": "added",
+          "inputs": [
+            "Motor",
+            "Manifold",
+            "Trip relay",
+            "Pressure bed"
+          ],
+          "outputs": [
+            "Compressor"
+          ]
+        },
+        {
+          "id": "Recipe_CoolingSystem_C",
+          "name": "Cooling System",
+          "kind": "changed",
+          "inputs": [
+            "Desc_AluminumPlateReinforced_C",
+            "Seal",
+            "Desc_Water_C",
+            "Desc_NitrogenGas_C"
+          ],
+          "outputs": [
+            "Desc_CoolingSystem_C"
+          ]
+        },
+        {
+          "id": "Recipe_PressureConversionCube_C",
+          "name": "Pressure Conversion Cube",
+          "kind": "stock",
+          "inputs": [
+            "Desc_ModularFrameFused_C",
+            "Desc_ModularFrameLightweight_C"
+          ],
+          "outputs": [
+            "Desc_PressureConversionCube_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_7_C",
+          "name": "Assembly Director System",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_5_C",
+            "Desc_ComputerSuper_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_7_C"
+          ]
+        },
+        {
+          "id": "Recipe_MotorTurbo_C",
+          "name": "Turbo Motor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CoolingSystem_C",
+            "Desc_ModularFrameLightweight_C",
+            "Desc_Motor_C",
+            "Cold head"
+          ],
+          "outputs": [
+            "Desc_MotorLightweight_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_9_C",
+          "name": "Nuclear Pasta",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CopperDust_C",
+            "Desc_PressureConversionCube_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_9_C"
+          ]
+        },
+        {
+          "id": "Tractionunit",
+          "name": "Traction Unit",
+          "kind": "added",
+          "inputs": [
+            "Powered winch",
+            "Compressor",
+            "Wheelset",
+            "Inverter"
+          ],
+          "outputs": [
+            "Traction unit"
+          ]
+        },
+        {
+          "id": "Linecondenser",
+          "name": "Line Condenser",
+          "kind": "added",
+          "inputs": [
+            "Traction unit",
+            "Cold head",
+            "ServiceKit",
+            "Interferometer"
+          ],
+          "outputs": [
+            "Line condenser"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_8_C",
+          "name": "Thermal Propulsion Rocket",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_4_C",
+            "Desc_MotorLightweight_C",
+            "Traction unit",
+            "Desc_ModularFrameFused_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_8_C"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Project Assembly",
+      "maxTier": 9,
+      "depth": 14,
+      "counts": {
+        "total": 166,
+        "added": 110,
+        "changed": 26,
+        "stock": 30
+      },
+      "targets": [
+        "Desc_SpaceElevatorPart_10_C",
+        "Desc_SpaceElevatorPart_11_C",
+        "Desc_SpaceElevatorPart_12_C",
+        "Cloud engine"
+      ],
+      "resources": [
+        "Desc_OreIron_C",
+        "Desc_Coal_C",
+        "Desc_Stone_C",
+        "Desc_Sulfur_C",
+        "Desc_LiquidOil_C",
+        "Desc_OreCopper_C",
+        "Desc_Water_C",
+        "Desc_RawQuartz_C",
+        "Desc_OreGold_C",
+        "Desc_SAM_C",
+        "Desc_OreBauxite_C",
+        "Desc_NitrogenGas_C"
+      ],
+      "producer": {
+        "Desc_SpaceElevatorPart_10_C": "Recipe_SpaceElevatorPart_10_C",
+        "Desc_SpaceElevatorPart_7_C": "Recipe_SpaceElevatorPart_7_C",
+        "Desc_SpaceElevatorPart_5_C": "Recipe_SpaceElevatorPart_5_C",
+        "Desc_SpaceElevatorPart_3_C": "Recipe_SpaceElevatorPart_3_C",
+        "Desc_Stator_C": "WindCore",
+        "Desc_SteelPipe_C": "Extrude",
+        "Slab": "HotRoll",
+        "Desc_SteelIngot_C": "Recipe_IngotSteel_C",
+        "Crush": "Crush",
+        "Coke": "BakeCoke",
+        "CokingCoal": "ScreenCoal",
+        "Emulsion": "MachineOil",
+        "MineralSalt": "SaltRoast",
+        "Creosote": "PetroleumPitch",
+        "Desc_PetroleumCoke_C": "LightOilCoking",
+        "Light oil": "Oilsplit",
+        "Desc_HeavyOilResidue_C": "Recipe_Plastic_C",
+        "Ribbon": "Ribbon",
+        "Desc_CopperIngot_C": "Recipe_IngotCopper_C",
+        "Switch block": "Switchblock",
+        "Contact": "Contact",
+        "Copper": "Copper",
+        "Tin": "Leantin",
+        "Desc_Computer_C": "Recipe_Computer_C",
+        "Desc_CircuitBoard_C": "PaperCircuitBoard",
+        "Card stock": "Cardstock",
+        "Mineral pulp": "Mineralpulp",
+        "Kiln gas": "Clinker",
+        "Desc_CopperSheet_C": "Recipe_CopperSheet_C",
+        "Desc_Plastic_C": "Recipe_Plastic_C",
+        "Desc_Cable_C": "Recipe_Cable_C",
+        "Desc_Wire_C": "Recipe_Wire_C",
+        "CleanWafer": "WaferPolish",
+        "Wafer": "Wafer",
+        "CarbonBlack": "Lampblack",
+        "Solvent": "OilSolvent",
+        "Trip plate": "Tripplate",
+        "Sheet": "Sheet",
+        "Desc_IronIngot_C": "Recipe_IngotIron_C",
+        "Spring": "Spring",
+        "Rivets": "Rivets",
+        "CarbonBrush": "BrushPair",
+        "GraphiteRod": "Graphitise",
+        "CarbonBlock": "PressCarbon",
+        "Pitch": "PetroleumPitch",
+        "Desc_ModularFrameHeavy_C": "WeldedHeavyFrame",
+        "Desc_ModularFrame_C": "Recipe_ModularFrame_C",
+        "Desc_IronPlateReinforced_C": "Recipe_IronPlateReinforced_C",
+        "Desc_IronPlate_C": "Recipe_IronPlate_C",
+        "Channel": "Channel",
+        "Desc_SteelPlateReinforced_C": "Recipe_EncasedIndustrialBeam_C",
+        "Desc_SteelPlate_C": "Recipe_SteelBeam_C",
+        "Desc_Cement_C": "Recipe_Concrete_C",
+        "Pressure bed": "GraphiteLining",
+        "Refractory": "LiningBrick",
+        "Clinker": "Clinker",
+        "CoalFines": "ScreenCoal",
+        "Trip relay": "Triprelay",
+        "Insulator": "Insulator",
+        "Desc_ComputerSuper_C": "OpticalComputer",
+        "Sight pack": "Sightpack",
+        "Sight glass": "DepositGlass",
+        "Seal": "Seal",
+        "Resin": "Oilsplit",
+        "Desc_CircuitBoardHighSpeed_C": "Recipe_AILimiter_C",
+        "Desc_HighSpeedWire_C": "Recipe_Quickwire_C",
+        "Desc_GoldIngot_C": "Recipe_IngotCaterium_C",
+        "Desc_HighSpeedConnector_C": "Recipe_HighSpeedConnector_C",
+        "Desc_FicsiteMesh_C": "Recipe_FicsiteMesh_C",
+        "Desc_FicsiteIngot_C": "Recipe_FicsiteIngot_CAT_C",
+        "Desc_SAMIngot_C": "Recipe_IngotSAM_C",
+        "Desc_SpaceElevatorPart_11_C": "Recipe_SpaceElevatorPart_11_C",
+        "Desc_SpaceElevatorPart_8_C": "Recipe_SpaceElevatorPart_8_C",
+        "Desc_SpaceElevatorPart_4_C": "Recipe_SpaceElevatorPart_4_C",
+        "Desc_Motor_C": "Recipe_Motor_C",
+        "Desc_Rotor_C": "Recipe_Rotor_C",
+        "Spindle": "CastPin",
+        "Gear": "Gear",
+        "Iron": "Directiron",
+        "Field cage": "Fieldcage",
+        "Bearing set": "Bearingset",
+        "Bronze": "Bronze",
+        "Coil": "Coil",
+        "Magnet": "Magnetise",
+        "Ferrite": "DirectFerrite",
+        "Rich iron": "Gravitysplit",
+        "Desc_SpaceElevatorPart_1_C": "Recipe_SpaceElevatorPart_1_C",
+        "Cable hoist": "Cablehoist",
+        "Trestle": "BeltBush",
+        "Drum": "Drum",
+        "Flywheel": "Flywheel",
+        "Desc_Rubber_C": "Recipe_Rubber_C",
+        "Desc_MotorLightweight_C": "Recipe_MotorTurbo_C",
+        "Desc_CoolingSystem_C": "Recipe_CoolingSystem_C",
+        "Desc_AluminumPlateReinforced_C": "Recipe_HeatSink_C",
+        "Desc_AluminumPlate_C": "Recipe_AluminumSheet_C",
+        "Desc_AluminumIngot_C": "Recipe_IngotAluminum_C",
+        "Desc_AluminumScrap_C": "CalcinedAluminum",
+        "Alumina": "Alumina",
+        "Desc_Silica_C": "DepositGlass",
+        "Desc_ModularFrameLightweight_C": "SurveyRadio",
+        "Survey roll": "Surveyroll",
+        "Felt": "Felt",
+        "Desc_CrystalOscillator_C": "Recipe_CrystalOscillator_C",
+        "Desc_QuartzCrystal_C": "Recipe_QuartzCrystal_C",
+        "Desc_AluminumCasing_C": "Recipe_AluminumCasing_C",
+        "Cold head": "NitrogenColdHead",
+        "Jacket": "Jacket",
+        "Tube": "Tube",
+        "Gauze": "Gauze",
+        "Casing": "Casing",
+        "Traction unit": "Tractionunit",
+        "Powered winch": "Poweredwinch",
+        "Governor": "Governor",
+        "Escapement": "Escapement",
+        "DriveShaft": "RoughShaft",
+        "Compressor": "Compressor",
+        "Motor": "Motor",
+        "Manifold": "Manifold",
+        "Valve chest": "Valvechest",
+        "Lift pump": "Liftpump",
+        "Check valve": "Checkvalve",
+        "PackingRing": "SinterRing",
+        "Wheelset": "WheelForge",
+        "Axlebox": "Journal",
+        "StripCoil": "Skelp",
+        "Inverter": "CompactInverter",
+        "CeramicBed": "Permeable",
+        "RotorStack": "WindRotor",
+        "Desc_ModularFrameFused_C": "Recipe_FusedModularFrame_C",
+        "Coolant": "Coolant",
+        "Desc_SingularityCell_C": "Recipe_SingularityCell_C",
+        "Desc_SpaceElevatorPart_9_C": "Recipe_SpaceElevatorPart_9_C",
+        "Desc_CopperDust_C": "Recipe_CopperDust_C",
+        "Desc_PressureConversionCube_C": "Recipe_PressureConversionCube_C",
+        "Desc_DarkMatter_C": "Recipe_DarkMatter_C",
+        "Desc_Diamond_C": "Recipe_Diamond_C",
+        "Desc_DarkEnergy_C": "Recipe_DarkEnergy_C",
+        "Desc_QuantumOscillator_C": "Recipe_SuperpositionOscillator_C",
+        "Servo board": "PhotoServo",
+        "EtchedPanel": "PanelEtching",
+        "Laminate": "LaminatePress",
+        "Etchant": "FreshBath",
+        "Bleach": "ChlorAlkali",
+        "Quicklime": "LimeBurn",
+        "Brine": "BrineLeach",
+        "MaskFilm": "FilmCoat",
+        "Desc_QuantumEnergy_C": "Recipe_QuantumEnergy_C",
+        "Sky rudder": "Skyrudder",
+        "Slew frame": "Slewframe",
+        "Slew ring": "Slewring",
+        "Steel": "Steel",
+        "Servo drive": "Servodrive",
+        "Prism": "Prism",
+        "Trim vane": "Trimvane",
+        "Aluminium": "Aluminium",
+        "Red sand": "Alumina",
+        "Desc_SpaceElevatorPart_12_C": "Recipe_SpaceElevatorPart_12_C",
+        "Desc_SpaceElevatorPart_6_C": "Recipe_SpaceElevatorPart_6_C",
+        "Desc_SpaceElevatorPart_2_C": "Recipe_SpaceElevatorPart_2_C",
+        "Desc_ElectromagneticControlRod_C": "Recipe_ElectromagneticControlRod_C",
+        "Desc_TemporalProcessor_C": "Recipe_TemporalProcessor_C",
+        "Desc_TimeCrystal_C": "Recipe_TimeCrystal_C",
+        "Cloud engine": "Cloudengine",
+        "Cloud louvre": "Cloudlouvre",
+        "Line condenser": "Linecondenser",
+        "ServiceKit": "Maintenance",
+        "Interferometer": "OpticalGauge",
+        "OpticalFlat": "CutLens",
+        "LensBlank": "GlassCast",
+        "GrindingWheel": "Hone",
+        "MillScale": "HotRoll",
+        "CellStack": "AnodeStack",
+        "Sump pack": "Sumppack"
+      },
+      "recipes": [
+        {
+          "id": "Alumina",
+          "name": "Alumina",
+          "kind": "added",
+          "inputs": [
+            "Desc_OreBauxite_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Alumina",
+            "Red sand"
+          ]
+        },
+        {
+          "id": "Clinker",
+          "name": "Clinker",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "Clinker",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Crush",
+          "name": "Crushed Iron Ore",
+          "kind": "added",
+          "inputs": [
+            "Desc_OreIron_C"
+          ],
+          "outputs": [
+            "Crush"
+          ]
+        },
+        {
+          "id": "DepositGlass",
+          "name": "Wash Quartz",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Sight glass",
+            "Desc_Silica_C"
+          ]
+        },
+        {
+          "id": "LimeBurn",
+          "name": "Lime Burning",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C"
+          ],
+          "outputs": [
+            "Quicklime",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Oilsplit",
+          "name": "Oil Distillation",
+          "kind": "added",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Resin",
+            "Light oil"
+          ]
+        },
+        {
+          "id": "Prism",
+          "name": "Prism",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C"
+          ],
+          "outputs": [
+            "Prism"
+          ]
+        },
+        {
+          "id": "Recipe_Concrete_C",
+          "name": "Concrete",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Stone_C"
+          ],
+          "outputs": [
+            "Desc_Cement_C"
+          ]
+        },
+        {
+          "id": "Recipe_Diamond_C",
+          "name": "Diamonds",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "Desc_Diamond_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCaterium_C",
+          "name": "Caterium Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreGold_C"
+          ],
+          "outputs": [
+            "Desc_GoldIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotCopper_C",
+          "name": "Copper Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_OreCopper_C"
+          ],
+          "outputs": [
+            "Desc_CopperIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotSAM_C",
+          "name": "Reanimated SAM",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SAM_C"
+          ],
+          "outputs": [
+            "Desc_SAMIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Plastic_C",
+          "name": "Plastic",
+          "kind": "stock",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Desc_Plastic_C",
+            "Desc_HeavyOilResidue_C"
+          ]
+        },
+        {
+          "id": "Recipe_QuantumEnergy_C",
+          "name": "Excited Photonic Matter",
+          "kind": "stock",
+          "inputs": [],
+          "outputs": [
+            "Desc_QuantumEnergy_C"
+          ]
+        },
+        {
+          "id": "Recipe_QuartzCrystal_C",
+          "name": "Quartz Crystal",
+          "kind": "stock",
+          "inputs": [
+            "Desc_RawQuartz_C"
+          ],
+          "outputs": [
+            "Desc_QuartzCrystal_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rubber_C",
+          "name": "Rubber",
+          "kind": "stock",
+          "inputs": [
+            "Desc_LiquidOil_C"
+          ],
+          "outputs": [
+            "Desc_Rubber_C",
+            "Desc_HeavyOilResidue_C"
+          ]
+        },
+        {
+          "id": "SaltRoast",
+          "name": "Mineral Salts",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Desc_Sulfur_C"
+          ],
+          "outputs": [
+            "MineralSalt"
+          ]
+        },
+        {
+          "id": "ScreenCoal",
+          "name": "Coal Screening",
+          "kind": "added",
+          "inputs": [
+            "Desc_Coal_C"
+          ],
+          "outputs": [
+            "CokingCoal",
+            "CoalFines"
+          ]
+        },
+        {
+          "id": "BakeCoke",
+          "name": "Foundry Coke",
+          "kind": "added",
+          "inputs": [
+            "CokingCoal"
+          ],
+          "outputs": [
+            "Coke"
+          ]
+        },
+        {
+          "id": "BrineLeach",
+          "name": "Salt Leaching",
+          "kind": "added",
+          "inputs": [
+            "MineralSalt",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Gypsum",
+            "Brine"
+          ]
+        },
+        {
+          "id": "Coolant",
+          "name": "Coolant",
+          "kind": "added",
+          "inputs": [
+            "Light oil",
+            "Kiln gas",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Coolant"
+          ]
+        },
+        {
+          "id": "Copper",
+          "name": "Copper Anode",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Copper"
+          ]
+        },
+        {
+          "id": "GlassCast",
+          "name": "Lens Blank",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "Quicklime"
+          ],
+          "outputs": [
+            "LensBlank",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Gravitysplit",
+          "name": "Ore Separation",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Rich iron",
+            "Tin fines"
+          ]
+        },
+        {
+          "id": "Insulator",
+          "name": "Ceramic Insulator",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "Desc_Coal_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Insulator"
+          ]
+        },
+        {
+          "id": "Leantin",
+          "name": "Tin from Crushed Ore",
+          "kind": "added",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Tin"
+          ]
+        },
+        {
+          "id": "LightOilCoking",
+          "name": "Light Oil Coking",
+          "kind": "added",
+          "inputs": [
+            "Light oil"
+          ],
+          "outputs": [
+            "Desc_PetroleumCoke_C"
+          ]
+        },
+        {
+          "id": "LiningBrick",
+          "name": "Firebrick",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Refractory",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Mineralpulp",
+          "name": "Mineral Pulp",
+          "kind": "added",
+          "inputs": [
+            "Desc_Stone_C",
+            "Kiln gas",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Mineral pulp"
+          ]
+        },
+        {
+          "id": "OilSolvent",
+          "name": "Light Oil Fractionation",
+          "kind": "added",
+          "inputs": [
+            "Light oil"
+          ],
+          "outputs": [
+            "Resin",
+            "Solvent"
+          ]
+        },
+        {
+          "id": "Permeable",
+          "name": "Porous Ceramic",
+          "kind": "added",
+          "inputs": [
+            "Clinker",
+            "Desc_Silica_C"
+          ],
+          "outputs": [
+            "CeramicBed"
+          ]
+        },
+        {
+          "id": "Recipe_CopperDust_C",
+          "name": "Copper Powder",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_CopperDust_C"
+          ]
+        },
+        {
+          "id": "Recipe_CopperSheet_C",
+          "name": "Copper Sheet",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_CopperSheet_C"
+          ]
+        },
+        {
+          "id": "Recipe_DarkEnergy_C",
+          "name": "Dark Matter Residue",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SAMIngot_C"
+          ],
+          "outputs": [
+            "Desc_DarkEnergy_C"
+          ]
+        },
+        {
+          "id": "Recipe_FicsiteIngot_CAT_C",
+          "name": "Ficsite Ingot (Caterium)",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SAMIngot_C",
+            "Desc_GoldIngot_C"
+          ],
+          "outputs": [
+            "Desc_FicsiteIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotIron_C",
+          "name": "Iron Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush"
+          ],
+          "outputs": [
+            "Desc_IronIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_Quickwire_C",
+          "name": "Quickwire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_GoldIngot_C"
+          ],
+          "outputs": [
+            "Desc_HighSpeedWire_C"
+          ]
+        },
+        {
+          "id": "Recipe_TimeCrystal_C",
+          "name": "Time Crystal",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Diamond_C"
+          ],
+          "outputs": [
+            "Desc_TimeCrystal_C"
+          ]
+        },
+        {
+          "id": "Recipe_Wire_C",
+          "name": "Wire",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_Wire_C"
+          ]
+        },
+        {
+          "id": "Ribbon",
+          "name": "Copper Strip",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Ribbon"
+          ]
+        },
+        {
+          "id": "Seal",
+          "name": "Rubber Seal",
+          "kind": "added",
+          "inputs": [
+            "Resin",
+            "Light oil"
+          ],
+          "outputs": [
+            "Seal"
+          ]
+        },
+        {
+          "id": "Bronze",
+          "name": "Bronze Ingot",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperIngot_C",
+            "Tin"
+          ],
+          "outputs": [
+            "Bronze"
+          ]
+        },
+        {
+          "id": "CalcinedAluminum",
+          "name": "Calcined Aluminum Scrap",
+          "kind": "added",
+          "inputs": [
+            "Alumina",
+            "Desc_PetroleumCoke_C"
+          ],
+          "outputs": [
+            "Desc_AluminumScrap_C",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Cardstock",
+          "name": "Cardstock",
+          "kind": "added",
+          "inputs": [
+            "Mineral pulp"
+          ],
+          "outputs": [
+            "Card stock"
+          ]
+        },
+        {
+          "id": "Channel",
+          "name": "Iron Channel",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Channel"
+          ]
+        },
+        {
+          "id": "ChlorAlkali",
+          "name": "Brine Electrolysis",
+          "kind": "added",
+          "inputs": [
+            "Quicklime",
+            "Brine"
+          ],
+          "outputs": [
+            "Bleach",
+            "Caustic"
+          ]
+        },
+        {
+          "id": "Coil",
+          "name": "Copper Coil",
+          "kind": "added",
+          "inputs": [
+            "Copper"
+          ],
+          "outputs": [
+            "Coil"
+          ]
+        },
+        {
+          "id": "Contact",
+          "name": "Electrical Contact",
+          "kind": "added",
+          "inputs": [
+            "Copper",
+            "Tin"
+          ],
+          "outputs": [
+            "Contact"
+          ]
+        },
+        {
+          "id": "DirectFerrite",
+          "name": "Roasted Ferrite",
+          "kind": "added",
+          "inputs": [
+            "Rich iron",
+            "CoalFines"
+          ],
+          "outputs": [
+            "Ferrite"
+          ]
+        },
+        {
+          "id": "Directiron",
+          "name": "Iron Billet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Iron"
+          ]
+        },
+        {
+          "id": "Felt",
+          "name": "Felt",
+          "kind": "added",
+          "inputs": [
+            "Mineral pulp"
+          ],
+          "outputs": [
+            "Felt"
+          ]
+        },
+        {
+          "id": "Gauze",
+          "name": "Wire Mesh",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Gauze"
+          ]
+        },
+        {
+          "id": "GraphiteLining",
+          "name": "Carbon Lining",
+          "kind": "added",
+          "inputs": [
+            "Refractory",
+            "Coke"
+          ],
+          "outputs": [
+            "Pressure bed",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "LaminatePress",
+          "name": "Copper Clad Laminate",
+          "kind": "added",
+          "inputs": [
+            "Desc_CopperSheet_C",
+            "Desc_Plastic_C"
+          ],
+          "outputs": [
+            "Laminate"
+          ]
+        },
+        {
+          "id": "PetroleumPitch",
+          "name": "Petroleum Pitch",
+          "kind": "added",
+          "inputs": [
+            "Desc_PetroleumCoke_C",
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Pitch",
+            "Creosote"
+          ]
+        },
+        {
+          "id": "Recipe_AILimiter_C",
+          "name": "AI Limiter",
+          "kind": "stock",
+          "inputs": [
+            "Desc_CopperSheet_C",
+            "Desc_HighSpeedWire_C"
+          ],
+          "outputs": [
+            "Desc_CircuitBoardHighSpeed_C"
+          ]
+        },
+        {
+          "id": "Recipe_Cable_C",
+          "name": "Cable",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Wire_C"
+          ],
+          "outputs": [
+            "Desc_Cable_C"
+          ]
+        },
+        {
+          "id": "Recipe_DarkMatter_C",
+          "name": "Dark Matter Crystal",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Diamond_C",
+            "Desc_DarkEnergy_C"
+          ],
+          "outputs": [
+            "Desc_DarkMatter_C"
+          ]
+        },
+        {
+          "id": "Recipe_FicsiteMesh_C",
+          "name": "Ficsite Trigon",
+          "kind": "stock",
+          "inputs": [
+            "Desc_FicsiteIngot_C"
+          ],
+          "outputs": [
+            "Desc_FicsiteMesh_C"
+          ]
+        },
+        {
+          "id": "Recipe_IngotSteel_C",
+          "name": "Steel Ingot",
+          "kind": "changed",
+          "inputs": [
+            "Crush",
+            "Coke"
+          ],
+          "outputs": [
+            "Desc_SteelIngot_C"
+          ]
+        },
+        {
+          "id": "Rivets",
+          "name": "Rivets",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Rivets"
+          ]
+        },
+        {
+          "id": "Sheet",
+          "name": "Rolled Sheet",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Sheet"
+          ]
+        },
+        {
+          "id": "Sightpack",
+          "name": "Optical Sensor",
+          "kind": "added",
+          "inputs": [
+            "Sight glass",
+            "Seal"
+          ],
+          "outputs": [
+            "Sight pack"
+          ]
+        },
+        {
+          "id": "SinterRing",
+          "name": "Machined Packing",
+          "kind": "added",
+          "inputs": [
+            "Seal"
+          ],
+          "outputs": [
+            "PackingRing"
+          ]
+        },
+        {
+          "id": "Spring",
+          "name": "Spring",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Spring"
+          ]
+        },
+        {
+          "id": "Tube",
+          "name": "Iron Tube",
+          "kind": "added",
+          "inputs": [
+            "Desc_IronIngot_C"
+          ],
+          "outputs": [
+            "Tube"
+          ]
+        },
+        {
+          "id": "Bearingset",
+          "name": "Bearing Set",
+          "kind": "added",
+          "inputs": [
+            "Bronze"
+          ],
+          "outputs": [
+            "Bearing set"
+          ]
+        },
+        {
+          "id": "Casing",
+          "name": "Machine Casing",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Casing"
+          ]
+        },
+        {
+          "id": "CastPin",
+          "name": "Steel Spindles",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Spindle"
+          ]
+        },
+        {
+          "id": "Checkvalve",
+          "name": "Check Valve",
+          "kind": "added",
+          "inputs": [
+            "Tube",
+            "Spring",
+            "Gauze",
+            "Rivets"
+          ],
+          "outputs": [
+            "Check valve"
+          ]
+        },
+        {
+          "id": "Flywheel",
+          "name": "Flywheel",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Flywheel"
+          ]
+        },
+        {
+          "id": "FreshBath",
+          "name": "Etching Solution",
+          "kind": "added",
+          "inputs": [
+            "Bleach",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Etchant"
+          ]
+        },
+        {
+          "id": "Gear",
+          "name": "Gear",
+          "kind": "added",
+          "inputs": [
+            "Iron"
+          ],
+          "outputs": [
+            "Gear"
+          ]
+        },
+        {
+          "id": "HotRoll",
+          "name": "Hot Rolling",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C"
+          ],
+          "outputs": [
+            "Slab",
+            "MillScale"
+          ]
+        },
+        {
+          "id": "Lampblack",
+          "name": "Carbon Black",
+          "kind": "added",
+          "inputs": [
+            "Creosote"
+          ],
+          "outputs": [
+            "CarbonBlack",
+            "Desc_LiquidFuel_C"
+          ]
+        },
+        {
+          "id": "MachineOil",
+          "name": "Cutting Fluid",
+          "kind": "added",
+          "inputs": [
+            "MineralSalt",
+            "Creosote"
+          ],
+          "outputs": [
+            "Emulsion",
+            "ActivatedCarbon"
+          ]
+        },
+        {
+          "id": "Magnetise",
+          "name": "Permanent Magnet",
+          "kind": "added",
+          "inputs": [
+            "Ferrite",
+            "Coil"
+          ],
+          "outputs": [
+            "Magnet"
+          ]
+        },
+        {
+          "id": "PaperCircuitBoard",
+          "name": "Laminated Circuit Board",
+          "kind": "added",
+          "inputs": [
+            "Card stock",
+            "Desc_CopperSheet_C",
+            "Desc_Plastic_C",
+            "Desc_HeavyOilResidue_C"
+          ],
+          "outputs": [
+            "Desc_CircuitBoard_C"
+          ]
+        },
+        {
+          "id": "PressCarbon",
+          "name": "Carbon Block",
+          "kind": "added",
+          "inputs": [
+            "Coke",
+            "Pitch"
+          ],
+          "outputs": [
+            "CarbonBlock"
+          ]
+        },
+        {
+          "id": "Recipe_IngotAluminum_C",
+          "name": "Aluminum Ingot",
+          "kind": "stock",
+          "inputs": [
+            "Desc_AluminumScrap_C",
+            "Desc_Silica_C"
+          ],
+          "outputs": [
+            "Desc_AluminumIngot_C"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlate_C",
+          "name": "Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Sheet"
+          ],
+          "outputs": [
+            "Desc_IronPlate_C"
+          ]
+        },
+        {
+          "id": "Steel",
+          "name": "Tool Steel",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelIngot_C",
+            "Desc_PetroleumCoke_C"
+          ],
+          "outputs": [
+            "Steel"
+          ]
+        },
+        {
+          "id": "Surveyroll",
+          "name": "Survey Roll",
+          "kind": "added",
+          "inputs": [
+            "Card stock",
+            "Felt"
+          ],
+          "outputs": [
+            "Survey roll"
+          ]
+        },
+        {
+          "id": "Switchblock",
+          "name": "Switch Module",
+          "kind": "added",
+          "inputs": [
+            "Contact",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Switch block"
+          ]
+        },
+        {
+          "id": "Aluminium",
+          "name": "Aluminum Alloy",
+          "kind": "added",
+          "inputs": [
+            "Alumina",
+            "Desc_AluminumIngot_C"
+          ],
+          "outputs": [
+            "Aluminium"
+          ]
+        },
+        {
+          "id": "BeltBush",
+          "name": "Riveted Support",
+          "kind": "added",
+          "inputs": [
+            "Channel",
+            "Desc_IronPlate_C"
+          ],
+          "outputs": [
+            "Trestle"
+          ]
+        },
+        {
+          "id": "Drum",
+          "name": "Cable Drum",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spindle",
+            "Gear",
+            "Desc_Cable_C"
+          ],
+          "outputs": [
+            "Drum"
+          ]
+        },
+        {
+          "id": "Escapement",
+          "name": "Escapement",
+          "kind": "added",
+          "inputs": [
+            "Flywheel",
+            "Spring",
+            "Spindle"
+          ],
+          "outputs": [
+            "Escapement"
+          ]
+        },
+        {
+          "id": "Extrude",
+          "name": "Continuous Steel Pipe",
+          "kind": "added",
+          "inputs": [
+            "Slab",
+            "Emulsion"
+          ],
+          "outputs": [
+            "Desc_SteelPipe_C",
+            "SumpOil"
+          ]
+        },
+        {
+          "id": "FilmCoat",
+          "name": "Dry Film Resist",
+          "kind": "added",
+          "inputs": [
+            "Desc_Plastic_C",
+            "CarbonBlack",
+            "Solvent"
+          ],
+          "outputs": [
+            "MaskFilm",
+            "SpentSolvent"
+          ]
+        },
+        {
+          "id": "Graphitise",
+          "name": "Graphite Electrode",
+          "kind": "added",
+          "inputs": [
+            "CarbonBlock"
+          ],
+          "outputs": [
+            "GraphiteRod",
+            "Kiln gas"
+          ]
+        },
+        {
+          "id": "Hone",
+          "name": "Grinding Wheel",
+          "kind": "added",
+          "inputs": [
+            "MillScale",
+            "Desc_Cement_C"
+          ],
+          "outputs": [
+            "GrindingWheel"
+          ]
+        },
+        {
+          "id": "Jacket",
+          "name": "Cooling Jacket",
+          "kind": "added",
+          "inputs": [
+            "Tube",
+            "Sheet",
+            "Gauze",
+            "Casing"
+          ],
+          "outputs": [
+            "Jacket"
+          ]
+        },
+        {
+          "id": "Liftpump",
+          "name": "Lift Pump",
+          "kind": "added",
+          "inputs": [
+            "Check valve",
+            "Casing",
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Lift pump"
+          ]
+        },
+        {
+          "id": "Maintenance",
+          "name": "Maintenance Kit",
+          "kind": "added",
+          "inputs": [
+            "Bearing set",
+            "Check valve",
+            "PackingRing"
+          ],
+          "outputs": [
+            "ServiceKit"
+          ]
+        },
+        {
+          "id": "PanelEtching",
+          "name": "Panel Etching",
+          "kind": "added",
+          "inputs": [
+            "Laminate",
+            "Etchant"
+          ],
+          "outputs": [
+            "EtchedPanel",
+            "SpentEtchant"
+          ]
+        },
+        {
+          "id": "Recipe_AluminumCasing_C",
+          "name": "Aluminum Casing",
+          "kind": "stock",
+          "inputs": [
+            "Desc_AluminumIngot_C"
+          ],
+          "outputs": [
+            "Desc_AluminumCasing_C"
+          ]
+        },
+        {
+          "id": "Recipe_AluminumSheet_C",
+          "name": "Alclad Aluminum Sheet",
+          "kind": "stock",
+          "inputs": [
+            "Desc_AluminumIngot_C",
+            "Desc_CopperIngot_C"
+          ],
+          "outputs": [
+            "Desc_AluminumPlate_C"
+          ]
+        },
+        {
+          "id": "Recipe_HighSpeedConnector_C",
+          "name": "High-Speed Connector",
+          "kind": "stock",
+          "inputs": [
+            "Desc_HighSpeedWire_C",
+            "Desc_Cable_C",
+            "Desc_CircuitBoard_C"
+          ],
+          "outputs": [
+            "Desc_HighSpeedConnector_C"
+          ]
+        },
+        {
+          "id": "Recipe_IronPlateReinforced_C",
+          "name": "Reinforced Iron Plate",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlate_C",
+            "Rivets"
+          ],
+          "outputs": [
+            "Desc_IronPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_Rotor_C",
+          "name": "Rotor",
+          "kind": "changed",
+          "inputs": [
+            "Spindle",
+            "Gear"
+          ],
+          "outputs": [
+            "Desc_Rotor_C"
+          ]
+        },
+        {
+          "id": "Recipe_SteelBeam_C",
+          "name": "Steel Beam",
+          "kind": "changed",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "Desc_SteelPlate_C"
+          ]
+        },
+        {
+          "id": "RoughShaft",
+          "name": "Splined Shaft",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "DriveShaft"
+          ]
+        },
+        {
+          "id": "Skelp",
+          "name": "Steel Coil",
+          "kind": "added",
+          "inputs": [
+            "Slab"
+          ],
+          "outputs": [
+            "StripCoil",
+            "Scrap"
+          ]
+        },
+        {
+          "id": "Slewring",
+          "name": "Slewing Ring",
+          "kind": "added",
+          "inputs": [
+            "Steel",
+            "Gear",
+            "Bearing set",
+            "Spindle"
+          ],
+          "outputs": [
+            "Slew ring"
+          ]
+        },
+        {
+          "id": "Wafer",
+          "name": "Silicon Wafer",
+          "kind": "added",
+          "inputs": [
+            "Desc_RawQuartz_C",
+            "CarbonBlack"
+          ],
+          "outputs": [
+            "Wafer"
+          ]
+        },
+        {
+          "id": "AnodeStack",
+          "name": "Electrode Stack",
+          "kind": "added",
+          "inputs": [
+            "Copper",
+            "CeramicBed",
+            "Contact",
+            "Desc_AluminumCasing_C"
+          ],
+          "outputs": [
+            "CellStack"
+          ]
+        },
+        {
+          "id": "BrushPair",
+          "name": "Carbon Brush",
+          "kind": "added",
+          "inputs": [
+            "GraphiteRod",
+            "Desc_Wire_C",
+            "Spring"
+          ],
+          "outputs": [
+            "CarbonBrush"
+          ]
+        },
+        {
+          "id": "Cablehoist",
+          "name": "Cable Hoist",
+          "kind": "added",
+          "inputs": [
+            "Trestle",
+            "Drum"
+          ],
+          "outputs": [
+            "Cable hoist"
+          ]
+        },
+        {
+          "id": "CutLens",
+          "name": "Ground Optical Flat",
+          "kind": "added",
+          "inputs": [
+            "LensBlank",
+            "GrindingWheel",
+            "Felt"
+          ],
+          "outputs": [
+            "OpticalFlat"
+          ]
+        },
+        {
+          "id": "Journal",
+          "name": "Axle Box",
+          "kind": "added",
+          "inputs": [
+            "DriveShaft",
+            "Bearing set",
+            "PackingRing"
+          ],
+          "outputs": [
+            "Axlebox"
+          ]
+        },
+        {
+          "id": "Recipe_CrystalOscillator_C",
+          "name": "Crystal Oscillator",
+          "kind": "stock",
+          "inputs": [
+            "Desc_QuartzCrystal_C",
+            "Desc_Cable_C",
+            "Desc_IronPlateReinforced_C"
+          ],
+          "outputs": [
+            "Desc_CrystalOscillator_C"
+          ]
+        },
+        {
+          "id": "Recipe_EncasedIndustrialBeam_C",
+          "name": "Encased Industrial Beam",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SteelPlate_C",
+            "Desc_Cement_C"
+          ],
+          "outputs": [
+            "Desc_SteelPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_HeatSink_C",
+          "name": "Heat Sink",
+          "kind": "changed",
+          "inputs": [
+            "Desc_AluminumPlate_C",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Desc_AluminumPlateReinforced_C"
+          ]
+        },
+        {
+          "id": "Recipe_ModularFrame_C",
+          "name": "Modular Frame",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Channel"
+          ],
+          "outputs": [
+            "Desc_ModularFrame_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_1_C",
+          "name": "Smart Plating",
+          "kind": "changed",
+          "inputs": [
+            "Desc_IronPlateReinforced_C",
+            "Desc_Rotor_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_1_C"
+          ]
+        },
+        {
+          "id": "Sumppack",
+          "name": "Pump Kit",
+          "kind": "added",
+          "inputs": [
+            "Lift pump",
+            "Check valve",
+            "Desc_Rotor_C"
+          ],
+          "outputs": [
+            "Sump pack"
+          ]
+        },
+        {
+          "id": "Trimvane",
+          "name": "Trim Vane",
+          "kind": "added",
+          "inputs": [
+            "Aluminium",
+            "Red sand"
+          ],
+          "outputs": [
+            "Trim vane"
+          ]
+        },
+        {
+          "id": "Valvechest",
+          "name": "Valve Block",
+          "kind": "added",
+          "inputs": [
+            "Lift pump",
+            "Desc_SteelPipe_C",
+            "PackingRing"
+          ],
+          "outputs": [
+            "Valve chest"
+          ]
+        },
+        {
+          "id": "WaferPolish",
+          "name": "Wafer Polishing",
+          "kind": "added",
+          "inputs": [
+            "Wafer",
+            "Solvent"
+          ],
+          "outputs": [
+            "CleanWafer",
+            "SpentSolvent"
+          ]
+        },
+        {
+          "id": "WindCore",
+          "name": "Wound Stator",
+          "kind": "added",
+          "inputs": [
+            "Desc_SteelPipe_C",
+            "Ribbon"
+          ],
+          "outputs": [
+            "Desc_Stator_C"
+          ]
+        },
+        {
+          "id": "WindRotor",
+          "name": "Magnetic Rotor",
+          "kind": "added",
+          "inputs": [
+            "Magnet",
+            "DriveShaft",
+            "Ribbon"
+          ],
+          "outputs": [
+            "RotorStack"
+          ]
+        },
+        {
+          "id": "CompactInverter",
+          "name": "Ceramic Inverter",
+          "kind": "added",
+          "inputs": [
+            "CeramicBed",
+            "RotorStack",
+            "Desc_CircuitBoard_C",
+            "Solvent"
+          ],
+          "outputs": [
+            "Inverter"
+          ]
+        },
+        {
+          "id": "Fieldcage",
+          "name": "Field Winding",
+          "kind": "added",
+          "inputs": [
+            "Bearing set",
+            "Coil",
+            "Desc_Stator_C",
+            "Magnet"
+          ],
+          "outputs": [
+            "Field cage"
+          ]
+        },
+        {
+          "id": "Manifold",
+          "name": "Manifold",
+          "kind": "added",
+          "inputs": [
+            "Valve chest",
+            "Contact",
+            "Bearing set"
+          ],
+          "outputs": [
+            "Manifold"
+          ]
+        },
+        {
+          "id": "NitrogenColdHead",
+          "name": "Nitrogen Cold Head",
+          "kind": "added",
+          "inputs": [
+            "Jacket",
+            "Sight pack",
+            "Desc_AluminumPlateReinforced_C",
+            "Desc_NitrogenGas_C"
+          ],
+          "outputs": [
+            "Cold head"
+          ]
+        },
+        {
+          "id": "PhotoServo",
+          "name": "Photolithographic Servo Board",
+          "kind": "added",
+          "inputs": [
+            "EtchedPanel",
+            "CleanWafer",
+            "MaskFilm",
+            "Solvent"
+          ],
+          "outputs": [
+            "Servo board"
+          ]
+        },
+        {
+          "id": "Recipe_CoolingSystem_C",
+          "name": "Cooling System",
+          "kind": "changed",
+          "inputs": [
+            "Desc_AluminumPlateReinforced_C",
+            "Seal",
+            "Desc_Water_C",
+            "Desc_NitrogenGas_C"
+          ],
+          "outputs": [
+            "Desc_CoolingSystem_C"
+          ]
+        },
+        {
+          "id": "Recipe_ElectromagneticControlRod_C",
+          "name": "Electromagnetic Control Rod",
+          "kind": "stock",
+          "inputs": [
+            "Desc_Stator_C",
+            "Desc_CircuitBoardHighSpeed_C"
+          ],
+          "outputs": [
+            "Desc_ElectromagneticControlRod_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_2_C",
+          "name": "Versatile Framework",
+          "kind": "changed",
+          "inputs": [
+            "Desc_ModularFrame_C",
+            "Trestle"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_2_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_3_C",
+          "name": "Automated Wiring",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Stator_C",
+            "Switch block"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_3_C"
+          ]
+        },
+        {
+          "id": "Tripplate",
+          "name": "Pressure Switch",
+          "kind": "added",
+          "inputs": [
+            "Sheet",
+            "Spring",
+            "Rivets",
+            "CarbonBrush"
+          ],
+          "outputs": [
+            "Trip plate"
+          ]
+        },
+        {
+          "id": "WeldedHeavyFrame",
+          "name": "Welded Heavy Modular Frame",
+          "kind": "added",
+          "inputs": [
+            "Desc_ModularFrame_C",
+            "Desc_SteelPipe_C",
+            "Desc_SteelPlateReinforced_C",
+            "Pressure bed"
+          ],
+          "outputs": [
+            "Desc_ModularFrameHeavy_C"
+          ]
+        },
+        {
+          "id": "WheelForge",
+          "name": "Wheelset",
+          "kind": "added",
+          "inputs": [
+            "Axlebox",
+            "Desc_SteelPlate_C",
+            "StripCoil"
+          ],
+          "outputs": [
+            "Wheelset"
+          ]
+        },
+        {
+          "id": "Governor",
+          "name": "Speed Governor",
+          "kind": "added",
+          "inputs": [
+            "Switch block",
+            "Escapement",
+            "Field cage"
+          ],
+          "outputs": [
+            "Governor"
+          ]
+        },
+        {
+          "id": "OpticalGauge",
+          "name": "Interferometer",
+          "kind": "added",
+          "inputs": [
+            "OpticalFlat",
+            "CleanWafer",
+            "Sight pack",
+            "Inverter"
+          ],
+          "outputs": [
+            "Interferometer"
+          ]
+        },
+        {
+          "id": "Recipe_Computer_C",
+          "name": "Computer",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CircuitBoard_C",
+            "Desc_Cable_C",
+            "CleanWafer",
+            "Trip plate"
+          ],
+          "outputs": [
+            "Desc_Computer_C"
+          ]
+        },
+        {
+          "id": "Recipe_FusedModularFrame_C",
+          "name": "Fused Modular Frame",
+          "kind": "changed",
+          "inputs": [
+            "Desc_ModularFrameHeavy_C",
+            "Desc_AluminumCasing_C",
+            "Coolant",
+            "Desc_NitrogenGas_C"
+          ],
+          "outputs": [
+            "Desc_ModularFrameFused_C"
+          ]
+        },
+        {
+          "id": "Recipe_Motor_C",
+          "name": "Motor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Rotor_C",
+            "Field cage"
+          ],
+          "outputs": [
+            "Desc_Motor_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_6_C",
+          "name": "Magnetic Field Generator",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_2_C",
+            "Desc_ElectromagneticControlRod_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_6_C"
+          ]
+        },
+        {
+          "id": "Recipe_SuperpositionOscillator_C",
+          "name": "Superposition Oscillator",
+          "kind": "changed",
+          "inputs": [
+            "Desc_DarkMatter_C",
+            "Servo board",
+            "Desc_CrystalOscillator_C",
+            "Desc_QuantumEnergy_C"
+          ],
+          "outputs": [
+            "Desc_QuantumOscillator_C",
+            "Desc_DarkEnergy_C"
+          ]
+        },
+        {
+          "id": "Slewframe",
+          "name": "Rotating Frame",
+          "kind": "added",
+          "inputs": [
+            "Slew ring",
+            "Cable hoist",
+            "Axlebox",
+            "Inverter"
+          ],
+          "outputs": [
+            "Slew frame"
+          ]
+        },
+        {
+          "id": "Triprelay",
+          "name": "Safety Relay",
+          "kind": "added",
+          "inputs": [
+            "Trip plate",
+            "Contact",
+            "Ribbon",
+            "Insulator"
+          ],
+          "outputs": [
+            "Trip relay"
+          ]
+        },
+        {
+          "id": "Motor",
+          "name": "Geared Motor",
+          "kind": "added",
+          "inputs": [
+            "Desc_Motor_C",
+            "Gear",
+            "Casing",
+            "Bearing set"
+          ],
+          "outputs": [
+            "Motor"
+          ]
+        },
+        {
+          "id": "OpticalComputer",
+          "name": "Optical Supercomputer",
+          "kind": "added",
+          "inputs": [
+            "Sight pack",
+            "Desc_Computer_C",
+            "Desc_CircuitBoardHighSpeed_C",
+            "Desc_HighSpeedConnector_C"
+          ],
+          "outputs": [
+            "Desc_ComputerSuper_C"
+          ]
+        },
+        {
+          "id": "Poweredwinch",
+          "name": "Powered Winch",
+          "kind": "added",
+          "inputs": [
+            "Cable hoist",
+            "Governor",
+            "Desc_Motor_C",
+            "DriveShaft"
+          ],
+          "outputs": [
+            "Powered winch"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_4_C",
+          "name": "Modular Engine",
+          "kind": "changed",
+          "inputs": [
+            "Desc_Motor_C",
+            "Desc_SpaceElevatorPart_1_C",
+            "Cable hoist",
+            "Desc_Rubber_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_4_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_5_C",
+          "name": "Adaptive Control Unit",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_3_C",
+            "Desc_Computer_C",
+            "Desc_ModularFrameHeavy_C",
+            "Trip relay"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_5_C"
+          ]
+        },
+        {
+          "id": "SurveyRadio",
+          "name": "Calibrated Radio Control Unit",
+          "kind": "added",
+          "inputs": [
+            "Survey roll",
+            "Desc_CrystalOscillator_C",
+            "Desc_Computer_C",
+            "Desc_AluminumCasing_C"
+          ],
+          "outputs": [
+            "Desc_ModularFrameLightweight_C"
+          ]
+        },
+        {
+          "id": "Compressor",
+          "name": "Compressor",
+          "kind": "added",
+          "inputs": [
+            "Motor",
+            "Manifold",
+            "Trip relay",
+            "Pressure bed"
+          ],
+          "outputs": [
+            "Compressor"
+          ]
+        },
+        {
+          "id": "Recipe_MotorTurbo_C",
+          "name": "Turbo Motor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CoolingSystem_C",
+            "Desc_ModularFrameLightweight_C",
+            "Desc_Motor_C",
+            "Cold head"
+          ],
+          "outputs": [
+            "Desc_MotorLightweight_C"
+          ]
+        },
+        {
+          "id": "Recipe_PressureConversionCube_C",
+          "name": "Pressure Conversion Cube",
+          "kind": "stock",
+          "inputs": [
+            "Desc_ModularFrameFused_C",
+            "Desc_ModularFrameLightweight_C"
+          ],
+          "outputs": [
+            "Desc_PressureConversionCube_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_7_C",
+          "name": "Assembly Director System",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_5_C",
+            "Desc_ComputerSuper_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_7_C"
+          ]
+        },
+        {
+          "id": "Recipe_TemporalProcessor_C",
+          "name": "Neural-Quantum Processor",
+          "kind": "stock",
+          "inputs": [
+            "Desc_TimeCrystal_C",
+            "Desc_ComputerSuper_C",
+            "Desc_FicsiteMesh_C",
+            "Desc_QuantumEnergy_C"
+          ],
+          "outputs": [
+            "Desc_TemporalProcessor_C",
+            "Desc_DarkEnergy_C"
+          ]
+        },
+        {
+          "id": "Servodrive",
+          "name": "Servo Drive",
+          "kind": "added",
+          "inputs": [
+            "Desc_Motor_C",
+            "Desc_ModularFrameLightweight_C",
+            "Servo board",
+            "Prism"
+          ],
+          "outputs": [
+            "Servo drive"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_10_C",
+          "name": "Biochemical Sculptor",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_7_C",
+            "Desc_FicsiteMesh_C",
+            "Desc_Water_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_10_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_12_C",
+          "name": "AI Expansion Server",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_6_C",
+            "Desc_TemporalProcessor_C",
+            "Desc_QuantumOscillator_C",
+            "Desc_QuantumEnergy_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_12_C",
+            "Desc_DarkEnergy_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_9_C",
+          "name": "Nuclear Pasta",
+          "kind": "changed",
+          "inputs": [
+            "Desc_CopperDust_C",
+            "Desc_PressureConversionCube_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_9_C"
+          ]
+        },
+        {
+          "id": "Skyrudder",
+          "name": "Control Fin",
+          "kind": "added",
+          "inputs": [
+            "Slew frame",
+            "Servo drive",
+            "Trim vane"
+          ],
+          "outputs": [
+            "Sky rudder"
+          ]
+        },
+        {
+          "id": "Tractionunit",
+          "name": "Traction Unit",
+          "kind": "added",
+          "inputs": [
+            "Powered winch",
+            "Compressor",
+            "Wheelset",
+            "Inverter"
+          ],
+          "outputs": [
+            "Traction unit"
+          ]
+        },
+        {
+          "id": "Linecondenser",
+          "name": "Line Condenser",
+          "kind": "added",
+          "inputs": [
+            "Traction unit",
+            "Cold head",
+            "ServiceKit",
+            "Interferometer"
+          ],
+          "outputs": [
+            "Line condenser"
+          ]
+        },
+        {
+          "id": "Recipe_SingularityCell_C",
+          "name": "Singularity Cell",
+          "kind": "stock",
+          "inputs": [
+            "Desc_SpaceElevatorPart_9_C",
+            "Desc_DarkMatter_C",
+            "Desc_IronPlate_C",
+            "Desc_Cement_C"
+          ],
+          "outputs": [
+            "Desc_SingularityCell_C"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_8_C",
+          "name": "Thermal Propulsion Rocket",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_4_C",
+            "Desc_MotorLightweight_C",
+            "Traction unit",
+            "Desc_ModularFrameFused_C"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_8_C"
+          ]
+        },
+        {
+          "id": "Cloudlouvre",
+          "name": "Intake Louver",
+          "kind": "added",
+          "inputs": [
+            "Sky rudder",
+            "Line condenser",
+            "CellStack"
+          ],
+          "outputs": [
+            "Cloud louvre"
+          ]
+        },
+        {
+          "id": "Recipe_SpaceElevatorPart_11_C",
+          "name": "Ballistic Warp Drive",
+          "kind": "changed",
+          "inputs": [
+            "Desc_SpaceElevatorPart_8_C",
+            "Desc_SingularityCell_C",
+            "Desc_QuantumOscillator_C",
+            "Sky rudder"
+          ],
+          "outputs": [
+            "Desc_SpaceElevatorPart_11_C"
+          ]
+        },
+        {
+          "id": "Cloudengine",
+          "name": "Cloud Engine",
+          "kind": "added",
+          "inputs": [
+            "Cloud louvre",
+            "Desc_PressureConversionCube_C",
+            "Sump pack"
+          ],
+          "outputs": [
+            "Cloud engine"
+          ]
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "ActivatedCarbon": "Activated Carbon",
+    "Alumina": "Alumina",
+    "Aluminium": "Aluminum Alloy",
+    "Axlebox": "Axle Box",
+    "Bearing set": "Bearing Set",
+    "Bleach": "Bleaching Powder",
+    "Brine": "Brine",
+    "Bronze": "Bronze Ingot",
+    "Cable hoist": "Cable Hoist",
+    "CarbonBlack": "Carbon Black",
+    "CarbonBlock": "Carbon Block",
+    "CarbonBrush": "Carbon Brush",
+    "Card stock": "Cardstock",
+    "Casing": "Machine Casing",
+    "Caustic": "Caustic Soda",
+    "CellStack": "Electrode Stack",
+    "CeramicBed": "Porous Ceramic",
+    "Channel": "Iron Channel",
+    "Check valve": "Check Valve",
+    "CleanWafer": "Polished Wafer",
+    "Clinker": "Clinker",
+    "Cloud engine": "Cloud Engine",
+    "Cloud louvre": "Intake Louver",
+    "CoalFines": "Coal Fines",
+    "Coil": "Copper Coil",
+    "Coke": "Foundry Coke",
+    "CokingCoal": "Sized Coal",
+    "Cold head": "Cold Head",
+    "Compressor": "Compressor",
+    "Contact": "Electrical Contact",
+    "Coolant": "Coolant",
+    "Copper": "Copper Anode",
+    "Creosote": "Creosote",
+    "Crush": "Crushed Iron Ore",
+    "Desc_AluminaSolution_C": "Alumina Solution",
+    "Desc_AluminumCasing_C": "Aluminum Casing",
+    "Desc_AluminumIngot_C": "Aluminum Ingot",
+    "Desc_AluminumPlateReinforced_C": "Heat Sink",
+    "Desc_AluminumPlate_C": "Alclad Aluminum Sheet",
+    "Desc_AluminumScrap_C": "Aluminum Scrap",
+    "Desc_Cable_C": "Cable",
+    "Desc_Cement_C": "Concrete",
+    "Desc_CircuitBoardHighSpeed_C": "AI Limiter",
+    "Desc_CircuitBoard_C": "Circuit Board",
+    "Desc_Coal_C": "Coal",
+    "Desc_ComputerSuper_C": "Supercomputer",
+    "Desc_Computer_C": "Computer",
+    "Desc_CoolingSystem_C": "Cooling System",
+    "Desc_CopperDust_C": "Copper Powder",
+    "Desc_CopperIngot_C": "Copper Ingot",
+    "Desc_CopperSheet_C": "Copper Sheet",
+    "Desc_CrystalOscillator_C": "Crystal Oscillator",
+    "Desc_DarkEnergy_C": "Dark Matter Residue",
+    "Desc_DarkMatter_C": "Dark Matter Crystal",
+    "Desc_Diamond_C": "Diamonds",
+    "Desc_ElectromagneticControlRod_C": "Electromagnetic Control Rod",
+    "Desc_FicsiteIngot_C": "Ficsite Ingot",
+    "Desc_FicsiteMesh_C": "Ficsite Trigon",
+    "Desc_GoldIngot_C": "Caterium Ingot",
+    "Desc_HeavyOilResidue_C": "Heavy Oil Residue",
+    "Desc_HighSpeedConnector_C": "High-Speed Connector",
+    "Desc_HighSpeedWire_C": "Quickwire",
+    "Desc_IronIngot_C": "Iron Ingot",
+    "Desc_IronPlateReinforced_C": "Reinforced Iron Plate",
+    "Desc_IronPlate_C": "Iron Plate",
+    "Desc_LiquidFuel_C": "Fuel",
+    "Desc_LiquidOil_C": "Crude Oil",
+    "Desc_ModularFrameFused_C": "Fused Modular Frame",
+    "Desc_ModularFrameHeavy_C": "Heavy Modular Frame",
+    "Desc_ModularFrameLightweight_C": "Radio Control Unit",
+    "Desc_ModularFrame_C": "Modular Frame",
+    "Desc_MotorLightweight_C": "Turbo Motor",
+    "Desc_Motor_C": "Motor",
+    "Desc_NitrogenGas_C": "Nitrogen Gas",
+    "Desc_OreBauxite_C": "Bauxite",
+    "Desc_OreCopper_C": "Copper Ore",
+    "Desc_OreGold_C": "Caterium Ore",
+    "Desc_OreIron_C": "Iron Ore",
+    "Desc_PetroleumCoke_C": "Petroleum Coke",
+    "Desc_Plastic_C": "Plastic",
+    "Desc_PressureConversionCube_C": "Pressure Conversion Cube",
+    "Desc_QuantumEnergy_C": "Excited Photonic Matter",
+    "Desc_QuantumOscillator_C": "Superposition Oscillator",
+    "Desc_QuartzCrystal_C": "Quartz Crystal",
+    "Desc_RawQuartz_C": "Raw Quartz",
+    "Desc_Rotor_C": "Rotor",
+    "Desc_Rubber_C": "Rubber",
+    "Desc_SAMIngot_C": "Reanimated SAM",
+    "Desc_SAM_C": "SAM",
+    "Desc_Silica_C": "Silica",
+    "Desc_SingularityCell_C": "Singularity Cell",
+    "Desc_SpaceElevatorPart_10_C": "Biochemical Sculptor",
+    "Desc_SpaceElevatorPart_11_C": "Ballistic Warp Drive",
+    "Desc_SpaceElevatorPart_12_C": "AI Expansion Server",
+    "Desc_SpaceElevatorPart_1_C": "Smart Plating",
+    "Desc_SpaceElevatorPart_2_C": "Versatile Framework",
+    "Desc_SpaceElevatorPart_3_C": "Automated Wiring",
+    "Desc_SpaceElevatorPart_4_C": "Modular Engine",
+    "Desc_SpaceElevatorPart_5_C": "Adaptive Control Unit",
+    "Desc_SpaceElevatorPart_6_C": "Magnetic Field Generator",
+    "Desc_SpaceElevatorPart_7_C": "Assembly Director System",
+    "Desc_SpaceElevatorPart_8_C": "Thermal Propulsion Rocket",
+    "Desc_SpaceElevatorPart_9_C": "Nuclear Pasta",
+    "Desc_Stator_C": "Stator",
+    "Desc_SteelIngot_C": "Steel Ingot",
+    "Desc_SteelPipe_C": "Steel Pipe",
+    "Desc_SteelPlateReinforced_C": "Encased Industrial Beam",
+    "Desc_SteelPlate_C": "Steel Beam",
+    "Desc_Stone_C": "Limestone",
+    "Desc_Sulfur_C": "Sulfur",
+    "Desc_TemporalProcessor_C": "Neural-Quantum Processor",
+    "Desc_TimeCrystal_C": "Time Crystal",
+    "Desc_Water_C": "Water",
+    "Desc_Wire_C": "Wire",
+    "DigestLiquor": "Digestion Liquor",
+    "DriveShaft": "Splined Shaft",
+    "Drum": "Cable Drum",
+    "Emulsion": "Cutting Fluid",
+    "Escapement": "Escapement",
+    "Etchant": "Etching Solution",
+    "EtchedPanel": "Etched Panel",
+    "Felt": "Felt",
+    "Ferrite": "Ferrite Powder",
+    "Field cage": "Field Winding",
+    "Flywheel": "Flywheel",
+    "Gauze": "Wire Mesh",
+    "Gear": "Gear",
+    "Governor": "Speed Governor",
+    "GraphiteRod": "Graphite Electrode",
+    "GrindingWheel": "Grinding Wheel",
+    "Gypsum": "Gypsum",
+    "Heat stack": "Heat Exchanger",
+    "Insulator": "Ceramic Insulator",
+    "Interferometer": "Interferometer",
+    "Inverter": "Traction Inverter",
+    "Iron": "Iron Billet",
+    "Jacket": "Cooling Jacket",
+    "Kiln gas": "Kiln Gas",
+    "Laminate": "Copper Clad Laminate",
+    "LensBlank": "Lens Blank",
+    "Lift pump": "Lift Pump",
+    "Light oil": "Light Oil",
+    "Line condenser": "Line Condenser",
+    "Magnet": "Permanent Magnet",
+    "Manifold": "Manifold",
+    "MaskFilm": "Dry Film Resist",
+    "MillScale": "Mill Scale",
+    "Mineral pulp": "Mineral Pulp",
+    "MineralSalt": "Mineral Salts",
+    "Motor": "Geared Motor",
+    "OpticalFlat": "Optical Flat",
+    "PackingRing": "Gland Packing",
+    "Pitch": "Binder Pitch",
+    "Powered winch": "Powered Winch",
+    "Pressure bed": "Pressure Plate",
+    "Prism": "Prism",
+    "Quicklime": "Quicklime",
+    "Red sand": "Red Sand",
+    "Refractory": "Firebrick",
+    "Resin": "Resin",
+    "Ribbon": "Copper Strip",
+    "Rich iron": "Iron Concentrate",
+    "Rivets": "Rivets",
+    "RotorStack": "Magnetic Rotor",
+    "Scrap": "Steel Offcuts",
+    "Seal": "Rubber Seal",
+    "ServiceKit": "Maintenance Kit",
+    "Servo board": "Servo Board",
+    "Servo drive": "Servo Drive",
+    "Sheet": "Rolled Sheet",
+    "Sight glass": "Sight Glass",
+    "Sight pack": "Optical Sensor",
+    "Sky rudder": "Control Fin",
+    "Slab": "Steel Slab",
+    "Slew frame": "Rotating Frame",
+    "Slew ring": "Slewing Ring",
+    "Solvent": "Industrial Solvent",
+    "SpentEtchant": "Spent Etchant",
+    "SpentLiquor": "Spent Liquor",
+    "SpentSolvent": "Spent Solvent",
+    "Spindle": "Spindle",
+    "Spring": "Spring",
+    "Steel": "Tool Steel",
+    "StripCoil": "Steel Coil",
+    "Sump pack": "Pump Kit",
+    "SumpOil": "Spent Cutting Fluid",
+    "Survey roll": "Survey Roll",
+    "Switch block": "Switch Module",
+    "Tin": "Tin Ingot",
+    "Tin fines": "Tin Concentrate",
+    "Traction unit": "Traction Unit",
+    "Trestle": "Support Frame",
+    "Trim vane": "Trim Vane",
+    "Trip plate": "Pressure Switch",
+    "Trip relay": "Safety Relay",
+    "Tube": "Iron Tube",
+    "Valve chest": "Valve Block",
+    "Wafer": "Silicon Wafer",
+    "Wheelset": "Wheelset"
+  },
+  "union": {
+    "total": 178,
+    "added": 118,
+    "changed": 29,
+    "stock": 31
+  }
+}

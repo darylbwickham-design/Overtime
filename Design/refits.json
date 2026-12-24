@@ -1,0 +1,627 @@
+{
+  "Breaker": {
+    "refit": "DPRefitBreaker",
+    "delta": {
+      "Drive_Breaker_0": [
+        -608,
+        -513,
+        658
+      ],
+      "Drive_Breaker_1": [
+        588,
+        -569,
+        183
+      ]
+    },
+    "lo": [
+      -799,
+      -586.0529040343379,
+      0
+    ],
+    "hi": [
+      799,
+      593.5,
+      936
+    ],
+    "sample": "Crush"
+  },
+  "Hearth": {
+    "refit": "DPRefitHearth",
+    "delta": {
+      "Drive_Hearth_0": [
+        -247,
+        -513,
+        639
+      ],
+      "Drive_Hearth_1": [
+        220,
+        -569,
+        183
+      ]
+    },
+    "lo": [
+      -399,
+      -586.0529040343379,
+      0
+    ],
+    "hi": [
+      399,
+      593.5,
+      945
+    ],
+    "sample": "Leantin"
+  },
+  "Rollstand": {
+    "refit": "DPRefitRollstand",
+    "added": [
+      {
+        "name": "Drive_Rollstand_80",
+        "label": "Slitting bolster",
+        "pivot": [
+          0,
+          0,
+          175
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "rate": 1,
+        "mode": 40,
+        "phase": 0,
+        "recipes": [
+          "DPMI04",
+          "DPMI12"
+        ]
+      },
+      {
+        "name": "Drive_Rollstand_81",
+        "label": "Slitting comb",
+        "pivot": [
+          0,
+          0,
+          175
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "rate": 1,
+        "mode": 40,
+        "phase": 0,
+        "recipes": [
+          "DPMI04",
+          "DPMI12"
+        ]
+      },
+      {
+        "name": "Drive_Rollstand_82",
+        "label": "Bar blank",
+        "pivot": [
+          0,
+          0,
+          175
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "rate": 1,
+        "mode": 40,
+        "phase": 0,
+        "recipes": [
+          "DPMI04",
+          "DPMI12"
+        ]
+      },
+      {
+        "name": "Drive_Rollstand_83",
+        "label": "Round bars",
+        "pivot": [
+          0,
+          0,
+          175
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "rate": 1,
+        "mode": 40,
+        "phase": 0,
+        "recipes": [
+          "DPMI04"
+        ]
+      },
+      {
+        "name": "Drive_Rollstand_84",
+        "label": "Deformed reinforcing bars",
+        "pivot": [
+          0,
+          0,
+          175
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "rate": 1,
+        "mode": 40,
+        "phase": 0,
+        "recipes": [
+          "DPMI12"
+        ]
+      }
+    ],
+    "delta": {
+      "Drive_Rollstand_0": [
+        -608,
+        -513,
+        658
+      ],
+      "Drive_Rollstand_1": [
+        588,
+        -569,
+        183
+      ]
+    },
+    "lo": [
+      -799.5,
+      -586.0529040343379,
+      0
+    ],
+    "hi": [
+      799,
+      593.5,
+      880
+    ],
+    "sample": "Sheet"
+  },
+  "Toolbench": {
+    "refit": "DPRefitToolbench",
+    "delta": {
+      "Drive_Toolbench_0": [
+        -247,
+        -513,
+        651
+      ],
+      "Drive_Toolbench_1": [
+        220,
+        -569,
+        183
+      ]
+    },
+    "lo": [
+      -399.5,
+      -586.0529040343379,
+      0
+    ],
+    "hi": [
+      399,
+      593.5,
+      808.5
+    ],
+    "sample": "Spindle"
+  },
+  "Fittingtable": {
+    "delta": {},
+    "lo": [
+      -799,
+      -800,
+      0
+    ],
+    "hi": [
+      799,
+      793.5,
+      1114
+    ],
+    "sample": "Trestle"
+  },
+  "Shaker": {
+    "refit": "DPRefitShaker",
+    "delta": {},
+    "lo": [
+      -799,
+      -800,
+      0
+    ],
+    "hi": [
+      799,
+      793.5,
+      928.65
+    ],
+    "sample": "Gravitysplit"
+  },
+  "Alloypot": {
+    "refit": "DPRefitAlloypot",
+    "delta": {},
+    "lo": [
+      -799.5,
+      -800,
+      0
+    ],
+    "hi": [
+      799,
+      793.5,
+      1049.277
+    ],
+    "sample": "Bronze"
+  },
+  "Kiln": {
+    "refit": "DPRefitKiln",
+    "delta": {
+      "Drive_Kiln_0": [
+        -1008,
+        -913,
+        703
+      ],
+      "Drive_Kiln_1": [
+        988,
+        -969,
+        183
+      ]
+    },
+    "lo": [
+      -1199.5,
+      -1000,
+      0
+    ],
+    "hi": [
+      1199.5,
+      993,
+      1550
+    ],
+    "sample": "Clinker"
+  },
+  "Gantry": {
+    "delta": {},
+    "lo": [
+      -1599,
+      -1200,
+      0
+    ],
+    "hi": [
+      1599,
+      1193.5,
+      1761
+    ],
+    "sample": "Compressor"
+  },
+  "Melttower": {
+    "delta": {},
+    "lo": [
+      -799,
+      -800,
+      0
+    ],
+    "hi": [
+      799.5,
+      793,
+      2061
+    ],
+    "sample": "Liquidiron"
+  },
+  "Castingwheel": {
+    "delta": {},
+    "lo": [
+      -799.5,
+      -800,
+      0
+    ],
+    "hi": [
+      799,
+      793.5,
+      882
+    ],
+    "sample": "Continuousiron"
+  },
+  "Still": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      793,
+      1733
+    ],
+    "sample": "Oilsplit"
+  },
+  "Mixer": {
+    "refit": "DPRefitMixer",
+    "delta": {
+      "Drive_Mixer_0": [
+        -608,
+        -913,
+        686
+      ],
+      "Drive_Mixer_1": [
+        588,
+        -969,
+        183
+      ]
+    },
+    "lo": [
+      -799.5,
+      -1000,
+      0
+    ],
+    "hi": [
+      799.5,
+      993,
+      1034
+    ],
+    "sample": "Coolant"
+  },
+  "Cleanbench": {
+    "delta": {},
+    "lo": [
+      -799,
+      -800,
+      0
+    ],
+    "hi": [
+      799,
+      789,
+      1095.8253563910837
+    ],
+    "sample": "Sightpack"
+  },
+  "Wetassembly": {
+    "refit": "DPRefitWetassembly",
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199,
+      792.5,
+      1493.75
+    ],
+    "sample": "Coldhead"
+  },
+  "Washdeck": {
+    "refit": "DPRefitWashdeck",
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -1200,
+      0
+    ],
+    "hi": [
+      1199.5,
+      1193,
+      1069
+    ],
+    "sample": "Alumina"
+  },
+  "Cylindermill": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199,
+      793,
+      1021
+    ],
+    "sample": "Mineralpulp"
+  },
+  "RidgeRotor": {
+    "delta": {},
+    "lo": [
+      -333.68944732764027,
+      -386.05290403433787,
+      0
+    ],
+    "hi": [
+      305.58287138590885,
+      389,
+      1674.5
+    ]
+  },
+  "HighMast": {
+    "delta": {},
+    "lo": [
+      -657.5,
+      -800,
+      0
+    ],
+    "hi": [
+      656,
+      789,
+      2914.5
+    ]
+  },
+  "Settler": {
+    "delta": {},
+    "lo": [
+      -799.5,
+      -800,
+      0
+    ],
+    "hi": [
+      799.5,
+      793,
+      970.74
+    ],
+    "sample": "FeedWater"
+  },
+  "Preheater": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      793,
+      941
+    ],
+    "sample": "FeedHeat"
+  },
+  "Fractionator": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      793,
+      2050
+    ],
+    "sample": "CutCrude"
+  },
+  "Reactor": {
+    "delta": {},
+    "lo": [
+      -799.5,
+      -800,
+      0
+    ],
+    "hi": [
+      799.5,
+      793,
+      1188.21
+    ],
+    "sample": "SaltResin"
+  },
+  "Filler": {
+    "delta": {},
+    "lo": [
+      -799.5,
+      -800,
+      0
+    ],
+    "hi": [
+      799.5,
+      789,
+      1046.5
+    ],
+    "sample": "DPUAciddrum"
+  },
+  "OilMill": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      789,
+      1104
+    ],
+    "sample": "CutBearing"
+  },
+  "Accelerator": {
+    "delta": {},
+    "lo": [
+      -1599.5,
+      -1200,
+      0
+    ],
+    "hi": [
+      1599,
+      1192.5,
+      1504
+    ]
+  },
+  "Transmuter": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      792.5,
+      1649.5
+    ]
+  },
+  "Imprinter": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      789,
+      1330.5
+    ]
+  },
+  "MineHead": {
+    "delta": {},
+    "lo": [
+      -1199.8,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.8,
+      788,
+      1926
+    ],
+    "sample": "MineIron"
+  },
+  "Boiler": {
+    "refit": "DPRefitBoiler",
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      798,
+      1698
+    ],
+    "sample": "CoalSteam"
+  },
+  "SteamTurbine": {
+    "delta": {},
+    "lo": [
+      -1199.5,
+      -800,
+      0
+    ],
+    "hi": [
+      1199.5,
+      798,
+      1217
+    ],
+    "sample": "ExpandSteam"
+  },
+  "Ropeway": {
+    "delta": {},
+    "lo": [
+      -799,
+      -800,
+      0
+    ],
+    "hi": [
+      799,
+      797.5,
+      1628
+    ],
+    "sample": "LiftIronLoad"
+  }
+}

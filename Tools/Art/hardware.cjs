@@ -39,9 +39,9 @@ function guard(x,y,z,a,h,c=6){
  plate([x,y-12,z-h*.16],X,Z,a*.64,h*.44,42);
  plate([x,y-12,z+h*.195],X,Z,a*.46,h*.12,43)
 }
-function port(b,s,i,num,fluid){
- let y=(i-(num-1)/2)*Math.min(275,(b.w-230)/Math.max(1,num-1));
- place([s*b.l/2,y,0],Z,s===1?0:PI,()=>{
+function port(b,s,i,num,fluid,slot=require('./port-layout.cjs').bank(b,s)[i]){
+ const {y,scale}=slot;
+ place([s*b.l/2,y,0],Z,s===1?0:PI,()=>require('./mesh.cjs').across(scale,()=>{
   if(fluid){
    box(-174,0,184,125,221,268,2,22);
    // A recessed annular mounting flange matches the 224 cm pipe frame.
@@ -87,13 +87,16 @@ function port(b,s,i,num,fluid){
   box(-91,0,top,17,184,23,2,4);
   plate([-81,0,top],Y,Z,74,16,32);
   for(let d of pair)box(-81,d*87,top,10,20,10,6)
- })
+ }));
+ return slot;
 }
-function bank(b,s,belts,pipes){
+function bank(b,s,belts,pipes,compact=false){
  const n=belts+pipes;if(!n)return;
- for(let i=0;i<n;i++)port(b,s,i,n,i>=belts);
+ const row=require('./port-layout.cjs').bank(b,s);
+ for(const p of row)port(b,s,p.j,n,p.fluid,p);
+ const centres=row.map(p=>s*p.y).sort((a,b)=>a-b);
  // The sill, cheeks, and roof run all the way to the side skins. There is no separate port block.
- let half=(n-1)*137.5+114,W=b.w/2,wing=Math.max(half+38,W*(n===1?.677:.703));
+ let half=Math.max(...row.map(p=>Math.abs(p.y)+114*(p.scale||1))),W=b.w/2,wing=compact?Math.max(half+83,W*.32):Math.max(half+38,W*(n===1?.677:.703));
  const depth=b.l*.152,top=pipes?367:326;
  const casting=['Hearth','Melttower','Alloypot','Castingwheel','Kiln'].includes(b.id);
  const single=n===1;
@@ -154,7 +157,8 @@ function bank(b,s,belts,pipes){
    plate([-2,0,top+ht*.5],Y,Z,Math.min(143,(wing-r-10)*.63),Math.min(ht-5,46),43);
   }
   for(let i=1;i<n;i++){
-   const y=(i-n/2)*275;
+   if(centres[i]-centres[i-1]<275)continue;
+   const y=(centres[i]+centres[i-1])/2;
    box(-97,y,top*.5+17,162,47,top-36,2,6);
    box(-16,y,top*.5+27,21,27,top-39,1,5);
    for(let z of [75,top-27])box(-8,y,z,10,24,34,6,3);
@@ -163,7 +167,7 @@ function bank(b,s,belts,pipes){
    }
   }
   if(pipes&&belts)for(let i=0;i<belts;i++){
-   const y=s*(i-(n-1)*.5)*275;
+   const y=s*row[i].y;
    box(-107,y,327,187,226,59,2,7);
    plate([-12,y,324],Y,Z,205,44,42)
   }
@@ -231,6 +235,7 @@ function chassis(b,lift){
 }
 
 function controls(b,index,move,lift){
+ const site=require('./district/siting.cjs')(b);
  const {l,w,h}=b,L=l/2,W=w/2;
  const z=Math.min(355,h-64),terminal=W-70;
  box(0,terminal,196,107,87,202,2,12);
@@ -242,7 +247,7 @@ function controls(b,index,move,lift){
  cyl([0,terminal,z+31],21,12,3);
  pipe([[0,terminal,z-60],[0,W-187,z-60],[0,W-187,111],[0,0,111]],10,1,3.3);
  // The clear sliding indicator tracks the actual paused / idle / productive state.
- const x=-L+(l>800?192:153),y=-W+87,signal=Math.min(844,h-145,lift?lift+483:397);
+ const [x,y]=site?.beacon||[-L+(l>800?192:153),-W+87],signal=Math.min(844,h-145,lift?lift+483:397);
  box(x,y,199,67,68,211,1,11);
  box(x,y,284,72,71,43,6,5);
  cyl([x,y,(313+signal)/2],10,signal-273,3,Z,10);
@@ -257,7 +262,7 @@ function controls(b,index,move,lift){
   for(let dz of [-13,13])cyl([x,y,signal+dz],26,5,2,Z,16,20)
  });
  // Pressure gauge, insulated bus terminals, fascia and hood on the operator side.
- const cx=L-(l>800?253:221),cy=-W+95;
+ const [cx,cy]=site?.panel||[L-(l>800?253:221),-W+95];
  box(cx,cy,194,204,101,193,1,13);
  box(cx,cy,269,212,122,63,2,8);
  box(cx,cy,301,215,125,16,6,6);

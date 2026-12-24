@@ -1,0 +1,6 @@
+{
+ "FileVersion":3,"EngineAssociation":"5.6.1-CSS",
+ "DisableEnginePluginsByDefault":true,
+ "Plugins":[{"Name":"ProceduralMeshComponent","Enabled":true},{"Name":"PythonScriptPlugin","Enabled":true}],
+ "Modules":[{"Name":"Lance","Type":"Runtime","LoadingPhase":"Default"}]
+}

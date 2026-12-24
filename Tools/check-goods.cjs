@@ -10,7 +10,11 @@ const pairs=new Map(),bills=new Map();
 for(const r of all){
  if(r.route)continue;
  for(const i in r.i)for(const o in r.o){
-  if(i===o)assert(db.fluid(i)&&r.o[o]<r.i[i],r.id+' returns '+i);
+  if(i===o){
+   if(['DPCTrees','DPCFibreCrop','DPCOilCrop','DPBPropagateTree','DPBPropagateFibre'].includes(r.id)){
+    assert(['DPTreeSeed','DPFibreSeed'].includes(i)&&r.i[i]===1&&r.o[i]===(r.id.startsWith('DPB')?2:1)&&r.i.DPCompost&&r.i.Desc_Water_C,r.id);
+   }else assert(db.fluid(i)&&r.o[o]<r.i[i],r.id+' returns '+i);
+  }
   const k=i+'>'+o;
   if(process.argv.includes('--returns')&&pairs.has(o+'>'+i))console.log('return path',pairs.get(o+'>'+i),r.id,k);
   pairs.set(k,r.id)

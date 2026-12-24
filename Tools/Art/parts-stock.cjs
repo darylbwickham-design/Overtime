@@ -7,14 +7,10 @@ const disc=(z,r,h,c,n=16,hole=0,b=0)=>cyl([0,0,z],r,h,c,Z,n,hole,b);
 const bar=(p,a,r,w,c,segments=12,hole=0)=>cyl(p,r,w,c,a,segments,hole);
 const tag=(x,y,z,w,h,c=43)=>plate([x,y,z],X,Z,w,h,c);
 const mark=(x,y,z,w,h,c=43)=>plate([x,y,z],X,Y,w,h,c);
+const {tensionBand}=require('./strapping.cjs');
 function band(x,w,d,h,c,clip=3){
- // Drawn steel or kraft tape wrapping the pack, with the crimp over the seam.
- for(const s of sides){
-  box(x,s*(d/2+.08),h/2,w,.37,h+.18,c);
-  box(x,0,h/2+s*(h/2+.12),w,d+.48,.34,c);
- }
- box(x,-d*.19,h+.42,w+.58,w*1.46,.46,clip,.12);
- for(const s of sides)box(x,-d*.19+s*w*.46,h+.66,w,.23,.15,1);
+ const r=d/2;
+ tensionBand(x,w,c,[[-r,0],[r,0],[r,h],[-r,h]],clip)
 }
 function oct(w,d,z,q){
  const x=w/2,y=d/2;
@@ -37,11 +33,33 @@ function ingot(k){
  const skin=tin?4:al?12:steel?2:3;
  const shine=al?5:4,bandColor=tin?20:al?8:steel?6:2;
  const [d,h]=tin?[8.3,6.6]:al?[9,9]:steel?[13,10]:[12,7.8];
+ // At both band stations take a convex hull of the actual casting cross sections.
+ const contacts=[];
+ function tie(x,w,col,clip){
+  const pts=contacts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  function hull(seq){
+   const line=[];
+   for(const p of seq){
+    while(line.length>=2){
+     const a=line.at(-2),b=line.at(-1);
+     if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>1e-6)break;
+     line.pop()
+    }
+    line.push(p)
+   }
+   return line.slice(0,-1)
+  }
+  tensionBand(x,w,col,hull(pts).concat(hull(pts.reverse())),clip)
+ }
  function pig(x,y,z,a=0){
   place([x,y,z],Z,a,()=>{
    const draft=steel?.96:al?.93:tin?.79:.81;
-   casting([[0,37,d-.75,1.13],[.55,38,d,1.22,2],[h*.2,38,d,1.22,skin],
-    [h-.72,36,d*draft,1.4,[skin,shine,skin,shine]],[h,34.85,d*draft-1.05,1.04,shine]],skin);
+   const rows=[[0,37,d-.75,1.13],[.55,38,d,1.22,2],[h*.2,38,d,1.22,skin],
+    [h-.72,36,d*draft,1.4,[skin,shine,skin,shine]],[h,34.85,d*draft-1.05,1.04,shine]];
+   casting(rows,skin);
+   for(const [e,,depth] of rows)for(const s of sides)contacts.push([y+s*depth/2,z+e]);
+   if(al)for(const s of sides)contacts.push([y+s*2.61,z+h+.305]);
+   if(z===0&&(tin||steel||k==='Iron'))return;
    for(let dir of sides){
     box(dir*14.5,0,h+.08,1.4,d*draft-1.8,.21,bandColor,.06);
     if(steel)box(dir*11.98,0,h+.08,1,d*draft-1.8,.21,4);
@@ -57,17 +75,17 @@ function ingot(k){
  }
  if(al){
   for(let i=-1;i<=1;i++)pig(0,i*(d+.35),0);
-  for(const s of sides)band(11.5*s,2.8,d*3+.7,h+.32,bandColor);
+  for(const s of sides)tie(11.5*s,2.8,bandColor);
  }else if(tin){
   for(let i=-1;i<=1;i++)pig(0,i*(d+.25),0);
-  for(const s of sides)pig(0,s*(d+.25)*.5,h+.21);
-  for(const s of sides)band(10.7*s,2.5,d*3+.5,2*h+.44,bandColor);
+  for(const s of sides)pig(0,s*(d+.25)*.5,h);
+  for(const s of sides)tie(10.7*s,2.5,bandColor);
  }else{
   for(const s of sides)pig(0,s*(d+.22)*.5,0);
   if(steel){
-   for(const s of sides)pig(0,s*(d+.22)*.5,h+.22);
-   band(8,3.4,2*d+.22,2*h+.48,2,6);
-  }else pig(.48,0,h+.23,-.092);
+   for(const s of sides)pig(0,s*(d+.22)*.5,h);
+   tie(9.6,2.32,2,6);
+  }else pig(.48,0,h,-.092);
  }
 }
 // Split-facet ore nodules. Each sample has its own deterministic fracture and
@@ -141,7 +159,7 @@ function sheet(){
   box(x,y,z+.64,37,25,1.28,3,.24,(i-4)*.004);
   for(const s of sides)box(x,s*12.4+y,z+1.12,35.5,.22,.16,4);
  }
- for(const s of sides)band(11.6*s,2.36,25.75,11.12,1,6);
+ for(const s of sides)band(11.6*s,2.36,25.67,10.94,1,6);
  mark(-1,1.9,11.11,10,4.9,43);
  for(let i=0;i<3;i++)box(-7+i*1.52,-8.8,11.12,1,4,.16,i===2?6:4);
 }
@@ -157,7 +175,7 @@ function channel(){
   }
   for(const d of sides)box(d*19.92,0,1,.27,10.1,1.78,4);
  });
- for(const s of sides)band(s*11.7,2.24,31.8,11.42,6);
+ for(const s of sides)band(s*11.7,2.24,31.76,11.315,6);
  tag(0,-15.96,6,12,5);
 }
 function tubes(){
@@ -415,8 +433,8 @@ function cardstock(){
   box(.44*sin(i*1.6),.25*cos(i*4),z,37.55,26.1,1.47,i%3===0?5:12,.21,.021*sin(i*3.71));
   if(i%3===2)box(0,-13.32,z-.65,34,.19,.25,19);
  }
- band(-10.96,5.66,27.08,13.51,19,17);
- band(11.12,3.21,27.08,13.51,19,17);
+ band(-10.96,5.66,27.04,13.355,19,17);
+ band(11.12,3.21,27.04,13.355,19,17);
  mark(.62,1.1,13.46,11.2,6.53,43);
  for(let j=0;j<5;j++)box(-2.3+1.24*j,-7,13.53,.73,3.6,.14,j%2?8:30);
 }

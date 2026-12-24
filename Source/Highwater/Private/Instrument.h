@@ -15,7 +15,7 @@ public:
  void Construct(const FArguments&,int32 InMode)
  {
   Mode=InMode;
-  const float Width=Mode==2?547.f:464.f;
+  const float Width=Mode==3?542.f:Mode==2?547.f:464.f;
   ChildSlot
   [
    SNew(SBox).WidthOverride(Width).Padding(FMargin(27,66,27,43))
@@ -59,11 +59,11 @@ public:
   };
   Rect(3,5,W,H,FLinearColor(0,0,0,.40));Rect(0,0,W,H,Edge,1);
   Rect(2,2,W-4,H-5,Steel,2);Rect(3,2,W-6,2,Silver,3);
-  Rect(13,12,W-26,30,Orange,3);Rect(13,12,W-26,2,FLinearColor(.97,.58,.21),4);
+  Rect(13,12,W-26,30,Mode==3&&Lights==1?Mint:Orange,3);Rect(13,12,W-26,2,FLinearColor(.97,.58,.21),4);
   Rect(13,47,W-26,H-60,Silver,3);Rect(13,46,W-26,H-60,Edge,4);
   Rect(17,50,W-34,H-69,Glass,5);
-  Label(25,17,Mode==0?TEXT("HW    MACHINE DIAGNOSTICS"):Mode==1?TEXT("HW    PRODUCTION LOG"):TEXT("HW    RADIO   /   ADA"),11,Edge);
-  Label(W-105,19,Mode==0?TEXT("F7    CLOSE"):Mode==1?TEXT("F8    CLOSE"):TEXT("RECEIVING"),9,Edge);
+  Label(25,17,Mode==3?(Lights==1?TEXT("OUTPOST    /    MILESTONES"):TEXT("RIFT    /    PHASE DELIVERIES")):Mode==0?TEXT("HW    MACHINE DIAGNOSTICS"):Mode==1?TEXT("HW    PRODUCTION LOG"):TEXT("HW    RADIO   /   ADA"),11,Edge);
+  Label(W-105,19,Mode==3?TEXT("F8    CLOSE"):Mode==0?TEXT("F7    CLOSE"):Mode==1?TEXT("F8    CLOSE"):TEXT("RECEIVING"),9,Edge);
   for(float X:{8.f,W-8.f})for(float Y:{9.f,H-10.f}){
    Rect(X-4,Y-4,8,8,Edge,3);Rect(X-3,Y-3,6,6,Silver,4);
    Stroke(X-2,Y+2,X+2,Y-2,1.3f,Edge);

@@ -11,6 +11,15 @@ function place(p,axis,angle,fn){
  const prev=local,A=unit(axis),tr=v=>add(p,spin(v,A,angle));
  local={pos:v=>prev?prev.pos(tr(v)):tr(v),dir:v=>prev?prev.dir(spin(v,A,angle)):spin(v,A,angle)};fn();local=prev;
 }
+function across(factor,fn){
+ if(!factor||factor===1)return fn();
+ const prev=local;
+ local={
+  pos:([x,y,z])=>{const p=[x,y*factor,z];return prev?prev.pos(p):p},
+  dir:([x,y,z])=>{const n=unit([x,y/factor,z]);return prev?prev.dir(n):n}
+ };
+ try{return fn()}finally{local=prev}
+}
 function scaled(factor,fn){
  const prev=local;
  local={pos:v=>prev?prev.pos(mul(v,factor)):mul(v,factor),dir:n=>prev?prev.dir(n):n};
@@ -81,6 +90,7 @@ function beam(A,B,width,depth,c,b=0){
 function turn(p,axis,profile,c,seg=16,soft=seg>=10){
  // Preserve toothed, polygonal and keyed sections. Only refine round turned surfaces.
  const radius=Math.max(...profile.map(a=>a[1]));
+ if(beltPart&&process.env.OT_PART_OUT&&soft&&seg>=12&&radius>6)seg=Math.max(seg,32);
  if(soft&&seg>=10&&seg<=32&&radius>=4)seg=Math.max(seg,radius>140?48:radius>48?36:radius>14?24:16);
  const z=unit(axis),[x,y]=frame(z),rad=Array.from({length:seg},(_,i)=>add(mul(x,cos(T*i/seg)),mul(y,sin(T*i/seg))));
  const row=([a,r])=>rad.map(n=>add(add(p,mul(z,a)),mul(n,r)));
@@ -98,6 +108,7 @@ function turn(p,axis,profile,c,seg=16,soft=seg>=10){
  }
 }
 function cyl(p,r,h,c,axis=Z,seg=16,hole=0,b=0){
+ if(beltPart&&process.env.OT_PART_OUT&&!b&&seg>=10&&h>.4&&r>1)b=Math.min(.21,h*.105,(r-hole)*.105);
  let a=h/2;b=Math.min(b,a*.85,(r-hole)*.45);
  if(!(r>hole)||h<=0)throw Error('bad cylinder '+[r,h,hole,b]);
  // Sink a dark Allen recess into both end faces of short hex fasteners.
@@ -146,16 +157,17 @@ function bounds(m){
  return {lo,hi,centre:mix(lo,hi,.5),size:sub(hi,lo)}
 }
 function save(name,m,hull=null){
+ if(name.startsWith('DP'))m.tri=require('./unique-faces.cjs')(m);
  if(!m.tri.length||m.v.length!==m.n.length||m.v.length!==m.uv.length)throw Error('empty '+name);
  for(let i=0;i<m.v.length;i++){
   if(!m.v[i].every(Number.isFinite)||Math.abs(len(m.n[i])-1)>.0001||!m.uv[i].every(x=>x>0&&x<1))throw Error(name+' vertex '+i);
  }
  for(const [i,j,k] of m.tri){
   const cr=cross(sub(m.v[j],m.v[i]),sub(m.v[k],m.v[i]));
-  if(len(cr)<.0000001||dot(cr,add(add(m.n[i],m.n[j]),m.n[k]))>=0)throw Error(name+' inconsistent face '+[i,j,k]);
+  if(len(cr)<.0000001||dot(cr,add(add(m.n[i],m.n[j]),m.n[k]))>=0)throw Error(name+' inconsistent face '+[i,j,k]+' '+JSON.stringify([m.v[i],m.v[j],m.v[k]]));
  }
  let round=v=>v.map(q=>q.map(x=>Math.round(x*1e5)/1e5));
  const file=path.join(raw,'SM_'+name+'.json'),data=JSON.stringify({v:round(m.v),n:round(m.n),uv:round(m.uv),tri:m.tri,hull,planeParents:m.planeParents,charts:m.charts});
  if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==data)fs.writeFileSync(file,data)
 }
-module.exports={stockFinish,scaled,PI,T,X,Y,Z,O,cos,sin,add,sub,mul,dot,cross,len,unit,mix,xy,spin,around,blank,extract,merge,place,face,plate,block,box,frame,beam,turn,cyl,rod,sweep,pipe,ring,bounds,save};
+module.exports={across,stockFinish,scaled,PI,T,X,Y,Z,O,cos,sin,add,sub,mul,dot,cross,len,unit,mix,xy,spin,around,blank,extract,merge,place,face,plate,block,box,frame,beam,turn,cyl,rod,sweep,pipe,ring,bounds,save};

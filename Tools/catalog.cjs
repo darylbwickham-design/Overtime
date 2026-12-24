@@ -113,21 +113,32 @@ require('./network.cjs')(data);
 for(const extra of require('./seams.cjs').extra)items.push({...extra,n:extra.id,fluid:false,uses:[],makes:[],stockUses:[]});
 require('./expedition.cjs')(data);
 require('./patch701.cjs')(data);
+require('./districts.cjs')(data);
+require('./consolidate.cjs')(data);
+require('./production-sections.cjs')(data);
 require('./mam-layout.cjs')(schematics);
 for(const r of recipes)r.title=r.title.replace(/Iron Ingot \(/g,'Iron Billet (');
 for(const s of [...schematics,...data.stock])if(s.text)s.text=s.text.replace(/Iron Ingot \(/g,'Iron Billet (');
 const machineText=require('../Design/machines.json');
 for(const b of buildings){
+ if(b.district)continue;
  assert(machineText[b.id],b.id);
  b.desc=machineText[b.id]+(b.desc.includes('Output amplification disabled')?' Output amplification is disabled to prevent duplicate returns.':'');
 }
 const descriptions=require('../Design/descriptions.json');
 for(const [group,entries] of [['parts',items],['industry',data.industrialProducts]]){
  for(const item of entries){
+  if(item.district)continue;
   item.description=descriptions[group][item.id];
   assert(item.description&&item.description.endsWith('.'),item.id);
   if(item.source&&group==='parts')item.note=item.description;
  }
+}
+if(process.env.OT_BASELINE!=='5'){
+ require('./dev6.cjs')(data);
+ require('./recipe-review.cjs').finalize(data);
+ require('./workshop9.cjs')(data);
+ require('./outpost14.cjs')(data);
 }
 if(require.main===module){fs.writeFileSync(path.join(root,'Design','stock.json'),JSON.stringify(data.stock,null,2));fs.writeFileSync(path.join(root,'Design','campaign.json'),JSON.stringify(data,null,2));console.log(Object.fromEntries(Object.entries(data).map(([k,v])=>[k,Object.keys(v).length])))}
 module.exports=data;

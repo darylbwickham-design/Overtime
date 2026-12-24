@@ -28,7 +28,7 @@ function raster(m,f,paint){
  return z
 }
 function render(m,w=256,eye=[.88,-1.52,.96],ss=w>=720?1:2,ratio=.912){
- const W=w*ss,F=frame(m,eye,W,ratio),L=frame(m,key,Math.max(650,Math.ceil(W*1.35)),.94),light=raster(m,L),maps=m.maps||[make(false)],N=maps[0].N,hd=!!m.maps;
+ const W=w*ss,F=frame(m,eye,W,ratio),L=frame(m,key,Math.max(650,Math.ceil(W*1.35)),.94),light=raster(m,L),maps=m.atlas?[m.atlas]:m.maps||[make(false)],N=maps[0].N,hd=!!m.maps;
  const data=new Float32Array(W*W*5),uv=m.uv,n=m.n;
  const depth=raster(m,F,(q,i,j,k,a,b,c)=>{
   q*=5;
@@ -46,7 +46,13 @@ function render(m,w=256,eye=[.88,-1.52,.96],ss=w>=720?1:2,ratio=.912){
   if(depth[j]<-1e7)continue;
   const y=Math.floor(j/W),x=j-y*W,t=j*5;
   const s=1/Math.sqrt(data[t]*data[t]+data[t+1]*data[t+1]+data[t+2]*data[t+2]);
-  const nx=data[t]*s,ny=data[t+1]*s,nz=data[t+2]*s;
+  let nx=data[t]*s,ny=data[t+1]*s,nz=data[t+2]*s;
+  if(m.atlas){
+   const q=4*((data[t+3]*N|0)+(data[t+4]*N|0)*N),nm=m.atlas.normal;
+   const tx=(nm[q]-128)*.004,ty=(nm[q+1]-128)*.004;
+   nx+=tx*F.r[0]+ty*F.u[0];ny+=tx*F.r[1]+ty*F.u[1];nz+=ty*F.u[2];
+   const l=1/Math.sqrt(nx*nx+ny*ny+nz*nz);nx*=l;ny*=l;nz*=l
+  }
   const D=v=>nx*v[0]+ny*v[1]+nz*v[2],facing=sat(D(E)),edge=(1-facing)**3.2;
   const tile=Math.floor(data[t+3]),{finish,surface}=maps[tile];
   const p=(hd?3:4)*(Math.floor((data[t+3]-tile)*N)+Math.floor(data[t+4]*N)*N);
@@ -62,6 +68,34 @@ function render(m,w=256,eye=[.88,-1.52,.96],ss=w>=720?1:2,ratio=.912){
    const z=depth[j+q[0]+q[1]*W]-depth[j];
    if(z<0||z>W*.21)continue;
    occ+=sat((nr*q[0]+nu*q[1]+z*facing)/Math.sqrt(z*z+q[2]*q[2])-.14)*(1-z/(W*.21));
+  }
+  if(m.atlas){
+   // Horizon, overhead diffusion panel and two vertical strips reflected in the part.
+   const rx=2*facing*nr,rz=2*facing*nz-E[2],ry=2*facing*facing-1;
+   const amb=Math.max(.17,1-occ*.108),fresnel=(1-facing)**4;
+   const blur=.05+.29*rg, sky=sat(.5+rz*1.8);
+   const box=(v,width)=>sat((width+blur-Math.abs(v))/blur);
+   const panel=box(rz-.63,.17)*sat(1.18-rx*.9)*sat(1.3+ry);
+   const strip=box(rx+.63,.063)*sat(.95+rz)*sat(ry+.65);
+   const card=box(rz+.34,.042)*sat(rx+.8);
+   const highlight=shade*Math.pow(sat(D(H)),9+108*(1-rg))+.58*Math.pow(sat(D(K)),25);
+   const env=(.13+sky*.59+.16*rz+(.61*panel+.75*strip+.34*card)*(1.2-rg)+.56*highlight);
+   const diffuse=.37+.17*nz+.62*d*(.12+.88*shade)+.22*sat(D(fill));
+   const gloss=(1-rg)*(.22+.78*mt);
+   const sheen=(gloss*(panel*46+strip*58+card*42)+highlight*(1-rg)*(mt?110:68)+fresnel*(.68+.28*nz)*(45+60*mt));
+   const out=((x/ss|0)+(y/ss|0)*w)*4;
+   for(let k=0;k<3;k++){
+    const albedo=finish[p+k], hue=(k-1)*(.047*(1-d*shade)+.06*sky*mt-.042*d*shade);
+    const lit=albedo*(diffuse+mt*.72*(env-diffuse)+hue)+sheen+5+2*k;
+    let v=amb*lit+em*albedo*.48;
+    if(m.refined){
+     const bounce=(.5-y/W)*.17+(.5-x/W)*.09;
+     const streak=Math.exp(-((rx+.36)**2)*44)*sat(ry+.5)*(.18+.82*sky);
+     v=amb*(lit*(.925+bounce)+mt*(streak*62+card*12)+3)+em*albedo*.45;
+    }
+    sum[out+k]+=v>207?207+48*(1-Math.exp((207-v)/54)):Math.max(0,v)
+   }
+   sum[out+3]++;continue
   }
   const amb=Math.max(.36,1-occ*.085);
   const refl=2*facing*nz-E[2],studio=(.6*Math.exp(-((refl-.42)**2)*31)+.48*Math.exp(-((refl+.36)**2)*80)+.38*sat(refl+.15));
@@ -82,4 +116,4 @@ function render(m,w=256,eye=[.88,-1.52,.96],ss=w>=720?1:2,ratio=.912){
  return bytes
 }
 function draw(m,size,eye,ss,ratio){return png(size,size,render(m,size,eye,ss,ratio))}
-module.exports={draw,render}
+module.exports={draw,render,frame,raster}

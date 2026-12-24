@@ -12,9 +12,9 @@ if(FCString::Strcmp(Key,TEXT("Alloypot"))==0){
  Dock(Owner,Frame,FVector(0,-800,400));return;
 }
 if(FCString::Strcmp(Key,TEXT("Kiln"))==0){
- Ladder(Owner,Frame,0,806,-789,0,400);
- Ladder(Owner,Frame,1,-780,-589,400,937);
- Dock(Owner,Frame,FVector(0,-800,400));return;
+ Ladder(Owner,Frame,0,806,-989,0,400);
+ Ladder(Owner,Frame,1,-780,-789,400,937);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
 }
 if(FCString::Strcmp(Key,TEXT("Gantry"))==0){
  Ladder(Owner,Frame,0,-1206,-1189,0,400);
@@ -36,8 +36,8 @@ if(FCString::Strcmp(Key,TEXT("Still"))==0){
  Dock(Owner,Frame,FVector(0,-800,400));return;
 }
 if(FCString::Strcmp(Key,TEXT("Mixer"))==0){
- Ladder(Owner,Frame,0,-406,-789,0,400);
- Dock(Owner,Frame,FVector(0,-800,400));return;
+ Ladder(Owner,Frame,0,-406,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
 }
 if(FCString::Strcmp(Key,TEXT("Cleanbench"))==0){
  Ladder(Owner,Frame,0,-406,-789,0,400);
@@ -113,4 +113,196 @@ if(FCString::Strcmp(Key,TEXT("SteamTurbine"))==0){
 if(FCString::Strcmp(Key,TEXT("Ropeway"))==0){
  Ladder(Owner,Frame,0,-406,-789,0,400);
  Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPMechanicalAssembler"))==0){
+ Ladder(Owner,Frame,0,-406,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPBlastFurnace"))==0){
+ Ladder(Owner,Frame,0,-337,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPSteelConverter"))==0){
+ Ladder(Owner,Frame,0,337,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPForgingHammer"))==0){
+ Ladder(Owner,Frame,0,-406,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPWheelLathe"))==0){
+ Ladder(Owner,Frame,0,-377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPMatteSmelter"))==0){
+ Ladder(Owner,Frame,0,-337,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPCopperConverter"))==0){
+ Ladder(Owner,Frame,0,337,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPContinuousCaster"))==0){
+ Ladder(Owner,Frame,0,377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPLimeSlaker"))==0){
+ Ladder(Owner,Frame,0,303,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPClinkerCooler"))==0){
+ Ladder(Owner,Frame,0,377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPCementMill"))==0){
+ Ladder(Owner,Frame,0,-318,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPPrecastBed"))==0){
+ Ladder(Owner,Frame,0,-476,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPSlagGranulator"))==0){
+ Ladder(Owner,Frame,0,-303,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPTunnelKiln"))==0){
+ Ladder(Owner,Frame,0,-406,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPGlassFurnace"))==0){
+ Ladder(Owner,Frame,0,-337,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPFloatBath"))==0){
+ Ladder(Owner,Frame,0,-347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPAnnealingLehr"))==0){
+ Ladder(Owner,Frame,0,-377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPFibreBushing"))==0){
+ Ladder(Owner,Frame,0,-318,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPTimberSplitter"))==0){
+ Ladder(Owner,Frame,0,377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPPropagationNursery"))==0){
+ Ladder(Owner,Frame,0,-318,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPPaperMill"))==0){
+ Ladder(Owner,Frame,0,-377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPFilterPress"))==0){
+ Ladder(Owner,Frame,0,347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPSettlingTank"))==0){
+ Ladder(Owner,Frame,0,-303,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPCokeOvenBattery"))==0){
+ Ladder(Owner,Frame,0,-406,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPGasScrubber"))==0){
+ Ladder(Owner,Frame,0,331,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPTarStill"))==0){
+ Ladder(Owner,Frame,0,331,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPRecoveryBoiler"))==0){
+ Ladder(Owner,Frame,0,-331,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPProcessReactor"))==0){
+ Ladder(Owner,Frame,0,-347,-1189,0,400);
+ Dock(Owner,Frame,FVector(0,-1200,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPAcidPlant"))==0){
+ Ladder(Owner,Frame,0,-347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPSolventStill"))==0){
+ Ladder(Owner,Frame,0,-347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPFibreGrader"))==0){
+ Ladder(Owner,Frame,0,-377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPPulpDigester"))==0){
+ Ladder(Owner,Frame,0,303,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPFeedHeater"))==0){
+ Ladder(Owner,Frame,0,-347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPFractionatingColumn"))==0){
+ Ladder(Owner,Frame,0,331,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPRubberCalender"))==0){
+ Ladder(Owner,Frame,0,-377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPCoilWinder"))==0){
+ Ladder(Owner,Frame,0,377,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPPrecisionAssembler"))==0){
+ Ladder(Owner,Frame,0,-296,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPCalibrationBench"))==0){
+ Ladder(Owner,Frame,0,296,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPEtchingLine"))==0){
+ Ladder(Owner,Frame,0,-347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPElectrolyticRecoveryCell"))==0){
+ Ladder(Owner,Frame,0,347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPAirCompressor"))==0){
+ Ladder(Owner,Frame,0,347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPAirCondenser"))==0){
+ Ladder(Owner,Frame,0,347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPSurfaceCondenser"))==0){
+ Ladder(Owner,Frame,0,-347,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPCoolingTower"))==0){
+ Ladder(Owner,Frame,0,303,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPPressureSwingSeparator"))==0){
+ Ladder(Owner,Frame,0,331,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPWorkshopBench"))==0){
+ Ladder(Owner,Frame,0,296,-789,0,400);
+ Dock(Owner,Frame,FVector(0,-800,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPTransportWorkshop"))==0){
+ Ladder(Owner,Frame,0,476,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
+}
+if(FCString::Strcmp(Key,TEXT("DPRailServiceDepot"))==0){
+ Ladder(Owner,Frame,0,-576,-989,0,400);
+ Dock(Owner,Frame,FVector(0,-1000,400));return;
 }

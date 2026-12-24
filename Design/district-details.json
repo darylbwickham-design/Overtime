@@ -1,0 +1,1977 @@
+{
+  "DPMechanicalAssembler": {
+    "baseStyle": "skid",
+    "foundation": "raft 319 4 0",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -1000,
+        0
+      ],
+      "hi": [
+        799.8,
+        984,
+        1014
+      ],
+      "centre": [
+        0.14999999999997726,
+        -8,
+        507
+      ],
+      "size": [
+        1599.3,
+        1984,
+        1014
+      ]
+    },
+    "tri": 66860,
+    "sample": "DPMI17",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Index pallet",
+      "Installed piece 0",
+      "Installed piece 1",
+      "Head carriage",
+      "Placement spindle",
+      "Work clamp -1",
+      "Work clamp 1"
+    ],
+    "empty": []
+  },
+  "DPBlastFurnace": {
+    "baseStyle": "hearth",
+    "foundation": "buttress 401 8 -78",
+    "bounds": {
+      "lo": [
+        -900.5,
+        -800,
+        0
+      ],
+      "hi": [
+        900.5,
+        799.5,
+        2730
+      ],
+      "centre": [
+        0,
+        -0.25,
+        1365
+      ],
+      "size": [
+        1801,
+        1599.5,
+        2730
+      ]
+    },
+    "tri": 78846,
+    "sample": "DPMI19",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Ore skip",
+      "Graded charge",
+      "Tap stream",
+      "Rising cast pool",
+      "Casting ejector",
+      "Cooled casting"
+    ],
+    "empty": []
+  },
+  "DPSteelConverter": {
+    "baseStyle": "hearth",
+    "foundation": "pot 380 4 -24",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        800.5,
+        799.5,
+        2130
+      ],
+      "centre": [
+        0,
+        -0.25,
+        1065
+      ],
+      "size": [
+        1601,
+        1599.5,
+        2130
+      ]
+    },
+    "tri": 62940,
+    "sample": "DPMI21",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Trunnion vessel",
+      "Retractable lance",
+      "Tap stream",
+      "Rising cast pool",
+      "Casting ejector",
+      "Cooled casting",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPForgingHammer": {
+    "baseStyle": "skid",
+    "foundation": "anvil 312 3 0",
+    "bounds": {
+      "lo": [
+        -799.8000000000001,
+        -800,
+        0
+      ],
+      "hi": [
+        799.8,
+        784,
+        1549
+      ],
+      "centre": [
+        -1.1368683772161603e-13,
+        -8,
+        774.5
+      ],
+      "size": [
+        1599.6,
+        1584,
+        1549
+      ]
+    },
+    "tri": 64478,
+    "sample": "DPMI23",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Guided tool",
+      "Supported stock",
+      "Hydraulic ram",
+      "Scale break 0",
+      "Scale break 1",
+      "Scale break 2"
+    ],
+    "empty": []
+  },
+  "DPWheelLathe": {
+    "baseStyle": "race",
+    "foundation": "pot 285 4 80",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        956
+      ],
+      "centre": [
+        0,
+        -8,
+        478
+      ],
+      "size": [
+        1598,
+        1584,
+        956
+      ]
+    },
+    "tri": 55272,
+    "sample": "DPMI25",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Chuck and blank",
+      "Tailstock",
+      "Tool slide",
+      "Cut swarf"
+    ],
+    "empty": []
+  },
+  "DPMatteSmelter": {
+    "baseStyle": "hearth",
+    "foundation": "buttress 318 6 -121",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        800.5,
+        799.5,
+        1730
+      ],
+      "centre": [
+        0,
+        -0.25,
+        865
+      ],
+      "size": [
+        1601,
+        1599.5,
+        1730
+      ]
+    },
+    "tri": 74456,
+    "sample": "DPMC07",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Ore skip",
+      "Graded charge",
+      "Tap stream",
+      "Rising cast pool",
+      "Casting ejector",
+      "Cooled casting"
+    ],
+    "empty": []
+  },
+  "DPCopperConverter": {
+    "baseStyle": "hearth",
+    "foundation": "pot 343 5 -49",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        800.5,
+        799.5,
+        1330
+      ],
+      "centre": [
+        0,
+        -0.25,
+        665
+      ],
+      "size": [
+        1601,
+        1599.5,
+        1330
+      ]
+    },
+    "tri": 59264,
+    "sample": "DPMC08",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Trunnion vessel",
+      "Retractable lance",
+      "Tap stream",
+      "Rising cast pool",
+      "Casting ejector",
+      "Cooled casting"
+    ],
+    "empty": []
+  },
+  "DPContinuousCaster": {
+    "baseStyle": "race",
+    "foundation": "rail 315 5 49",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        864.5
+      ],
+      "centre": [
+        0,
+        -8,
+        432.25
+      ],
+      "size": [
+        1598,
+        1584,
+        864.5
+      ]
+    },
+    "tri": 65138,
+    "sample": "DPMC09",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Tap stream",
+      "Rising cast pool",
+      "Casting ejector",
+      "Cooled casting",
+      "Driven roll",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPLimeSlaker": {
+    "baseStyle": "basin",
+    "foundation": "ring 308 6 -48",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1077.795
+      ],
+      "centre": [
+        0,
+        -0.25,
+        538.8975
+      ],
+      "size": [
+        1598,
+        1599.5,
+        1077.795
+      ]
+    },
+    "tri": 60106,
+    "sample": "DPML05",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Batch level",
+      "Feed jet",
+      "Mixer gearbox",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPClinkerCooler": {
+    "baseStyle": "race",
+    "foundation": "rail 296 4 70",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        952
+      ],
+      "centre": [
+        0,
+        -8,
+        476
+      ],
+      "size": [
+        1598,
+        1584,
+        952
+      ]
+    },
+    "tri": 55748,
+    "sample": "DPML09",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Metering gate",
+      "Impeller",
+      "Impeller",
+      "Travelling grate"
+    ],
+    "empty": []
+  },
+  "DPCementMill": {
+    "baseStyle": "hopper",
+    "foundation": "trestle 302 2 0",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        800.5,
+        784,
+        1011
+      ],
+      "centre": [
+        0,
+        -8,
+        505.5
+      ],
+      "size": [
+        1601,
+        1584,
+        1011
+      ]
+    },
+    "tri": 53766,
+    "sample": "DPML10",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Barrel and ring gear",
+      "Tumbling charge"
+    ],
+    "empty": []
+  },
+  "DPPrecastBed": {
+    "baseStyle": "bridge",
+    "foundation": "raft 365 3 -6",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        967.5
+      ],
+      "centre": [
+        0,
+        -8,
+        483.75
+      ],
+      "size": [
+        1598,
+        1584,
+        967.5
+      ]
+    },
+    "tri": 46190,
+    "sample": "DPML13",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Concrete spreader",
+      "Pour",
+      "Filled mould"
+    ],
+    "empty": []
+  },
+  "DPSlagGranulator": {
+    "baseStyle": "basin",
+    "foundation": "pot 311 6 -75",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        982
+      ],
+      "centre": [
+        0,
+        -0.25,
+        491
+      ],
+      "size": [
+        1598,
+        1599.5,
+        982
+      ]
+    },
+    "tri": 76020,
+    "sample": "DPML15",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Batch level",
+      "Feed jet",
+      "Mixer gearbox",
+      "Process level 0",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPTunnelKiln": {
+    "baseStyle": "skid",
+    "foundation": "anvil 352 5 0",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -800,
+        0
+      ],
+      "hi": [
+        799.8,
+        784,
+        1084
+      ],
+      "centre": [
+        0.14999999999997726,
+        -8,
+        542
+      ],
+      "size": [
+        1599.3,
+        1584,
+        1084
+      ]
+    },
+    "tri": 57896,
+    "sample": "DPMK05",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Metering gate",
+      "Travelling grate"
+    ],
+    "empty": []
+  },
+  "DPGlassFurnace": {
+    "baseStyle": "hearth",
+    "foundation": "buttress 344 4 13",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        500,
+        799.5,
+        1177
+      ],
+      "centre": [
+        -150.25,
+        -0.25,
+        588.5
+      ],
+      "size": [
+        1300.5,
+        1599.5,
+        1177
+      ]
+    },
+    "tri": 60212,
+    "sample": "DPMQ05",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Process level 0",
+      "Process level 0",
+      "Ore skip",
+      "Graded charge"
+    ],
+    "empty": []
+  },
+  "DPFloatBath": {
+    "baseStyle": "header",
+    "foundation": "raft 295 5 0",
+    "bounds": {
+      "lo": [
+        -528,
+        -800,
+        0
+      ],
+      "hi": [
+        528,
+        799.5,
+        1041
+      ],
+      "centre": [
+        0,
+        -0.25,
+        520.5
+      ],
+      "size": [
+        1056,
+        1599.5,
+        1041
+      ]
+    },
+    "tri": 56642,
+    "sample": "DPMQ06",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Driven roll",
+      "Unworked feed",
+      "Continuous web",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPAnnealingLehr": {
+    "baseStyle": "race",
+    "foundation": "rail 302 6 0",
+    "bounds": {
+      "lo": [
+        -528,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1041
+      ],
+      "centre": [
+        135.5,
+        -0.25,
+        520.5
+      ],
+      "size": [
+        1327,
+        1599.5,
+        1041
+      ]
+    },
+    "tri": 66168,
+    "sample": "DPMQ07",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Product",
+      "Driven roll",
+      "Unworked feed",
+      "Continuous web",
+      "Impeller"
+    ],
+    "empty": []
+  },
+  "DPFibreBushing": {
+    "baseStyle": "hopper",
+    "foundation": "trestle 305 3 -100",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        800.5,
+        799.5,
+        1057.5
+      ],
+      "centre": [
+        0,
+        -0.25,
+        528.75
+      ],
+      "size": [
+        1601,
+        1599.5,
+        1057.5
+      ]
+    },
+    "tri": 65532,
+    "sample": "DPMQ10",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Take-up mandrel",
+      "Laid winding",
+      "Traverse eye",
+      "Drawn filament"
+    ],
+    "empty": []
+  },
+  "DPTimberSplitter": {
+    "baseStyle": "race",
+    "foundation": "rail 238 4 46",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        864.5
+      ],
+      "centre": [
+        0,
+        -8,
+        432.25
+      ],
+      "size": [
+        1598,
+        1584,
+        864.5
+      ]
+    },
+    "tri": 59546,
+    "sample": "DPCFieldWood",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Hydraulic pusher",
+      "Split log half",
+      "Split log half"
+    ],
+    "empty": []
+  },
+  "DPPropagationNursery": {
+    "baseStyle": "hopper",
+    "foundation": "raft 392 4 0",
+    "bounds": {
+      "lo": [
+        -800.5,
+        -800,
+        0
+      ],
+      "hi": [
+        800.5,
+        799.5,
+        1067
+      ],
+      "centre": [
+        0,
+        -0.25,
+        533.5
+      ],
+      "size": [
+        1601,
+        1599.5,
+        1067
+      ]
+    },
+    "tri": 65190,
+    "sample": "DPCTrees",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Seedling -1/-3",
+      "Seedling -1/-2",
+      "Seedling -1/-1",
+      "Seedling -1/0",
+      "Seedling -1/1",
+      "Seedling -1/2",
+      "Seedling -1/3",
+      "Seedling 1/-3",
+      "Seedling 1/-2",
+      "Seedling 1/-1",
+      "Seedling 1/0",
+      "Seedling 1/1",
+      "Seedling 1/2",
+      "Seedling 1/3",
+      "Harvest bar",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPPaperMill": {
+    "baseStyle": "race",
+    "foundation": "rail 339 5 -20",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        1041
+      ],
+      "centre": [
+        0,
+        -8,
+        520.5
+      ],
+      "size": [
+        1598,
+        1584,
+        1041
+      ]
+    },
+    "tri": 63996,
+    "sample": "DPCPaper",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Driven roll",
+      "Unworked feed",
+      "Continuous web",
+      "Shear crosshead",
+      "Cut length",
+      "Transfer shoe",
+      "Transfer shoe"
+    ],
+    "empty": []
+  },
+  "DPFilterPress": {
+    "baseStyle": "header",
+    "foundation": "rail 286 3 7",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        930
+      ],
+      "centre": [
+        0,
+        -0.25,
+        465
+      ],
+      "size": [
+        1598,
+        1599.5,
+        930
+      ]
+    },
+    "tri": 65700,
+    "sample": "DPCSeedOil",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Filter plate 0",
+      "Filter plate 1",
+      "Filter plate 2",
+      "Filter plate 3",
+      "Filter plate 4",
+      "Filter plate 5",
+      "Filter plate 6",
+      "Filter plate 7",
+      "Filter piston",
+      "Released cake",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPSettlingTank": {
+    "baseStyle": "basin",
+    "foundation": "ring 425 10 -43",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -1000,
+        0
+      ],
+      "hi": [
+        799.5,
+        999.5,
+        960
+      ],
+      "centre": [
+        0,
+        -0.25,
+        480
+      ],
+      "size": [
+        1599,
+        1999.5,
+        960
+      ]
+    },
+    "tri": 85792,
+    "sample": "DPCOilyWater",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Batch level",
+      "Feed jet",
+      "Rake arms",
+      "Process level 0",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPCokeOvenBattery": {
+    "baseStyle": "skid",
+    "foundation": "anvil 382 6 13",
+    "bounds": {
+      "lo": [
+        -799.8000000000001,
+        -800,
+        0
+      ],
+      "hi": [
+        799.5,
+        784,
+        1368
+      ],
+      "centre": [
+        -0.14999999999997726,
+        -8,
+        684
+      ],
+      "size": [
+        1599.3000000000002,
+        1584,
+        1368
+      ]
+    },
+    "tri": 64498,
+    "sample": "DPCCoke",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Oven door 0",
+      "Oven door 1",
+      "Oven door 2",
+      "Oven door 3",
+      "Oven door 4"
+    ],
+    "empty": []
+  },
+  "DPGasScrubber": {
+    "baseStyle": "tower",
+    "foundation": "buttress 327 5 0",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -800,
+        0
+      ],
+      "hi": [
+        799.5,
+        799.5,
+        1588.465
+      ],
+      "centre": [
+        0,
+        -0.25,
+        794.2325
+      ],
+      "size": [
+        1599,
+        1599.5,
+        1588.465
+      ]
+    },
+    "tri": 92464,
+    "sample": "DPCGasScrub",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Process level 0",
+      "Valve stem",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPTarStill": {
+    "baseStyle": "tower",
+    "foundation": "bund 440 3 -62",
+    "bounds": {
+      "lo": [
+        -596,
+        -1000,
+        0
+      ],
+      "hi": [
+        799.5,
+        999.5,
+        1588.465
+      ],
+      "centre": [
+        101.75,
+        -0.25,
+        794.2325
+      ],
+      "size": [
+        1395.5,
+        1999.5,
+        1588.465
+      ]
+    },
+    "tri": 100066,
+    "sample": "DPCTarDistill",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Product",
+      "Process level 0",
+      "Valve stem",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPRecoveryBoiler": {
+    "baseStyle": "tower",
+    "foundation": "buttress 366 6 -74",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -800,
+        0
+      ],
+      "hi": [
+        799.5,
+        799.5,
+        1979
+      ],
+      "centre": [
+        0,
+        -0.25,
+        989.5
+      ],
+      "size": [
+        1599,
+        1599.5,
+        1979
+      ]
+    },
+    "tri": 81736,
+    "sample": "DPCTarHeat",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Product",
+      "Firebox 0",
+      "Firebox 1",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPProcessReactor": {
+    "baseStyle": "header",
+    "foundation": "bund 529 4 46",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -1200,
+        0
+      ],
+      "hi": [
+        799.5,
+        1199.5,
+        1139
+      ],
+      "centre": [
+        0,
+        -0.25,
+        569.5
+      ],
+      "size": [
+        1599,
+        2399.5,
+        1139
+      ]
+    },
+    "tri": 120482,
+    "sample": "DPCCreosote",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Batch level",
+      "Feed jet",
+      "Mixer gearbox",
+      "Process level 0",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPAcidPlant": {
+    "baseStyle": "header",
+    "foundation": "bund 396 3 38",
+    "bounds": {
+      "lo": [
+        -588,
+        -800,
+        0
+      ],
+      "hi": [
+        566,
+        799.5,
+        1988.465
+      ],
+      "centre": [
+        -11,
+        -0.25,
+        994.2325
+      ],
+      "size": [
+        1154,
+        1599.5,
+        1988.465
+      ]
+    },
+    "tri": 85138,
+    "sample": "DPCGasAcid",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Process level 0",
+      "Valve stem",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPSolventStill": {
+    "baseStyle": "header",
+    "foundation": "bund 358 2 -48",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1388.465
+      ],
+      "centre": [
+        0,
+        -0.25,
+        694.2325
+      ],
+      "size": [
+        1598,
+        1599.5,
+        1388.465
+      ]
+    },
+    "tri": 84150,
+    "sample": "DPCWoodResin",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Process level 0",
+      "Valve stem",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPFibreGrader": {
+    "baseStyle": "race",
+    "foundation": "trestle 316 4 -60",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        952
+      ],
+      "centre": [
+        0,
+        -8,
+        476
+      ],
+      "size": [
+        1598,
+        1584,
+        952
+      ]
+    },
+    "tri": 63592,
+    "sample": "DPCFibreGrade",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Metering gate",
+      "Inclined vibrating screen",
+      "Screen fraction 0",
+      "Screen fraction 1",
+      "Screen fraction 2"
+    ],
+    "empty": []
+  },
+  "DPPulpDigester": {
+    "baseStyle": "basin",
+    "foundation": "pot 347 8 -42",
+    "bounds": {
+      "lo": [
+        -799.5,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1988.465
+      ],
+      "centre": [
+        -0.25,
+        -0.25,
+        994.2325
+      ],
+      "size": [
+        1598.5,
+        1599.5,
+        1988.465
+      ]
+    },
+    "tri": 88520,
+    "sample": "DPCKraft",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Process level 0",
+      "Valve stem",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPFeedHeater": {
+    "baseStyle": "header",
+    "foundation": "bund 311 2 36",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1000
+      ],
+      "centre": [
+        0,
+        -0.25,
+        500
+      ],
+      "size": [
+        1598,
+        1599.5,
+        1000
+      ]
+    },
+    "tri": 82260,
+    "sample": "DPCDesiccantRegen",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Process level 0",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPFractionatingColumn": {
+    "baseStyle": "tower",
+    "foundation": "buttress 432 8 -93",
+    "bounds": {
+      "lo": [
+        -588.5854123440054,
+        -800,
+        0
+      ],
+      "hi": [
+        799.5,
+        799.5,
+        2788.465
+      ],
+      "centre": [
+        105.45729382799732,
+        -0.25,
+        1394.2325
+      ],
+      "size": [
+        1388.0854123440054,
+        1599.5,
+        2788.465
+      ]
+    },
+    "tri": 104268,
+    "sample": "DPCDistill",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Process level 0",
+      "Valve stem",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPRubberCalender": {
+    "baseStyle": "race",
+    "foundation": "rail 310 2 -48",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1041
+      ],
+      "centre": [
+        0,
+        -0.25,
+        520.5
+      ],
+      "size": [
+        1598,
+        1599.5,
+        1041
+      ]
+    },
+    "tri": 63576,
+    "sample": "DPCRubber",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Driven roll",
+      "Unworked feed",
+      "Continuous web",
+      "Shear crosshead",
+      "Cut length",
+      "Transfer shoe",
+      "Transfer shoe"
+    ],
+    "empty": []
+  },
+  "DPCoilWinder": {
+    "baseStyle": "race",
+    "foundation": "rail 243 3 -4",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        918
+      ],
+      "centre": [
+        0,
+        -0.25,
+        459
+      ],
+      "size": [
+        1598,
+        1599.5,
+        918
+      ]
+    },
+    "tri": 71236,
+    "sample": "DPAWoundCoil",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Take-up mandrel",
+      "Laid winding",
+      "Traverse eye",
+      "Drawn filament"
+    ],
+    "empty": []
+  },
+  "DPPrecisionAssembler": {
+    "baseStyle": "cell",
+    "foundation": "pod 377 4 0",
+    "bounds": {
+      "lo": [
+        -799,
+        -1000,
+        0
+      ],
+      "hi": [
+        799,
+        984,
+        995
+      ],
+      "centre": [
+        0,
+        -8,
+        497.5
+      ],
+      "size": [
+        1598,
+        1984,
+        995
+      ]
+    },
+    "tri": 52164,
+    "sample": "DPARelay",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Index pallet",
+      "Installed piece 0",
+      "Installed piece 1",
+      "Installed piece 2",
+      "Head carriage",
+      "Placement spindle",
+      "Work clamp -1",
+      "Work clamp 1"
+    ],
+    "empty": []
+  },
+  "DPCalibrationBench": {
+    "baseStyle": "cell",
+    "foundation": "pod 256 3 68",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        1014
+      ],
+      "centre": [
+        0,
+        -8,
+        507
+      ],
+      "size": [
+        1598,
+        1584,
+        1014
+      ]
+    },
+    "tri": 46274,
+    "sample": "DPAInstrument",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Index pallet",
+      "Installed piece 0",
+      "Installed piece 1",
+      "Installed piece 2",
+      "Head carriage",
+      "Placement spindle",
+      "Work clamp -1",
+      "Work clamp 1"
+    ],
+    "empty": []
+  },
+  "DPEtchingLine": {
+    "baseStyle": "header",
+    "foundation": "bund 354 4 -36",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1011
+      ],
+      "centre": [
+        0,
+        -0.25,
+        505.5
+      ],
+      "size": [
+        1598,
+        1599.5,
+        1011
+      ]
+    },
+    "tri": 63016,
+    "sample": "DPAEtchPanel",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Electrode rack",
+      "Copper deposition -1",
+      "Copper deposition 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Process level 1"
+    ],
+    "empty": []
+  },
+  "DPElectrolyticRecoveryCell": {
+    "baseStyle": "header",
+    "foundation": "bund 383 5 0",
+    "bounds": {
+      "lo": [
+        -588,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        1011
+      ],
+      "centre": [
+        105.5,
+        -0.25,
+        505.5
+      ],
+      "size": [
+        1387,
+        1599.5,
+        1011
+      ]
+    },
+    "tri": 68696,
+    "sample": "DPAEtchantRecovery",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Product",
+      "Electrode rack",
+      "Copper deposition -1",
+      "Copper deposition 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Process level 1"
+    ],
+    "empty": []
+  },
+  "DPAirCompressor": {
+    "baseStyle": "header",
+    "foundation": "trestle 262 3 33",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        799.5,
+        994
+      ],
+      "centre": [
+        0,
+        -0.25,
+        497
+      ],
+      "size": [
+        1598,
+        1599.5,
+        994
+      ]
+    },
+    "tri": 68056,
+    "sample": "DPUDesiccantuse",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Process level 0",
+      "Piston -1",
+      "Piston 0",
+      "Piston 1"
+    ],
+    "empty": []
+  },
+  "DPAirCondenser": {
+    "baseStyle": "header",
+    "foundation": "raft 328 4 3",
+    "bounds": {
+      "lo": [
+        -525,
+        -800,
+        0
+      ],
+      "hi": [
+        531,
+        799.5,
+        864.5
+      ],
+      "centre": [
+        3,
+        -0.25,
+        432.25
+      ],
+      "size": [
+        1056,
+        1599.5,
+        864.5
+      ]
+    },
+    "tri": 60528,
+    "sample": "DPUExhaustvent",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Impeller",
+      "Impeller",
+      "Impeller",
+      "Impeller",
+      "Process level 0"
+    ],
+    "empty": []
+  },
+  "DPSurfaceCondenser": {
+    "baseStyle": "header",
+    "foundation": "bund 346 3 90",
+    "bounds": {
+      "lo": [
+        -588,
+        -800,
+        0
+      ],
+      "hi": [
+        618,
+        799.5,
+        1020
+      ],
+      "centre": [
+        15,
+        -0.25,
+        510
+      ],
+      "size": [
+        1206,
+        1599.5,
+        1020
+      ]
+    },
+    "tri": 87744,
+    "sample": "DPUCondenser",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Process level 1",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPCoolingTower": {
+    "baseStyle": "basin",
+    "foundation": "ring 432 12 0",
+    "bounds": {
+      "lo": [
+        -588,
+        -800,
+        0
+      ],
+      "hi": [
+        799.5,
+        799.5,
+        2270
+      ],
+      "centre": [
+        105.75,
+        -0.25,
+        1135
+      ],
+      "size": [
+        1387.5,
+        1599.5,
+        2270
+      ]
+    },
+    "tri": 69652,
+    "sample": "DPUTower",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Impeller",
+      "Water curtain -3",
+      "Water curtain -2",
+      "Water curtain -1",
+      "Water curtain 0",
+      "Water curtain 1",
+      "Water curtain 2",
+      "Water curtain 3"
+    ],
+    "empty": []
+  },
+  "DPPressureSwingSeparator": {
+    "baseStyle": "tower",
+    "foundation": "bund 326 2 0",
+    "bounds": {
+      "lo": [
+        -528,
+        -800,
+        0
+      ],
+      "hi": [
+        799.5,
+        799.5,
+        1337.795
+      ],
+      "centre": [
+        135.75,
+        -0.25,
+        668.8975
+      ],
+      "size": [
+        1327.5,
+        1599.5,
+        1337.795
+      ]
+    },
+    "tri": 67272,
+    "sample": "DPUSwing",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Process level 1",
+      "Process level 0",
+      "Process level 1",
+      "Valve stem",
+      "Process level 0",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem",
+      "Valve stem"
+    ],
+    "empty": []
+  },
+  "DPWorkshopBench": {
+    "baseStyle": "cell",
+    "foundation": "pod 237 3 -77",
+    "bounds": {
+      "lo": [
+        -799,
+        -800,
+        0
+      ],
+      "hi": [
+        799,
+        784,
+        995
+      ],
+      "centre": [
+        0,
+        -8,
+        497.5
+      ],
+      "size": [
+        1598,
+        1584,
+        995
+      ]
+    },
+    "tri": 47380,
+    "sample": "DPACompass",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Index pallet",
+      "Installed piece 0",
+      "Installed piece 1",
+      "Head carriage",
+      "Placement spindle",
+      "Work clamp -1",
+      "Work clamp 1"
+    ],
+    "empty": []
+  },
+  "DPTransportWorkshop": {
+    "baseStyle": "bridge",
+    "foundation": "pier 447 3 0",
+    "bounds": {
+      "lo": [
+        -799,
+        -1000,
+        0
+      ],
+      "hi": [
+        799,
+        984,
+        963.5
+      ],
+      "centre": [
+        0,
+        -8,
+        481.75
+      ],
+      "size": [
+        1598,
+        1984,
+        963.5
+      ]
+    },
+    "tri": 59460,
+    "sample": "DPUTruck",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Bridge",
+      "Bogies -1",
+      "Bogies 1",
+      "Suspension -1",
+      "Suspension 1",
+      "Lifting yoke",
+      "Suspended assembly"
+    ],
+    "empty": []
+  },
+  "DPRailServiceDepot": {
+    "baseStyle": "bridge",
+    "foundation": "pier 404 4 0",
+    "bounds": {
+      "lo": [
+        -899,
+        -1000,
+        0
+      ],
+      "hi": [
+        899,
+        984,
+        1063.5
+      ],
+      "centre": [
+        0,
+        -8,
+        531.75
+      ],
+      "size": [
+        1798,
+        1984,
+        1063.5
+      ]
+    },
+    "tri": 61458,
+    "sample": "DPUSteamloco",
+    "actions": [
+      "Signal collar",
+      "Load needle",
+      "Charge",
+      "Product",
+      "Bridge",
+      "Bogies -1",
+      "Bogies 1",
+      "Suspension -1",
+      "Suspension 1",
+      "Lifting yoke",
+      "Suspended assembly"
+    ],
+    "empty": []
+  }
+}

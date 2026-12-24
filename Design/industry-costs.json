@@ -1,0 +1,386 @@
+[
+  {
+    "Sheet": 12,
+    "Rivets": 12
+  },
+  {
+    "Iron": 12,
+    "Spindle": 4
+  },
+  {
+    "CuRod": 8,
+    "Sheet": 6
+  },
+  {
+    "Cable": 6,
+    "Rivets": 12
+  },
+  {
+    "Gear": 4,
+    "Channel": 6
+  },
+  {
+    "CuRod": 6,
+    "Sheet": 16,
+    "Drum": 1
+  },
+  {
+    "Sheet": 12,
+    "Channel": 10,
+    "Tube": 4
+  },
+  {
+    "Channel": 10,
+    "Desc_Cement_C": 12,
+    "Lead": 4
+  },
+  {
+    "CuRod": 4,
+    "Sheet": 12,
+    "Grit": 6
+  },
+  {
+    "Sheet": 12,
+    "Gear": 4,
+    "Grit": 4
+  },
+  {
+    "Gear": 4,
+    "CuRod": 10,
+    "Drum": 2
+  },
+  {
+    "CuRod": 10,
+    "Sheet": 8,
+    "Strap": 8
+  },
+  {
+    "Sheet": 6,
+    "Channel": 6,
+    "Strap": 4
+  },
+  {
+    "Spindle": 3,
+    "CuRod": 5
+  },
+  {
+    "Flywheel": 4,
+    "Loom": 2
+  },
+  {
+    "Cable": 30,
+    "Desc_Rotor_C": 4,
+    "Gear": 12
+  },
+  {
+    "Cable hoist": 2,
+    "Desc_Cement_C": 24,
+    "Crush": 32
+  },
+  {
+    "Desc_Cement_C": 24,
+    "Desc_Rotor_C": 8,
+    "Tin fines": 4
+  },
+  {
+    "Desc_Rotor_C": 8,
+    "Jig": 2,
+    "CuRod": 24
+  },
+  {
+    "Jig": 2,
+    "Desc_ModularFrame_C": 4,
+    "CuRod": 16
+  },
+  {
+    "Desc_ModularFrame_C": 4,
+    "Cable hoist": 3,
+    "Core": 12
+  },
+  {
+    "Cable hoist": 3,
+    "Desc_Cement_C": 32,
+    "CuRod": 20
+  },
+  {
+    "Desc_Cement_C": 32,
+    "Desc_Rotor_C": 10,
+    "CuMesh": 2
+  },
+  {
+    "Contact": 12,
+    "Loom": 1,
+    "Bearing set": 8
+  },
+  {
+    "Loom": 1,
+    "Desc_SteelPipe_C": 18,
+    "Jig": 6
+  },
+  {
+    "Desc_SteelPipe_C": 18,
+    "Bearing set": 5,
+    "Magnet": 12
+  },
+  {
+    "Desc_Rotor_C": 10,
+    "Desc_ModularFrame_C": 8,
+    "Drum": 10
+  },
+  {
+    "Liner": 3,
+    "Desc_Motor_C": 6
+  },
+  {
+    "Desc_Motor_C": 6,
+    "Desc_SteelPlateReinforced_C": 15,
+    "CarbonBlack": 10
+  },
+  {
+    "Desc_SteelPlateReinforced_C": 15,
+    "Sump pack": 4,
+    "Tube": 20
+  },
+  {
+    "Sump pack": 4,
+    "Powered winch": 5,
+    "Quicklime": 16
+  },
+  {
+    "Powered winch": 5,
+    "DeckPanel": 7
+  },
+  {
+    "DeckPanel": 7,
+    "LeafChain": 5,
+    "Gear": 24
+  },
+  {
+    "LeafChain": 5,
+    "Liner": 3,
+    "CuMesh": 12
+  },
+  {
+    "Rack": 2,
+    "Desc_ModularFrame_C": 30
+  },
+  {
+    "Desc_ModularFrame_C": 30,
+    "Desc_Motor_C": 6,
+    "Felt": 10
+  },
+  {
+    "Desc_Motor_C": 6,
+    "Desc_CircuitBoard_C": 8,
+    "Card stock": 24
+  },
+  {
+    "Desc_CircuitBoard_C": 8,
+    "Manifold": 4
+  },
+  {
+    "Manifold": 4,
+    "Rack": 2
+  },
+  {
+    "Rack": 2,
+    "Desc_ModularFrame_C": 12,
+    "CarbonBlack": 16
+  },
+  {
+    "Desc_ModularFrame_C": 12,
+    "Desc_Motor_C": 9
+  },
+  {
+    "Desc_Motor_C": 9,
+    "Desc_CircuitBoard_C": 10,
+    "Contact": 32
+  },
+  {
+    "Traction unit": 4,
+    "Pressure bed": 20
+  },
+  {
+    "Pressure bed": 20,
+    "DrivePack": 2,
+    "LensBlank": 8
+  },
+  {
+    "DrivePack": 2,
+    "Desc_Computer_C": 9,
+    "Tube": 32
+  },
+  {
+    "Desc_Computer_C": 9,
+    "Desc_ModularFrameHeavy_C": 16
+  },
+  {
+    "Desc_ModularFrameHeavy_C": 16,
+    "Traction unit": 5
+  },
+  {
+    "Traction unit": 5,
+    "Pressure bed": 8
+  },
+  {
+    "Pressure bed": 8,
+    "DrivePack": 3,
+    "GraphiteRod": 16
+  },
+  {
+    "Desc_AluminumCasing_C": 45,
+    "Jacket": 5
+  },
+  {
+    "Jacket": 5,
+    "Heat stack": 6
+  },
+  {
+    "Heat stack": 6,
+    "Desc_ModularFrameLightweight_C": 7,
+    "LensBlank": 12
+  },
+  {
+    "Desc_ModularFrameLightweight_C": 7,
+    "Desc_AluminumCasing_C": 45
+  },
+  {
+    "Desc_AluminumCasing_C": 45,
+    "Jacket": 5
+  },
+  {
+    "Jacket": 5,
+    "Heat stack": 6
+  },
+  {
+    "Mirror": 6,
+    "Desc_ModularFrameFused_C": 7,
+    "Contact": 48
+  },
+  {
+    "Desc_ModularFrameFused_C": 7,
+    "Desc_ModularFrameLightweight_C": 23,
+    "Servo board": 6
+  },
+  {
+    "Desc_ModularFrameLightweight_C": 23,
+    "Line condenser": 5,
+    "Slew ring": 4
+  },
+  {
+    "Line condenser": 5,
+    "Mirror": 6
+  },
+  {
+    "Mirror": 6,
+    "Desc_ModularFrameFused_C": 7
+  },
+  {
+    "Desc_TimeCrystal_C": 5,
+    "Desc_FicsiteMesh_C": 30
+  },
+  {
+    "Desc_ModularFrameLightweight_C": 23,
+    "Line condenser": 5
+  },
+  {
+    "Sheet": 8,
+    "Gear": 4
+  },
+  {
+    "Core": 4,
+    "Grit": 6
+  },
+  {
+    "Spindle": 6,
+    "Spring": 8
+  },
+  {
+    "Check valve": 4,
+    "Lift pump": 2
+  },
+  {
+    "Tube": 12,
+    "Gear": 6
+  },
+  {
+    "AshBinder": 8,
+    "Gauze": 6
+  },
+  {
+    "Slab": 4,
+    "Rivets": 24
+  },
+  {
+    "Contact": 8,
+    "Loom": 4
+  },
+  {
+    "Ribbon": 12,
+    "Spring": 8
+  },
+  {
+    "DriveShaft": 6,
+    "Bearing set": 4,
+    "PackingRing": 6
+  },
+  {
+    "Magnet": 8,
+    "Escapement": 4,
+    "Cable hoist": 2
+  },
+  {
+    "PackingRing": 8,
+    "Lift pump": 4,
+    "Contact": 8
+  },
+  {
+    "Liner": 6,
+    "Grit": 24
+  },
+  {
+    "Gear": 12,
+    "Slab": 4
+  },
+  {
+    "Gauze": 12,
+    "CuMesh": 8
+  },
+  {
+    "CeramicBed": 8,
+    "Liner": 12
+  },
+  {
+    "Insulator": 8,
+    "Contact": 16,
+    "Manifold": 2
+  },
+  {
+    "Felt": 12,
+    "Insulator": 6
+  },
+  {
+    "Slab": 16,
+    "ServiceKit": 4
+  },
+  {
+    "LensBlank": 8,
+    "Rack": 3
+  },
+  {
+    "CeramicBed": 12,
+    "Contact": 16
+  },
+  {
+    "Cold head": 2,
+    "Jacket": 6
+  },
+  {
+    "OpticalFlat": 6,
+    "LensBlank": 8
+  },
+  {
+    "CleanWafer": 8,
+    "Potting": 4
+  }
+]

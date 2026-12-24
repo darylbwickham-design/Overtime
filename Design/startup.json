@@ -1,0 +1,87 @@
+[
+  {
+    "phase": 1,
+    "name": "Intake",
+    "nominal": 1200,
+    "done": 1362,
+    "results": {
+      "Cable hoist": {
+        "first": 94,
+        "delivery": 1282,
+        "last30": 3
+      },
+      "Sump pack": {
+        "first": 222,
+        "delivery": 1362,
+        "last30": 1
+      }
+    }
+  },
+  {
+    "phase": 2,
+    "name": "Switchyard",
+    "nominal": 1800,
+    "done": 1957,
+    "results": {
+      "Powered winch": {
+        "first": 113,
+        "delivery": 1893,
+        "last30": 3
+      },
+      "Sump pack": {
+        "first": 217,
+        "delivery": 1957,
+        "last30": 1
+      }
+    }
+  },
+  {
+    "phase": 3,
+    "name": "Incline",
+    "nominal": 2400,
+    "done": 2549,
+    "results": {
+      "Traction unit": {
+        "first": 169,
+        "delivery": 2549,
+        "last30": 3
+      },
+      "Sump pack": {
+        "first": 134,
+        "delivery": 2474,
+        "last30": 1
+      }
+    }
+  },
+  {
+    "phase": 4,
+    "name": "Cold front",
+    "nominal": 3000,
+    "done": 3173,
+    "results": {
+      "Line condenser": {
+        "first": 189,
+        "delivery": 3173,
+        "last30": 3
+      },
+      "Sump pack": {
+        "first": 134,
+        "delivery": 3078,
+        "last30": 1
+      }
+    }
+  },
+  {
+    "phase": 5,
+    "name": "Cloudbreak",
+    "nominal": 3600,
+    "done": 3847,
+    "results": {
+      "Cloud engine": {
+        "first": 307,
+        "delivery": 3847,
+        "last30": 1
+      }
+    }
+  }
+]

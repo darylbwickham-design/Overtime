@@ -1,0 +1,57 @@
+<style>
+#journey{margin:28px 0;background:#1b262b;border:1px solid #35474e;border-radius:8px;padding:22px}
+#journey header{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+#journey section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+#journey label{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #324049;cursor:pointer}
+#journey label:has(:checked){color:#8fa6ab;text-decoration:line-through}
+#journey input[type=checkbox]{min-width:0;flex:none;accent-color:#60dbcd;width:17px;height:17px}
+#journey select{max-width:100%;flex:1}#journey progress{width:100%;accent-color:#60dbcd}
+#journey h3{font-size:15px;color:#ffad52;margin:20px 0 4px}
+#journey input[type=search]{width:100%;margin:8px 0}#journey [hidden]{display:none}
+</style>
+<div id="journey">
+<header><small>CAMPAIGN</small><select id="order" aria-label="Delivery"></select><button id="nextOrder">Next delivery</button></header>
+<h2 id="goal"></h2>
+<p id="advice"></p>
+<input type="search" id="findOrder" placeholder="Find a delivery by part, HUB milestone or study" aria-label="Search deliveries">
+<p id="saved"></p><progress id="meter" max="1" value="0"></progress>
+<section id="checks"></section>
+<p>Tick off deliveries and unlocks as you play. Each technology appears at the first delivery it blocks. Keep earlier unlocks. Alternative routes can have different requirements. This tracker runs independently of your save.</p>
+</div>
+<h2>Production catalogue</h2>
+<script>
+(()=>{
+const rows=__DATA__,get=id=>document.getElementById(id),menu=get('order'),search=get('findOrder'),key='ot811.delivery.';
+let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function refresh(){
+ const boxes=[...get('checks').querySelectorAll('input')],total=boxes.length,done=boxes.filter(x=>x.checked).length;
+ get('meter').value=done/total;
+ get('saved').textContent=done+' of '+total+' checked';
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{get('saved').textContent+=' (session only)'}
+}
+function show(){
+ const row=rows[+menu.value],root=get('checks');root.replaceChildren();
+ get('nextOrder').disabled=menu.selectedIndex===menu.length-1||!row;
+ get('goal').textContent=row?row[0]:'No deliveries found';
+ get('advice').textContent=row?row[1]:'Try another term';
+ if(!row){get('meter').value=0;get('saved').textContent='';return}
+ state.current=+menu.value;
+ for(const [n,title] of ['Supply','HUB milestones','MAM research'].entries()){
+  if(!row[n+2].length)continue;
+  const block=document.createElement('div'),h=document.createElement('h3');h.textContent=title;block.append(h);root.append(block);
+  for(const val of row[n+2]){
+   const tag=menu.value+'-'+n+'-'+val,label=document.createElement('label'),box=document.createElement('input');
+   box.type='checkbox';box.checked=!!state[tag];box.onchange=()=>{state[tag]=box.checked;refresh()};
+   label.append(box,document.createTextNode(val));block.append(label);
+  }
+ }
+ refresh()
+}
+function fill(){
+ const prev=menu.value||String(state.current||0);menu.replaceChildren();
+ rows.forEach((r,i)=>{if(r.flat().join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))menu.add(new Option((i+1)+' / '+rows.length+'    '+r[0],i,false,String(i)===prev))});
+ show()
+}
+menu.onchange=show;search.oninput=fill;get('nextOrder').onclick=()=>{menu.selectedIndex++;show()};fill()
+})();
+</script>

@@ -1,5 +1,9 @@
 #include "Works.h"
 #include "Civil.h"
+#include "Equipment/FGBuildGun.h"
+#include "Equipment/FGBuildGunBuild.h"
+#include "Hologram/FGHologram.h"
+#include "FGCharacterPlayer.h"
 #include "Buildables/FGBuildableTradingPost.h"
 #include "FGUnlockSubsystem.h"
 #include "Engine/Level.h"
@@ -25,8 +29,70 @@
 #include "Styling/CoreStyle.h"
 #include "Misc/CommandLine.h"
 
+#include "FGHUD.h"
+#include "UI/FGGameUI.h"
+#include "UI/FGInteractWidget.h"
+#include "FGFactoryConnectionComponent.h"
+#include "FGPipeConnectionComponent.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Blueprint/WidgetTree.h"
+#include "Components/CanvasPanel.h"
+#include "Components/CanvasPanelSlot.h"
+#include "Components/NativeWidgetHost.h"
+#include "Components/Image.h"
+#include "OutputGuide.inl"
+
 namespace HWField
 {
+ // A key cap and action label share the reticle, without taking keyboard or mouse focus.
+ class SUsePrompt final : public SCompoundWidget
+ {
+ public:
+  SLATE_BEGIN_ARGS(SUsePrompt) {} SLATE_END_ARGS()
+  void Construct(const FArguments&,TSharedPtr<STextBlock>& OutKey,TFunction<int32()> InDesk)
+  {
+   Desk=MoveTemp(InDesk);
+   const auto* White=FCoreStyle::Get().GetBrush("WhiteBrush");
+   const auto Font=FCoreStyle::GetDefaultFontStyle("Regular",14);
+   ChildSlot
+   [
+    SNew(SBorder).BorderImage(White).BorderBackgroundColor(FLinearColor(0,0,0,.76f)).Padding(FMargin(12,5))
+    [
+     SNew(SHorizontalBox)
+     +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+     [SNew(STextBlock).Font(Font).ColorAndOpacity(FLinearColor::White).Text(NSLOCTEXT("Overtime","DeskPress","Press"))]
+     +SHorizontalBox::Slot().AutoWidth().Padding(7,0)
+     [
+      SNew(SBorder).BorderImage(White).BorderBackgroundColor(FLinearColor(.98f,.37f,.055f)).Padding(FMargin(8,2))
+      [SAssignNew(KeyLabel,STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold",14)).ColorAndOpacity(FLinearColor::Black)]
+     ]
+     +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+     [SNew(STextBlock).Font(Font).ColorAndOpacity(FLinearColor::White).Text_Lambda([this](){
+       return Desk()==1?NSLOCTEXT("Overtime","OpenOutpost","to open the Outpost HUB"):NSLOCTEXT("Overtime","OpenRift","to open Rift deliveries");
+     })]
+    ]
+   ];
+   OutKey=KeyLabel;
+   KeyLabel->SetVisibility(EVisibility::Collapsed);
+  }
+  int32 OnPaint(const FPaintArgs& Args,const FGeometry& G,const FSlateRect& Clip,FSlateWindowElementList& Draw,
+                int32 Layer,const FWidgetStyle& Style,bool Enabled) const override
+  {
+   if(!KeyLabel->GetVisibility().IsVisible()||!Desk())return Layer;
+   const int32 LastLayer=SCompoundWidget::OnPaint(Args,G,Clip,Draw,Layer,Style,Enabled);
+   const int32 Id=Desk();
+   if(!(Painted&(1<<Id))&&G.GetLocalSize().X>0&&G.GetLocalSize().Y>0){
+    Painted|=1<<Id;
+    UE_LOG(LogHighwater,Display,TEXT("Outpost prompt painted desk %d key %s size %.0fx%.0f"),
+      Id,*KeyLabel->GetText().ToString(),G.GetLocalSize().X,G.GetLocalSize().Y);
+   }
+   return LastLayer;
+  }
+ private:
+  TFunction<int32()> Desk;
+  TSharedPtr<STextBlock> KeyLabel;
+  mutable int32 Painted=0;
+ };
  FString Quantity(TSubclassOf<UFGItemDescriptor> Item,int32 Count)
  {
   return UFGItemDescriptor::GetForm(Item)==EResourceForm::RF_SOLID?FString::FromInt(Count):FString::Printf(TEXT("%d L"),Count);
@@ -48,6 +114,7 @@ void UHighwaterWorld::OnWorldBeginPlay(UWorld& World)
  Super::OnWorldBeginPlay(World);
  if(!bReady)return;
  PatchProducts();
+ PrepareSpheres();
  // Change the scanner grants themselves before they are purchased. The
  // subsystem pass also handles imported unlocks and delayed replication.
  for(TObjectIterator<UFGUnlockScannableResource> Reward;Reward;++Reward)
@@ -92,6 +159,8 @@ void UHighwaterWorld::Deinitialize()
   W->GetTimerManager().ClearTimer(InstrumentTimer);
   W->GetTimerManager().ClearTimer(MeterTimer);
   W->GetTimerManager().ClearTimer(KeyTimer);
+  W->GetTimerManager().ClearTimer(RigTimer);
+  SiteStream.Reset();
   Silence();
   if(bReady)if(auto* Phase=AFGGamePhaseManager::Get(W)){
    Phase->mOnCurrentGamePhaseUpdated.RemoveDynamic(this,&UHighwaterWorld::Advanced);
@@ -101,7 +170,7 @@ void UHighwaterWorld::Deinitialize()
    if(auto* M=AFGSchematicManager::Get(W))M->PurchasedSchematicDelegate.RemoveDynamic(this,&UHighwaterWorld::Purchased);
   if(auto* View=W->GetGameViewport();View&&Overlay.IsValid())View->RemoveViewportWidgetContent(Overlay.ToSharedRef());
  }
- Panel.Reset();Board.Reset();Receiver.Reset();Overlay.Reset();
+ UseHint.Reset();Panel.Reset();Board.Reset();SiteDesk.Reset();Receiver.Reset();Overlay.Reset();RouteRows.Reset();LastRowKey.Reset();
  for(auto& Pair:Original)
  {
   if(auto* Phase=Pair.Key.Get()){Phase->mDisplayName=Pair.Value.Key;Phase->mCosts=Pair.Value.Value;}
@@ -120,6 +189,8 @@ void UHighwaterWorld::RefreshStudies()
 void UHighwaterWorld::Purchased(TSubclassOf<UFGSchematic> Step)
 {
  MapScanner(AFGUnlockSubsystem::Get(GetWorld()),TEXT("mScannableResourcesPairs"));
+ if(!ShotIndex&&Step&&Book.IsValid()&&Book->Expedition>0&&
+    (Step.Get()==UHWRiftCommission::StaticClass()||Step->GetPathName().StartsWith(TEXT("/Game/FactoryGame/Schematics/Progression/"))))UnlockChime();
  if(!Step||!Step->IsChildOf(UHWStep::StaticClass()))return;
  RefreshStudies();
  Queue(Step->GetName().RightChop(2));
@@ -133,6 +204,16 @@ void UHighwaterWorld::UpdateInstrument()
  {
   RefreshStudies();
   Overlay=SNew(SOverlay)
+    +SOverlay::Slot()[SAssignNew(RouteRows,SOverlay)]
+    +SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0,152,0,0)
+    [SNew(HWField::SUsePrompt,UseHint,[Weak=TWeakObjectPtr<UHighwaterWorld>(this)](){
+      return Weak.IsValid()?int32(Weak->ActiveDesk):0;
+    })]
+    +SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(42,80,30,124)
+    [
+     SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+     [SAssignNew(SiteDesk,SHWConsole,3)]
+    ]
     +SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(23,68,23,56)
     [
      SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
@@ -150,13 +231,44 @@ void UHighwaterWorld::UpdateInstrument()
   Overlay->SetVisibility(EVisibility::Collapsed);
   View->AddViewportWidgetContent(Overlay.ToSharedRef(),6);
  }
+ TArray<HWOutputGuide::FRow> Rows;
+ const bool ShowRoutes=HWOutputGuide::Current(PC,Rows,Overlay->GetCachedGeometry());
+ FString RowKey;
+ for(const auto& R:Rows)RowKey+=FString::Printf(TEXT("%s/%s/%d/%d/%d;"),*R.Label,*R.Pattern,FMath::RoundToInt(R.At.X),FMath::RoundToInt(R.At.Y),FMath::RoundToInt(R.Scale*100));
+ if(RowKey!=LastRowKey){
+  LastRowKey=RowKey;
+  RouteRows->ClearChildren();
+  for(const auto& R:Rows){
+   RouteRows->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(float(R.At.X),float(R.At.Y),0,0)
+   [SNew(HWOutputGuide::SOutlet,R)];
+  }
+ }
  Dispatch();
  FString Msg;
  float Progress=0;
  const bool RadioOpen=!bInterrupted&&!Notice.IsEmpty()&&NoticeEnds>W->GetTimeSeconds();
- const bool LogOpen=bBoard&&!PC->bShowMouseCursor;
+ auto* LocalHUD=Cast<AFGHUD>(PC->GetHUD());
+ auto* LocalUI=LocalHUD?LocalHUD->GetGameUI():nullptr;
+ const bool ShowUse=ActiveDesk&&!PC->bShowMouseCursor&&!SiteUseKeys.IsEmpty()&&
+    !(IsValid(LocalUI)&&LocalUI->HasActiveInteractWidget());
+ if(UseHint.IsValid()){
+  UseHint->SetVisibility(ShowUse?EVisibility::HitTestInvisible:EVisibility::Collapsed);
+  if(ShowUse){
+   FString Keys;
+   for(const FKey& K:SiteUseKeys)if(K.IsValid()&&!K.IsGamepadKey()){
+    if(!Keys.IsEmpty())Keys+=TEXT(" / ");
+    Keys+=K.GetDisplayName().ToString();
+   }
+   if(Keys.IsEmpty())for(const FKey& K:SiteUseKeys)if(K.IsValid()){Keys=K.GetDisplayName().ToString();break;}
+   if(Keys.IsEmpty())Keys=TEXT("E");
+   if(UseHint->GetText().ToString()!=Keys)UseHint->SetText(FText::FromString(Keys));
+  }
+ }
+ const bool AtDesk=ActiveDesk&&DeskOpen&&!PC->bShowMouseCursor&&!(IsValid(LocalUI)&&LocalUI->HasActiveInteractWidget());
+ const bool LogOpen=bBoard&&!AtDesk&&!PC->bShowMouseCursor;
+ SiteDesk->Display(AtDesk?DeskText:FString(),DeskProgress,ActiveDesk);
  Receiver->Display(RadioOpen?Notice.Mid(Notice.Find(TEXT("\n"))+1):FString(),float(1.-(NoticeEnds-W->GetTimeSeconds())/NoticeDuration));
- Board->Display(LogOpen?Orders():FString(),Elapsed/120.f,(Rolling.Output[0]?1:0)|(Rolling.Output[1]?2:0)|(Rolling.Output[2]?4:0)|(Rolling.Output[3]?8:0)|(Rolling.Output[4]?16:0));
+ Board->Display(LogOpen&&!SiteText.IsEmpty()?SiteText:(LogOpen?Orders():FString()),Book.IsValid()?Book->Expedition/28.f:0.f,0);
  if(bMeter&&PC->GetPawn()&&!PC->bShowMouseCursor)
  {
   FVector Eye;FRotator Face;PC->GetPlayerViewPoint(Eye,Face);
@@ -246,12 +358,27 @@ void UHighwaterWorld::UpdateInstrument()
   }
  }
  else{Subject.Reset();Observed=Busy=Idle=Longest=0;}
+ if(WorkshopOpen&&!PC->bShowMouseCursor){Msg=WorkshopDisplay;Progress=0;}
+ if(!WorkshopOpen && !PC->bShowMouseCursor){
+  auto* Worker=Cast<AFGCharacterPlayer>(PC->GetPawn());
+  auto* Gun=Worker?Worker->GetBuildGun():nullptr;
+  auto* Build=Gun&&Gun->IsEquipped()?Cast<UFGBuildGunStateBuild>(Gun->GetCurrentState()):nullptr;
+  auto* Holo=Build?Build->GetHologram():nullptr;
+  if(Holo && Holo->GetBuildClass() && Holo->GetBuildClass()->IsChildOf(AHWFieldStand::StaticClass())){
+   int32 Used,Total;
+   AHWFieldStand::HasFreeDrive(W,Used,Total);
+   Msg=FString::Printf(TEXT("Portable drives   %d / %d in use"),Used,Total);
+   Progress=0;
+  }
+ }
  Panel->Display(Msg,Progress);
- Overlay->SetVisibility(Msg.IsEmpty()&&!RadioOpen&&!LogOpen?EVisibility::Collapsed:EVisibility::HitTestInvisible);
+ Overlay->SetVisibility(!ShowUse&&!ShowRoutes&&Msg.IsEmpty()&&!RadioOpen&&!LogOpen&&!AtDesk?EVisibility::Collapsed:EVisibility::HitTestInvisible);
 }
 void UHighwaterWorld::MapSites(ULevel* Level,UWorld* World)
 {
  if(!Level||World!=GetWorld())return;
+ extern void HWStreamedDrop(AActor*);
+ for(AActor* A:Level->Actors){CommissionSphere(A);HWStreamedDrop(A);}
  for(AActor* A:Level->Actors)if(auto* N=Cast<AFGResourceNode>(A))
   {if(auto** New=SeamTypes.Find(N->GetResourceClass().Get()))N->SetResourceClass(*New);DressNode(N);}
 }
@@ -274,6 +401,7 @@ int32 UHighwaterWorld::MapScanner(UObject* Owner,FName Field)
 void UHighwaterWorld::Survey()
 {
  UWorld* W=GetWorld();
+ RefreshSpheres();
  // Catch deferred deposit initialization, including deposits restored by a save.
  // SetResourceClass leaves location, mesh, occupancy, amount and purity alone.
  int32 Changed=0,Failed=0,Remapped=0;

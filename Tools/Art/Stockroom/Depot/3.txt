@@ -1,0 +1,7 @@
+Create a square transparent inventory atlas. Exactly 25 individual real product photos, 5 columns by 5 rows in a perfectly regular INVISIBLE grid. Transparent background. Orthographic-style catalogue cutouts from a real British industrial supply warehouse, sharp macro photography of physical objects, fine grime, milling lines, casting pits, scuffed patina, paper labels, tactile natural materials, believable wear. No CGI, drawings, icons, vector, bevelled graphics, toy appearance, scenery, shadows on ground or captions. Soft overcast window light from upper left. 30 degrees looking down, three quarter views. Each object is entirely separate, compact, centered and fully inside its own square with 12% clear margin all around. Centre x and y at 10%,30%,50%,70%,90%. Make each very different silhouette and colour. Use practical taped bundles, sieves, sample trays and bags for loose material as appropriate. Make unloaded and loaded parts clearly different. A used die is rusted, chipped and tied with red salvage tape; a loaded die has a gear in it.
+Follow this exact list. Left to right within each row.
+ROW 1 = Mineral Filler | Hoist Crate | Compressor Skid | Pressure Gauge | Test Record
+ROW 2 = Gear Die | Worn Gear Die | Loaded Gear Die | Bearing Race | Loaded Quench Rack
+ROW 3 = Quench Rack | Filter Basket | Loaded Filter Basket | Copper Filter Cake | Porous Ceramic
+ROW 4 = Copper Sludge | Mineral Salts | Gland Packing | Maintenance Kit | Electrode Stack
+ROW 5 = Discharged Cell | Charged Cell | Motor Armature | Punched Strip | Iron Punchings

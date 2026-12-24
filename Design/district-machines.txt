@@ -1,0 +1,71 @@
+SmeltingFurnace Reduces small ore charges with charcoal. Slag leaves on a separate belt.
+RollingMill Reduces bars and billets in successive passes. A second outlet carries scale or trimmings.
+MachiningCenter Cuts shafts, gears and bearing surfaces from metal stock.
+AlloyFurnace Melts mixed charges for castings, solder and alloy production.
+OreSeparator Divides crushed material into three grades by density and size.
+MechanicalAssembler Fits components into mechanical assemblies and forms flexible stock.
+BlastFurnace Reduces crushed siderite with coke and flux. The gas main carries fuel gas away from the iron and slag outlets.
+SteelConverter Refines pig iron with oxygen. Lime binds impurities into the slag.
+ForgingHammer Shapes hot billets into axles and wheel blanks under repeated blows.
+WheelLathe Cuts the tread and flange on a forged railway wheel.
+MatteSmelter Concentrates copper into matte and collects sulfur-bearing offgas.
+CopperConverter Blows air through copper matte to separate iron into slag.
+ContinuousCaster Refines and casts copper bars into billets. Trim returns to the remelt line.
+OreCrusher Breaks brittle minerals into aggregate and fines.
+RotaryKiln Heats mineral and carbon charges under controlled conditions.
+IndustrialMixer Combines powders, binders and liquids into evenly mixed batches.
+LimeSlaker Hydrates quicklime with a measured water charge.
+ClinkerCooler Draws air through hot clinker before grinding.
+CementMill Grinds clinker and gypsum into cement, with an optional slag addition.
+PrecastBed Holds reinforcement and concrete in position while each section cures.
+SlagGranulator Cools slag rapidly in water to produce a granular cement additive.
+TunnelKiln Fires shaped clay and refractory pieces in a continuous hot zone.
+GlassFurnace Melts silica and flux into a continuous glass stream. Broken glass can return to the charge.
+FloatBath Spreads molten glass into a flat ribbon on a liquid metal bath.
+AnnealingLehr Cools the glass ribbon gradually to relieve stress before cutting.
+HydraulicPress Forms pressure shells, structural members and glass tubing in matched dies.
+FibreBushing Draws glass through fine openings into continuous strands.
+TimberSplitter Separates usable timber and plant fibre from collected vegetation. Seed stock leaves on a second belt.
+PropagationNursery Grows timber and fibre crops with compost and water. Seed returns through a separate outlet.
+PaperMill Forms pulp into sheet stock and applies insulating or mineral coatings.
+FilterPress Forces liquid through cloth and retains suspended solids in a compact cake.
+OreWasher Washes fine material and recovers soiled filter cloth.
+SettlingTank Separates suspended solids and immiscible liquids into individual streams.
+CokeOvenBattery Heats coal in sealed chambers. Gas, tar and fine coke leave separately.
+GasScrubber Removes tar from fuel gas or captures sulfur compounds in a lime slurry.
+TarStill Separates coal tar into pitch, oils and chemical feedstocks.
+RecoveryBoiler Recovers heat from byproducts and pulping chemicals from black liquor.
+ProcessReactor Controls temperature and mixing across several sealed reaction stages.
+AcidPlant Converts sulfur-bearing offgas into a liquid acid stream.
+SolventStill Separates volatile solvents from resins and used process liquids.
+FibreGrader Sorts plant fibre by length for paper, rope and filtration products.
+TimberYard Cuts timber into uniform chips for chemical pulping.
+PulpDigester Separates wood fibres from the compounds that bind them together.
+FeedHeater Uses steam to concentrate feedwater and dry saturated cartridges.
+FractionatingColumn Splits washed refinery residue into four fractions under reduced pressure.
+FillingStation Fills and drains transport containers and conditions recovered fluids.
+RubberCalender Works rubber into sheet stock and reincorporates clean trimmings.
+EquipmentBench Fits a magnetic compass into a calibrated housing.
+CoilWinder Draws and winds conductors for coils and foil capacitors.
+ContactPress Blanks electrical contacts from copper strip and forms small fasteners.
+PrecisionAssembler Fits delicate electrical and mechanical components into instruments and controls.
+SwitchgearAssemblyBay Wires relays, interlocks and breakers into distribution panels.
+CalibrationBench Sets the operating range of process instruments and protective trips.
+LaminatePress Bonds copper sheet to an insulating substrate under pressure.
+EtchingLine Removes unmasked copper from circuit panels and collects the spent solution.
+ElectrolyticRecoveryCell Recovers dissolved copper from used etchant.
+AssemblyGantry Lifts and aligns the major components of hoists, thermal skids and cargo modules.
+AirCompressor Compresses filtered ambient air and dries it for pneumatic controls.
+BoilerHouse Raises steam from solid fuel or surplus liquid byproducts.
+AirCondenser Condenses low-pressure steam using ambient air.
+WaterTubeBoiler Transfers heat from solid or gaseous fuel to treated boiler feedwater.
+SurfaceCondenser Transfers heat between separate steam and cooling-water circuits.
+CoolingTower Rejects heat to the atmosphere and bleeds off concentrated salts.
+PressureSwingSeparator Separates compressed air into oxygen-rich and nitrogen-rich streams.
+WorkshopBench Makes small batches of wire and round bar, assembles survey instruments and packs filters and seed stock.
+PalletPress Joins timber and fasteners into load pallets.
+TransportWorkshop Assembles road vehicles and trailers for freight orders.
+RailServiceDepot Fits running gear to freight bodies and assembles track sections.
+ErectionGantry Positions heavy components in prefabricated construction kits.
+FieldClinic Assembles protective clothing and replaceable air filters.
+FieldBench Forms short runs of rod and wire from prepared metal stock.

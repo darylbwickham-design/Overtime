@@ -75,10 +75,9 @@ function ports(b,kind,col,attach){
  for(const s of both){
   const solids=b.ports[s<0?1:2],total=solids+b.ports[s<0?3:4];
   for(let i=0;i<total;i++){
-   const wet=i>=solids,y=275*(i-(total-1)/2);
-   port(b,s,i,total,wet);
+   const wet=i>=solids,{y,support}=port(b,s,i,total,wet);
    const h=wet?341:308;
-   place([s*b.l/2,y,0],Z,s>0?0:PI,()=>{
+   place([s*b.l/2,y,0],Z,s>0?0:PI,()=>M.across(support,()=>{
     if(kind==='pier'&&wet){
      shoe(-173,0,296,212,3);
      box(-193,0,60,208,179,85,1,11);
@@ -144,7 +143,7 @@ function ports(b,kind,col,attach){
       plate([-197,0,327],X,Y,143,176,32)
      }
     }
-   });
+   }));
    attach(s,y,wet,i)
   }
  }

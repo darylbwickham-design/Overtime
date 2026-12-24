@@ -50,9 +50,8 @@ function throats(b,end,fire){
  const belts=b.ports[end<0?1:2],pipes=b.ports[end<0?3:4],n=belts+pipes;
  for(let i=0;i<n;i++){
   const fluid=i>=belts;
-  port(b,end,i,n,fluid);
-  const y=275*(i-(n-1)*.5);
-  place([1200*end,y,0],Z,end>0?0:PI,()=>{
+  const {y,support}=port(b,end,i,n,fluid);
+  place([1200*end,y,0],Z,end>0?0:PI,()=>M.across(support,()=>{
    const roof=fluid?353:315;
    if(fluid){
     // Cylinder, expansion joint and a raised cover over the hot flange.
@@ -94,7 +93,7 @@ function throats(b,end,fire){
    // separate tag carriers, never on top of existing socket decals.
    box(-36,0,roof-9,37,245,33,fire?6:5,6);
    plate([-16,0,roof-9],Y,Z,196,18,fire?24:43)
-  })
+  }))
  }
 }
 function vault(x,faceY,len,inner,outer,from,to,c){

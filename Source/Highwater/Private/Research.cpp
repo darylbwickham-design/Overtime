@@ -4,6 +4,37 @@
 #include "UObject/StrongObjectPtr.h"
 #include "UObject/UnrealType.h"
 #include "FGGamePhase.h"
+#include "RiftArtwork.h"
+#include "ImageUtils.h"
+#include "Interfaces/IPluginManager.h"
+
+namespace HWPlant { UTexture2D* ResearchIcon(const TCHAR* Key); }
+
+namespace HWRiftArtwork
+{
+    // Both packages ship the same UI renders, independently of the mesh texture tier.
+    static UTexture2D* Load(int32 Index)
+    {
+        if (IsRunningDedicatedServer() || Index < 0) return nullptr;
+        static TMap<int32, TStrongObjectPtr<UTexture2D>> Art;
+        if (const auto* Existing = Art.Find(Index)) return Existing->Get();
+        const auto Plugin = IPluginManager::Get().FindPlugin(TEXT("Highwater"));
+        if (!Plugin) return nullptr;
+        const FString File = Index == 0 ? FString(TEXT("MercerSphere.png")) : FString::Printf(TEXT("Column%d.png"), Index);
+        auto* Image = FImageUtils::ImportFileAsTexture2D(Plugin->GetBaseDir()/TEXT("Resources/Rift")/File);
+        if (!Image)
+        {
+            UE_LOG(LogHighwater, Warning, TEXT("Missing Rift artwork %s"), *File);
+            return nullptr;
+        }
+        Image->LODGroup = TEXTUREGROUP_UI;
+        Image->NeverStream = true;
+        Art.Emplace(Index, TStrongObjectPtr<UTexture2D>(Image));
+        return Image;
+    }
+    UTexture2D* MercerSphere() {return Load(0);}
+    UTexture2D* Column(int32 Stage) {return Stage>0 ? Load(Stage) : nullptr;}
+}
 
 // The MAM stores its node coordinates and roads in a Blueprint struct.
 // Use the same native bridge as the vehicle workshop for the current game build.
@@ -16,7 +47,25 @@ namespace HWResearch
     }
     UTexture2D* Artwork(const TCHAR* Key)
     {
-        return LoadObject<UTexture2D>(nullptr,*FString::Printf(TEXT("/Highwater/Works/I_%s.I_%s"),Key,Key));
+        return HWPlant::ResearchIcon(Key);
+    }
+    FSlateBrush ArtworkBrush(UTexture2D* Image)
+    {
+        FSlateBrush Brush;
+        Brush.DrawAs = ESlateBrushDrawType::NoDrawType;
+        if (!IsValid(Image)) return Brush;
+        bool HasDimensions = Image->GetSizeX() > 0 && Image->GetSizeY() > 0;
+#if WITH_EDITORONLY_DATA
+        // Headless authoring may have editable pixels before any platform data exists.
+        HasDimensions |= Image->Source.IsValid() && Image->Source.GetSizeX() > 0 && Image->Source.GetSizeY() > 0;
+#endif
+        if (HasDimensions)
+        {
+            Brush.DrawAs = ESlateBrushDrawType::Image;
+            Brush.SetResourceObject(Image);
+            Brush.ImageSize = FVector2D(128, 128);
+        }
+        return Brush;
     }
     FProperty* Member(UStruct* Type, const TCHAR* Name)
     {
@@ -58,6 +107,10 @@ namespace HWResearch
         }
 
         bool IsValid() const { return X && Y; }
+        FIntPoint Read(const void* Data) const
+        {
+            return {X->GetPropertyValue_InContainer(Data),Y->GetPropertyValue_InContainer(Data)};
+        }
         void Write(void* Data, FIntPoint Point) const
         {
             X->SetPropertyValue_InContainer(Data, Point.X);
@@ -72,13 +125,18 @@ void UHWStep::Setup(const TCHAR* Title,const TCHAR* Details,int32 Tier,const TCH
     mType=Tier?ESchematicType::EST_Milestone:ESchematicType::EST_MAM;
     mTechTier=Tier;mDisplayName=FText::FromString(Title);mDescription=FText::FromString(Details);
     mCost=Cost;mTimeToComplete=Tier?30.f:15.f;mIsPlayerSpecific=false;
-    auto* Image=Artwork(Icon);
-    mSmallSchematicIcon=Image;mSchematicIcon.SetResourceObject(Image);mSchematicIcon.ImageSize=FVector2D(128,128);
+    auto* Image=FCString::Strcmp(Icon,TEXT("RiftColumn1"))==0 ? HWRiftArtwork::Column(1) : Artwork(Icon);
+    mSchematicIcon = ArtworkBrush(Image);
+    mSmallSchematicIcon = Cast<UTexture2D>(mSchematicIcon.GetResourceObject());
     if(!Parents.IsEmpty())
     {
         auto* Required=NewObject<UHWGate>(this);
         Required->Link(Parents);ResearchObjects().Emplace(Required);
-        mSchematicDependencies.Add(Required);mDependenciesBlocksSchematicAccess=true;
+        mSchematicDependencies.Add(Required);
+        // Access refused during tree registration is discarded. Let the MAM
+        // retain locked studies and evaluate their purchase gates as usual.
+        mDependenciesBlocksSchematicAccess = mType != ESchematicType::EST_MAM;
+        if (mType == ESchematicType::EST_MAM) mHiddenUntilDependenciesMet = false;
     }
     if(!Grants.IsEmpty())
     {
@@ -114,11 +172,9 @@ void UHWStep::Setup(const TCHAR* Title,const TCHAR* Details,int32 Tier,const TCH
 bool UHWTree::Layout(const TCHAR* Name,const TCHAR* Details,const TCHAR* Icon,const TArray<FHWNode>& List)
 {
     using namespace HWResearch;
-    if(!mNodes.IsEmpty())return true;
-    mPreUnlockDisplayName=mDisplayName=FText::FromString(Name);
-    mPreUnlockDescription=mPostUnlockDescription=FText::FromString(Details);
-    auto* TreeIcon=Artwork(Icon);
-    mResearchTreeIcon.SetResourceObject(TreeIcon);mResearchTreeIcon.ImageSize=FVector2D(128,128);
+    if (!mNodes.IsEmpty())
+        return mNodes.Num() == List.Num() && !mNodes.ContainsByPredicate([](const auto& Node) { return !IsValid(Node); });
+    if (List.IsEmpty()) return false;
     auto* NodeClass=LoadClass<UFGResearchTreeNode>(nullptr,TEXT("/Game/FactoryGame/Schematics/Research/BPD_ResearchTreeNode.BPD_ResearchTreeNode_C"));
     auto* Data=NodeClass?FindFProperty<FStructProperty>(NodeClass,TEXT("mNodeDataStruct")):nullptr;
     if(!Data)return false;
@@ -136,25 +192,46 @@ bool UHWTree::Layout(const TCHAR* Name,const TCHAR* Details,const TCHAR* Icon,co
     const FNodePointFields RoadPoint(CastField<FStructProperty>(Points->Inner));
     if (!Coordinates.IsValid() || !ParentPoint.IsValid() || !ChildPoint.IsValid() || !RoadPoint.IsValid()) return false;
     TMap<FIntPoint,UFGResearchTreeNode*> ByPosition;
+    TArray<TStrongObjectPtr<UFGResearchTreeNode>> Pending;
+    Pending.Reserve(List.Num());
     for(const auto& Row:List)
     {
+        const FIntPoint At(Row.X,Row.Y);
+        if (!Row.Step || ByPosition.Contains(At)) return false;
+        // Resolve names after the HUB contracts and other trees' studies have titles.
+        if (auto* Study = Cast<UHWStep>(Row.Step->GetDefaultObject()))
+        {
+            TArray<FString> Names;
+            for (const auto& Dependency : Study->mSchematicDependencies)
+            {
+                const auto* Gate = Cast<UHWGate>(Dependency.Get());
+                if (!Gate) continue;
+                FSteps Required;
+                Gate->GetSchematics(Required);
+                for (const auto& Parent : Required)
+                    if (Parent.Get()) Names.AddUnique(UFGSchematic::GetSchematicDisplayName(Parent).ToString());
+            }
+            if (!Names.IsEmpty())
+                Study->mDescription = FText::FromString(FString(TEXT("Requires ")) +
+                    FString::Join(Names, TEXT(" + ")) + TEXT(".\n") + Study->mDescription.ToString());
+        }
+
         auto* N=NewObject<UFGResearchTreeNode>(this,NodeClass);
+        Pending.Emplace(N);
         void* V=Data->ContainerPtrToValuePtr<void>(N);
         Schematic->SetObjectPropertyValue_InContainer(V,Row.Step);
-        FIntPoint At(Row.X,Row.Y);
         Coordinates.Write(Coord->ContainerPtrToValuePtr<void>(V),At);
-        if(ByPosition.Contains(At))return false;
         ByPosition.Add(At,N);
-        ResearchObjects().Emplace(N);
-        mNodes.Add(N);
     }
     for(const auto& Row:List)
     {
         FIntPoint At(Row.X,Row.Y);
         void* V=Data->ContainerPtrToValuePtr<void>(ByPosition.FindChecked(At));
+        TSet<FIntPoint> ParentPositions;
         for(const FIntPoint& From:Row.Parents)
         {
-            if(!ByPosition.Contains(From)||From.Y>=Row.Y)return false;
+            if (!ByPosition.Contains(From) || From.Y>=Row.Y || ParentPositions.Contains(From)) return false;
+            ParentPositions.Add(From);
             FScriptArrayHelper L(Parents,Parents->ContainerPtrToValuePtr<void>(V));
             ParentPoint.Write(L.GetRawPtr(L.AddValue()),From);
             void* Prev=Data->ContainerPtrToValuePtr<void>(ByPosition.FindChecked(From));
@@ -176,8 +253,17 @@ bool UHWTree::Layout(const TCHAR* Name,const TCHAR* Details,const TCHAR* Icon,co
             Links.Rehash();
         }
     }
-    return !mNodes.IsEmpty();
+    mPreUnlockDisplayName=mDisplayName=FText::FromString(Name);
+    mPreUnlockDescription=mPostUnlockDescription=FText::FromString(Details);
+    mResearchTreeIcon = ArtworkBrush(Artwork(Icon));
+    for (const auto& Node : Pending)
+    {
+        ResearchObjects().Emplace(Node.Get());
+        mNodes.Add(Node.Get());
+    }
+    return true;
 }
+
 void UHighwaterWorld::AdaptPhase(int32 Number,const TCHAR* Title,const FBill& Bill)
 {
     auto* Phase=LoadObject<UFGGamePhase>(nullptr,*FString::Printf(TEXT("/Game/FactoryGame/GamePhases/GP_Project_Assembly_Phase_%d.GP_Project_Assembly_Phase_%d"),Number,Number));

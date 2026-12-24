@@ -1,0 +1,1706 @@
+[
+  {
+    "key": "OT_IronScrew",
+    "title": "Machine Screws",
+    "k": "P_V3_OT_IronScrew",
+    "tri": 3592
+  },
+  {
+    "key": "Rivets",
+    "title": "Rivets",
+    "k": "P_V3_Rivets",
+    "tri": 564
+  },
+  {
+    "key": "Sheet",
+    "title": "Rolled Sheet",
+    "k": "P_V3_Sheet",
+    "tri": 2476
+  },
+  {
+    "key": "OT_IronPlate",
+    "title": "Cut Plate",
+    "k": "P_V3_OT_IronPlate",
+    "tri": 132
+  },
+  {
+    "key": "Strap",
+    "title": "Punched Strip",
+    "k": "P_V3_Strap",
+    "tri": 308
+  },
+  {
+    "key": "OT_IronPlateReinforced",
+    "title": "Riveted Plate",
+    "k": "P_V3_OT_IronPlateReinforced",
+    "tri": 596
+  },
+  {
+    "key": "OT_AluminumPlate",
+    "title": "Aluminium Sheet",
+    "k": "P_V3_OT_AluminumPlate",
+    "tri": 264
+  },
+  {
+    "key": "OT_CopperSheet",
+    "title": "Copper Plate",
+    "k": "P_V3_OT_CopperSheet",
+    "tri": 132
+  },
+  {
+    "key": "OT_IronRod",
+    "title": "Round Bar",
+    "k": "P_V3_OT_IronRod",
+    "tri": 312
+  },
+  {
+    "key": "OT_SteelPipe",
+    "title": "Steel Pipe",
+    "k": "P_V3_OT_SteelPipe",
+    "tri": 1344
+  },
+  {
+    "key": "OT_Wire",
+    "title": "Drawn Copper Wire",
+    "k": "P_V3_OT_Wire",
+    "tri": 1820
+  },
+  {
+    "key": "OT_Cable",
+    "title": "Insulated Cable",
+    "k": "P_V3_OT_Cable",
+    "tri": 1072
+  },
+  {
+    "key": "OT_SteelPlate",
+    "title": "Rolled Steel Beam",
+    "k": "P_V3_OT_SteelPlate",
+    "tri": 220
+  },
+  {
+    "key": "OT_Cement",
+    "title": "Chalk Concrete",
+    "k": "P_V3_OT_Cement",
+    "tri": 264
+  },
+  {
+    "key": "OT_PolymerResin",
+    "title": "Polymer Granules",
+    "k": "P_V3_OT_PolymerResin",
+    "tri": 1116
+  },
+  {
+    "key": "OT_AluminumScrap",
+    "title": "Aluminium Granules",
+    "k": "P_V3_OT_AluminumScrap",
+    "tri": 440
+  },
+  {
+    "key": "OT_Rubber",
+    "title": "Vulcanised Rubber",
+    "k": "P_V3_OT_Rubber",
+    "tri": 220
+  },
+  {
+    "key": "OT_Plastic",
+    "title": "Moulding Stock",
+    "k": "P_V3_OT_Plastic",
+    "tri": 556
+  },
+  {
+    "key": "OT_SteelPlateReinforced",
+    "title": "Encased Girder",
+    "k": "P_V3_OT_SteelPlateReinforced",
+    "tri": 264
+  },
+  {
+    "key": "rebar",
+    "title": "Rebar",
+    "k": "P_V3_DPRebar",
+    "tri": 1320
+  },
+  {
+    "key": "rail",
+    "title": "Rail",
+    "k": "P_V3_DPRail",
+    "tri": 132
+  },
+  {
+    "key": "axle",
+    "title": "Axle",
+    "k": "P_V3_DPAxle",
+    "tri": 300
+  },
+  {
+    "key": "wheel_blank",
+    "title": "Wheel Blank",
+    "k": "P_V3_DPWheelBlank",
+    "tri": 496
+  },
+  {
+    "key": "railway_wheel",
+    "title": "Railway Wheel",
+    "k": "P_V3_DPRailwayWheel",
+    "tri": 1184
+  },
+  {
+    "key": "steel_plate",
+    "title": "Heavy Steel Plate",
+    "k": "P_V3_DPSteelPlate",
+    "tri": 284
+  },
+  {
+    "key": "pig_iron",
+    "title": "Pig Iron",
+    "k": "P_V3_DPPigIron",
+    "tri": 528
+  },
+  {
+    "key": "blister_copper",
+    "title": "Converter Copper Bars",
+    "k": "P_V3_DPBlisterCopper",
+    "tri": 588
+  },
+  {
+    "key": "enamelled_wire",
+    "title": "Enamelled Wire",
+    "k": "P_V3_DPEnamelledWire",
+    "tri": 3840
+  },
+  {
+    "key": "steel_wire",
+    "title": "Steel Wire",
+    "k": "P_V3_DPSteelWire",
+    "tri": 1636
+  },
+  {
+    "key": "bearing_shell",
+    "title": "Bearing Shell",
+    "k": "P_V3_DPBearingShell",
+    "tri": 616
+  },
+  {
+    "key": "bronze_swarf",
+    "title": "Bronze Swarf",
+    "k": "P_V3_DPBronzeSwarf",
+    "tri": 3108
+  },
+  {
+    "key": "worn_bearing",
+    "title": "Worn Bearing",
+    "k": "P_V3_DPWornBearing",
+    "tri": 996
+  },
+  {
+    "key": "precast_section",
+    "title": "Precast Section",
+    "k": "P_V3_DPPrecastSection",
+    "tri": 316
+  },
+  {
+    "key": "pressure_shell",
+    "title": "Pressure Shell",
+    "k": "P_V3_DPPressureShell",
+    "tri": 284
+  },
+  {
+    "key": "ceramic_pipe",
+    "title": "Vitrified Pipe",
+    "k": "P_V3_DPCeramicPipe",
+    "tri": 576
+  },
+  {
+    "key": "porcelain_body",
+    "title": "Porcelain Body",
+    "k": "P_V3_DPPorcelainBody",
+    "tri": 380
+  },
+  {
+    "key": "ceramic",
+    "title": "Fired Ceramic",
+    "k": "P_V3_DPCeramic",
+    "tri": 448
+  },
+  {
+    "key": "glass",
+    "title": "Annealed Glass",
+    "k": "P_V3_DPGlass",
+    "tri": 264
+  },
+  {
+    "key": "glass_tube",
+    "title": "Glass Tube",
+    "k": "P_V3_DPGlassTube",
+    "tri": 432
+  },
+  {
+    "key": "glass_fibre",
+    "title": "Glass Fibre",
+    "k": "P_V3_DPGlassFibre",
+    "tri": 628
+  },
+  {
+    "key": "hot_glass",
+    "title": "Float Glass Ribbon",
+    "k": "P_V3_DPHotGlass",
+    "tri": 1496
+  },
+  {
+    "key": "charcoal",
+    "title": "Charcoal",
+    "k": "P_V3_DPCharcoal",
+    "tri": 132
+  },
+  {
+    "key": "iron_scrap",
+    "title": "Iron Offcuts",
+    "k": "P_V3_DPIronScrap",
+    "tri": 440
+  },
+  {
+    "key": "wood",
+    "title": "Sawn Timber",
+    "k": "P_V3_DPWood",
+    "tri": 396
+  },
+  {
+    "key": "treated_timber",
+    "title": "Treated Timber",
+    "k": "P_V3_DPTreatedTimber",
+    "tri": 176
+  },
+  {
+    "key": "bark",
+    "title": "Bark",
+    "k": "P_V3_DPBark",
+    "tri": 176
+  },
+  {
+    "key": "rope",
+    "title": "Rope",
+    "k": "P_V3_DPRope",
+    "tri": 840
+  },
+  {
+    "key": "fibre",
+    "title": "Plant Fibre",
+    "k": "P_V3_DPFibre",
+    "tri": 528
+  },
+  {
+    "key": "long_fibre",
+    "title": "Long Fibre",
+    "k": "P_V3_DPLongFibre",
+    "tri": 584
+  },
+  {
+    "key": "short_fibre",
+    "title": "Short Fibre",
+    "k": "P_V3_DPShortFibre",
+    "tri": 332
+  },
+  {
+    "key": "filter_cloth",
+    "title": "Filter Cloth",
+    "k": "P_V3_DPFilterCloth",
+    "tri": 2476
+  },
+  {
+    "key": "spent_filter_cloth",
+    "title": "Spent Filter Cloth",
+    "k": "P_V3_DPSpentFilterCloth",
+    "tri": 1496
+  },
+  {
+    "key": "contaminated_cloth",
+    "title": "Contaminated Cloth",
+    "k": "P_V3_DPContaminatedCloth",
+    "tri": 176
+  },
+  {
+    "key": "waterproof_sheet",
+    "title": "Waterproof Sheet",
+    "k": "P_V3_DPWaterproofSheet",
+    "tri": 1452
+  },
+  {
+    "key": "gypsum_board",
+    "title": "Gypsum Board",
+    "k": "P_V3_DPGypsumBoard",
+    "tri": 88
+  },
+  {
+    "key": "insulation_paper",
+    "title": "Insulation Paper",
+    "k": "P_V3_DPInsulationPaper",
+    "tri": 2476
+  },
+  {
+    "key": "coated_paper",
+    "title": "Coated Paper",
+    "k": "P_V3_DPCoatedPaper",
+    "tri": 1496
+  },
+  {
+    "key": "pulp",
+    "title": "Pulp",
+    "k": "P_V3_DPPulp",
+    "tri": 176
+  },
+  {
+    "key": "furnace_slag",
+    "title": "Furnace Slag",
+    "k": "P_V3_DPFurnaceSlag",
+    "tri": 194
+  },
+  {
+    "key": "aggregate",
+    "title": "Aggregate",
+    "k": "P_V3_DPAggregate",
+    "tri": 306
+  },
+  {
+    "key": "granulated_slag",
+    "title": "Granulated Slag",
+    "k": "P_V3_DPGranulatedSlag",
+    "tri": 656
+  },
+  {
+    "key": "sulfur",
+    "title": "Crushed Native Sulfur",
+    "k": "P_V3_DPSulfur",
+    "tri": 264
+  },
+  {
+    "key": "coal",
+    "title": "Stoker Coal",
+    "k": "P_V3_DPCoal",
+    "tri": 138
+  },
+  {
+    "key": "compost",
+    "title": "Compost",
+    "k": "P_V3_DPCompost",
+    "tri": 348
+  },
+  {
+    "key": "green_waste",
+    "title": "Green Waste",
+    "k": "P_V3_DPGreenWaste",
+    "tri": 236
+  },
+  {
+    "key": "wood_chip",
+    "title": "Wood Chip",
+    "k": "P_V3_DPWoodChip",
+    "tri": 378
+  },
+  {
+    "key": "cloth_scrap",
+    "title": "Cloth Scrap",
+    "k": "P_V3_DPClothScrap",
+    "tri": 138
+  },
+  {
+    "key": "spent_refractory",
+    "title": "Spent Refractory",
+    "k": "P_V3_DPSpentRefractory",
+    "tri": 126
+  },
+  {
+    "key": "cullet",
+    "title": "Cullet",
+    "k": "P_V3_DPCullet",
+    "tri": 210
+  },
+  {
+    "key": "backfill",
+    "title": "Backfill",
+    "k": "P_V3_DPBackfill",
+    "tri": 222
+  },
+  {
+    "key": "mineral_scale",
+    "title": "Mineral Scale",
+    "k": "P_V3_DPMineralScale",
+    "tri": 278
+  },
+  {
+    "key": "rubber_scrap",
+    "title": "Rubber Trimmings",
+    "k": "P_V3_DPRubberScrap",
+    "tri": 138
+  },
+  {
+    "key": "Crush",
+    "title": "Crushed Siderite",
+    "k": "P_V3_Crush",
+    "tri": 278
+  },
+  {
+    "key": "Richiron",
+    "title": "Iron Concentrate",
+    "k": "P_V3_Richiron",
+    "tri": 126
+  },
+  {
+    "key": "Tinfines",
+    "title": "Tin Concentrate",
+    "k": "P_V3_Tinfines",
+    "tri": 558
+  },
+  {
+    "key": "Clinker",
+    "title": "Clinker",
+    "k": "P_V3_Clinker",
+    "tri": 152
+  },
+  {
+    "key": "Siderite",
+    "title": "Siderite",
+    "k": "P_V3_Siderite",
+    "tri": 84
+  },
+  {
+    "key": "Chalcopyrite",
+    "title": "Chalcopyrite",
+    "k": "P_V3_Chalcopyrite",
+    "tri": 96
+  },
+  {
+    "key": "Marl",
+    "title": "Chalk",
+    "k": "P_V3_Marl",
+    "tri": 84
+  },
+  {
+    "key": "Shale",
+    "title": "Bituminous Coal",
+    "k": "P_V3_Shale",
+    "tri": 138
+  },
+  {
+    "key": "Laterite",
+    "title": "Laterite",
+    "k": "P_V3_Laterite",
+    "tri": 110
+  },
+  {
+    "key": "Brimstone",
+    "title": "Native Sulfur",
+    "k": "P_V3_Brimstone",
+    "tri": 68
+  },
+  {
+    "key": "Breccia",
+    "title": "Fluorite",
+    "k": "P_V3_Breccia",
+    "tri": 138
+  },
+  {
+    "key": "Veinstone",
+    "title": "Uraninite",
+    "k": "P_V3_Veinstone",
+    "tri": 84
+  },
+  {
+    "key": "OT_OreBauxite",
+    "title": "Washed Laterite",
+    "k": "P_V3_OT_OreBauxite",
+    "tri": 238
+  },
+  {
+    "key": "OT_OreCopper",
+    "title": "Crushed Chalcopyrite",
+    "k": "P_V3_OT_OreCopper",
+    "tri": 168
+  },
+  {
+    "key": "OT_PetroleumCoke",
+    "title": "Petroleum Coke Granules",
+    "k": "P_V3_OT_PetroleumCoke",
+    "tri": 432
+  },
+  {
+    "key": "OT_Sulfur",
+    "title": "Refined Sulfur",
+    "k": "P_V3_OT_Sulfur",
+    "tri": 202
+  },
+  {
+    "key": "OT_CompactedCoal",
+    "title": "Coal Briquettes",
+    "k": "P_V3_OT_CompactedCoal",
+    "tri": 264
+  },
+  {
+    "key": "OT_SAM",
+    "title": "SAM Concentrate",
+    "k": "P_V3_OT_SAM",
+    "tri": 110
+  },
+  {
+    "key": "foundry_sand",
+    "title": "Foundry Sand",
+    "k": "P_V3_DPFoundrySand",
+    "tri": 880
+  },
+  {
+    "key": "hydrated_lime",
+    "title": "Hydrated Lime",
+    "k": "P_V3_DPHydratedLime",
+    "tri": 1208
+  },
+  {
+    "key": "raw_meal",
+    "title": "Raw Meal",
+    "k": "P_V3_DPRawMeal",
+    "tri": 790
+  },
+  {
+    "key": "cement",
+    "title": "Cement",
+    "k": "P_V3_DPCement",
+    "tri": 528
+  },
+  {
+    "key": "potash",
+    "title": "Potash",
+    "k": "P_V3_DPPotash",
+    "tri": 268
+  },
+  {
+    "key": "seed_meal",
+    "title": "Seed Meal",
+    "k": "P_V3_DPSeedMeal",
+    "tri": 864
+  },
+  {
+    "key": "soda_ash",
+    "title": "Soda Ash",
+    "k": "P_V3_DPSodaAsh",
+    "tri": 654
+  },
+  {
+    "key": "roadbed_fill",
+    "title": "Roadbed Fill",
+    "k": "P_V3_DPRoadbedFill",
+    "tri": 540
+  },
+  {
+    "key": "OT_Silica",
+    "title": "Silica Flour",
+    "k": "P_V3_OT_Silica",
+    "tri": 924
+  },
+  {
+    "key": "spent_foundry_sand",
+    "title": "Spent Foundry Sand",
+    "k": "P_V3_DPSpentFoundrySand",
+    "tri": 232
+  },
+  {
+    "key": "ash",
+    "title": "Ash",
+    "k": "P_V3_DPAsh",
+    "tri": 726
+  },
+  {
+    "key": "grog",
+    "title": "Grog",
+    "k": "P_V3_DPGrog",
+    "tri": 280
+  },
+  {
+    "key": "precious_concentrate",
+    "title": "Gold Concentrate",
+    "k": "P_V3_DPPreciousConcentrate",
+    "tri": 614
+  },
+  {
+    "key": "coke_fines",
+    "title": "Coke Fines",
+    "k": "P_V3_DPCokeFines",
+    "tri": 880
+  },
+  {
+    "key": "metal_sludge",
+    "title": "Metal Sludge",
+    "k": "P_V3_DPMetalSludge",
+    "tri": 520
+  },
+  {
+    "key": "lime_mud",
+    "title": "Lime Mud",
+    "k": "P_V3_DPLimeMud",
+    "tri": 562
+  },
+  {
+    "key": "wet_desiccant",
+    "title": "Wet Desiccant",
+    "k": "P_V3_DPWetDesiccant",
+    "tri": 1084
+  },
+  {
+    "key": "etch_sludge",
+    "title": "Etch Sludge",
+    "k": "P_V3_DPEtchSludge",
+    "tri": 1354
+  },
+  {
+    "key": "inert_residue",
+    "title": "Filter Press Residue",
+    "k": "P_V3_DPInertResidue",
+    "tri": 120
+  },
+  {
+    "key": "OT_CopperDust",
+    "title": "Atomised Copper",
+    "k": "P_V3_OT_CopperDust",
+    "tri": 818
+  },
+  {
+    "key": "prepared_clay",
+    "title": "Prepared Clay",
+    "k": "P_V3_DPPreparedClay",
+    "tri": 132
+  },
+  {
+    "key": "hot_clinker",
+    "title": "Hot Clinker",
+    "k": "P_V3_DPHotClinker",
+    "tri": 168
+  },
+  {
+    "key": "hazardous_residue",
+    "title": "Hazardous Residue",
+    "k": "P_V3_DPHazardousResidue",
+    "tri": 336
+  },
+  {
+    "key": "stabilised_etch_residue",
+    "title": "Stabilised Etch Residue",
+    "k": "P_V3_DPStabilisedEtchResidue",
+    "tri": 88
+  },
+  {
+    "key": "dust_suppressant",
+    "title": "Dust Suppressant",
+    "k": "P_V3_DPDustSuppressant",
+    "tri": 164
+  },
+  {
+    "key": "salt",
+    "title": "Salt",
+    "k": "P_V3_DPSalt",
+    "tri": 132
+  },
+  {
+    "key": "calcium_chloride",
+    "title": "Calcium Chloride",
+    "k": "P_V3_DPCalciumChloride",
+    "tri": 228
+  },
+  {
+    "key": "tree_seed",
+    "title": "Tree Seed",
+    "k": "P_V3_DPTreeSeed",
+    "tri": 116
+  },
+  {
+    "key": "oil_seed",
+    "title": "Oil Seed",
+    "k": "P_V3_DPOilSeed",
+    "tri": 278
+  },
+  {
+    "key": "fibre_seed",
+    "title": "Fibre Seed",
+    "k": "P_V3_DPFibreSeed",
+    "tri": 180
+  },
+  {
+    "key": "seed_packet",
+    "title": "Tree Seed Packet",
+    "k": "P_V3_DPSeedPacket",
+    "tri": 220
+  },
+  {
+    "key": "fibre_seed_packet",
+    "title": "Fibre Seed Packet",
+    "k": "P_V3_DPFibreSeedPacket",
+    "tri": 220
+  },
+  {
+    "key": "OT_AluminumCasing",
+    "title": "Pressed Aluminium Shell",
+    "k": "P_V3_OT_AluminumCasing",
+    "tri": 220
+  },
+  {
+    "key": "Quartzite",
+    "title": "Quartzite",
+    "k": "P_V3_Quartzite",
+    "tri": 80
+  },
+  {
+    "key": "Auriferite",
+    "title": "Calaverite",
+    "k": "P_V3_Auriferite",
+    "tri": 144
+  },
+  {
+    "key": "OT_RawQuartz",
+    "title": "Quartz Sand",
+    "k": "P_V3_OT_RawQuartz",
+    "tri": 64
+  },
+  {
+    "key": "OT_OreGold",
+    "title": "Caterium Concentrate",
+    "k": "P_V3_OT_OreGold",
+    "tri": 222
+  },
+  {
+    "key": "survey_compass",
+    "title": "Survey Compass",
+    "k": "P_V3_DPSurveyCompass",
+    "tri": 848
+  },
+  {
+    "key": "thermostat",
+    "title": "Thermostat",
+    "k": "P_V3_DPThermostat",
+    "tri": 456
+  },
+  {
+    "key": "insulated_coil",
+    "title": "Insulated Coil",
+    "k": "P_V3_DPInsulatedCoil",
+    "tri": 3304
+  },
+  {
+    "key": "process_instrument",
+    "title": "Process Instrument",
+    "k": "P_V3_DPProcessInstrument",
+    "tri": 468
+  },
+  {
+    "key": "circuit_breaker",
+    "title": "Circuit Breaker",
+    "k": "P_V3_DPCircuitBreaker",
+    "tri": 656
+  },
+  {
+    "key": "relay_panel",
+    "title": "Relay Panel",
+    "k": "P_V3_DPRelayPanel",
+    "tri": 656
+  },
+  {
+    "key": "switch_panel",
+    "title": "Switch Panel",
+    "k": "P_V3_DPSwitchPanel",
+    "tri": 428
+  },
+  {
+    "key": "alternator",
+    "title": "Alternator",
+    "k": "P_V3_DPAlternator",
+    "tri": 1916
+  },
+  {
+    "key": "freight_interlock",
+    "title": "Freight Interlock",
+    "k": "P_V3_DPFreightInterlock",
+    "tri": 240
+  },
+  {
+    "key": "clad_panel",
+    "title": "Clad Panel",
+    "k": "P_V3_DPCladPanel",
+    "tri": 264
+  },
+  {
+    "key": "resistor",
+    "title": "Resistor",
+    "k": "P_V3_DPResistor",
+    "tri": 456
+  },
+  {
+    "key": "paper_capacitor",
+    "title": "Paper Capacitor",
+    "k": "P_V3_DPPaperCapacitor",
+    "tri": 488
+  },
+  {
+    "key": "desiccant_cartridge",
+    "title": "Desiccant Cartridge",
+    "k": "P_V3_DPDesiccantCartridge",
+    "tri": 1332
+  },
+  {
+    "key": "air_filter",
+    "title": "Air Filter",
+    "k": "P_V3_DPAirFilter",
+    "tri": 1352
+  },
+  {
+    "key": "tension_member",
+    "title": "Tension Member",
+    "k": "P_V3_DPTensionMember",
+    "tri": 364
+  },
+  {
+    "key": "handling_frame",
+    "title": "Handling Frame",
+    "k": "P_V3_DPHandlingFrame",
+    "tri": 616
+  },
+  {
+    "key": "cargo_frame",
+    "title": "Cargo Frame",
+    "k": "P_V3_DPCargoFrame",
+    "tri": 660
+  },
+  {
+    "key": "hoist_assembly",
+    "title": "Hoist Assembly",
+    "k": "P_V3_DPHoistAssembly",
+    "tri": 376
+  },
+  {
+    "key": "load_handling_module",
+    "title": "Load Handling Module",
+    "k": "P_V3_DPLoadHandlingModule",
+    "tri": 252
+  },
+  {
+    "key": "thermal_skid",
+    "title": "Thermal Skid",
+    "k": "P_V3_DPThermalSkid",
+    "tri": 460
+  },
+  {
+    "key": "automated_load_module",
+    "title": "Automated Load Module",
+    "k": "P_V3_DPAutomatedLoadModule",
+    "tri": 776
+  },
+  {
+    "key": "hose",
+    "title": "Hose",
+    "k": "P_V3_DPHose",
+    "tri": 620
+  },
+  {
+    "key": "empty_drum",
+    "title": "Empty Drum",
+    "k": "P_V3_DPEmptyDrum",
+    "tri": 1500
+  },
+  {
+    "key": "acid_drum",
+    "title": "Acid Drum",
+    "k": "P_V3_DPAcidDrum",
+    "tri": 1604
+  },
+  {
+    "key": "ropeway_carrier",
+    "title": "Ropeway Carrier",
+    "k": "P_V3_DPRopewayCarrier",
+    "tri": 348
+  },
+  {
+    "key": "tire",
+    "title": "Tyre",
+    "k": "P_V3_DPTire",
+    "tri": 1128
+  },
+  {
+    "key": "road_wheel",
+    "title": "Road Wheel",
+    "k": "P_V3_DPRoadWheel",
+    "tri": 1680
+  },
+  {
+    "key": "belt_section",
+    "title": "Belt Section",
+    "k": "P_V3_DPBeltSection",
+    "tri": 396
+  },
+  {
+    "key": "industrial_belt_section",
+    "title": "Industrial Belt Section",
+    "k": "P_V3_DPIndustrialBeltSection",
+    "tri": 3376
+  },
+  {
+    "key": "pipe_section",
+    "title": "Pipe Section",
+    "k": "P_V3_DPPipeSection",
+    "tri": 2432
+  },
+  {
+    "key": "rail_panel",
+    "title": "Rail Panel",
+    "k": "P_V3_DPRailPanel",
+    "tri": 308
+  },
+  {
+    "key": "diesel_engine",
+    "title": "Diesel Engine",
+    "k": "P_V3_DPDieselEngine",
+    "tri": 804
+  },
+  {
+    "key": "small_engine",
+    "title": "Small Engine",
+    "k": "P_V3_DPSmallEngine",
+    "tri": 1380
+  },
+  {
+    "key": "gearbox",
+    "title": "Gearbox",
+    "k": "P_V3_DPGearbox",
+    "tri": 360
+  },
+  {
+    "key": "freight_truck",
+    "title": "Freight Truck",
+    "k": "P_V3_DPFreightTruck",
+    "tri": 1204
+  },
+  {
+    "key": "haul_tractor",
+    "title": "Haul Tractor",
+    "k": "P_V3_DPHaulTractor",
+    "tri": 760
+  },
+  {
+    "key": "cargo_deck",
+    "title": "Cargo Deck",
+    "k": "P_V3_DPCargoDeck",
+    "tri": 352
+  },
+  {
+    "key": "cargo_trailer",
+    "title": "Cargo Trailer",
+    "k": "P_V3_DPCargoTrailer",
+    "tri": 656
+  },
+  {
+    "key": "steam_locomotive",
+    "title": "Steam Locomotive",
+    "k": "P_V3_DPSteamLocomotive",
+    "tri": 1464
+  },
+  {
+    "key": "hopper_wagon",
+    "title": "Hopper Wagon",
+    "k": "P_V3_DPHopperWagon",
+    "tri": 700
+  },
+  {
+    "key": "tank_wagon",
+    "title": "Tank Wagon",
+    "k": "P_V3_DPTankWagon",
+    "tri": 1348
+  },
+  {
+    "key": "structural_kit",
+    "title": "Structural Kit",
+    "k": "P_V3_DPStructuralKit",
+    "tri": 616
+  },
+  {
+    "key": "precast_kit",
+    "title": "Precast Kit",
+    "k": "P_V3_DPPrecastKit",
+    "tri": 220
+  },
+  {
+    "key": "utility_kit",
+    "title": "Utility Kit",
+    "k": "P_V3_DPUtilityKit",
+    "tri": 716
+  },
+  {
+    "key": "site_hoist",
+    "title": "Site Hoist",
+    "k": "P_V3_DPSiteHoist",
+    "tri": 676
+  },
+  {
+    "key": "survey_tool",
+    "title": "Survey Tool",
+    "k": "P_V3_DPSurveyTool",
+    "tri": 288
+  },
+  {
+    "key": "protective_clothing",
+    "title": "Protective Clothing",
+    "k": "P_V3_DPProtectiveClothing",
+    "tri": 348
+  },
+  {
+    "key": "coal_gas",
+    "title": "Coal Gas",
+    "k": "P_V3_DPCoalGas",
+    "tri": 1600
+  },
+  {
+    "key": "compressed_air",
+    "title": "Compressed Air",
+    "k": "P_V3_DPCompressedAir",
+    "tri": 736
+  },
+  {
+    "key": "oxygen",
+    "title": "Oxygen",
+    "k": "P_V3_DPOxygen",
+    "tri": 1600
+  },
+  {
+    "key": "raw_coal_gas",
+    "title": "Raw Coal Gas",
+    "k": "P_V3_DPRawCoalGas",
+    "tri": 1336
+  },
+  {
+    "key": "refinery_gas",
+    "title": "Refinery Gas",
+    "k": "P_V3_DPRefineryGas",
+    "tri": 1644
+  },
+  {
+    "key": "hydrogen",
+    "title": "Hydrogen",
+    "k": "P_V3_DPHydrogen",
+    "tri": 1336
+  },
+  {
+    "key": "ethylene",
+    "title": "Ethylene",
+    "k": "P_V3_DPEthylene",
+    "tri": 1248
+  },
+  {
+    "key": "propylene",
+    "title": "Propylene",
+    "k": "P_V3_DPPropylene",
+    "tri": 1088
+  },
+  {
+    "key": "butadiene",
+    "title": "Butadiene",
+    "k": "P_V3_DPButadiene",
+    "tri": 1380
+  },
+  {
+    "key": "chlorine",
+    "title": "Chlorine",
+    "k": "P_V3_DPChlorine",
+    "tri": 1512
+  },
+  {
+    "key": "nitrogen",
+    "title": "Nitrogen",
+    "k": "P_V3_DPNitrogen",
+    "tri": 1820
+  },
+  {
+    "key": "dry_instrument_air",
+    "title": "Dry Instrument Air",
+    "k": "P_V3_DPDryInstrumentAir",
+    "tri": 1380
+  },
+  {
+    "key": "carbon_dioxide",
+    "title": "Carbon Dioxide",
+    "k": "P_V3_DPCarbonDioxide",
+    "tri": 1444
+  },
+  {
+    "key": "exhaust_steam",
+    "title": "Exhaust Steam",
+    "k": "P_V3_DPExhaustSteam",
+    "tri": 848
+  },
+  {
+    "key": "waste_water",
+    "title": "Waste Water",
+    "k": "P_V3_DPWasteWater",
+    "tri": 1248
+  },
+  {
+    "key": "process_water",
+    "title": "Process Water",
+    "k": "P_V3_DPProcessWater",
+    "tri": 1116
+  },
+  {
+    "key": "demin_water",
+    "title": "Demineralised Water",
+    "k": "P_V3_DPDeminWater",
+    "tri": 1116
+  },
+  {
+    "key": "oily_water",
+    "title": "Oily Water",
+    "k": "P_V3_DPOilyWater",
+    "tri": 1116
+  },
+  {
+    "key": "spent_rinse",
+    "title": "Spent Rinse",
+    "k": "P_V3_DPSpentRinse",
+    "tri": 1028
+  },
+  {
+    "key": "warm_cooling_water",
+    "title": "Warm Cooling Water",
+    "k": "P_V3_DPWarmCoolingWater",
+    "tri": 1248
+  },
+  {
+    "key": "cooling_blowdown",
+    "title": "Cooling Blowdown",
+    "k": "P_V3_DPCoolingBlowdown",
+    "tri": 1456
+  },
+  {
+    "key": "water_sludge",
+    "title": "Water Sludge",
+    "k": "P_V3_DPWaterSludge",
+    "tri": 1072
+  },
+  {
+    "key": "mineral_sludge",
+    "title": "Mineral Sludge",
+    "k": "P_V3_DPMineralSludge",
+    "tri": 1072
+  },
+  {
+    "key": "lubricating_oil",
+    "title": "Lubricating Oil",
+    "k": "P_V3_DPLubricatingOil",
+    "tri": 956
+  },
+  {
+    "key": "vegetable_oil",
+    "title": "Vegetable Oil",
+    "k": "P_V3_DPVegetableOil",
+    "tri": 1004
+  },
+  {
+    "key": "heavy_oil",
+    "title": "Heavy Oil",
+    "k": "P_V3_DPHeavyOil",
+    "tri": 1132
+  },
+  {
+    "key": "liquid_fuel",
+    "title": "Blended Distillate",
+    "k": "P_V3_DPLiquidFuel",
+    "tri": 1136
+  },
+  {
+    "key": "turpentine",
+    "title": "Turpentine",
+    "k": "P_V3_DPTurpentine",
+    "tri": 1180
+  },
+  {
+    "key": "desalted_crude",
+    "title": "Washed Residue",
+    "k": "P_V3_DPDesaltedCrude",
+    "tri": 2384
+  },
+  {
+    "key": "naphtha",
+    "title": "Cracker Feed",
+    "k": "P_V3_DPNaphtha",
+    "tri": 1488
+  },
+  {
+    "key": "middle_oil",
+    "title": "Middle Oil",
+    "k": "P_V3_DPMiddleOil",
+    "tri": 1132
+  },
+  {
+    "key": "diesel",
+    "title": "Diesel",
+    "k": "P_V3_DPDiesel",
+    "tri": 736
+  },
+  {
+    "key": "dirty_lubricating_oil",
+    "title": "Dirty Lubricating Oil",
+    "k": "P_V3_DPDirtyLubricatingOil",
+    "tri": 1224
+  },
+  {
+    "key": "OT_HeavyOilResidue",
+    "title": "Distillation Bottoms",
+    "k": "P_V3_OT_HeavyOilResidue",
+    "tri": 1500
+  },
+  {
+    "key": "OT_LiquidFuel",
+    "title": "Distillate Fuel",
+    "k": "P_V3_OT_LiquidFuel",
+    "tri": 648
+  },
+  {
+    "key": "phenol",
+    "title": "Phenol",
+    "k": "P_V3_DPPhenol",
+    "tri": 1224
+  },
+  {
+    "key": "concentrated_brine",
+    "title": "Concentrated Brine",
+    "k": "P_V3_DPConcentratedBrine",
+    "tri": 1276
+  },
+  {
+    "key": "mother_liquor",
+    "title": "Mother Liquor",
+    "k": "P_V3_DPMotherLiquor",
+    "tri": 1112
+  },
+  {
+    "key": "white_liquor",
+    "title": "White Liquor",
+    "k": "P_V3_DPWhiteLiquor",
+    "tri": 1188
+  },
+  {
+    "key": "black_liquor",
+    "title": "Black Liquor",
+    "k": "P_V3_DPBlackLiquor",
+    "tri": 1144
+  },
+  {
+    "key": "green_liquor",
+    "title": "Green Liquor",
+    "k": "P_V3_DPGreenLiquor",
+    "tri": 1100
+  },
+  {
+    "key": "treatment_reagent",
+    "title": "Treatment Reagent",
+    "k": "P_V3_DPTreatmentReagent",
+    "tri": 1004
+  },
+  {
+    "key": "epoxy",
+    "title": "Epoxy",
+    "k": "P_V3_DPEpoxy",
+    "tri": 460
+  },
+  {
+    "key": "etchant_waste",
+    "title": "Etchant Waste",
+    "k": "P_V3_DPEtchantWaste",
+    "tri": 1400
+  },
+  {
+    "key": "OT_SulfuricAcid",
+    "title": "Process Sulfuric Acid",
+    "k": "P_V3_OT_SulfuricAcid",
+    "tri": 1136
+  },
+  {
+    "key": "OT_NitricAcid",
+    "title": "Process Nitric Acid",
+    "k": "P_V3_OT_NitricAcid",
+    "tri": 1268
+  },
+  {
+    "key": "OT_AluminaSolution",
+    "title": "Aluminate Liquor",
+    "k": "P_V3_OT_AluminaSolution",
+    "tri": 1144
+  },
+  {
+    "key": "OT_DissolvedSilica",
+    "title": "Silicate Liquor",
+    "k": "P_V3_OT_DissolvedSilica",
+    "tri": 1020
+  },
+  {
+    "key": "OT_QuantumEnergy",
+    "title": "Excited Condensate",
+    "k": "P_V3_OT_QuantumEnergy",
+    "tri": 596
+  },
+  {
+    "key": "OT_DarkEnergy",
+    "title": "Dark Matter Suspension",
+    "k": "P_V3_OT_DarkEnergy",
+    "tri": 584
+  },
+  {
+    "key": "molten_glass",
+    "title": "Molten Glass",
+    "k": "P_V3_DPMoltenGlass",
+    "tri": 746
+  },
+  {
+    "key": "OT_PackagedNitrogenGas",
+    "title": "Nitrogen Cylinder",
+    "k": "P_V3_OT_PackagedNitrogenGas",
+    "tri": 1424
+  },
+  {
+    "key": "OT_PackagedAlumina",
+    "title": "Aluminate Canister",
+    "k": "P_V3_OT_PackagedAlumina",
+    "tri": 1224
+  },
+  {
+    "key": "OT_PackagedNitricAcid",
+    "title": "Nitric Acid Canister",
+    "k": "P_V3_OT_PackagedNitricAcid",
+    "tri": 1512
+  },
+  {
+    "key": "OT_PackagedSulfuricAcid",
+    "title": "Sulfuric Acid Canister",
+    "k": "P_V3_OT_PackagedSulfuricAcid",
+    "tri": 1004
+  },
+  {
+    "key": "OT_PackagedOilResidue",
+    "title": "Bottoms Canister",
+    "k": "P_V3_OT_PackagedOilResidue",
+    "tri": 1400
+  },
+  {
+    "key": "OT_OreUranium",
+    "title": "Uranium Concentrate",
+    "k": "P_V3_OT_OreUranium",
+    "tri": 202
+  },
+  {
+    "key": "OT_Rotor",
+    "title": "Cage Rotor",
+    "k": "P_V3_OT_Rotor",
+    "tri": 780
+  },
+  {
+    "key": "OT_SteelIngot",
+    "title": "Carbon Steel Billet",
+    "k": "P_V3_OT_SteelIngot",
+    "tri": 88
+  },
+  {
+    "key": "OT_ModularFrame",
+    "title": "Bolted Frame",
+    "k": "P_V3_OT_ModularFrame",
+    "tri": 528
+  },
+  {
+    "key": "OT_CircuitBoard",
+    "title": "Printed Circuit",
+    "k": "P_V3_OT_CircuitBoard",
+    "tri": 1100
+  },
+  {
+    "key": "OT_Motor",
+    "title": "Induction Motor",
+    "k": "P_V3_OT_Motor",
+    "tri": 1488
+  },
+  {
+    "key": "OT_HighSpeedWire",
+    "title": "Caterium Filament",
+    "k": "P_V3_OT_HighSpeedWire",
+    "tri": 3324
+  },
+  {
+    "key": "OT_HighSpeedConnector",
+    "title": "Signal Connector",
+    "k": "P_V3_OT_HighSpeedConnector",
+    "tri": 568
+  },
+  {
+    "key": "OT_Stator",
+    "title": "Motor Stator",
+    "k": "P_V3_OT_Stator",
+    "tri": 544
+  },
+  {
+    "key": "OT_GoldIngot",
+    "title": "Refined Caterium",
+    "k": "P_V3_OT_GoldIngot",
+    "tri": 132
+  },
+  {
+    "key": "OT_ModularFrameHeavy",
+    "title": "Braced Frame",
+    "k": "P_V3_OT_ModularFrameHeavy",
+    "tri": 704
+  },
+  {
+    "key": "OT_CircuitBoardHighSpeed",
+    "title": "Control Circuit",
+    "k": "P_V3_OT_CircuitBoardHighSpeed",
+    "tri": 1144
+  },
+  {
+    "key": "OT_QuartzCrystal",
+    "title": "Cut Quartz",
+    "k": "P_V3_OT_QuartzCrystal",
+    "tri": 48
+  },
+  {
+    "key": "OT_CrystalOscillator",
+    "title": "Quartz Resonator",
+    "k": "P_V3_OT_CrystalOscillator",
+    "tri": 428
+  },
+  {
+    "key": "OT_ElectromagneticControlRod",
+    "title": "Magnetic Control Assembly",
+    "k": "P_V3_OT_ElectromagneticControlRod",
+    "tri": 540
+  },
+  {
+    "key": "OT_AluminumPlateReinforced",
+    "title": "Finned Heat Sink",
+    "k": "P_V3_OT_AluminumPlateReinforced",
+    "tri": 308
+  },
+  {
+    "key": "OT_ModularFrameFused",
+    "title": "Welded Pressure Frame",
+    "k": "P_V3_OT_ModularFrameFused",
+    "tri": 1452
+  },
+  {
+    "key": "OT_ModularFrameLightweight",
+    "title": "Radio Receiver",
+    "k": "P_V3_OT_ModularFrameLightweight",
+    "tri": 308
+  },
+  {
+    "key": "OT_PressureConversionCube",
+    "title": "Pressure Converter",
+    "k": "P_V3_OT_PressureConversionCube",
+    "tri": 932
+  },
+  {
+    "key": "OT_GasTank",
+    "title": "Pressure Cylinder",
+    "k": "P_V3_OT_GasTank",
+    "tri": 308
+  },
+  {
+    "key": "OT_MotorLightweight",
+    "title": "High Speed Motor",
+    "k": "P_V3_OT_MotorLightweight",
+    "tri": 1328
+  },
+  {
+    "key": "OT_ComputerSuper",
+    "title": "Process Mainframe",
+    "k": "P_V3_OT_ComputerSuper",
+    "tri": 932
+  },
+  {
+    "key": "OT_CoolingSystem",
+    "title": "Cooling Pack",
+    "k": "P_V3_OT_CoolingSystem",
+    "tri": 784
+  },
+  {
+    "key": "OT_Diamond",
+    "title": "Industrial Diamond",
+    "k": "P_V3_OT_Diamond",
+    "tri": 44
+  },
+  {
+    "key": "OT_TimeCrystal",
+    "title": "Resonant Crystal",
+    "k": "P_V3_OT_TimeCrystal",
+    "tri": 308
+  },
+  {
+    "key": "OT_SAMIngot",
+    "title": "Refined SAM",
+    "k": "P_V3_OT_SAMIngot",
+    "tri": 176
+  },
+  {
+    "key": "OT_SAMFluctuator",
+    "title": "Field Modulator",
+    "k": "P_V3_OT_SAMFluctuator",
+    "tri": 536
+  },
+  {
+    "key": "OT_FicsiteIngot",
+    "title": "Field Alloy Billet",
+    "k": "P_V3_OT_FicsiteIngot",
+    "tri": 176
+  },
+  {
+    "key": "OT_FicsiteMesh",
+    "title": "Field Alloy Lattice",
+    "k": "P_V3_OT_FicsiteMesh",
+    "tri": 528
+  },
+  {
+    "key": "OT_AluminumIngot",
+    "title": "Primary Aluminium",
+    "k": "P_V3_OT_AluminumIngot",
+    "tri": 220
+  },
+  {
+    "key": "OT_DarkMatter",
+    "title": "Dark Matter Lattice",
+    "k": "P_V3_OT_DarkMatter",
+    "tri": 636
+  },
+  {
+    "key": "OT_QuantumOscillator",
+    "title": "Phase Resonator",
+    "k": "P_V3_OT_QuantumOscillator",
+    "tri": 680
+  },
+  {
+    "key": "OT_TemporalProcessor",
+    "title": "Timing Processor",
+    "k": "P_V3_OT_TemporalProcessor",
+    "tri": 976
+  },
+  {
+    "key": "OT_UraniumCell",
+    "title": "Sealed Uranium Cell",
+    "k": "P_V3_OT_UraniumCell",
+    "tri": 540
+  },
+  {
+    "key": "OT_Computer",
+    "title": "Process Computer",
+    "k": "P_V3_OT_Computer",
+    "tri": 264
+  },
+  {
+    "key": "OT_FluidCanister",
+    "title": "Returnable Canister",
+    "k": "P_V3_OT_FluidCanister",
+    "tri": 196
+  },
+  {
+    "key": "OT_Fabric",
+    "title": "Woven Cloth",
+    "k": "P_V3_OT_Fabric",
+    "tri": 1964
+  },
+  {
+    "key": "OT_SingularityCell",
+    "title": "Containment Cell",
+    "k": "P_V3_OT_SingularityCell",
+    "tri": 404
+  },
+  {
+    "key": "OT_PlutoniumCell",
+    "title": "Sealed Plutonium Cell",
+    "k": "P_V3_OT_PlutoniumCell",
+    "tri": 396
+  },
+  {
+    "key": "OT_PlutoniumPellet",
+    "title": "Sintered Pellet",
+    "k": "P_V3_OT_PlutoniumPellet",
+    "tri": 496
+  },
+  {
+    "key": "OT_NonFissibleUranium",
+    "title": "Conditioned Uranium",
+    "k": "P_V3_OT_NonFissibleUranium",
+    "tri": 562
+  },
+  {
+    "key": "OT_Ficsonium",
+    "title": "Ficsonium Charge",
+    "k": "P_V3_OT_Ficsonium",
+    "tri": 360
+  },
+  {
+    "key": "OT_SpaceElevatorPart_1",
+    "title": "Actuator Plate",
+    "k": "P_V3_OT_SpaceElevatorPart_1",
+    "tri": 276
+  },
+  {
+    "key": "OT_SpaceElevatorPart_2",
+    "title": "Drive Frame",
+    "k": "P_V3_OT_SpaceElevatorPart_2",
+    "tri": 4368
+  },
+  {
+    "key": "OT_SpaceElevatorPart_3",
+    "title": "Control Harness",
+    "k": "P_V3_OT_SpaceElevatorPart_3",
+    "tri": 736
+  },
+  {
+    "key": "OT_SpaceElevatorPart_4",
+    "title": "Adaptive Console",
+    "k": "P_V3_OT_SpaceElevatorPart_4",
+    "tri": 1364
+  },
+  {
+    "key": "OT_SpaceElevatorPart_5",
+    "title": "Flight Control Unit",
+    "k": "P_V3_OT_SpaceElevatorPart_5",
+    "tri": 596
+  },
+  {
+    "key": "OT_SpaceElevatorPart_6",
+    "title": "Orbital Frame",
+    "k": "P_V3_OT_SpaceElevatorPart_6",
+    "tri": 616
+  },
+  {
+    "key": "OT_SpaceElevatorPart_7",
+    "title": "Field Generator",
+    "k": "P_V3_OT_SpaceElevatorPart_7",
+    "tri": 680
+  },
+  {
+    "key": "OT_SpaceElevatorPart_8",
+    "title": "Turbine Module",
+    "k": "P_V3_OT_SpaceElevatorPart_8",
+    "tri": 740
+  },
+  {
+    "key": "OT_SpaceElevatorPart_9",
+    "title": "Propulsion Charge",
+    "k": "P_V3_OT_SpaceElevatorPart_9",
+    "tri": 584
+  },
+  {
+    "key": "OT_SpaceElevatorPart_10",
+    "title": "Orbital Server",
+    "k": "P_V3_OT_SpaceElevatorPart_10",
+    "tri": 1052
+  },
+  {
+    "key": "OT_SpaceElevatorPart_11",
+    "title": "Power Router",
+    "k": "P_V3_OT_SpaceElevatorPart_11",
+    "tri": 1340
+  },
+  {
+    "key": "OT_SpaceElevatorPart_12",
+    "title": "Warp Assembly",
+    "k": "P_V3_OT_SpaceElevatorPart_12",
+    "tri": 900
+  }
+]

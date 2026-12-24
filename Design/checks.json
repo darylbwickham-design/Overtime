@@ -1,0 +1,200 @@
+{
+  "checks": 63521,
+  "localChecks": 22359,
+  "recipeCount": 87,
+  "goals": [
+    {
+      "phase": 1,
+      "count": 1,
+      "ratios": {
+        "Banded ore": 60
+      },
+      "shops": 19,
+      "MW": 51.47689991789505,
+      "lowestClock": 0.2,
+      "highestOre": 60
+    },
+    {
+      "phase": 2,
+      "count": 32,
+      "ratios": {
+        "Banded ore": 60,
+        "Copper ore": 60
+      },
+      "shops": 32,
+      "MW": 105.82929569627898,
+      "lowestClock": 0.013333333333333286,
+      "highestOre": 135
+    },
+    {
+      "phase": 3,
+      "count": 2048,
+      "ratios": {
+        "Banded ore": 120,
+        "Copper ore": 120,
+        "Limestone": 60,
+        "Coal": 30,
+        "Water": 60
+      },
+      "shops": 59,
+      "MW": 294.8189496733398,
+      "lowestClock": 0.013333333333333523,
+      "highestOre": 288
+    },
+    {
+      "phase": 4,
+      "count": 12288,
+      "ratios": {
+        "Banded ore": 120,
+        "Copper ore": 240,
+        "Limestone": 60,
+        "Coal": 30,
+        "Water": 120,
+        "Crude oil": 60,
+        "Quartz": 30
+      },
+      "shops": 76,
+      "MW": 503.27478419606155,
+      "lowestClock": 0.07777777777777763,
+      "highestOre": 318
+    },
+    {
+      "phase": 5,
+      "count": 49152,
+      "ratios": {
+        "Banded ore": 240,
+        "Copper ore": 360,
+        "Limestone": 60,
+        "Coal": 120,
+        "Water": 240,
+        "Crude oil": 120,
+        "Quartz": 60,
+        "Bauxite": 120
+      },
+      "shops": 119,
+      "MW": 978.9164432248181,
+      "lowestClock": 0.011111111111111427,
+      "highestOre": 654
+    }
+  ],
+  "isolated": [
+    {
+      "phase": 1,
+      "goal": {
+        "Cable hoist": 3
+      },
+      "supply": {
+        "Banded ore": 45
+      },
+      "excess": {}
+    },
+    {
+      "phase": 1,
+      "goal": {
+        "Sump pack": 1
+      },
+      "supply": {
+        "Banded ore": 15
+      },
+      "excess": {}
+    },
+    {
+      "phase": 2,
+      "goal": {
+        "Governor": 3
+      },
+      "supply": {
+        "Banded ore": 60,
+        "Copper ore": 60
+      },
+      "excess": {}
+    },
+    {
+      "phase": 2,
+      "goal": {
+        "Cable hoist": 3,
+        "Sump pack": 1
+      },
+      "supply": {
+        "Banded ore": 48
+      },
+      "excess": {
+        "Tin fines": 12
+      }
+    },
+    {
+      "phase": 3,
+      "goal": {
+        "Compressor": 3
+      },
+      "supply": {
+        "Banded ore": 60,
+        "Copper ore": 60,
+        "Limestone": 60,
+        "Coal": 30,
+        "Water": 60
+      },
+      "excess": {
+        "Kiln gas": 15
+      }
+    },
+    {
+      "phase": 3,
+      "goal": {
+        "Survey roll": 5
+      },
+      "supply": {
+        "Limestone": 60,
+        "Coal": 15,
+        "Water": 30
+      },
+      "excess": {}
+    },
+    {
+      "phase": 4,
+      "goal": {
+        "Cold head": 3
+      },
+      "supply": {
+        "Banded ore": 20,
+        "Copper ore": 120,
+        "Limestone": 30,
+        "Coal": 15,
+        "Water": 60,
+        "Crude oil": 60,
+        "Quartz": 30
+      },
+      "excess": {
+        "Tin fines": 5
+      }
+    },
+    {
+      "phase": 4,
+      "goal": {
+        "Seal": 15
+      },
+      "supply": {
+        "Crude oil": 60
+      },
+      "excess": {
+        "Light oil": 15
+      }
+    },
+    {
+      "phase": 5,
+      "goal": {
+        "Sky rudder": 3
+      },
+      "supply": {
+        "Banded ore": 120,
+        "Copper ore": 120,
+        "Coal": 90,
+        "Water": 120,
+        "Crude oil": 60,
+        "Quartz": 30,
+        "Bauxite": 120
+      },
+      "excess": {}
+    }
+  ]
+}

@@ -1,0 +1,931 @@
+{
+  "ok": true,
+  "phases": [
+    2,
+    4,
+    6,
+    8,
+    9
+  ],
+  "proposed": [
+    {
+      "id": "StarterScreen",
+      "name": "StarterScreen",
+      "title": "StarterScreen",
+      "station": "Ore Separator",
+      "machine": "Shaker",
+      "gate": "Hub1",
+      "s": 6,
+      "i": {
+        "Siderite": 6
+      },
+      "o": {
+        "Crush": 6,
+        "Gangue": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "DryMix",
+      "name": "DryMix",
+      "title": "DryMix",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "Hub1",
+      "s": 6,
+      "i": {
+        "Gangue": 2,
+        "LimeMeal": 2
+      },
+      "o": {
+        "Desc_Cement_C": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "FineMix",
+      "name": "FineMix",
+      "title": "FineMix",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "DPMField",
+      "s": 10,
+      "i": {
+        "Mineral filler": 3,
+        "LimeMeal": 3
+      },
+      "o": {
+        "Desc_Cement_C": 3
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "SeedMealEarly",
+      "name": "SeedMealEarly",
+      "title": "SeedMealEarly",
+      "station": "Ore Crusher",
+      "machine": "Breaker",
+      "gate": "WorksTimber",
+      "s": 30,
+      "i": {
+        "DPTreeSeed": 1
+      },
+      "o": {
+        "Desc_GenericBiomass_C": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "FibreMealEarly",
+      "name": "FibreMealEarly",
+      "title": "FibreMealEarly",
+      "station": "Ore Crusher",
+      "machine": "Breaker",
+      "gate": "DPCField",
+      "s": 60,
+      "i": {
+        "DPFibreSeed": 1
+      },
+      "o": {
+        "Desc_GenericBiomass_C": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "AshFill",
+      "name": "AshFill",
+      "title": "AshFill",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "WorksTimber",
+      "s": 30,
+      "i": {
+        "DPAsh": 1,
+        "LimeMeal": 5
+      },
+      "o": {
+        "Desc_Cement_C": 4
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "SlagBase",
+      "name": "SlagBase",
+      "title": "SlagBase",
+      "station": "Ore Crusher",
+      "machine": "Breaker",
+      "gate": "WorksTimber",
+      "s": 12,
+      "i": {
+        "DPFurnaceSlag": 2
+      },
+      "o": {
+        "DPAggregate": 1
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "BaseMix",
+      "name": "BaseMix",
+      "title": "BaseMix",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "WorksTimber",
+      "s": 6,
+      "i": {
+        "DPAggregate": 2,
+        "LimeMeal": 2
+      },
+      "o": {
+        "Desc_Cement_C": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "ReturnBar",
+      "name": "ReturnBar",
+      "title": "ReturnBar",
+      "station": "Smelting Furnace",
+      "machine": "Hearth",
+      "gate": "WorksRolling",
+      "s": 20,
+      "i": {
+        "DPIronScrap": 3
+      },
+      "o": {
+        "Iron": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "WireEnds",
+      "name": "WireEnds",
+      "title": "WireEnds",
+      "station": "Smelting Furnace",
+      "machine": "Hearth",
+      "gate": "WorksRolling",
+      "s": 30,
+      "i": {
+        "CuTrim": 2
+      },
+      "o": {
+        "Copper": 1
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "ShortFilter",
+      "name": "ShortFilter",
+      "title": "ShortFilter",
+      "station": "Assembly Line",
+      "machine": "DPMechanicalAssembler",
+      "gate": "WorksAssembly",
+      "s": 60,
+      "i": {
+        "DPClothScrap": 2,
+        "DPFibre": 1
+      },
+      "o": {
+        "DPFilterCloth": 1
+      },
+      "hand": false,
+      "earliest": 2
+    },
+    {
+      "id": "OilPolish",
+      "name": "OilPolish",
+      "title": "OilPolish",
+      "station": "Filter Press",
+      "machine": "DPFilterPress",
+      "gate": "DPUFreight",
+      "s": 60,
+      "i": {
+        "DPDirtyLubricatingOil": 3
+      },
+      "o": {
+        "DPLubricatingOil": 2
+      },
+      "hand": false,
+      "earliest": 4
+    },
+    {
+      "id": "GiltContact",
+      "name": "GiltContact",
+      "title": "GiltContact",
+      "station": "Alloy Furnace",
+      "machine": "Alloy pot",
+      "gate": "DPMFurnace",
+      "s": 10,
+      "i": {
+        "DPPreciousConcentrate": 4,
+        "Copper": 4
+      },
+      "o": {
+        "Contact": 8
+      },
+      "hand": false,
+      "earliest": 3
+    },
+    {
+      "id": "GritMix",
+      "name": "GritMix",
+      "title": "GritMix",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "Hub1",
+      "s": 18,
+      "i": {
+        "Grit": 5,
+        "LimeMeal": 5
+      },
+      "o": {
+        "Desc_Cement_C": 5
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "MatteCampaign",
+      "name": "MatteCampaign",
+      "title": "MatteCampaign",
+      "station": "Smelting Furnace",
+      "machine": "Hearth",
+      "gate": "DPMField",
+      "s": 12,
+      "i": {
+        "Chalcopyrite": 12,
+        "DPCharcoal": 2
+      },
+      "o": {
+        "Copper": 10,
+        "CuSlag": 2
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "CopperRecovery",
+      "name": "CopperRecovery",
+      "title": "CopperRecovery",
+      "station": "Ore Crusher",
+      "machine": "Breaker",
+      "gate": "DPMField",
+      "s": 12,
+      "i": {
+        "CuSlag": 2
+      },
+      "o": {
+        "CopperFlake": 1
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "RecoveredBar",
+      "name": "RecoveredBar",
+      "title": "RecoveredBar",
+      "station": "Smelting Furnace",
+      "machine": "Hearth",
+      "gate": "DPMField",
+      "s": 12,
+      "i": {
+        "CopperFlake": 1
+      },
+      "o": {
+        "Copper": 1
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "TinStarter",
+      "name": "TinStarter",
+      "title": "TinStarter",
+      "station": "Ore Separator",
+      "machine": "Shaker",
+      "gate": "Hub1",
+      "s": 18,
+      "i": {
+        "BlackSand": 2
+      },
+      "o": {
+        "Cassiterite": 1,
+        "Grit": 1
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "TinBatch",
+      "name": "TinBatch",
+      "title": "TinBatch",
+      "station": "Smelting Furnace",
+      "machine": "Hearth",
+      "gate": "Hub1",
+      "s": 18,
+      "i": {
+        "Cassiterite": 1
+      },
+      "o": {
+        "Tin": 1
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "TinnedWire",
+      "name": "TinnedWire",
+      "title": "TinnedWire",
+      "station": "Machining Center",
+      "machine": "Tool bench",
+      "gate": "Hub1",
+      "s": 18,
+      "i": {
+        "Tin": 1,
+        "CuRod": 3
+      },
+      "o": {
+        "Wire": 8
+      },
+      "hand": false,
+      "earliest": 1
+    },
+    {
+      "id": "GradedSand",
+      "name": "GradedSand",
+      "title": "GradedSand",
+      "station": "Ore Separator",
+      "machine": "Shaker",
+      "gate": "OpticalSort",
+      "s": 12,
+      "i": {
+        "BlackSand": 6
+      },
+      "o": {
+        "Cassiterite": 3,
+        "DPFoundrySand": 2,
+        "Grit": 1
+      },
+      "hand": false,
+      "earliest": 9
+    },
+    {
+      "id": "SectionStandard",
+      "name": "SectionStandard",
+      "title": "SectionStandard",
+      "station": "Precision Assembler",
+      "machine": "Clean bench",
+      "gate": "Sampling",
+      "s": 12,
+      "i": {
+        "Sample": 2,
+        "Mirror": 1,
+        "Section": 2,
+        "Test record": 2
+      },
+      "o": {
+        "Standard": 3
+      },
+      "hand": false,
+      "earliest": 8
+    },
+    {
+      "id": "SortedCharge",
+      "name": "SortedCharge",
+      "title": "SortedCharge",
+      "station": "Alloy Furnace",
+      "machine": "Alloy pot",
+      "gate": "Certification",
+      "s": 10,
+      "i": {
+        "StripCoil": 4,
+        "Standard": 1,
+        "DPIronScrap": 3
+      },
+      "o": {
+        "BearingSteel": 8
+      },
+      "hand": false,
+      "earliest": 9
+    },
+    {
+      "id": "ClothCartridge",
+      "name": "ClothCartridge",
+      "title": "ClothCartridge",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "Hub7",
+      "s": 12,
+      "i": {
+        "Gauze": 2,
+        "DPFilterCloth": 2,
+        "CarbonBlack": 1
+      },
+      "o": {
+        "FilterMedia": 4
+      },
+      "hand": false,
+      "earliest": 6
+    },
+    {
+      "id": "GritBond",
+      "name": "GritBond",
+      "title": "GritBond",
+      "station": "Mechanical Assembler",
+      "machine": "Fitting table",
+      "gate": "Hub7",
+      "s": 12,
+      "i": {
+        "Grit": 4,
+        "MillScale": 2,
+        "Desc_Cement_C": 1
+      },
+      "o": {
+        "GrindingWheel": 2
+      },
+      "hand": false,
+      "earliest": 6
+    },
+    {
+      "id": "BlendedBinder",
+      "name": "BlendedBinder",
+      "title": "BlendedBinder",
+      "station": "Rotary Kiln",
+      "machine": "Kiln",
+      "gate": "Hub12",
+      "s": 6,
+      "i": {
+        "FlyAsh": 1,
+        "DPAsh": 1,
+        "LimeMeal": 2,
+        "Condensate": 2
+      },
+      "o": {
+        "AshBinder": 5,
+        "Water": 2
+      },
+      "hand": false,
+      "earliest": 3
+    }
+  ],
+  "gaps": {
+    "phases": [],
+    "schematics": [],
+    "buildings": [],
+    "changes": [],
+    "recipes": [],
+    "automatic": [],
+    "items": []
+  },
+  "cells": [
+    {
+      "label": "First building line",
+      "runs": {
+        "StarterScreen": 300,
+        "DryMix": 300
+      },
+      "net": {
+        "Siderite": -1800,
+        "Crush": 1800,
+        "Gangue": 0,
+        "LimeMeal": -600,
+        "Desc_Cement_C": 600
+      },
+      "load": {
+        "StarterScreen": 1,
+        "DryMix": 1
+      }
+    },
+    {
+      "label": "Timber to iron and construction",
+      "runs": {
+        "DPCFieldWood": 60,
+        "DPCCharcoal": 60,
+        "DPMI02": 300,
+        "SlagBase": 150,
+        "BaseMix": 75,
+        "AshFill": 60,
+        "SeedMealEarly": 60
+      },
+      "net": {
+        "Desc_Wood_C": -300,
+        "DPWood": 0,
+        "DPTreeSeed": 0,
+        "DPCharcoal": 0,
+        "DPAsh": 0,
+        "Crush": -1800,
+        "Iron": 1500,
+        "DPFurnaceSlag": 0,
+        "DPAggregate": 0,
+        "LimeMeal": -450,
+        "Desc_Cement_C": 390,
+        "Desc_GenericBiomass_C": 120
+      },
+      "load": {
+        "DPCFieldWood": 1,
+        "DPCCharcoal": 1,
+        "DPMI02": 1,
+        "SlagBase": 1,
+        "BaseMix": 0.25,
+        "AshFill": 1,
+        "SeedMealEarly": 1
+      }
+    },
+    {
+      "label": "Tin detour",
+      "runs": {
+        "StarterScreen": 300,
+        "WindSand": 200,
+        "TinStarter": 100,
+        "TinBatch": 100,
+        "TinnedWire": 100,
+        "GritMix": 100
+      },
+      "net": {
+        "Siderite": -1800,
+        "Crush": 1800,
+        "Gangue": 0,
+        "Grit": 0,
+        "BlackSand": 0,
+        "Cassiterite": 0,
+        "Tin": 0,
+        "CuRod": -300,
+        "Wire": 800,
+        "LimeMeal": -500,
+        "Desc_Cement_C": 500
+      },
+      "load": {
+        "StarterScreen": 1,
+        "WindSand": 1,
+        "TinStarter": 1,
+        "TinBatch": 1,
+        "TinnedWire": 1,
+        "GritMix": 1
+      }
+    },
+    {
+      "label": "Copper recovery",
+      "runs": {
+        "MatteCampaign": 150,
+        "CopperRecovery": 150,
+        "RecoveredBar": 150
+      },
+      "net": {
+        "Chalcopyrite": -1800,
+        "DPCharcoal": -300,
+        "Copper": 1650,
+        "CuSlag": 0,
+        "CopperFlake": 0
+      },
+      "load": {
+        "MatteCampaign": 1,
+        "CopperRecovery": 1,
+        "RecoveredBar": 1
+      }
+    },
+    {
+      "label": "Gold and roads",
+      "runs": {
+        "DPMP01": 180,
+        "GiltContact": 180,
+        "DPML16": 180
+      },
+      "net": {
+        "Auriferite": -1800,
+        "DPPreciousConcentrate": 0,
+        "DPAggregate": 0,
+        "BlackSand": 0,
+        "Copper": -720,
+        "Contact": 1440,
+        "LimeMeal": -180,
+        "DPBackfill": 1080
+      },
+      "load": {
+        "DPMP01": 1,
+        "GiltContact": 1,
+        "DPML16": 1
+      }
+    },
+    {
+      "label": "Iron sheet",
+      "runs": {
+        "DPMI03": 90,
+        "ReturnBar": 30
+      },
+      "net": {
+        "Iron": -1020,
+        "Sheet": 900,
+        "DPIronScrap": 0
+      },
+      "load": {
+        "DPMI03": 1,
+        "ReturnBar": 0.3333333333333333
+      }
+    },
+    {
+      "label": "Wire",
+      "runs": {
+        "DPMC03": 50,
+        "WireEnds": 25
+      },
+      "net": {
+        "CuRod": -600,
+        "Wire": 1800,
+        "CuTrim": 0,
+        "Copper": 25
+      },
+      "load": {
+        "DPMC03": 0.8333333333333334,
+        "WireEnds": 0.4166666666666667
+      }
+    },
+    {
+      "label": "Filters",
+      "runs": {
+        "DPCCloth": 60,
+        "ShortFilter": 30
+      },
+      "net": {
+        "DPFibre": -390,
+        "DPFilterCloth": 210,
+        "DPClothScrap": 0
+      },
+      "load": {
+        "DPCCloth": 1,
+        "ShortFilter": 1
+      }
+    },
+    {
+      "label": "Polishing",
+      "runs": {
+        "DPUBearingtest": 30,
+        "OilPolish": 30
+      },
+      "net": {
+        "Bearing set": -120,
+        "DPLubricatingOil": -60,
+        "DPWornBearing": 90,
+        "DPDirtyLubricatingOil": 0
+      },
+      "load": {
+        "DPUBearingtest": 1,
+        "OilPolish": 1
+      }
+    },
+    {
+      "label": "Filler",
+      "runs": {
+        "DPML18": 180,
+        "FineMix": 180
+      },
+      "net": {
+        "LimeMeal": -1440,
+        "Desc_Silica_C": 180,
+        "Mineral filler": 0,
+        "Desc_Cement_C": 540
+      },
+      "load": {
+        "DPML18": 1,
+        "FineMix": 1
+      }
+    },
+    {
+      "label": "Fibre",
+      "runs": {
+        "DPCFieldFibre": 30,
+        "FibreMealEarly": 30
+      },
+      "net": {
+        "Desc_Leaves_C": -600,
+        "DPFibre": 600,
+        "DPFibreSeed": 0,
+        "Desc_GenericBiomass_C": 60
+      },
+      "load": {
+        "DPCFieldFibre": 1,
+        "FibreMealEarly": 1
+      }
+    },
+    {
+      "label": "Foundation kit variant",
+      "runs": {
+        "DPMP01": 30,
+        "GiltContact": 30,
+        "DPML16": 30,
+        "DPBBackfillroad": 90,
+        "DPML13": 60,
+        "DPFoundations": 90
+      },
+      "net": {
+        "Auriferite": -300,
+        "DPPreciousConcentrate": 0,
+        "DPAggregate": 0,
+        "BlackSand": 0,
+        "Copper": -120,
+        "Contact": 240,
+        "LimeMeal": -30,
+        "DPBackfill": 0,
+        "DPRoadbedFill": 0,
+        "Desc_Cement_C": -900,
+        "DPRebar": -390,
+        "DPPrecastSection": 0,
+        "DPPrecastKit": 90
+      },
+      "load": {
+        "DPMP01": 0.16666666666666666,
+        "GiltContact": 0.16666666666666666,
+        "DPML16": 0.16666666666666666,
+        "DPBBackfillroad": 0.25,
+        "DPML13": 0.5,
+        "DPFoundations": 1
+      }
+    },
+    {
+      "label": "Gold with tin and construction",
+      "runs": {
+        "DPMP01": 100,
+        "GiltContact": 100,
+        "BaseMix": 250,
+        "TinStarter": 50,
+        "TinBatch": 50,
+        "TinnedWire": 50,
+        "GritMix": 10
+      },
+      "net": {
+        "Auriferite": -1000,
+        "DPPreciousConcentrate": 0,
+        "DPAggregate": 0,
+        "BlackSand": 0,
+        "Copper": -400,
+        "Contact": 800,
+        "LimeMeal": -550,
+        "Desc_Cement_C": 550,
+        "Cassiterite": 0,
+        "Grit": 0,
+        "Tin": 0,
+        "CuRod": -150,
+        "Wire": 400
+      },
+      "load": {
+        "DPMP01": 0.5555555555555556,
+        "GiltContact": 0.5555555555555556,
+        "BaseMix": 0.8333333333333334,
+        "TinStarter": 0.5,
+        "TinBatch": 0.5,
+        "TinnedWire": 0.5,
+        "GritMix": 0.1
+      }
+    },
+    {
+      "label": "Bearing service",
+      "runs": {
+        "DPUBearingtest": 28,
+        "OilPolish": 28,
+        "DPMT09": 7
+      },
+      "net": {
+        "Bearing set": -28,
+        "DPLubricatingOil": -70,
+        "DPWornBearing": 0,
+        "DPDirtyLubricatingOil": 0,
+        "Tin": -21,
+        "DPBronzeSwarf": 7
+      },
+      "load": {
+        "DPUBearingtest": 0.9333333333333333,
+        "OilPolish": 0.9333333333333333,
+        "DPMT09": 0.23333333333333334
+      }
+    },
+    {
+      "label": "Optical sand recovery",
+      "runs": {
+        "CoreRead": 180,
+        "GradedSand": 60,
+        "Cassiteritereduction": 60,
+        "GritBond": 15
+      },
+      "net": {
+        "Breccia": -1440,
+        "Desc_SAM_C": 1800,
+        "BlackSand": 0,
+        "Cassiterite": 0,
+        "DPFoundrySand": 120,
+        "Grit": 0,
+        "Tin": 180,
+        "MillScale": -30,
+        "Desc_Cement_C": -15,
+        "GrindingWheel": 30
+      },
+      "load": {
+        "CoreRead": 1,
+        "GradedSand": 0.4,
+        "Cassiteritereduction": 0.2,
+        "GritBond": 0.1
+      }
+    },
+    {
+      "label": "Reference standards",
+      "runs": {
+        "MountSection": 60,
+        "SectionStandard": 60,
+        "SortedCharge": 180
+      },
+      "net": {
+        "Core": -120,
+        "Grit": -120,
+        "Sheet": -60,
+        "Section": 0,
+        "Sample": -120,
+        "Mirror": -60,
+        "Test record": -120,
+        "Standard": 0,
+        "StripCoil": -720,
+        "DPIronScrap": -540,
+        "BearingSteel": 1440
+      },
+      "load": {
+        "MountSection": 0.3,
+        "SectionStandard": 0.4,
+        "SortedCharge": 1
+      }
+    },
+    {
+      "label": "Industrial filters",
+      "runs": {
+        "DPCCloth": 60,
+        "ShortFilter": 30,
+        "ClothCartridge": 105
+      },
+      "net": {
+        "DPFibre": -390,
+        "DPFilterCloth": 0,
+        "DPClothScrap": 0,
+        "Gauze": -210,
+        "CarbonBlack": -105,
+        "FilterMedia": 420
+      },
+      "load": {
+        "DPCCloth": 1,
+        "ShortFilter": 1,
+        "ClothCartridge": 0.7
+      }
+    },
+    {
+      "label": "Binder",
+      "runs": {
+        "DPCFieldWood": 60,
+        "DPCCharcoal": 60,
+        "BlendedBinder": 60,
+        "SeedMealEarly": 60
+      },
+      "net": {
+        "Desc_Wood_C": -300,
+        "DPWood": 0,
+        "DPTreeSeed": 0,
+        "DPCharcoal": 300,
+        "DPAsh": 0,
+        "FlyAsh": -60,
+        "LimeMeal": -120,
+        "Condensate": -120,
+        "AshBinder": 300,
+        "Water": 120,
+        "Desc_GenericBiomass_C": 120
+      },
+      "load": {
+        "DPCFieldWood": 1,
+        "DPCCharcoal": 1,
+        "BlendedBinder": 0.2,
+        "SeedMealEarly": 1
+      }
+    },
+    {
+      "label": "Partial use of screenings",
+      "runs": {
+        "StarterScreen": 300,
+        "DryMix": 90
+      },
+      "net": {
+        "Siderite": -1800,
+        "Crush": 1800,
+        "Gangue": 420,
+        "LimeMeal": -180,
+        "Desc_Cement_C": 180
+      },
+      "load": {
+        "StarterScreen": 1,
+        "DryMix": 0.3
+      }
+    }
+  ]
+}

@@ -1771,6 +1771,1068 @@ class UHWPartCuHarvest : public UHWStock
  GENERATED_BODY()
 };
 UCLASS()
+class UHWPartDPCharcoal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFurnaceSlag : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPIronScrap : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFoundrySand : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSpentFoundrySand : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRebar : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAggregate : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSteelPlate : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPigIron : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCoalGas : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCompressedAir : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPOxygen : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRail : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAxle : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWheelBlank : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRailwayWheel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPLubricatingOil : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBlisterCopper : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPEnamelledWire : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBearingShell : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBronzeSwarf : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWornBearing : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHydratedLime : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRawMeal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHotClinker : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCement : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGranulatedSlag : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPrecastSection : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWasteWater : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBackfill : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSulfur : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPreparedClay : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCeramic : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPorcelainBody : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCeramicPipe : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSpentRefractory : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGrog : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGlass : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPotash : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPMoltenGlass : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHotGlass : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGlassTube : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCullet : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPProcessWater : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGlassFibre : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPreciousConcentrate : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSteelWire : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPressureShell : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWood : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTreeSeed : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFibre : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFibreSeed : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAsh : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCoal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBark : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCompost : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGreenWaste : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPOilSeed : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPVegetableOil : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSeedMeal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFilterCloth : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPClothScrap : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPulp : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWaterSludge : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSpentFilterCloth : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPContaminatedCloth : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPMineralSludge : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRawCoalGas : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCokeFines : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPhenol : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHeavyOil : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTreatedTimber : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWaterproofSheet : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPLiquidFuel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGypsumBoard : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPMetalSludge : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTurpentine : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPLongFibre : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPShortFibre : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPInsulationPaper : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCoatedPaper : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRope : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPConcentratedBrine : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSalt : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPMotherLiquor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWoodChip : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWhiteLiquor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBlackLiquor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGreenLiquor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPLimeMud : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDeminWater : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPMineralScale : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDesaltedCrude : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPOilyWater : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPNaphtha : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPMiddleOil : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRefineryGas : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHydrogen : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDiesel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPEthylene : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPropylene : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPButadiene : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPChlorine : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTreatmentReagent : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHazardousResidue : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSodaAsh : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCalciumChloride : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDesiccantCartridge : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWetDesiccant : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDustSuppressant : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPEpoxy : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRubberScrap : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDirtyLubricatingOil : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSurveyCompass : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRelayPanel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPThermostat : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPInsulatedCoil : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPProcessInstrument : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCircuitBreaker : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSwitchPanel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAlternator : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFreightInterlock : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCladPanel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPEtchantWaste : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSpentRinse : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPEtchSludge : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPStabilisedEtchResidue : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPResistor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPaperCapacitor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTensionMember : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHandlingFrame : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHoistAssembly : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPLoadHandlingModule : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPThermalSkid : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAutomatedLoadModule : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPExhaustSteam : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPWarmCoolingWater : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCoolingBlowdown : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPNitrogen : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDryInstrumentAir : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHose : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCargoFrame : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPEmptyDrum : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAcidDrum : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRopewayCarrier : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTire : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPBeltSection : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPIndustrialBeltSection : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPipeSection : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRailPanel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPDieselEngine : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPGearbox : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFreightTruck : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSmallEngine : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHaulTractor : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCargoDeck : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRoadWheel : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCargoTrailer : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSteamLocomotive : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPHopperWagon : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPTankWagon : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPStructuralKit : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPPrecastKit : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPUtilityKit : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSiteHoist : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSurveyTool : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPProtectiveClothing : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPAirFilter : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPRoadbedFill : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPSeedPacket : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPFibreSeedPacket : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPCarbonDioxide : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartDPInertResidue : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartMixedSulphides : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartGalena : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartSphalerite : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartLeadMetal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartZincMetal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartSilverMetal : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartBrassStock : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartHoistBallast : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartLeadApron : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPartInspectedSet : public UHWStock
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWSectionPreparation : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionPreparation();
+};
+UCLASS()
+class UHWSectionSmelting : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionSmelting();
+};
+UCLASS()
+class UHWSectionCasting : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionCasting();
+};
+UCLASS()
+class UHWSectionForming : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionForming();
+};
+UCLASS()
+class UHWSectionMachineTools : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionMachineTools();
+};
+UCLASS()
+class UHWSectionAssembly : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionAssembly();
+};
+UCLASS()
+class UHWSectionFieldTools : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionFieldTools();
+};
+UCLASS()
+class UHWSectionTimber : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionTimber();
+};
+UCLASS()
+class UHWSectionMinerals : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionMinerals();
+};
+UCLASS()
+class UHWSectionGlass : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionGlass();
+};
+UCLASS()
+class UHWSectionWater : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionWater();
+};
+UCLASS()
+class UHWSectionSteam : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionSteam();
+};
+UCLASS()
+class UHWSectionOil : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionOil();
+};
+UCLASS()
+class UHWSectionChemical : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionChemical();
+};
+UCLASS()
+class UHWSectionElectrical : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionElectrical();
+};
+UCLASS()
+class UHWSectionElectronics : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionElectronics();
+};
+UCLASS()
+class UHWSectionConstruction : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionConstruction();
+};
+UCLASS()
+class UHWSectionAdvanced : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionAdvanced();
+};
+UCLASS()
+class UHWSectionExtraction : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionExtraction();
+};
+UCLASS()
+class UHWSectionGeneration : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionGeneration();
+};
+UCLASS()
+class UHWSectionWorkshop : public UFGBuildSubCategory
+{
+ GENERATED_BODY()
+public:
+ UHWSectionWorkshop();
+};
+UCLASS()
 class AHWPlantBreaker : public AHWMachine
 {
  GENERATED_BODY()
@@ -2311,6 +3373,873 @@ class UHWBuildRopeway : public UHWBuilding
 };
 UCLASS()
 class UHWPlaceRopeway : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPMechanicalAssembler : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPMechanicalAssembler();
+};
+UCLASS()
+class UHWBuildDPMechanicalAssembler : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPMechanicalAssembler : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPBlastFurnace : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPBlastFurnace();
+};
+UCLASS()
+class UHWBuildDPBlastFurnace : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPBlastFurnace : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPSteelConverter : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPSteelConverter();
+};
+UCLASS()
+class UHWBuildDPSteelConverter : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPSteelConverter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPForgingHammer : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPForgingHammer();
+};
+UCLASS()
+class UHWBuildDPForgingHammer : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPForgingHammer : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPWheelLathe : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPWheelLathe();
+};
+UCLASS()
+class UHWBuildDPWheelLathe : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPWheelLathe : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPMatteSmelter : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPMatteSmelter();
+};
+UCLASS()
+class UHWBuildDPMatteSmelter : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPMatteSmelter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPCopperConverter : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPCopperConverter();
+};
+UCLASS()
+class UHWBuildDPCopperConverter : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPCopperConverter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPContinuousCaster : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPContinuousCaster();
+};
+UCLASS()
+class UHWBuildDPContinuousCaster : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPContinuousCaster : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPLimeSlaker : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPLimeSlaker();
+};
+UCLASS()
+class UHWBuildDPLimeSlaker : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPLimeSlaker : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPClinkerCooler : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPClinkerCooler();
+};
+UCLASS()
+class UHWBuildDPClinkerCooler : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPClinkerCooler : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPCementMill : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPCementMill();
+};
+UCLASS()
+class UHWBuildDPCementMill : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPCementMill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPPrecastBed : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPPrecastBed();
+};
+UCLASS()
+class UHWBuildDPPrecastBed : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPPrecastBed : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPSlagGranulator : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPSlagGranulator();
+};
+UCLASS()
+class UHWBuildDPSlagGranulator : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPSlagGranulator : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPTunnelKiln : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPTunnelKiln();
+};
+UCLASS()
+class UHWBuildDPTunnelKiln : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPTunnelKiln : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPGlassFurnace : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPGlassFurnace();
+};
+UCLASS()
+class UHWBuildDPGlassFurnace : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPGlassFurnace : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPFloatBath : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPFloatBath();
+};
+UCLASS()
+class UHWBuildDPFloatBath : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPFloatBath : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPAnnealingLehr : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPAnnealingLehr();
+};
+UCLASS()
+class UHWBuildDPAnnealingLehr : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPAnnealingLehr : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPFibreBushing : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPFibreBushing();
+};
+UCLASS()
+class UHWBuildDPFibreBushing : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPFibreBushing : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPTimberSplitter : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPTimberSplitter();
+};
+UCLASS()
+class UHWBuildDPTimberSplitter : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPTimberSplitter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPPropagationNursery : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPPropagationNursery();
+};
+UCLASS()
+class UHWBuildDPPropagationNursery : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPPropagationNursery : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPPaperMill : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPPaperMill();
+};
+UCLASS()
+class UHWBuildDPPaperMill : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPPaperMill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPFilterPress : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPFilterPress();
+};
+UCLASS()
+class UHWBuildDPFilterPress : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPFilterPress : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPSettlingTank : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPSettlingTank();
+};
+UCLASS()
+class UHWBuildDPSettlingTank : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPSettlingTank : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPCokeOvenBattery : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPCokeOvenBattery();
+};
+UCLASS()
+class UHWBuildDPCokeOvenBattery : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPCokeOvenBattery : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPGasScrubber : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPGasScrubber();
+};
+UCLASS()
+class UHWBuildDPGasScrubber : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPGasScrubber : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPTarStill : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPTarStill();
+};
+UCLASS()
+class UHWBuildDPTarStill : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPTarStill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPRecoveryBoiler : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPRecoveryBoiler();
+};
+UCLASS()
+class UHWBuildDPRecoveryBoiler : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPRecoveryBoiler : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPProcessReactor : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPProcessReactor();
+};
+UCLASS()
+class UHWBuildDPProcessReactor : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPProcessReactor : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPAcidPlant : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPAcidPlant();
+};
+UCLASS()
+class UHWBuildDPAcidPlant : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPAcidPlant : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPSolventStill : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPSolventStill();
+};
+UCLASS()
+class UHWBuildDPSolventStill : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPSolventStill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPFibreGrader : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPFibreGrader();
+};
+UCLASS()
+class UHWBuildDPFibreGrader : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPFibreGrader : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPPulpDigester : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPPulpDigester();
+};
+UCLASS()
+class UHWBuildDPPulpDigester : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPPulpDigester : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPFeedHeater : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPFeedHeater();
+};
+UCLASS()
+class UHWBuildDPFeedHeater : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPFeedHeater : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPFractionatingColumn : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPFractionatingColumn();
+};
+UCLASS()
+class UHWBuildDPFractionatingColumn : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPFractionatingColumn : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPRubberCalender : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPRubberCalender();
+};
+UCLASS()
+class UHWBuildDPRubberCalender : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPRubberCalender : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPCoilWinder : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPCoilWinder();
+};
+UCLASS()
+class UHWBuildDPCoilWinder : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPCoilWinder : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPPrecisionAssembler : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPPrecisionAssembler();
+};
+UCLASS()
+class UHWBuildDPPrecisionAssembler : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPPrecisionAssembler : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPCalibrationBench : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPCalibrationBench();
+};
+UCLASS()
+class UHWBuildDPCalibrationBench : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPCalibrationBench : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPEtchingLine : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPEtchingLine();
+};
+UCLASS()
+class UHWBuildDPEtchingLine : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPEtchingLine : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPElectrolyticRecoveryCell : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPElectrolyticRecoveryCell();
+};
+UCLASS()
+class UHWBuildDPElectrolyticRecoveryCell : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPElectrolyticRecoveryCell : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPAirCompressor : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPAirCompressor();
+};
+UCLASS()
+class UHWBuildDPAirCompressor : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPAirCompressor : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPAirCondenser : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPAirCondenser();
+};
+UCLASS()
+class UHWBuildDPAirCondenser : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPAirCondenser : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPSurfaceCondenser : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPSurfaceCondenser();
+};
+UCLASS()
+class UHWBuildDPSurfaceCondenser : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPSurfaceCondenser : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPCoolingTower : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPCoolingTower();
+};
+UCLASS()
+class UHWBuildDPCoolingTower : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPCoolingTower : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPPressureSwingSeparator : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPPressureSwingSeparator();
+};
+UCLASS()
+class UHWBuildDPPressureSwingSeparator : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPPressureSwingSeparator : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPWorkshopBench : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPWorkshopBench();
+};
+UCLASS()
+class UHWBuildDPWorkshopBench : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPWorkshopBench : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPTransportWorkshop : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPTransportWorkshop();
+};
+UCLASS()
+class UHWBuildDPTransportWorkshop : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPTransportWorkshop : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantDPRailServiceDepot : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ AHWPlantDPRailServiceDepot();
+};
+UCLASS()
+class UHWBuildDPRailServiceDepot : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceDPRailServiceDepot : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantFieldCrusher : public AHWFieldStand
+{
+ GENERATED_BODY()
+public:
+ AHWPlantFieldCrusher();
+};
+UCLASS()
+class UHWBuildFieldCrusher : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceFieldCrusher : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantFieldFurnace : public AHWFieldStand
+{
+ GENERATED_BODY()
+public:
+ AHWPlantFieldFurnace();
+};
+UCLASS()
+class UHWBuildFieldFurnace : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceFieldFurnace : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPlantFieldPress : public AHWFieldStand
+{
+ GENERATED_BODY()
+public:
+ AHWPlantFieldPress();
+};
+UCLASS()
+class UHWBuildFieldPress : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceFieldPress : public UHWPlan
 {
  GENERATED_BODY()
 };
@@ -4685,6 +6614,1826 @@ class UHWMakeCathodeFoil : public UHWPlan
  GENERATED_BODY()
 };
 UCLASS()
+class UHWMakeDPMI02 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI03 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI04 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI05 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI06 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI07 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI08 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI09 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI10 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI11 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI12 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI13 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI14 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI15 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI16 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI17 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI18 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI19 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI20 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI21 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI22 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI23 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI24 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI25 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI26 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC01 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC02 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC03 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC04 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC05 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC05a : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC06 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC07 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC08 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC09 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC10 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMC11 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT01 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT02 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT03 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT04 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT05 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT06 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT07 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT08 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMT09 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML01 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML02 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML03 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML04 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML05 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML06 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML07 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML08 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML09 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML10 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML11 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML12 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML13 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML14 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML15 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML16 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML17 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK01 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK02 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK03 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK04 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK05 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK06 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK07 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMK08 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ01 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ02 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ03 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ04 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ05 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ06 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ07 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ08 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ09 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMQ10 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMP01 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPML18 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI29 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPMI30 : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCFieldWood : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCFieldFibre : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCharcoal : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCoal : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSulfur : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCompost : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCStartCompost : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCTrees : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCFibreCrop : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCOilCrop : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSeedOil : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSeedCompost : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPlantLube : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPacking : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCGreenCompost : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCloth : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCScrapCompost : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPulpSimple : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPaper : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCWaterFilter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCClothWash : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSludgePress : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCWaterPurge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPotash : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCoke : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCokeFinish : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCActivatedCarbon : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCGasClean : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCTarDistill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCTarHeat : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCreosote : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPitchCoat : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCLightFuel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCHeavyHeat : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPhenolResin : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSulfurGas : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCGasAcid : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCGasScrub : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCGypsum : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCAcidNeutral : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCWoodResin : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCTurpentine : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCFibreGrade : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCShortPulp : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCInsulationPaper : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCoatedPaper : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCLongFilter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCRope : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCBrineConcentrate : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSalt : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCBrinePurge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCWoodChip : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCKraft : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCWhiteLiquorStart : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCLiquorRecovery : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCRecaustic : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCLimeMud : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCBoilerDistill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCondensate : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCDesalt : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCDistill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCOilyWater : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCDiesel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCLube : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCrack : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCGasSteam : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCNaphthaFuel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCAlkali : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCHypochlorite : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCTertiaryWater : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCChlorineCapture : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSoda : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCDesiccant : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCDesiccantRegen : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSaltDust : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCPlastic : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCEpoxy : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCRubber : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCarbonBlack : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSeals : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCRubberReclaim : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSolvent : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCCoolant : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCSolventReclaim : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCOilReclaim : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPACompass : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPARepairKit : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAWoundCoil : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAContact : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPARelay : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAMotor : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPARelayPanel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAPressureGauge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAThermostat : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAInsulatedCoil : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAInstrument : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPABreaker : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPASwitchPanel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAAlternator : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPATripUnit : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAFreightRelay : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPACladPanel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAEtchPanel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAEtchantRecovery : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAEtchantRinse : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAEtchSludge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAResistor : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAPaperCapacitor : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAControlBoard : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPATensionMember : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAHandlingFrame : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAHoistAssembly : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPALoadModule : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAThermalSkid : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPAAutomatedLoad : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUAir : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUHeatstart : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUExhaustvent : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUBoilercoke : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUBoilergas : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUCondenser : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUCondensate : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTower : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUBlowdown : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUDrycooling : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSwing : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUWirerope : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUBearingtest : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPULiningreturn : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUDesiccantuse : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUPump : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUValve : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUHose : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUPallet : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUFrame : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUDrum : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUAciddrum : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUAcidunload : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUCablecarrier : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPURope : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTire : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTrackbelt : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSteelbelt : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUPipesection : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUCablesupport : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPURailassembly : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUAxleassembly : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTruck : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTractor : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTrailer : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUDeck : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSmallengine : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUDieselengine : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUGearbox : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSteamloco : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUWagon : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUTankwagon : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUStructure : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUPrefab : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUUtilitykit : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSitehoist : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSurveytools : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUPpe : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUAirfilter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUCondensateearly : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUMineralfill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSeedstore : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUSeedunpack : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUFibreseedstore : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUFibreseedunpack : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPURoadwheel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPUBoilercoal : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPLEnamelledwindings : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPLSodaglass : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBAggregateroad : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBChalkroad : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHandrod : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHandwire : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBPropagateTree : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBPropagateFibre : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBRivetedpump : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBAlkalineutralise : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBSodaneutralise : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBBackfillroad : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBSteamdump : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatPropylene : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatEthylene : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatButadiene : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatTurpentine : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatCreosote : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatPhenol : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatPitch : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBHeatLiquidFuel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBDewater : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPHx : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPFilter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPCarbonation : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPBlanket : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPPneumatic : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPComposite : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPFoundations : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPTrack : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPPanel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPDrain : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPReworkSludge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPReworkScale : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPReworkWaste : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPReworkFill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPReworkCloth : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDPReworkSlab : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeStarterScreen : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeDryMix : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFineMix : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSeedMealEarly : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFibreMealEarly : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeAshFill : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSlagBase : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeBaseMix : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeReturnBar : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeWireEnds : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeShortFilter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeOilPolish : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeGiltContact : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeGritMix : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeMatteCampaign : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeCopperRecovery : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeRecoveredBar : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeTinStarter : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeTinBatch : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeTinnedWire : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeGradedSand : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSectionStandard : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeSortedCharge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeClothCartridge : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeGritBond : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeBlendedBinder : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeMineVein : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinSand : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinSplit : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinLead : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinZinc : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinBrass : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinValve : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinShell : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinContact : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinBallast : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinHoist : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinPanel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinLiner : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinScreen : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinMirror : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeVeinSlime : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeBearingInspect : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeAxleMatched : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldCrush : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldCopperBreak : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldMeal : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldCutCore : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldSheet : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldChannel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldSpindle : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldGear : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldFlywheel : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldRivets : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldWireRod : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldIron : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldCopper : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldBar : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldPlate : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldWire : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldCable : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldMix : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldBlankPlate : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldOrder : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldTools : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldDPARepairKit : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldDPUSurveytools : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldGritBond : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWMakeFieldGauze : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
 class UHWHub0 : public UHWStep
 {
  GENERATED_BODY()
@@ -5090,6 +8839,406 @@ class UHWHub17 : public UHWStep
  GENERATED_BODY()
 };
 UCLASS()
+class UHWDPMField : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMWorkshop : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMSort : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMTin : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMSteel : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMFurnace : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMHeavy : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMOxygen : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMLime : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMCement : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMGlass : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMFibre : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCField : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCGrow : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCPaper : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCResin : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCPulping : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCWater : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCBoilerFeed : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCBrine : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCAlkali : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCCarbon : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPMCopper : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCAcid : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCOil : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPCPolymer : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPAField : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPAControls : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPAInstruments : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPASwitchgear : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPALaminate : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUField : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUWater : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUSteam : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUFreight : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPAAssembly1 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPAAssembly2 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUCooling : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUHeat : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWDPUSwing : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksTimber : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksRolling : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksStone : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksTools : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksCasting : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksSort : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksAssembly : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksPulp : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksWash : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksAir : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksKilns : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksGlass : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksCarbon : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksIron : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksCopper : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksChemistry : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksCoils : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksControl : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksSteam : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksRoad : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksWheels : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksPrecast : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksPaper : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksCooling : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksDrums : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksHandling : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksRail : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksGases : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksConverter : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksFibre : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksOil : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorksPrinted : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWVeinMetals : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWWorkshopDrives : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub18 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub19 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub20 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub21 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub22 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWHub23 : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
 class UHWTree0 : public UHWTree
 {
  GENERATED_BODY()
@@ -5131,6 +9280,51 @@ class UHWTree7 : public UHWTree
 };
 UCLASS()
 class UHWTree8 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree9 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree10 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree11 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree12 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree13 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree14 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree15 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree16 : public UHWTree
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWTree17 : public UHWTree
 {
  GENERATED_BODY()
 };

@@ -1,0 +1,71 @@
+{
+  "stage": [
+    {
+      "phase": "Intake",
+      "tier": 2,
+      "order": {
+        "Cable hoist": 60,
+        "Sump pack": 20
+      },
+      "shops": 6,
+      "recipes": 18
+    },
+    {
+      "phase": "Switchyard",
+      "tier": 4,
+      "order": {
+        "Powered winch": 90,
+        "Sump pack": 30
+      },
+      "shops": 8,
+      "recipes": 34
+    },
+    {
+      "phase": "Incline",
+      "tier": 6,
+      "order": {
+        "Traction unit": 120,
+        "Sump pack": 40
+      },
+      "shops": 14,
+      "recipes": 50
+    },
+    {
+      "phase": "Cold front",
+      "tier": 8,
+      "order": {
+        "Line condenser": 150,
+        "Sump pack": 50
+      },
+      "shops": 18,
+      "recipes": 61
+    },
+    {
+      "phase": "Cloudbreak",
+      "tier": 9,
+      "order": {
+        "Cloud engine": 60
+      },
+      "shops": 19,
+      "recipes": 75
+    }
+  ],
+  "shops": 19,
+  "processes": 102,
+  "schematics": 30,
+  "items": 80,
+  "coreInputs": [
+    "Iron Plate",
+    "Iron Rod",
+    "Wire",
+    "Cable",
+    "Banded ore",
+    "Copper ore",
+    "Limestone",
+    "Coal",
+    "Water",
+    "Crude oil",
+    "Quartz",
+    "Bauxite"
+  ]
+}

@@ -52,7 +52,7 @@ function viewLab(){
  const include=leaf=>fs.readFileSync(path.join(__dirname,leaf),'utf8');
  const cases=buildings.map((b,i)=>{
   const job=recipes.find(r=>r.machine===b.n);
-  const selected=({Rollstand:'Channel',Toolbench:'Gear',Shaker:'Pierce',Fittingtable:'Motor',Cleanbench:'Servoboard',Wetassembly:'Channelbed',Cylindermill:'Cardstock'})[b.id];
+  const selected=({Rollstand:'Channel',Toolbench:'Gear',Shaker:'ScreenIron',Fittingtable:'Motor',Cleanbench:'Servoboard',Wetassembly:'Channelbed',Cylindermill:'Cardstock'})[b.id];
   const demo=selected?recipes.find(r=>r.machine===b.n&&r.id===selected):job;
   if(i<17&&!demo)throw Error('Missing production shot recipe for '+b.id);
   const cls=r=>r?'UHWMake'+r.id+'::StaticClass()':'nullptr';

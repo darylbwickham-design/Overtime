@@ -1,0 +1,6266 @@
+[
+ {
+  "key": "Crush",
+  "title": "Crushed Siderite",
+  "k": "P_V3_Crush",
+  "tri": 3448,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Iron",
+  "title": "Iron Billet",
+  "k": "P_V3_Iron",
+  "tri": 362,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Tin",
+  "title": "Tin Ingot",
+  "k": "P_V3_Tin",
+  "tri": 2048,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Richiron",
+  "title": "Iron Concentrate",
+  "k": "P_V3_Richiron",
+  "tri": 3420,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Tinfines",
+  "title": "Tin Concentrate",
+  "k": "P_V3_Tinfines",
+  "tri": 4824,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Liquidiron",
+  "title": "Molten Iron",
+  "k": "P_V3_Liquidiron",
+  "tri": 3026,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Sheet",
+  "title": "Rolled Sheet",
+  "k": "P_V3_Sheet",
+  "tri": 2476,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   0.63
+  ]
+ },
+ {
+  "key": "Channel",
+  "title": "Iron Channel",
+  "k": "P_V3_Channel",
+  "tri": 1534,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Tube",
+  "title": "Iron Tube",
+  "k": "P_V3_Tube",
+  "tri": 1696,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Spindle",
+  "title": "Spindle",
+  "k": "P_V3_Spindle",
+  "tri": 3920,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Gear",
+  "title": "Gear",
+  "k": "P_V3_Gear",
+  "tri": 2860,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Flywheel",
+  "title": "Flywheel",
+  "k": "P_V3_Flywheel",
+  "tri": 3260,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Casing",
+  "title": "Machine Casing",
+  "k": "P_V3_Casing",
+  "tri": 5226,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Spring",
+  "title": "Spring",
+  "k": "P_V3_Spring",
+  "tri": 2074,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Gauze",
+  "title": "Wire Mesh",
+  "k": "P_V3_Gauze",
+  "tri": 4388,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Rivets",
+  "title": "Rivets",
+  "k": "P_V3_Rivets",
+  "tri": 1140,
+  "mineral": false,
+  "view": [
+   -1.6,
+   -1,
+   1.4
+  ]
+ },
+ {
+  "key": "Trestle",
+  "title": "Support Frame",
+  "k": "P_V3_Trestle",
+  "tri": 3590,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Drum",
+  "title": "Cable Drum",
+  "k": "P_V3_Drum",
+  "tri": 8704,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Checkvalve",
+  "title": "Check Valve",
+  "k": "P_V3_Checkvalve",
+  "tri": 8386,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Liftpump",
+  "title": "Lift Pump",
+  "k": "P_V3_Liftpump",
+  "tri": 7978,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Cablehoist",
+  "title": "Cable Hoist",
+  "k": "P_V3_Cablehoist",
+  "tri": 7112,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Sumppack",
+  "title": "Pump Kit",
+  "k": "P_V3_Sumppack",
+  "tri": 8240,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Copper",
+  "title": "Blister Copper",
+  "k": "P_V3_Copper",
+  "tri": 840,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Bronze",
+  "title": "Bronze Ingot",
+  "k": "P_V3_Bronze",
+  "tri": 1348,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Bearingset",
+  "title": "Bearing Set",
+  "k": "P_V3_Bearingset",
+  "tri": 4160,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Coil",
+  "title": "Copper Coil",
+  "k": "P_V3_Coil",
+  "tri": 6326,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Ribbon",
+  "title": "Copper Strip",
+  "k": "P_V3_Ribbon",
+  "tri": 5308,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Contact",
+  "title": "Electrical Contact",
+  "k": "P_V3_Contact",
+  "tri": 3808,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Switchblock",
+  "title": "Switch Module",
+  "k": "P_V3_Switchblock",
+  "tri": 3980,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Escapement",
+  "title": "Escapement",
+  "k": "P_V3_Escapement",
+  "tri": 5848,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Fieldcage",
+  "title": "Field Winding",
+  "k": "P_V3_Fieldcage",
+  "tri": 5976,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Governor",
+  "title": "Speed Governor",
+  "k": "P_V3_Governor",
+  "tri": 5202,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Poweredwinch",
+  "title": "Powered Winch",
+  "k": "P_V3_Poweredwinch",
+  "tri": 10486,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Clinker",
+  "title": "Clinker",
+  "k": "P_V3_Clinker",
+  "tri": 3396,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Kilngas",
+  "title": "Kiln Gas",
+  "k": "P_V3_Kilngas",
+  "tri": 3502,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Insulator",
+  "title": "Ceramic Insulator",
+  "k": "P_V3_Insulator",
+  "tri": 5484,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Pressurebed",
+  "title": "Pressure Plate",
+  "k": "P_V3_Pressurebed",
+  "tri": 4010,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Motor",
+  "title": "Geared Motor",
+  "k": "P_V3_Motor",
+  "tri": 6024,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Valvechest",
+  "title": "Valve Block",
+  "k": "P_V3_Valvechest",
+  "tri": 5638,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Manifold",
+  "title": "Manifold",
+  "k": "P_V3_Manifold",
+  "tri": 8598,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Tripplate",
+  "title": "Pressure Switch",
+  "k": "P_V3_Tripplate",
+  "tri": 2966,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Triprelay",
+  "title": "Safety Relay",
+  "k": "P_V3_Triprelay",
+  "tri": 4400,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Compressor",
+  "title": "Compressor",
+  "k": "P_V3_Compressor",
+  "tri": 8618,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Tractionunit",
+  "title": "Traction Unit",
+  "k": "P_V3_Tractionunit",
+  "tri": 14562,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Mineralpulp",
+  "title": "Mineral Pulp",
+  "k": "P_V3_Mineralpulp",
+  "tri": 2132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Cardstock",
+  "title": "Cardstock",
+  "k": "P_V3_Cardstock",
+  "tri": 1078,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Felt",
+  "title": "Felt",
+  "k": "P_V3_Felt",
+  "tri": 2884,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Surveyroll",
+  "title": "Survey Roll",
+  "k": "P_V3_Surveyroll",
+  "tri": 3160,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Resin",
+  "title": "Resin",
+  "k": "P_V3_Resin",
+  "tri": 1516,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Lightoil",
+  "title": "Light Oil",
+  "k": "P_V3_Lightoil",
+  "tri": 1474,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Coolant",
+  "title": "Coolant",
+  "k": "P_V3_Coolant",
+  "tri": 3740,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Seal",
+  "title": "Rubber Seal",
+  "k": "P_V3_Seal",
+  "tri": 3464,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Sightglass",
+  "title": "Sight Glass",
+  "k": "P_V3_Sightglass",
+  "tri": 3648,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Sightpack",
+  "title": "Optical Sensor",
+  "k": "P_V3_Sightpack",
+  "tri": 5400,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Jacket",
+  "title": "Cooling Jacket",
+  "k": "P_V3_Jacket",
+  "tri": 8966,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Heatstack",
+  "title": "Heat Exchanger",
+  "k": "P_V3_Heatstack",
+  "tri": 4150,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Coldhead",
+  "title": "Cold Head",
+  "k": "P_V3_Coldhead",
+  "tri": 6474,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Linecondenser",
+  "title": "Line Condenser",
+  "k": "P_V3_Linecondenser",
+  "tri": 11902,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Alumina",
+  "title": "Alumina",
+  "k": "P_V3_Alumina",
+  "tri": 618,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Redsand",
+  "title": "Red Sand",
+  "k": "P_V3_Redsand",
+  "tri": 4780,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Aluminium",
+  "title": "Aluminium-Copper Alloy",
+  "k": "P_V3_Aluminium",
+  "tri": 1986,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Steel",
+  "title": "Tool Steel",
+  "k": "P_V3_Steel",
+  "tri": 1240,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Slewring",
+  "title": "Slewing Ring",
+  "k": "P_V3_Slewring",
+  "tri": 5688,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Wafer",
+  "title": "Silicon Wafer",
+  "k": "P_V3_Wafer",
+  "tri": 6048,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Potting",
+  "title": "Potting Compound",
+  "k": "P_V3_Potting",
+  "tri": 3580,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Servoboard",
+  "title": "Servo Board",
+  "k": "P_V3_Servoboard",
+  "tri": 4388,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Prism",
+  "title": "Prism",
+  "k": "P_V3_Prism",
+  "tri": 3000,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Servodrive",
+  "title": "Servo Drive",
+  "k": "P_V3_Servodrive",
+  "tri": 6900,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Slewframe",
+  "title": "Rotating Frame",
+  "k": "P_V3_Slewframe",
+  "tri": 5752,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Trimvane",
+  "title": "Trim Vane",
+  "k": "P_V3_Trimvane",
+  "tri": 1806,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Skyrudder",
+  "title": "Control Fin",
+  "k": "P_V3_Skyrudder",
+  "tri": 5646,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Cloudlouvre",
+  "title": "Intake Louver",
+  "k": "P_V3_Cloudlouvre",
+  "tri": 4060,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Cloudengine",
+  "title": "Cloud Engine",
+  "k": "P_V3_Cloudengine",
+  "tri": 9720,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Surveystamp",
+  "title": "Survey Stamp",
+  "k": "P_V3_Surveystamp",
+  "tri": 3040,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Cassiterite",
+  "title": "Cassiterite",
+  "k": "P_V3_Cassiterite",
+  "tri": 3390,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Mineralfiller",
+  "title": "Mineral Filler",
+  "k": "P_V3_Mineralfiller",
+  "tri": 2248,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Hoistcrate",
+  "title": "Hoist Crate",
+  "k": "P_V3_Hoistcrate",
+  "tri": 2824,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Compressorskid",
+  "title": "Compressor Skid",
+  "k": "P_V3_Compressorskid",
+  "tri": 7638,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Gauge",
+  "title": "Pressure Gauge",
+  "k": "P_V3_Gauge",
+  "tri": 3227,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Testrecord",
+  "title": "Test Record",
+  "k": "P_V3_Testrecord",
+  "tri": 1508,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Die",
+  "title": "Gear Die",
+  "k": "P_V3_Die",
+  "tri": 3694,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "WornDie",
+  "title": "Worn Gear Die",
+  "k": "P_V3_WornDie",
+  "tri": 3694,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "PressKit",
+  "title": "Loaded Gear Die",
+  "k": "P_V3_PressKit",
+  "tri": 4706,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "BearingBlank",
+  "title": "Bearing Race",
+  "k": "P_V3_BearingBlank",
+  "tri": 4728,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "BearingTray",
+  "title": "Loaded Quench Rack",
+  "k": "P_V3_BearingTray",
+  "tri": 5744,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "EmptyTray",
+  "title": "Quench Rack",
+  "k": "P_V3_EmptyTray",
+  "tri": 3632,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "FilterFrame",
+  "title": "Filter Basket",
+  "k": "P_V3_FilterFrame",
+  "tri": 2556,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "LoadedFilter",
+  "title": "Loaded Filter Basket",
+  "k": "P_V3_LoadedFilter",
+  "tri": 4124,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "FilterCake",
+  "title": "Copper Filter Cake",
+  "k": "P_V3_FilterCake",
+  "tri": 1732,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CeramicBed",
+  "title": "Porous Ceramic",
+  "k": "P_V3_CeramicBed",
+  "tri": 5448,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CopperSludge",
+  "title": "Copper Sludge",
+  "k": "P_V3_CopperSludge",
+  "tri": 3848,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "MineralSalt",
+  "title": "Mineral Salts",
+  "k": "P_V3_MineralSalt",
+  "tri": 3048,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "PackingRing",
+  "title": "Gland Packing",
+  "k": "P_V3_PackingRing",
+  "tri": 4652,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ServiceKit",
+  "title": "Maintenance Kit",
+  "k": "P_V3_ServiceKit",
+  "tri": 5608,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CellStack",
+  "title": "Electrode Stack",
+  "k": "P_V3_CellStack",
+  "tri": 2650,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentCell",
+  "title": "Discharged Cell",
+  "k": "P_V3_SpentCell",
+  "tri": 5184,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ChargedCell",
+  "title": "Charged Cell",
+  "k": "P_V3_ChargedCell",
+  "tri": 5184,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "RotorCore",
+  "title": "Motor Armature",
+  "k": "P_V3_RotorCore",
+  "tri": 10284,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Strap",
+  "title": "Punched Strip",
+  "k": "P_V3_Strap",
+  "tri": 308,
+  "mineral": false,
+  "view": [
+   -0.85,
+   -1.6,
+   2.8
+  ]
+ },
+ {
+  "key": "SlugBlank",
+  "title": "Iron Punchings",
+  "k": "P_V3_SlugBlank",
+  "tri": 9226,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Slab",
+  "title": "Steel Slab",
+  "k": "P_V3_Slab",
+  "tri": 754,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "MillScale",
+  "title": "Mill Scale",
+  "k": "P_V3_MillScale",
+  "tri": 3367,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "StripCoil",
+  "title": "Steel Coil",
+  "k": "P_V3_StripCoil",
+  "tri": 4376,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Scrap",
+  "title": "Steel Offcuts",
+  "k": "P_V3_Scrap",
+  "tri": 4178,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "GrindingWheel",
+  "title": "Grinding Wheel",
+  "k": "P_V3_GrindingWheel",
+  "tri": 3648,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Broach",
+  "title": "Spline Broach",
+  "k": "P_V3_Broach",
+  "tri": 8104,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "LoadedBroach",
+  "title": "Broaching Fixture",
+  "k": "P_V3_LoadedBroach",
+  "tri": 6322,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "DullBroach",
+  "title": "Worn Broach",
+  "k": "P_V3_DullBroach",
+  "tri": 3192,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Grindings",
+  "title": "Grinding Swarf",
+  "k": "P_V3_Grindings",
+  "tri": 3712,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "DriveShaft",
+  "title": "Splined Shaft",
+  "k": "P_V3_DriveShaft",
+  "tri": 4712,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Axlebox",
+  "title": "Axle Box",
+  "k": "P_V3_Axlebox",
+  "tri": 4012,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Wheelset",
+  "title": "Wheelset",
+  "k": "P_V3_Wheelset",
+  "tri": 4068,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Ferrite",
+  "title": "Ferrite Powder",
+  "k": "P_V3_Ferrite",
+  "tri": 4418,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Magnet",
+  "title": "Permanent Magnet",
+  "k": "P_V3_Magnet",
+  "tri": 844,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "RotorStack",
+  "title": "Magnetic Rotor",
+  "k": "P_V3_RotorStack",
+  "tri": 5036,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "PolishingPad",
+  "title": "Polishing Pad",
+  "k": "P_V3_PolishingPad",
+  "tri": 2408,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentPad",
+  "title": "Loaded Lapping Plate",
+  "k": "P_V3_SpentPad",
+  "tri": 2504,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OpticalFlat",
+  "title": "Optical Flat",
+  "k": "P_V3_OpticalFlat",
+  "tri": 5352,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "LensBlank",
+  "title": "Lens Blank",
+  "k": "P_V3_LensBlank",
+  "tri": 3200,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Interferometer",
+  "title": "Interferometer",
+  "k": "P_V3_Interferometer",
+  "tri": 3390,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Inverter",
+  "title": "Traction Inverter",
+  "k": "P_V3_Inverter",
+  "tri": 2698,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "BearingSteel",
+  "title": "Bearing Steel",
+  "k": "P_V3_BearingSteel",
+  "tri": 1404,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Emulsion",
+  "title": "Cutting Fluid",
+  "k": "P_V3_Emulsion",
+  "tri": 2214,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SumpOil",
+  "title": "Spent Cutting Fluid",
+  "k": "P_V3_SumpOil",
+  "tri": 2752,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CokingCoal",
+  "title": "Sized Coal",
+  "k": "P_V3_CokingCoal",
+  "tri": 1948,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CoalFines",
+  "title": "Coal Fines",
+  "k": "P_V3_CoalFines",
+  "tri": 4772,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Coke",
+  "title": "Foundry Coke",
+  "k": "P_V3_Coke",
+  "tri": 3435,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "CoalTar",
+  "title": "Coal Tar",
+  "k": "P_V3_CoalTar",
+  "tri": 3178,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Creosote",
+  "title": "Creosote",
+  "k": "P_V3_Creosote",
+  "tri": 2032,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Pitch",
+  "title": "Binder Pitch",
+  "k": "P_V3_Pitch",
+  "tri": 4502,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CarbonBlack",
+  "title": "Carbon Black",
+  "k": "P_V3_CarbonBlack",
+  "tri": 2062,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CarbonBlock",
+  "title": "Carbon Block",
+  "k": "P_V3_CarbonBlock",
+  "tri": 5170,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "GraphiteRod",
+  "title": "Graphite Electrode",
+  "k": "P_V3_GraphiteRod",
+  "tri": 4028,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CarbonBrush",
+  "title": "Carbon Brush",
+  "k": "P_V3_CarbonBrush",
+  "tri": 4124,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Refractory",
+  "title": "Furnace Brick",
+  "k": "P_V3_Refractory",
+  "tri": 4066,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ActivatedCarbon",
+  "title": "Activated Carbon",
+  "k": "P_V3_ActivatedCarbon",
+  "tri": 5800,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Catalyst",
+  "title": "Cracking Catalyst",
+  "k": "P_V3_Catalyst",
+  "tri": 7338,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentCatalyst",
+  "title": "Spent Catalyst",
+  "k": "P_V3_SpentCatalyst",
+  "tri": 7514,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentFilter",
+  "title": "Spent Carbon",
+  "k": "P_V3_SpentFilter",
+  "tri": 4972,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Brine",
+  "title": "Brine",
+  "k": "P_V3_Brine",
+  "tri": 2770,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Caustic",
+  "title": "Caustic Soda",
+  "k": "P_V3_Caustic",
+  "tri": 3098,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Solvent",
+  "title": "Industrial Solvent",
+  "k": "P_V3_Solvent",
+  "tri": 5110,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentSolvent",
+  "title": "Spent Solvent",
+  "k": "P_V3_SpentSolvent",
+  "tri": 5878,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Etchant",
+  "title": "Etching Solution",
+  "k": "P_V3_Etchant",
+  "tri": 2484,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentEtchant",
+  "title": "Spent Etchant",
+  "k": "P_V3_SpentEtchant",
+  "tri": 3252,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "DigestLiquor",
+  "title": "Digestion Liquor",
+  "k": "P_V3_DigestLiquor",
+  "tri": 4260,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentLiquor",
+  "title": "Spent Liquor",
+  "k": "P_V3_SpentLiquor",
+  "tri": 3652,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Quicklime",
+  "title": "Quicklime",
+  "k": "P_V3_Quicklime",
+  "tri": 1000,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Bleach",
+  "title": "Bleaching Powder",
+  "k": "P_V3_Bleach",
+  "tri": 2354,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Gypsum",
+  "title": "Gypsum",
+  "k": "P_V3_Gypsum",
+  "tri": 1440,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CopperFlake",
+  "title": "Copper Flakes",
+  "k": "P_V3_CopperFlake",
+  "tri": 3428,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Laminate",
+  "title": "Copper Clad Laminate",
+  "k": "P_V3_Laminate",
+  "tri": 962,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "EtchedPanel",
+  "title": "Etched Panel",
+  "k": "P_V3_EtchedPanel",
+  "tri": 2378,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "MaskFilm",
+  "title": "Dry Film Resist",
+  "k": "P_V3_MaskFilm",
+  "tri": 4536,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CleanWafer",
+  "title": "Polished Wafer",
+  "k": "P_V3_CleanWafer",
+  "tri": 3968,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "FilterMedia",
+  "title": "Filter Media",
+  "k": "P_V3_FilterMedia",
+  "tri": 3266,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "DryCrude",
+  "title": "Settled Crude Oil",
+  "k": "P_V3_DryCrude",
+  "tri": 3870,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "HotCrude",
+  "title": "Heated Crude Oil",
+  "k": "P_V3_HotCrude",
+  "tri": 5642,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Naphtha",
+  "title": "Naphtha",
+  "k": "P_V3_Naphtha",
+  "tri": 4134,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Pellet",
+  "title": "Polymer Pellets",
+  "k": "P_V3_Pellet",
+  "tri": 4638,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Gum",
+  "title": "Uncured Rubber",
+  "k": "P_V3_Gum",
+  "tri": 486,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Idler",
+  "title": "Conveyor Idler",
+  "k": "P_V3_Idler",
+  "tri": 3868,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "TapBox",
+  "title": "Cable Junction Box",
+  "k": "P_V3_TapBox",
+  "tri": 1618,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Girder",
+  "title": "Lattice Girder",
+  "k": "P_V3_Girder",
+  "tri": 1952,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Pallet",
+  "title": "Returnable Pallet",
+  "k": "P_V3_Pallet",
+  "tri": 2576,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "BeltLoad",
+  "title": "Pallet of Idlers",
+  "k": "P_V3_BeltLoad",
+  "tri": 15540,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "GridLoad",
+  "title": "Electrical Pallet",
+  "k": "P_V3_GridLoad",
+  "tri": 8156,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "TrussLoad",
+  "title": "Bundled Girders",
+  "k": "P_V3_TrussLoad",
+  "tri": 5590,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "LimeMeal",
+  "title": "Ground Chalk",
+  "k": "P_V3_LimeMeal",
+  "tri": 5284,
+  "mineral": false,
+  "view": [
+   0.78,
+   -1.9,
+   1.55
+  ]
+ },
+ {
+  "key": "CuRod",
+  "title": "Copper Rod",
+  "k": "P_V3_CuRod",
+  "tri": 6520,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Armoured",
+  "title": "Wound Stator Core",
+  "k": "P_V3_Armoured",
+  "tri": 10858,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Turbine",
+  "title": "Turbine Cartridge",
+  "k": "P_V3_Turbine",
+  "tri": 9273,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Steam",
+  "title": "Process Steam",
+  "k": "P_V3_Steam",
+  "tri": 2888,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Condensate",
+  "title": "Condensate",
+  "k": "P_V3_Condensate",
+  "tri": 1348,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "FlyAsh",
+  "title": "Fly Ash",
+  "k": "P_V3_FlyAsh",
+  "tri": 4768,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "AshBinder",
+  "title": "Ash Binder",
+  "k": "P_V3_AshBinder",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "DeckPanel",
+  "title": "Precast Panel",
+  "k": "P_V3_DeckPanel",
+  "tri": 3420,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Sheave",
+  "title": "Cable Sheave",
+  "k": "P_V3_Sheave",
+  "tri": 2592,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "HaulRope",
+  "title": "Winding Rope",
+  "k": "P_V3_HaulRope",
+  "tri": 4848,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "HaulSkip",
+  "title": "Freight Skip",
+  "k": "P_V3_HaulSkip",
+  "tri": 3916,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Clay",
+  "title": "Washed Clay",
+  "k": "P_V3_Clay",
+  "tri": 1804,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Greenware",
+  "title": "Green Brick",
+  "k": "P_V3_Greenware",
+  "tri": 2888,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Fireclay",
+  "title": "Firebrick",
+  "k": "P_V3_Fireclay",
+  "tri": 2384,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Saggar",
+  "title": "Firing Case",
+  "k": "P_V3_Saggar",
+  "tri": 2864,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "HotCase",
+  "title": "Sealed Pin Charge",
+  "k": "P_V3_HotCase",
+  "tri": 3168,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentCase",
+  "title": "Spent Firing Case",
+  "k": "P_V3_SpentCase",
+  "tri": 3460,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "HardenedPin",
+  "title": "Hardened Pin",
+  "k": "P_V3_HardenedPin",
+  "tri": 6664,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "LeafChain",
+  "title": "Lifting Chain",
+  "k": "P_V3_LeafChain",
+  "tri": 24816,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Zeolite",
+  "title": "Ion Exchange Medium",
+  "k": "P_V3_Zeolite",
+  "tri": 6490,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "WetZeolite",
+  "title": "Exhausted Exchange Medium",
+  "k": "P_V3_WetZeolite",
+  "tri": 1740,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SoftWater",
+  "title": "Soft Water",
+  "k": "P_V3_SoftWater",
+  "tri": 3852,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "BitterWater",
+  "title": "Reject Brine",
+  "k": "P_V3_BitterWater",
+  "tri": 5340,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SaltBlock",
+  "title": "Salt Cake",
+  "k": "P_V3_SaltBlock",
+  "tri": 3036,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Glaze",
+  "title": "Glaze Slip",
+  "k": "P_V3_Glaze",
+  "tri": 3210,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Porcelain",
+  "title": "Porcelain Shell",
+  "k": "P_V3_Porcelain",
+  "tri": 2560,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Bushing",
+  "title": "Porcelain Feedthrough",
+  "k": "P_V3_Bushing",
+  "tri": 4540,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Foil",
+  "title": "Copper Foil",
+  "k": "P_V3_Foil",
+  "tri": 5092,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Varnish",
+  "title": "Insulating Varnish",
+  "k": "P_V3_Varnish",
+  "tri": 1434,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Dielectric",
+  "title": "Dielectric Paper",
+  "k": "P_V3_Dielectric",
+  "tri": 452,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "WoundFoil",
+  "title": "Wound Element",
+  "k": "P_V3_WoundFoil",
+  "tri": 4784,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Capacitor",
+  "title": "Power Capacitor",
+  "k": "P_V3_Capacitor",
+  "tri": 3234,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Contactor",
+  "title": "Line Contactor",
+  "k": "P_V3_Contactor",
+  "tri": 2544,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Cubicle",
+  "title": "Switchgear Cubicle",
+  "k": "P_V3_Cubicle",
+  "tri": 3620,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "DrivePack",
+  "title": "Variable Speed Drive",
+  "k": "P_V3_DrivePack",
+  "tri": 4342,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Bellows",
+  "title": "Metal Bellows",
+  "k": "P_V3_Bellows",
+  "tri": 7776,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "BackingPump",
+  "title": "Vacuum Pump",
+  "k": "P_V3_BackingPump",
+  "tri": 6994,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Viewport",
+  "title": "Optical Viewport",
+  "k": "P_V3_Viewport",
+  "tri": 3972,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ColdTrap",
+  "title": "Cold Trap",
+  "k": "P_V3_ColdTrap",
+  "tri": 6102,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "VacuumBench",
+  "title": "Vacuum Chamber",
+  "k": "P_V3_VacuumBench",
+  "tri": 12536,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "MirrorBlank",
+  "title": "Mirror Blank",
+  "k": "P_V3_MirrorBlank",
+  "tri": 2736,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Mirror",
+  "title": "First Surface Mirror",
+  "k": "P_V3_Mirror",
+  "tri": 2296,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Spectrometer",
+  "title": "Optical Spectrometer",
+  "k": "P_V3_Spectrometer",
+  "tri": 5492,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "LoadedChamber",
+  "title": "Loaded Vacuum Chamber",
+  "k": "P_V3_LoadedChamber",
+  "tri": 17102,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Getter",
+  "title": "Getter Cartridge",
+  "k": "P_V3_Getter",
+  "tri": 7970,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SpentGetter",
+  "title": "Empty Getter Rack",
+  "k": "P_V3_SpentGetter",
+  "tri": 10850,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Crucible",
+  "title": "Evaporation Crucible",
+  "k": "P_V3_Crucible",
+  "tri": 1972,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Charge",
+  "title": "Evaporation Charge",
+  "k": "P_V3_Charge",
+  "tri": 4440,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Sample",
+  "title": "Alloy Coupon",
+  "k": "P_V3_Sample",
+  "tri": 2156,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Assay",
+  "title": "Spectrum Record",
+  "k": "P_V3_Assay",
+  "tri": 1910,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Standard",
+  "title": "Calibration Standard",
+  "k": "P_V3_Standard",
+  "tri": 2622,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Siderite",
+  "title": "Siderite",
+  "k": "P_V3_Siderite",
+  "tri": 1999,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Chalcopyrite",
+  "title": "Chalcopyrite",
+  "k": "P_V3_Chalcopyrite",
+  "tri": 1944,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Marl",
+  "title": "Chalk",
+  "k": "P_V3_Marl",
+  "tri": 1552,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Shale",
+  "title": "Bituminous Coal",
+  "k": "P_V3_Shale",
+  "tri": 1676,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Quartzite",
+  "title": "Quartzite",
+  "k": "P_V3_Quartzite",
+  "tri": 1540,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Laterite",
+  "title": "Laterite",
+  "k": "P_V3_Laterite",
+  "tri": 1556,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Brimstone",
+  "title": "Native Sulfur",
+  "k": "P_V3_Brimstone",
+  "tri": 1548,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Auriferite",
+  "title": "Calaverite",
+  "k": "P_V3_Auriferite",
+  "tri": 1975,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Breccia",
+  "title": "Fluorite",
+  "k": "P_V3_Breccia",
+  "tri": 1527,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Veinstone",
+  "title": "Uraninite",
+  "k": "P_V3_Veinstone",
+  "tri": 1564,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Grit",
+  "title": "Silica Grit",
+  "k": "P_V3_Grit",
+  "tri": 3415,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Gangue",
+  "title": "Screenings",
+  "k": "P_V3_Gangue",
+  "tri": 3411,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "Flux",
+  "title": "Kiln Flux",
+  "k": "P_V3_Flux",
+  "tri": 3432,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "BlackSand",
+  "title": "Heavy Sand",
+  "k": "P_V3_BlackSand",
+  "tri": 4755,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "CopperMatte",
+  "title": "Copper Matte",
+  "k": "P_V3_CopperMatte",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Liner",
+  "title": "Fired Liner",
+  "k": "P_V3_Liner",
+  "tri": 3808,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Lead",
+  "title": "Insulated Lead",
+  "k": "P_V3_Lead",
+  "tri": 4372,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Loom",
+  "title": "Wiring Loom",
+  "k": "P_V3_Loom",
+  "tri": 8656,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Rack",
+  "title": "Relay Rack",
+  "k": "P_V3_Rack",
+  "tri": 1688,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Core",
+  "title": "Core Sample",
+  "k": "P_V3_Core",
+  "tri": 2312,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Section",
+  "title": "Polished Section",
+  "k": "P_V3_Section",
+  "tri": 812,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Log",
+  "title": "Bore Log",
+  "k": "P_V3_Log",
+  "tri": 400,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Pattern",
+  "title": "Pattern Card",
+  "k": "P_V3_Pattern",
+  "tri": 3648,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "Jig",
+  "title": "Drill Jig",
+  "k": "P_V3_Jig",
+  "tri": 2360,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuTube",
+  "title": "Drawn Copper Tube",
+  "k": "P_V3_CuTube",
+  "tri": 1616,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuMesh",
+  "title": "Copper Mesh",
+  "k": "P_V3_CuMesh",
+  "tri": 4024,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "SolderWire",
+  "title": "Tin-Copper Solder",
+  "k": "P_V3_SolderWire",
+  "tri": 4320,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuTrim",
+  "title": "Copper Trimmings",
+  "k": "P_V3_CuTrim",
+  "tri": 2376,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ConverterTap",
+  "title": "Converter Casting",
+  "k": "P_V3_ConverterTap",
+  "tri": 616,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuSlag",
+  "title": "Copper Smelter Slag",
+  "k": "P_V3_CuSlag",
+  "tri": 3420,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "SmelterGas",
+  "title": "Smelter Gas",
+  "k": "P_V3_SmelterGas",
+  "tri": 1308,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuAnode",
+  "title": "Copper Anode",
+  "k": "P_V3_CuAnode",
+  "tri": 396,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuCathode",
+  "title": "Copper Cathode",
+  "k": "P_V3_CuCathode",
+  "tri": 396,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuResidue",
+  "title": "Anode Slime",
+  "k": "P_V3_CuResidue",
+  "tri": 4132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "CuHarvest",
+  "title": "Cathode Rack",
+  "k": "P_V3_CuHarvest",
+  "tri": 792,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "charcoal",
+  "title": "Charcoal",
+  "k": "P_V3_DPCharcoal",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "furnace_slag",
+  "title": "Furnace Slag",
+  "k": "P_V3_DPFurnaceSlag",
+  "tri": 3436,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "iron_scrap",
+  "title": "Iron Offcuts",
+  "k": "P_V3_DPIronScrap",
+  "tri": 440,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "foundry_sand",
+  "title": "Foundry Sand",
+  "k": "P_V3_DPFoundrySand",
+  "tri": 880,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "spent_foundry_sand",
+  "title": "Spent Foundry Sand",
+  "k": "P_V3_DPSpentFoundrySand",
+  "tri": 552,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "rebar",
+  "title": "Rebar",
+  "k": "P_V3_DPRebar",
+  "tri": 2728,
+  "mineral": false,
+  "view": [
+   1,
+   -1.9,
+   1.7
+  ]
+ },
+ {
+  "key": "aggregate",
+  "title": "Aggregate",
+  "k": "P_V3_DPAggregate",
+  "tri": 3388,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "steel_plate",
+  "title": "Heavy Steel Plate",
+  "k": "P_V3_DPSteelPlate",
+  "tri": 540,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   2
+  ]
+ },
+ {
+  "key": "pig_iron",
+  "title": "Pig Iron",
+  "k": "P_V3_DPPigIron",
+  "tri": 528,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "coal_gas",
+  "title": "Coal Gas",
+  "k": "P_V3_DPCoalGas",
+  "tri": 2016,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "compressed_air",
+  "title": "Compressed Air",
+  "k": "P_V3_DPCompressedAir",
+  "tri": 1160,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   0.95
+  ]
+ },
+ {
+  "key": "oxygen",
+  "title": "Oxygen",
+  "k": "P_V3_DPOxygen",
+  "tri": 2016,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "rail",
+  "title": "Rail",
+  "k": "P_V3_DPRail",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   1.8,
+   -1,
+   0.09
+  ]
+ },
+ {
+  "key": "axle",
+  "title": "Axle",
+  "k": "P_V3_DPAxle",
+  "tri": 1132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "wheel_blank",
+  "title": "Wheel Blank",
+  "k": "P_V3_DPWheelBlank",
+  "tri": 768,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "railway_wheel",
+  "title": "Railway Wheel",
+  "k": "P_V3_DPRailwayWheel",
+  "tri": 1504,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   0.73
+  ]
+ },
+ {
+  "key": "lubricating_oil",
+  "title": "Lubricating Oil",
+  "k": "P_V3_DPLubricatingOil",
+  "tri": 956,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "blister_copper",
+  "title": "Converter Copper Bars",
+  "k": "P_V3_DPBlisterCopper",
+  "tri": 588,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "enamelled_wire",
+  "title": "Enamelled Wire",
+  "k": "P_V3_DPEnamelledWire",
+  "tri": 4416,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "bearing_shell",
+  "title": "Bearing Shell",
+  "k": "P_V3_DPBearingShell",
+  "tri": 616,
+  "mineral": false,
+  "view": [
+   1.4,
+   -1,
+   1.6
+  ]
+ },
+ {
+  "key": "bronze_swarf",
+  "title": "Bronze Swarf",
+  "k": "P_V3_DPBronzeSwarf",
+  "tri": 3108,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "worn_bearing",
+  "title": "Worn Bearing",
+  "k": "P_V3_DPWornBearing",
+  "tri": 1636,
+  "mineral": false,
+  "view": [
+   0.3,
+   -1,
+   1.4
+  ]
+ },
+ {
+  "key": "hydrated_lime",
+  "title": "Hydrated Lime",
+  "k": "P_V3_DPHydratedLime",
+  "tri": 1432,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "raw_meal",
+  "title": "Raw Meal",
+  "k": "P_V3_DPRawMeal",
+  "tri": 950,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "hot_clinker",
+  "title": "Hot Clinker",
+  "k": "P_V3_DPHotClinker",
+  "tri": 168,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "cement",
+  "title": "Cement",
+  "k": "P_V3_DPCement",
+  "tri": 528,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "granulated_slag",
+  "title": "Granulated Slag",
+  "k": "P_V3_DPGranulatedSlag",
+  "tri": 4820,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "precast_section",
+  "title": "Precast Section",
+  "k": "P_V3_DPPrecastSection",
+  "tri": 316,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "waste_water",
+  "title": "Waste Water",
+  "k": "P_V3_DPWasteWater",
+  "tri": 1328,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "backfill",
+  "title": "Backfill",
+  "k": "P_V3_DPBackfill",
+  "tri": 3384,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "sulfur",
+  "title": "Crushed Native Sulfur",
+  "k": "P_V3_DPSulfur",
+  "tri": 3431,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "prepared_clay",
+  "title": "Prepared Clay",
+  "k": "P_V3_DPPreparedClay",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ceramic",
+  "title": "Fired Ceramic",
+  "k": "P_V3_DPCeramic",
+  "tri": 832,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "porcelain_body",
+  "title": "Porcelain Body",
+  "k": "P_V3_DPPorcelainBody",
+  "tri": 508,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ceramic_pipe",
+  "title": "Vitrified Pipe",
+  "k": "P_V3_DPCeramicPipe",
+  "tri": 768,
+  "mineral": false,
+  "view": [
+   1.7,
+   -1,
+   0.9
+  ]
+ },
+ {
+  "key": "spent_refractory",
+  "title": "Spent Refractory",
+  "k": "P_V3_DPSpentRefractory",
+  "tri": 3416,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "grog",
+  "title": "Grog",
+  "k": "P_V3_DPGrog",
+  "tri": 280,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "glass",
+  "title": "Annealed Glass",
+  "k": "P_V3_DPGlass",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "potash",
+  "title": "Potash",
+  "k": "P_V3_DPPotash",
+  "tri": 332,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "molten_glass",
+  "title": "Molten Glass",
+  "k": "P_V3_DPMoltenGlass",
+  "tri": 1002,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "hot_glass",
+  "title": "Float Glass Ribbon",
+  "k": "P_V3_DPHotGlass",
+  "tri": 1496,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "glass_tube",
+  "title": "Glass Tube",
+  "k": "P_V3_DPGlassTube",
+  "tri": 648,
+  "mineral": false,
+  "view": [
+   1.7,
+   -1,
+   1
+  ]
+ },
+ {
+  "key": "cullet",
+  "title": "Cullet",
+  "k": "P_V3_DPCullet",
+  "tri": 3384,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "process_water",
+  "title": "Process Water",
+  "k": "P_V3_DPProcessWater",
+  "tri": 1196,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "glass_fibre",
+  "title": "Glass Fibre",
+  "k": "P_V3_DPGlassFibre",
+  "tri": 1452,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   1.3
+  ]
+ },
+ {
+  "key": "precious_concentrate",
+  "title": "Gold Concentrate",
+  "k": "P_V3_DPPreciousConcentrate",
+  "tri": 710,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "steel_wire",
+  "title": "Steel Wire",
+  "k": "P_V3_DPSteelWire",
+  "tri": 1636,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   2.2
+  ]
+ },
+ {
+  "key": "pressure_shell",
+  "title": "Pressure Shell",
+  "k": "P_V3_DPPressureShell",
+  "tri": 380,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "wood",
+  "title": "Sawn Timber",
+  "k": "P_V3_DPWood",
+  "tri": 396,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "tree_seed",
+  "title": "Tree Seed",
+  "k": "P_V3_DPTreeSeed",
+  "tri": 148,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "fibre",
+  "title": "Plant Fibre",
+  "k": "P_V3_DPFibre",
+  "tri": 1240,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "fibre_seed",
+  "title": "Fibre Seed",
+  "k": "P_V3_DPFibreSeed",
+  "tri": 180,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ash",
+  "title": "Ash",
+  "k": "P_V3_DPAsh",
+  "tri": 726,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "coal",
+  "title": "Stoker Coal",
+  "k": "P_V3_DPCoal",
+  "tri": 3392,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "bark",
+  "title": "Bark",
+  "k": "P_V3_DPBark",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "compost",
+  "title": "Compost",
+  "k": "P_V3_DPCompost",
+  "tri": 348,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "green_waste",
+  "title": "Green Waste",
+  "k": "P_V3_DPGreenWaste",
+  "tri": 236,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "oil_seed",
+  "title": "Oil Seed",
+  "k": "P_V3_DPOilSeed",
+  "tri": 278,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "vegetable_oil",
+  "title": "Vegetable Oil",
+  "k": "P_V3_DPVegetableOil",
+  "tri": 1324,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "seed_meal",
+  "title": "Seed Meal",
+  "k": "P_V3_DPSeedMeal",
+  "tri": 864,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "filter_cloth",
+  "title": "Filter Cloth",
+  "k": "P_V3_DPFilterCloth",
+  "tri": 2476,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "cloth_scrap",
+  "title": "Cloth Scrap",
+  "k": "P_V3_DPClothScrap",
+  "tri": 138,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "pulp",
+  "title": "Pulp",
+  "k": "P_V3_DPPulp",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "water_sludge",
+  "title": "Water Sludge",
+  "k": "P_V3_DPWaterSludge",
+  "tri": 1152,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "spent_filter_cloth",
+  "title": "Spent Filter Cloth",
+  "k": "P_V3_DPSpentFilterCloth",
+  "tri": 1496,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "contaminated_cloth",
+  "title": "Contaminated Cloth",
+  "k": "P_V3_DPContaminatedCloth",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "mineral_sludge",
+  "title": "Mineral Sludge",
+  "k": "P_V3_DPMineralSludge",
+  "tri": 1152,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "raw_coal_gas",
+  "title": "Raw Coal Gas",
+  "k": "P_V3_DPRawCoalGas",
+  "tri": 1720,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "coke_fines",
+  "title": "Coke Fines",
+  "k": "P_V3_DPCokeFines",
+  "tri": 880,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "phenol",
+  "title": "Phenol",
+  "k": "P_V3_DPPhenol",
+  "tri": 1512,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "heavy_oil",
+  "title": "Heavy Oil",
+  "k": "P_V3_DPHeavyOil",
+  "tri": 1132,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "treated_timber",
+  "title": "Treated Timber",
+  "k": "P_V3_DPTreatedTimber",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "waterproof_sheet",
+  "title": "Waterproof Sheet",
+  "k": "P_V3_DPWaterproofSheet",
+  "tri": 1452,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "liquid_fuel",
+  "title": "Blended Distillate",
+  "k": "P_V3_DPLiquidFuel",
+  "tri": 1584,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "gypsum_board",
+  "title": "Gypsum Board",
+  "k": "P_V3_DPGypsumBoard",
+  "tri": 88,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "metal_sludge",
+  "title": "Metal Sludge",
+  "k": "P_V3_DPMetalSludge",
+  "tri": 728,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "turpentine",
+  "title": "Turpentine",
+  "k": "P_V3_DPTurpentine",
+  "tri": 1468,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "long_fibre",
+  "title": "Long Fibre",
+  "k": "P_V3_DPLongFibre",
+  "tri": 584,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "short_fibre",
+  "title": "Short Fibre",
+  "k": "P_V3_DPShortFibre",
+  "tri": 652,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "insulation_paper",
+  "title": "Insulation Paper",
+  "k": "P_V3_DPInsulationPaper",
+  "tri": 2476,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "coated_paper",
+  "title": "Coated Paper",
+  "k": "P_V3_DPCoatedPaper",
+  "tri": 1496,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "rope",
+  "title": "Rope",
+  "k": "P_V3_DPRope",
+  "tri": 840,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "concentrated_brine",
+  "title": "Concentrated Brine",
+  "k": "P_V3_DPConcentratedBrine",
+  "tri": 1724,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "salt",
+  "title": "Salt",
+  "k": "P_V3_DPSalt",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "mother_liquor",
+  "title": "Mother Liquor",
+  "k": "P_V3_DPMotherLiquor",
+  "tri": 1432,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "wood_chip",
+  "title": "Wood Chip",
+  "k": "P_V3_DPWoodChip",
+  "tri": 378,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "white_liquor",
+  "title": "White Liquor",
+  "k": "P_V3_DPWhiteLiquor",
+  "tri": 1636,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "black_liquor",
+  "title": "Black Liquor",
+  "k": "P_V3_DPBlackLiquor",
+  "tri": 1592,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "green_liquor",
+  "title": "Green Liquor",
+  "k": "P_V3_DPGreenLiquor",
+  "tri": 1548,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "lime_mud",
+  "title": "Lime Mud",
+  "k": "P_V3_DPLimeMud",
+  "tri": 658,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "demin_water",
+  "title": "Demineralised Water",
+  "k": "P_V3_DPDeminWater",
+  "tri": 1196,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "mineral_scale",
+  "title": "Mineral Scale",
+  "k": "P_V3_DPMineralScale",
+  "tri": 3408,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "desalted_crude",
+  "title": "Washed Residue",
+  "k": "P_V3_DPDesaltedCrude",
+  "tri": 2480,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "oily_water",
+  "title": "Oily Water",
+  "k": "P_V3_DPOilyWater",
+  "tri": 1196,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "naphtha",
+  "title": "Cracker Feed",
+  "k": "P_V3_DPNaphtha",
+  "tri": 1936,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "middle_oil",
+  "title": "Middle Oil",
+  "k": "P_V3_DPMiddleOil",
+  "tri": 1132,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "refinery_gas",
+  "title": "Refinery Gas",
+  "k": "P_V3_DPRefineryGas",
+  "tri": 2060,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "hydrogen",
+  "title": "Hydrogen",
+  "k": "P_V3_DPHydrogen",
+  "tri": 1720,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "diesel",
+  "title": "Diesel",
+  "k": "P_V3_DPDiesel",
+  "tri": 736,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "ethylene",
+  "title": "Ethylene",
+  "k": "P_V3_DPEthylene",
+  "tri": 1632,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "propylene",
+  "title": "Propylene",
+  "k": "P_V3_DPPropylene",
+  "tri": 1216,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "butadiene",
+  "title": "Butadiene",
+  "k": "P_V3_DPButadiene",
+  "tri": 1764,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "chlorine",
+  "title": "Chlorine",
+  "k": "P_V3_DPChlorine",
+  "tri": 1928,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "treatment_reagent",
+  "title": "Treatment Reagent",
+  "k": "P_V3_DPTreatmentReagent",
+  "tri": 1324,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "hazardous_residue",
+  "title": "Hazardous Residue",
+  "k": "P_V3_DPHazardousResidue",
+  "tri": 1008,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "soda_ash",
+  "title": "Soda Ash",
+  "k": "P_V3_DPSodaAsh",
+  "tri": 750,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "calcium_chloride",
+  "title": "Calcium Chloride",
+  "k": "P_V3_DPCalciumChloride",
+  "tri": 548,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "desiccant_cartridge",
+  "title": "Desiccant Cartridge",
+  "k": "P_V3_DPDesiccantCartridge",
+  "tri": 1908,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "wet_desiccant",
+  "title": "Wet Desiccant",
+  "k": "P_V3_DPWetDesiccant",
+  "tri": 2172,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "dust_suppressant",
+  "title": "Dust Suppressant",
+  "k": "P_V3_DPDustSuppressant",
+  "tri": 420,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "epoxy",
+  "title": "Epoxy",
+  "k": "P_V3_DPEpoxy",
+  "tri": 1116,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.8
+  ]
+ },
+ {
+  "key": "rubber_scrap",
+  "title": "Rubber Trimmings",
+  "k": "P_V3_DPRubberScrap",
+  "tri": 138,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "dirty_lubricating_oil",
+  "title": "Dirty Lubricating Oil",
+  "k": "P_V3_DPDirtyLubricatingOil",
+  "tri": 1672,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "survey_compass",
+  "title": "Survey Compass",
+  "k": "P_V3_DPSurveyCompass",
+  "tri": 1152,
+  "mineral": false,
+  "view": [
+   0,
+   -1,
+   2
+  ]
+ },
+ {
+  "key": "relay_panel",
+  "title": "Relay Panel",
+  "k": "P_V3_DPRelayPanel",
+  "tri": 656,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "thermostat",
+  "title": "Thermostat",
+  "k": "P_V3_DPThermostat",
+  "tri": 848,
+  "mineral": false,
+  "view": [
+   0.65,
+   -2,
+   0.7
+  ]
+ },
+ {
+  "key": "insulated_coil",
+  "title": "Insulated Coil",
+  "k": "P_V3_DPInsulatedCoil",
+  "tri": 3880,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "process_instrument",
+  "title": "Process Instrument",
+  "k": "P_V3_DPProcessInstrument",
+  "tri": 892,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "circuit_breaker",
+  "title": "Circuit Breaker",
+  "k": "P_V3_DPCircuitBreaker",
+  "tri": 656,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "switch_panel",
+  "title": "Switch Panel",
+  "k": "P_V3_DPSwitchPanel",
+  "tri": 844,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.8
+  ]
+ },
+ {
+  "key": "alternator",
+  "title": "Alternator",
+  "k": "P_V3_DPAlternator",
+  "tri": 3452,
+  "mineral": false,
+  "view": [
+   1.65,
+   -1,
+   0.78
+  ]
+ },
+ {
+  "key": "freight_interlock",
+  "title": "Freight Interlock",
+  "k": "P_V3_DPFreightInterlock",
+  "tri": 304,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "clad_panel",
+  "title": "Clad Panel",
+  "k": "P_V3_DPCladPanel",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "etchant_waste",
+  "title": "Etchant Waste",
+  "k": "P_V3_DPEtchantWaste",
+  "tri": 1848,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "spent_rinse",
+  "title": "Spent Rinse",
+  "k": "P_V3_DPSpentRinse",
+  "tri": 1108,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "etch_sludge",
+  "title": "Etch Sludge",
+  "k": "P_V3_DPEtchSludge",
+  "tri": 1450,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "stabilised_etch_residue",
+  "title": "Stabilised Etch Residue",
+  "k": "P_V3_DPStabilisedEtchResidue",
+  "tri": 88,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "resistor",
+  "title": "Resistor",
+  "k": "P_V3_DPResistor",
+  "tri": 1384,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "paper_capacitor",
+  "title": "Paper Capacitor",
+  "k": "P_V3_DPPaperCapacitor",
+  "tri": 1256,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "tension_member",
+  "title": "Tension Member",
+  "k": "P_V3_DPTensionMember",
+  "tri": 812,
+  "mineral": false,
+  "view": [
+   0.48,
+   -1,
+   1.35
+  ]
+ },
+ {
+  "key": "handling_frame",
+  "title": "Handling Frame",
+  "k": "P_V3_DPHandlingFrame",
+  "tri": 616,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "hoist_assembly",
+  "title": "Hoist Assembly",
+  "k": "P_V3_DPHoistAssembly",
+  "tri": 568,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "load_handling_module",
+  "title": "Load Handling Module",
+  "k": "P_V3_DPLoadHandlingModule",
+  "tri": 380,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "thermal_skid",
+  "title": "Thermal Skid",
+  "k": "P_V3_DPThermalSkid",
+  "tri": 652,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "automated_load_module",
+  "title": "Automated Load Module",
+  "k": "P_V3_DPAutomatedLoadModule",
+  "tri": 1264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "exhaust_steam",
+  "title": "Exhaust Steam",
+  "k": "P_V3_DPExhaustSteam",
+  "tri": 1008,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "warm_cooling_water",
+  "title": "Warm Cooling Water",
+  "k": "P_V3_DPWarmCoolingWater",
+  "tri": 1328,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "cooling_blowdown",
+  "title": "Cooling Blowdown",
+  "k": "P_V3_DPCoolingBlowdown",
+  "tri": 2064,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "nitrogen",
+  "title": "Nitrogen",
+  "k": "P_V3_DPNitrogen",
+  "tri": 2236,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "dry_instrument_air",
+  "title": "Dry Instrument Air",
+  "k": "P_V3_DPDryInstrumentAir",
+  "tri": 1764,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "hose",
+  "title": "Hose",
+  "k": "P_V3_DPHose",
+  "tri": 620,
+  "mineral": false,
+  "view": [
+   1,
+   -1,
+   1.4
+  ]
+ },
+ {
+  "key": "cargo_frame",
+  "title": "Cargo Frame",
+  "k": "P_V3_DPCargoFrame",
+  "tri": 660,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "empty_drum",
+  "title": "Empty Drum",
+  "k": "P_V3_DPEmptyDrum",
+  "tri": 1596,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "acid_drum",
+  "title": "Acid Drum",
+  "k": "P_V3_DPAcidDrum",
+  "tri": 1764,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "ropeway_carrier",
+  "title": "Ropeway Carrier",
+  "k": "P_V3_DPRopewayCarrier",
+  "tri": 604,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "tire",
+  "title": "Tyre",
+  "k": "P_V3_DPTire",
+  "tri": 1176,
+  "mineral": false,
+  "view": [
+   0.93,
+   -2,
+   0.7
+  ]
+ },
+ {
+  "key": "belt_section",
+  "title": "Belt Section",
+  "k": "P_V3_DPBeltSection",
+  "tri": 396,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "industrial_belt_section",
+  "title": "Industrial Belt Section",
+  "k": "P_V3_DPIndustrialBeltSection",
+  "tri": 3888,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "pipe_section",
+  "title": "Pipe Section",
+  "k": "P_V3_DPPipeSection",
+  "tri": 3008,
+  "mineral": false,
+  "view": [
+   1.5,
+   -1,
+   0.88
+  ]
+ },
+ {
+  "key": "rail_panel",
+  "title": "Rail Panel",
+  "k": "P_V3_DPRailPanel",
+  "tri": 308,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.6,
+   1.9
+  ]
+ },
+ {
+  "key": "diesel_engine",
+  "title": "Diesel Engine",
+  "k": "P_V3_DPDieselEngine",
+  "tri": 1508,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "gearbox",
+  "title": "Gearbox",
+  "k": "P_V3_DPGearbox",
+  "tri": 1128,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "freight_truck",
+  "title": "Freight Truck",
+  "k": "P_V3_DPFreightTruck",
+  "tri": 2740,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "small_engine",
+  "title": "Small Engine",
+  "k": "P_V3_DPSmallEngine",
+  "tri": 3108,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "haul_tractor",
+  "title": "Haul Tractor",
+  "k": "P_V3_DPHaulTractor",
+  "tri": 1976,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "cargo_deck",
+  "title": "Cargo Deck",
+  "k": "P_V3_DPCargoDeck",
+  "tri": 352,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "road_wheel",
+  "title": "Road Wheel",
+  "k": "P_V3_DPRoadWheel",
+  "tri": 2304,
+  "mineral": false,
+  "view": [
+   0.6,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "cargo_trailer",
+  "title": "Cargo Trailer",
+  "k": "P_V3_DPCargoTrailer",
+  "tri": 1680,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "steam_locomotive",
+  "title": "Steam Locomotive",
+  "k": "P_V3_DPSteamLocomotive",
+  "tri": 4152,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "hopper_wagon",
+  "title": "Hopper Wagon",
+  "k": "P_V3_DPHopperWagon",
+  "tri": 1724,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "tank_wagon",
+  "title": "Tank Wagon",
+  "k": "P_V3_DPTankWagon",
+  "tri": 2500,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "structural_kit",
+  "title": "Structural Kit",
+  "k": "P_V3_DPStructuralKit",
+  "tri": 616,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "precast_kit",
+  "title": "Precast Kit",
+  "k": "P_V3_DPPrecastKit",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "utility_kit",
+  "title": "Utility Kit",
+  "k": "P_V3_DPUtilityKit",
+  "tri": 908,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "site_hoist",
+  "title": "Site Hoist",
+  "k": "P_V3_DPSiteHoist",
+  "tri": 868,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "survey_tool",
+  "title": "Survey Tool",
+  "k": "P_V3_DPSurveyTool",
+  "tri": 856,
+  "mineral": false,
+  "view": [
+   1.6,
+   -1,
+   0.62
+  ]
+ },
+ {
+  "key": "protective_clothing",
+  "title": "Protective Clothing",
+  "k": "P_V3_DPProtectiveClothing",
+  "tri": 604,
+  "mineral": false,
+  "view": [
+   0.6,
+   -2,
+   0.65
+  ]
+ },
+ {
+  "key": "air_filter",
+  "title": "Air Filter",
+  "k": "P_V3_DPAirFilter",
+  "tri": 1736,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   1.6
+  ]
+ },
+ {
+  "key": "roadbed_fill",
+  "title": "Roadbed Fill",
+  "k": "P_V3_DPRoadbedFill",
+  "tri": 540,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "seed_packet",
+  "title": "Tree Seed Packet",
+  "k": "P_V3_DPSeedPacket",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.44,
+   -2,
+   0.66
+  ]
+ },
+ {
+  "key": "fibre_seed_packet",
+  "title": "Fibre Seed Packet",
+  "k": "P_V3_DPFibreSeedPacket",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.44,
+   -2,
+   0.66
+  ]
+ },
+ {
+  "key": "carbon_dioxide",
+  "title": "Carbon Dioxide",
+  "k": "P_V3_DPCarbonDioxide",
+  "tri": 1668,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "inert_residue",
+  "title": "Filter Press Residue",
+  "k": "P_V3_DPInertResidue",
+  "tri": 120,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "OT_PetroleumCoke",
+  "title": "Petroleum Coke Granules",
+  "k": "P_V3_OT_PetroleumCoke",
+  "tri": 3448,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_CompactedCoal",
+  "title": "Coal Briquettes",
+  "k": "P_V3_OT_CompactedCoal",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_HeavyOilResidue",
+  "title": "Distillation Bottoms",
+  "k": "P_V3_OT_HeavyOilResidue",
+  "tri": 1596,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_SulfuricAcid",
+  "title": "Process Sulfuric Acid",
+  "k": "P_V3_OT_SulfuricAcid",
+  "tri": 1424,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_NitricAcid",
+  "title": "Process Nitric Acid",
+  "k": "P_V3_OT_NitricAcid",
+  "tri": 1588,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_AluminaSolution",
+  "title": "Aluminate Liquor",
+  "k": "P_V3_OT_AluminaSolution",
+  "tri": 1592,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_QuantumEnergy",
+  "title": "Excited Condensate",
+  "k": "P_V3_OT_QuantumEnergy",
+  "tri": 596,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_DarkEnergy",
+  "title": "Dark Matter Suspension",
+  "k": "P_V3_OT_DarkEnergy",
+  "tri": 584,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_DissolvedSilica",
+  "title": "Silicate Liquor",
+  "k": "P_V3_OT_DissolvedSilica",
+  "tri": 1068,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_LiquidFuel",
+  "title": "Distillate Fuel",
+  "k": "P_V3_OT_LiquidFuel",
+  "tri": 648,
+  "mineral": false,
+  "view": [
+   0.5,
+   -2,
+   0.68
+  ]
+ },
+ {
+  "key": "OT_PackagedNitrogenGas",
+  "title": "Nitrogen Cylinder",
+  "k": "P_V3_OT_PackagedNitrogenGas",
+  "tri": 1808,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.87
+  ]
+ },
+ {
+  "key": "OT_PackagedAlumina",
+  "title": "Aluminate Canister",
+  "k": "P_V3_OT_PackagedAlumina",
+  "tri": 1672,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.87
+  ]
+ },
+ {
+  "key": "OT_PackagedNitricAcid",
+  "title": "Nitric Acid Canister",
+  "k": "P_V3_OT_PackagedNitricAcid",
+  "tri": 1896,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.87
+  ]
+ },
+ {
+  "key": "OT_PackagedSulfuricAcid",
+  "title": "Sulfuric Acid Canister",
+  "k": "P_V3_OT_PackagedSulfuricAcid",
+  "tri": 1324,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.87
+  ]
+ },
+ {
+  "key": "OT_PackagedOilResidue",
+  "title": "Bottoms Canister",
+  "k": "P_V3_OT_PackagedOilResidue",
+  "tri": 1848,
+  "mineral": false,
+  "view": [
+   0.7,
+   -2,
+   0.87
+  ]
+ },
+ {
+  "key": "OT_OreCopper",
+  "title": "Crushed Chalcopyrite",
+  "k": "P_V3_OT_OreCopper",
+  "tri": 3435,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_RawQuartz",
+  "title": "Quartz Sand",
+  "k": "P_V3_OT_RawQuartz",
+  "tri": 4777,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_OreGold",
+  "title": "Caterium Concentrate",
+  "k": "P_V3_OT_OreGold",
+  "tri": 3412,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_SAM",
+  "title": "SAM Concentrate",
+  "k": "P_V3_OT_SAM",
+  "tri": 3387,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_OreUranium",
+  "title": "Uranium Concentrate",
+  "k": "P_V3_OT_OreUranium",
+  "tri": 3412,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_Sulfur",
+  "title": "Refined Sulfur",
+  "k": "P_V3_OT_Sulfur",
+  "tri": 202,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_OreBauxite",
+  "title": "Washed Laterite",
+  "k": "P_V3_OT_OreBauxite",
+  "tri": 3439,
+  "mineral": true,
+  "view": [
+   0.59,
+   -1.95,
+   1.21
+  ]
+ },
+ {
+  "key": "OT_IronPlate",
+  "title": "Cut Plate",
+  "k": "P_V3_OT_IronPlate",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   0.5,
+   -1.5,
+   1.23
+  ]
+ },
+ {
+  "key": "OT_IronRod",
+  "title": "Round Bar",
+  "k": "P_V3_OT_IronRod",
+  "tri": 312,
+  "mineral": false,
+  "view": [
+   1.6,
+   -1.25,
+   1
+  ]
+ },
+ {
+  "key": "OT_IronPlateReinforced",
+  "title": "Riveted Plate",
+  "k": "P_V3_OT_IronPlateReinforced",
+  "tri": 596,
+  "mineral": false,
+  "view": [
+   0.25,
+   -1,
+   1.6
+  ]
+ },
+ {
+  "key": "OT_Wire",
+  "title": "Drawn Copper Wire",
+  "k": "P_V3_OT_Wire",
+  "tri": 1820,
+  "mineral": false,
+  "view": [
+   0.95,
+   -1.8,
+   1.7
+  ]
+ },
+ {
+  "key": "OT_Cable",
+  "title": "Insulated Cable",
+  "k": "P_V3_OT_Cable",
+  "tri": 1200,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   2
+  ]
+ },
+ {
+  "key": "OT_Cement",
+  "title": "Chalk Concrete",
+  "k": "P_V3_OT_Cement",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Rotor",
+  "title": "Cage Rotor",
+  "k": "P_V3_OT_Rotor",
+  "tri": 1868,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_IronScrew",
+  "title": "Machine Screws",
+  "k": "P_V3_OT_IronScrew",
+  "tri": 3720,
+  "mineral": false,
+  "view": [
+   -1.28,
+   -1.55,
+   1.36
+  ]
+ },
+ {
+  "key": "OT_SteelIngot",
+  "title": "Carbon Steel Billet",
+  "k": "P_V3_OT_SteelIngot",
+  "tri": 88,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SteelPlate",
+  "title": "Rolled Steel Beam",
+  "k": "P_V3_OT_SteelPlate",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   1.8,
+   -1.2,
+   0.88
+  ]
+ },
+ {
+  "key": "OT_SteelPipe",
+  "title": "Steel Pipe",
+  "k": "P_V3_OT_SteelPipe",
+  "tri": 2304,
+  "mineral": false,
+  "view": [
+   1.9,
+   -1.15,
+   0.96
+  ]
+ },
+ {
+  "key": "OT_ModularFrame",
+  "title": "Bolted Frame",
+  "k": "P_V3_OT_ModularFrame",
+  "tri": 528,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Silica",
+  "title": "Silica Flour",
+  "k": "P_V3_OT_Silica",
+  "tri": 924,
+  "mineral": false,
+  "view": [
+   0.75,
+   -2,
+   0.76
+  ]
+ },
+ {
+  "key": "OT_Plastic",
+  "title": "Moulding Stock",
+  "k": "P_V3_OT_Plastic",
+  "tri": 812,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_CopperSheet",
+  "title": "Copper Plate",
+  "k": "P_V3_OT_CopperSheet",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_CircuitBoard",
+  "title": "Printed Circuit",
+  "k": "P_V3_OT_CircuitBoard",
+  "tri": 1100,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Motor",
+  "title": "Induction Motor",
+  "k": "P_V3_OT_Motor",
+  "tri": 2768,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SteelPlateReinforced",
+  "title": "Encased Girder",
+  "k": "P_V3_OT_SteelPlateReinforced",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Rubber",
+  "title": "Vulcanised Rubber",
+  "k": "P_V3_OT_Rubber",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_PolymerResin",
+  "title": "Polymer Granules",
+  "k": "P_V3_OT_PolymerResin",
+  "tri": 1116,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_HighSpeedWire",
+  "title": "Caterium Filament",
+  "k": "P_V3_OT_HighSpeedWire",
+  "tri": 3900,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_HighSpeedConnector",
+  "title": "Signal Connector",
+  "k": "P_V3_OT_HighSpeedConnector",
+  "tri": 1080,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Stator",
+  "title": "Motor Stator",
+  "k": "P_V3_OT_Stator",
+  "tri": 736,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   0.8
+  ]
+ },
+ {
+  "key": "OT_GoldIngot",
+  "title": "Refined Caterium",
+  "k": "P_V3_OT_GoldIngot",
+  "tri": 132,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_ModularFrameHeavy",
+  "title": "Braced Frame",
+  "k": "P_V3_OT_ModularFrameHeavy",
+  "tri": 704,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_CircuitBoardHighSpeed",
+  "title": "Control Circuit",
+  "k": "P_V3_OT_CircuitBoardHighSpeed",
+  "tri": 1144,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_QuartzCrystal",
+  "title": "Cut Quartz",
+  "k": "P_V3_OT_QuartzCrystal",
+  "tri": 48,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_CrystalOscillator",
+  "title": "Quartz Resonator",
+  "k": "P_V3_OT_CrystalOscillator",
+  "tri": 588,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_ElectromagneticControlRod",
+  "title": "Magnetic Control Assembly",
+  "k": "P_V3_OT_ElectromagneticControlRod",
+  "tri": 2268,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_AluminumPlateReinforced",
+  "title": "Finned Heat Sink",
+  "k": "P_V3_OT_AluminumPlateReinforced",
+  "tri": 308,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_ModularFrameFused",
+  "title": "Welded Pressure Frame",
+  "k": "P_V3_OT_ModularFrameFused",
+  "tri": 1644,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_ModularFrameLightweight",
+  "title": "Radio Receiver",
+  "k": "P_V3_OT_ModularFrameLightweight",
+  "tri": 308,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_PressureConversionCube",
+  "title": "Pressure Converter",
+  "k": "P_V3_OT_PressureConversionCube",
+  "tri": 1484,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_CopperDust",
+  "title": "Atomised Copper",
+  "k": "P_V3_OT_CopperDust",
+  "tri": 978,
+  "mineral": false,
+  "view": [
+   0.56,
+   -2,
+   1
+  ]
+ },
+ {
+  "key": "OT_GasTank",
+  "title": "Pressure Cylinder",
+  "k": "P_V3_OT_GasTank",
+  "tri": 468,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_MotorLightweight",
+  "title": "High Speed Motor",
+  "k": "P_V3_OT_MotorLightweight",
+  "tri": 3056,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_ComputerSuper",
+  "title": "Process Mainframe",
+  "k": "P_V3_OT_ComputerSuper",
+  "tri": 1316,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_CoolingSystem",
+  "title": "Cooling Pack",
+  "k": "P_V3_OT_CoolingSystem",
+  "tri": 1040,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Diamond",
+  "title": "Industrial Diamond",
+  "k": "P_V3_OT_Diamond",
+  "tri": 44,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_TimeCrystal",
+  "title": "Resonant Crystal",
+  "k": "P_V3_OT_TimeCrystal",
+  "tri": 308,
+  "mineral": false,
+  "view": [
+   1,
+   -2,
+   0.41
+  ]
+ },
+ {
+  "key": "OT_AluminumPlate",
+  "title": "Aluminium Sheet",
+  "k": "P_V3_OT_AluminumPlate",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   1.8,
+   -1,
+   1.1
+  ]
+ },
+ {
+  "key": "OT_SAMIngot",
+  "title": "Refined SAM",
+  "k": "P_V3_OT_SAMIngot",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SAMFluctuator",
+  "title": "Field Modulator",
+  "k": "P_V3_OT_SAMFluctuator",
+  "tri": 856,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_FicsiteIngot",
+  "title": "Field Alloy Billet",
+  "k": "P_V3_OT_FicsiteIngot",
+  "tri": 176,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_FicsiteMesh",
+  "title": "Field Alloy Lattice",
+  "k": "P_V3_OT_FicsiteMesh",
+  "tri": 528,
+  "mineral": false,
+  "view": [
+   0.7,
+   -1,
+   1.9
+  ]
+ },
+ {
+  "key": "OT_AluminumIngot",
+  "title": "Primary Aluminium",
+  "k": "P_V3_OT_AluminumIngot",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_DarkMatter",
+  "title": "Dark Matter Lattice",
+  "k": "P_V3_OT_DarkMatter",
+  "tri": 636,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_QuantumOscillator",
+  "title": "Phase Resonator",
+  "k": "P_V3_OT_QuantumOscillator",
+  "tri": 872,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_TemporalProcessor",
+  "title": "Timing Processor",
+  "k": "P_V3_OT_TemporalProcessor",
+  "tri": 976,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_AluminumCasing",
+  "title": "Pressed Aluminium Shell",
+  "k": "P_V3_OT_AluminumCasing",
+  "tri": 220,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_UraniumCell",
+  "title": "Sealed Uranium Cell",
+  "k": "P_V3_OT_UraniumCell",
+  "tri": 1116,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Computer",
+  "title": "Process Computer",
+  "k": "P_V3_OT_Computer",
+  "tri": 264,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_AluminumScrap",
+  "title": "Aluminium Granules",
+  "k": "P_V3_OT_AluminumScrap",
+  "tri": 440,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_FluidCanister",
+  "title": "Returnable Canister",
+  "k": "P_V3_OT_FluidCanister",
+  "tri": 260,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Fabric",
+  "title": "Woven Cloth",
+  "k": "P_V3_OT_Fabric",
+  "tri": 1964,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SingularityCell",
+  "title": "Containment Cell",
+  "k": "P_V3_OT_SingularityCell",
+  "tri": 596,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_PlutoniumCell",
+  "title": "Sealed Plutonium Cell",
+  "k": "P_V3_OT_PlutoniumCell",
+  "tri": 1260,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_PlutoniumPellet",
+  "title": "Sintered Pellet",
+  "k": "P_V3_OT_PlutoniumPellet",
+  "tri": 1008,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_NonFissibleUranium",
+  "title": "Conditioned Uranium",
+  "k": "P_V3_OT_NonFissibleUranium",
+  "tri": 658,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_Ficsonium",
+  "title": "Ficsonium Charge",
+  "k": "P_V3_OT_Ficsonium",
+  "tri": 1384,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_1",
+  "title": "Actuator Plate",
+  "k": "P_V3_OT_SpaceElevatorPart_1",
+  "tri": 516,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_2",
+  "title": "Drive Frame",
+  "k": "P_V3_OT_SpaceElevatorPart_2",
+  "tri": 4752,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_3",
+  "title": "Control Harness",
+  "k": "P_V3_OT_SpaceElevatorPart_3",
+  "tri": 736,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_4",
+  "title": "Adaptive Console",
+  "k": "P_V3_OT_SpaceElevatorPart_4",
+  "tri": 1364,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_5",
+  "title": "Flight Control Unit",
+  "k": "P_V3_OT_SpaceElevatorPart_5",
+  "tri": 1084,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_6",
+  "title": "Orbital Frame",
+  "k": "P_V3_OT_SpaceElevatorPart_6",
+  "tri": 616,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_7",
+  "title": "Field Generator",
+  "k": "P_V3_OT_SpaceElevatorPart_7",
+  "tri": 872,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_8",
+  "title": "Turbine Module",
+  "k": "P_V3_OT_SpaceElevatorPart_8",
+  "tri": 1156,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_9",
+  "title": "Propulsion Charge",
+  "k": "P_V3_OT_SpaceElevatorPart_9",
+  "tri": 1544,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_10",
+  "title": "Orbital Server",
+  "k": "P_V3_OT_SpaceElevatorPart_10",
+  "tri": 1372,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_11",
+  "title": "Power Router",
+  "k": "P_V3_OT_SpaceElevatorPart_11",
+  "tri": 1596,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ },
+ {
+  "key": "OT_SpaceElevatorPart_12",
+  "title": "Warp Assembly",
+  "k": "P_V3_OT_SpaceElevatorPart_12",
+  "tri": 964,
+  "mineral": false,
+  "view": [
+   0.96,
+   -1.68,
+   1.12
+  ]
+ }
+]

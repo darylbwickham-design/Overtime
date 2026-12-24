@@ -1,0 +1,52 @@
+Lance-Weld 1 .71 10 .34 .1 .84
+Lance-Field 8 .998 6 3.35 .29 1.1
+Lance-Current 4 1 6 3.35 .29 1.1
+Lance-Reflector 7 1 11 .31 1.33 .85
+Lance-Outpost 0 1 0 .38 .72 1.07
+Lance-Receiver 1 .73 1 .82 .53 .85
+Lance-Coupling 2 .72 1 1.2 .54 .93
+Lance-Relay 3 .71 1 .26 .37 .98
+Lance-Transfer 4 .68 1 .68 .42 1
+Lance-Induction 5 .99 1
+Lance-Power 6 1 2
+Lance-Cooling 7 1 3
+Lance-Launch 8 .923 4 .49 .15 .96
+Lance-Lift 6 .571 7
+Lance-Reducer 6 .56 7 .72 .16 .76
+Lance-Anchor 7 .57 7 1.14 .25 2.35
+Lance-Sphere1 1 1 9 .26 .18 1.34
+Lance-Sphere2 2 1 9 -.45 .41 1.05
+Lance-Sphere3 3 1 9 .26 .18 1.34
+Lance-Sphere4 4 1 9 .26 .18 1.34
+Lance-Sphere5 5 1 9 .26 .18 1.34
+Lance-Sphere6 6 1 9 .26 .18 1.34
+Lance-Sphere7 7 1 9 .26 .18 1.34
+Lance-Sphere8 8 1 9 .26 .18 1.34
+Lance-Fans 4 .5 8
+Lance-Docking 8 1 6
+Lance-Crane 4 .72 5
+Lance-Finish 8 1 0 .77 .155 .954
+Lance-StageHUD 4 1 0
+Lance-Locks 8 .864 4 .35 .21 .99
+Lance-Bearing 1 .43 1 .65 .46 .62
+Lance-Array 1 1 1 .69 .43 .87
+Lance-Tuning 2 1 1 .46 .29 .89
+Lance-Pickups 3 1 1 .65 .46 .93
+Lance-TransferLocked 4 1 1 .64 .21 .99
+Lance-Jacks 5 .43 1 .44 .54 .82
+Lance-Iris 6 .06 1 .48 1.35 .36
+Lance-Knees 1 .409 10 .47 .107 1
+Lance-Hinges 1 .594 10 .48 .114 1
+Lance-Lens 1 1 1 .44 1.02 .782
+Lance-FirstStep 5 .35 10 .47 .113 1
+Lance-Folding 7 .46 3 2.31 .19 .92
+Lance-SplitRail 8 .757 4 .3 .23 .945
+Lance-Overview 8 1 0 .42 .162 .912
+Lance-Reflectors 6 .983 11 .34 1.39 1.04
+Lance-Bore 7 .994 11 .18 1.42 1.1
+Lance-Liner 1 .983 10 .31 .12 .75
+Lance-ArcIV 4 1 6 3.35 .265 .99
+Lance-ArcV 5 1 6 3.35 .265 .99
+Lance-ArcVI 6 1 6 3.35 .265 .99
+Lance-ArcVII 7 1 6 3.35 .265 .99
+Lance-ArcVIII 8 1 6 3.35 .265 .99

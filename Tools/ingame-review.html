@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Highwater · In-game comparison</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--bg:#0d1217;--panel:#131d25;--border:#2a3742;--fg:#eff3f6;--muted:#a5b5c0;--warm:#ffb668;--accent:#83e3db}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Segoe UI",sans-serif}body>div{max-width:1780px;margin:auto;padding:0 3.4vw 50px}
+header,.line,nav,.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{min-height:80px;border-bottom:1px solid var(--border);margin-bottom:24px;gap:18px;padding:16px 0}
+header svg{width:43px;color:var(--warm)}header strong{letter-spacing:2px;font-size:19px}header b{font-weight:400;border-left:1px solid #46515a;padding-left:18px;color:#c8d5de}
+small,.k,.label,time{font:600 12px/1.4 Consolas,monospace;letter-spacing:1px;color:var(--muted);text-transform:uppercase}header small{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,23vw,353px);gap:26px}section{min-width:0}
+video{display:block;width:100%;max-height:70vh;background:#080d11;aspect-ratio:1.6;object-fit:contain}
+button,select,a{font:inherit;color:inherit}button,select{background:transparent;cursor:pointer;border:1px solid #3e4f5b;border-radius:4px;padding:7px 12px;font-size:14px;font-weight:500}
+button:hover,select:hover{background:#253642}button:focus-visible,a:focus-visible{outline:2px solid var(--warm)}a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}button[aria-pressed=true]{background:var(--warm);border-color:var(--warm);color:#151b20}select{background:var(--panel)}
+.tools{border-bottom:1px solid var(--border);padding:14px 0;gap:8px}.tools a{margin-left:auto;font-size:14px}.line{justify-content:space-between;margin:18px 0 6px}
+h2{font-weight:600;font-size:clamp(20px,1.6vw,28px);line-height:1.2;margin:0}p{color:#c4d2db;max-width:85ch;margin:8px 0 14px;line-height:1.6}#notes{font-size:16px}#size{color:var(--warm)}
+nav{gap:5px}nav button{padding:6px 10px;font-size:13px}nav .issue{border-color:#956031;color:var(--warm)}
+aside{background:var(--panel);display:flex;flex-direction:column;align-self:start;border:1px solid var(--border);max-height:calc(100vh - 135px);min-height:435px;position:sticky;top:20px}aside .k{padding:17px 15px 13px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}aside .k span{color:var(--warm)}#list{position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#4b6472 var(--panel)}#list button{display:grid;grid-template-columns:24px 1fr 42px;align-items:center;gap:9px;text-align:left;border-radius:0;border:0;border-bottom:1px solid #24313b;padding:11px 14px;width:100%}#list em{font-style:normal;color:var(--muted);font-size:12px;display:block;font-weight:400;margin-top:2px}#list button[aria-current=true]{background:#2a343b;box-shadow:inset 3px 0 var(--warm)}#list button[aria-current=true] .label{color:var(--warm)}time{text-align:right;letter-spacing:0}
+details{border-top:1px solid var(--border);margin:26px 0 0;padding-top:18px}summary{cursor:pointer;color:var(--accent);font-weight:600}details strong{color:var(--fg)}
+@media(max-width:910px){main{grid-template-columns:1fr;gap:20px}aside{position:static;max-height:55vh;min-height:0}header small{display:none}header{min-height:0;margin-bottom:13px}video{max-height:none}header b{font-size:14px}}
+@media(max-width:540px){header svg{width:29px}header strong{font-size:15px}header{gap:11px}header b{border:0;padding:0}.tools a{margin:0}.tools button,.tools select{padding:6px 8px}}
+</style>
+<div><header><svg aria-hidden="true" viewBox="0 0 46 32" fill="currentColor"><path d="M0 28 10 4h8L8 28zm13 0L23 4h8L21 28zm13 0L36 4h8L34 28z"/></svg><strong>HIGHWATER</strong><b>In-game comparison</b><button id="ladder">Ladder test</button><button id="bridge">Walkway test</button><small>1.2.0 &nbsp; / &nbsp; Satisfactory &nbsp;·&nbsp; Steam &nbsp;·&nbsp; CL 523335</small></header>
+<main><section>
+<video id="player" controls muted playsinline preload="metadata" poster="Frames/00-Breaker.jpg" aria-label="Recorded Satisfactory footage"></video>
+<div class="tools"><button id="repeat">Replay shot</button><button id="loop" aria-pressed="false">Loop shot</button>
+<select aria-label="Playback speed" id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+<a id="photo" target="_blank">Full-size still ↗</a></div>
+<div class="line"><h2 id="heading"></h2><small id="size"></small></div><p id="notes"></p><nav id="routes" aria-label="Footage for this machine"></nav><p id="finding"></p>
+</section>
+<aside><div class="k">Machine index<span>19 pairs</span></div><div id="list"></div></aside>
+</main>
+<details><summary>Test results and method</summary>
+<p><strong>Access.</strong> The Pioneer grabbed and climbed all 21 ladders. Holding forward gave 14 clean dismounts. Five lower approaches finished on the machine about 1.9 cm beyond the marked landing. The Rotary Kiln and Induction Furnace took the Pioneer straight up the second ladder. Braking on the lower deck gave 21 clean landings in each of two passes. On those two machines a rung can still fill or cut across the view. The “Hold forward” shots show the repeat tests.</p>
+<p><strong>Walkways.</strong> The vanilla straight walkway hologram snapped at all 14 deck edges. The game spawned each segment at its snapped position. Three new floor contacts and a grounded crossing of at least 3.7 m were required. All 14 passed twice. These tests cover straight inbound crossings, single player and default movement. They omit purchase costs, other walkway shapes and multiplayer.</p>
+<p><strong>Recording.</strong> An isolated, muted Steam game ran Highwater’s 1.2.0 machines with test-only camera and movement code. The comparison uses actual game scale on level foundations, a shared camera for each pair, hidden power connections and automated inventory supply. The two vanilla generators give scale references for the wind turbines. A white edge on some shots is the game’s interaction outline. Production counts appear in <a href="comparisons.json">the shot log</a>.</p>
+<p>The access recording follows the local Pioneer. The test placed the character at the start of each route, then used movement input and camera rotation. Upper approaches start separately on the lower deck. Both videos play at 30 fixed simulation steps per second. The labels sit below the captured frame. This timing does not measure hardware performance.</p>
+<p>Five offscreen runs crashed while filming the Industrial Mixer and Blender pair, including retests at a different site and camera angle. The crash log points into the game module without identifying the cause. The mixer chapter uses an earlier complete take in different light. The other chapters use completed shots from two runs. These results do not establish whether the issue occurs during normal play. The original release remains unchanged. <a href="Frames/Mixer%20daylight.jpg">See the daylight view of this pair</a> from the interrupted take.</p>
+<p><a href="Highwater Comparison.mp4">Machine film</a> &nbsp; · &nbsp; <a href="Highwater Access.mp4">Access film</a> &nbsp; · &nbsp; <a href="traversal.json">Traversal results</a> &nbsp; · &nbsp; <a href="access.json">Access chapters</a></p>
+</details></div>
+<script>
+const data=/*DATA*/null;
+const get=id=>document.getElementById(id),v=get('player'),bank=[data.comparisons,data.access];
+let mode=-1,shot=null,loop=false;
+const label=s=>!s.type?'Side by side':s.type==='Span'?'Walkway':s.type==='Hold'?'Hold forward':s.tier?'Upper ladder':'Lower ladder';
+const format=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const buttons=data.comparisons.segments.map((s,i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<span class="label">'+String(i+1).padStart(2,'0')+'</span><span>'+s.name+'<em>'+s.reference+'</em></span><time>'+format(s.start/30)+'</time>';
+ btn.onclick=()=>choose(s,true);get('list').append(btn);return btn;
+});
+function render(s){
+ shot=s;
+ const pair=data.comparisons.segments[s.id],record=data.details[s.id];
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',i===s.id));
+ const li=buttons[s.id],box=get('list');
+ if(li.offsetTop<box.scrollTop||li.offsetTop+li.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=Math.max(0,li.offsetTop-box.clientHeight/2);
+ get('heading').textContent=s.name;
+ get('size').textContent=record.size+' m';
+ get('notes').textContent=record.note;
+ get('photo').href='Frames/'+pair.key+'.jpg';
+ get('finding').textContent=record.access;
+ get('routes').replaceChildren();
+ for(const q of [pair,...data.access.segments.filter(x=>x.id===s.id)]){
+  const el=document.createElement('button');
+  el.textContent=label(q);el.className=q.type==='Hold'?'issue':'';
+  el.setAttribute('aria-pressed',q===s);
+  el.onclick=()=>choose(q,true);get('routes').append(el);
+ }
+}
+function choose(s,play){
+ const m=s.type?1:0;
+ if(m!==mode){mode=m;v.src=bank[m].video;v.defaultPlaybackRate=Number(get('speed').value);}
+ render(s);
+ v.currentTime=s.start/30;
+ v.playbackRate=Number(get('speed').value);
+ if(play)v.play().catch(()=>{});
+}
+get('ladder').onclick=()=>choose(data.access.segments.find(s=>s.id===7&&s.type==='Hold'),true);
+get('bridge').onclick=()=>choose(data.access.segments.find(s=>s.id===9&&s.type==='Span'),true);
+get('speed').onchange=e=>{v.defaultPlaybackRate=v.playbackRate=Number(e.target.value)};
+get('repeat').onclick=()=>choose(shot,true);
+get('loop').onclick=()=>{loop=!loop;get('loop').setAttribute('aria-pressed',loop)};
+function update(){
+ if(!v.seeking&&!v.paused&&shot){
+  const tick=Math.floor(v.currentTime*30+0.001);
+  if(loop&&tick>=shot.start+shot.frames-1)v.currentTime=shot.start/30;
+  else if(!loop&&(tick<shot.start||tick>=shot.start+shot.frames)){
+   const next=bank[mode].segments.find(s=>tick>=s.start&&tick<s.start+s.frames);
+   if(next)render(next);
+  }
+ }
+ requestAnimationFrame(update);
+}
+v.onseeked=()=>{if(!loop){const t=Math.floor(v.currentTime*30+0.01),s=bank[mode].segments.find(s=>t>=s.start&&t<s.start+s.frames);if(s&&s!==shot)render(s)}};
+v.onended=()=>{if(loop)choose(shot,true)};
+choose(data.comparisons.segments[0],false);update();
+</script></html>

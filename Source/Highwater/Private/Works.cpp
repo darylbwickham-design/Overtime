@@ -1,4 +1,16 @@
 #include "Works.h"
+#include "MineHead.h"
+#include "FGRecipeManager.h"
+#include "UI/FGGameUI.h"
+#include "Narrative/FGMessage.h"
+#include "FGTutorialIntroManager.h"
+#include "FGOnboardingStep.h"
+#include "FGStartingPod.h"
+#include "FGInventoryComponent.h"
+#include "FGCharacterPlayer.h"
+#include "FGItemPickup_Spawnable.h"
+#include "EngineUtils.h"
+#include "TimerManager.h"
 #include "WorksCatalog.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/Texture2D.h"
@@ -11,6 +23,8 @@
 #include "FGAttachmentPointComponent.h"
 #include "FGLadderComponent.h"
 #include "FGFactoryConnectionComponent.h"
+#include "Hologram/FGConveyorBeltHologram.h"
+#include "Patching/NativeHookManager.h"
 #include "FGPipeConnectionComponent.h"
 #include "FGPipeConnectionFactory.h"
 #include "FGPowerConnectionComponent.h"
@@ -21,12 +35,170 @@
 #include "UObject/ConstructorHelpers.h"
 #include "UObject/StrongObjectPtr.h"
 
+#include "OutpostWildlife.inl"
 DEFINE_LOG_CATEGORY(LogHighwater);
 // Our descriptors are native classes, so a scan of Blueprint asset tags alone
 // misses them. Supply the full list before either conveyor lookup is built.
 class FHighwaterModule final : public FDefaultModuleImpl
 {
  FDelegateHandle BeltHandle;
+ FDelegateHandle MessageHandle;
+ FDelegateHandle DrillHandle;
+ FDelegateHandle HatcherHandle;
+ static void GuardDeck(TCallScope<AFGFlyingBabyCrab*(*)(AFGCrabHatcher*)>& Scope,AFGCrabHatcher* Hatcher)
+ {
+  // A hostile player may already have started a hatch timer before placement.
+  if(HWOutpostWildlife::Covered.Contains(TWeakObjectPtr<AFGCrabHatcher>(Hatcher)))Scope.Override(nullptr);
+ }
+ static void FilterMessages(TCallScope<void(*)(UFGGameUI*,const TArray<UFGMessage*>&)>& Scope,UFGGameUI* UI,const TArray<UFGMessage*>& Messages)
+ {
+  TArray<UFGMessage*> Keep;
+  for(auto* Msg:Messages){
+   if(Msg&&Msg->GetPathName().StartsWith(TEXT("/Game/FactoryGame/"))&&
+     (Msg->GetPathName().Contains(TEXT("/Narrative/Onboarding/"))||Msg->mSenderClass.ToString().Contains(TEXT("ADA"))||(Msg->mSenderClass.IsNull()&&!Msg->mAudioEvent.IsNull()))){
+    // The tutorial waits for this particular message to finish before it
+    // enables dismantling. Defer the normal UI notification until the
+    // story subsystem has finished delivering the current batch.
+    UWorld* World=UI?UI->GetWorld():nullptr;
+    auto* Intro=World?AFGTutorialIntroManager::Get(World):nullptr;
+    if(Intro&&!Intro->GetIsTutorialCompleted()){
+     auto* Landing=FindFProperty<FObjectPropertyBase>(Intro->GetClass(),TEXT("mLandingOnboardingMessage"));
+     if(Landing&&Landing->GetObjectPropertyValue_InContainer(Intro)==Msg){
+      UE_LOG(LogHighwater,Display,TEXT("Outpost landing: muted %s, forwarding completion"),*Msg->GetName());
+      World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(UI,[UI,Pending=TWeakObjectPtr<UFGMessage>(Msg)](){
+       if(auto* Notice=Pending.Get())UI->mOnMessageFinishedDelegate.Broadcast(Notice);
+      }));
+     }
+    }
+    continue;
+   }
+   Keep.Add(Msg);
+  }
+  if(Keep.Num()!=Messages.Num()){if(Keep.IsEmpty())Scope.Cancel();else Scope(UI,Keep);}
+ }
+ FDelegateHandle SnapHandle;
+ FDelegateHandle ClearanceHandle;
+ static void AllowRecessedEnds(const AFGConveyorBeltHologram* Preview,TSet<AActor*>& Ignored)
+ {
+  // The belt enters the housing at its actual snapped endpoint.
+  // Keep clearance checks against every unrelated building.
+  for(auto* Building:const_cast<AFGConveyorBeltHologram*>(Preview)->GetAnyConnectedBuildables()){
+   if(Cast<AHWMachine>(Building))Ignored.Add(Building);
+  }
+ }
+ static void AimBelt(TCallScope<bool(*)(AFGConveyorBeltHologram*,const FHitResult&)>& Scope,AFGConveyorBeltHologram* Preview,const FHitResult& Hit)
+ {
+  auto* Plant=Cast<AHWMachine>(Hit.GetActor());
+  if(!Plant)return;
+  TInlineComponentArray<UFGFactoryConnectionComponent*> Ports(Plant);
+  UFGFactoryConnectionComponent* Best=nullptr;
+  double Score=DBL_MAX;
+  const auto Direction=Preview->GetActiveConnectionDirection();
+  for(auto* Port:Ports){
+   if(Port->IsConnected())continue;
+   if(Direction!=EFactoryConnectionDirection::FCD_ANY && Port->GetDirection()!=Direction)continue;
+   const FVector Mouth=Port->GetComponentLocation()+Port->GetForwardVector()*200.;
+   const FVector Delta=Port->GetComponentTransform().InverseTransformVectorNoScale(Hit.ImpactPoint-Mouth);
+   if(FMath::Abs(Delta.X)>130 || FMath::Abs(Delta.Y)>120 || Delta.Z < -100 || Delta.Z>235)continue;
+   const double Distance=Delta.SizeSquared();
+   if(Distance<Score){Best=Port;Score=Distance;}
+  }
+  if(!Best)return;
+  FHitResult Aim=Hit;
+  Aim.Location=Aim.ImpactPoint=Best->GetComponentLocation();
+  Aim.Normal=Aim.ImpactNormal=Best->GetForwardVector();
+  if(!Scope(Preview,Aim))Scope(Preview,Hit);
+ }
+ FDelegateHandle WorldHandle;
+ static UWorld* PickupWorld(AFGItemPickup* Drop)
+ {
+  // Streamed pickups can outlive their level's world for a tick. A weak
+  // delegate only checks the actor, and AActor::GetWorldTimerManager
+  // dereferences GetWorld() unconditionally.
+  if(!IsValid(Drop)||Drop->IsActorBeingDestroyed())return nullptr;
+  UWorld* World=Drop->GetWorld();
+  return IsValid(World)&&World->IsGameWorld()&&!World->bIsTearingDown?World:nullptr;
+ }
+ static void FitDrop(AFGItemPickup* Drop,int Attempt)
+ {
+   UWorld* World=PickupWorld(Drop);
+   if(!World)return;
+   const bool Loose=Drop->IsA<AFGItemPickup_Spawnable>();
+   UClass* Kind=Drop->GetPickupItemClass().Get();
+   if(!Loose&&(!Kind||(!Kind->GetPathName().StartsWith(TEXT("/Game/FactoryGame/Resource/Parts/"))&&
+      Kind->GetOutermost()!=UHWStock::StaticClass()->GetOutermost())))return;
+   // Crash-site loot can be a placed pickup with a scene root. Resolve
+   // the actual item mesh, leaving plants, artifacts and scenery alone.
+   auto* Expected=Kind?UFGItemDescriptor::GetItemMesh(Kind):nullptr;
+   UStaticMeshComponent* Mesh=nullptr;
+   TInlineComponentArray<UStaticMeshComponent*> Parts(Drop);
+   for(auto* Part:Parts){
+    if(!Part->IsRegistered()||!Part->GetStaticMesh())continue;
+    if(Part->GetStaticMesh()==Expected){Mesh=Part;break;}
+    if(Loose&&Part==Drop->GetRootComponent())Mesh=Part;
+   }
+   if(PickupWorld(Drop)!=World||(Kind&&Drop->HasActorBegunPlay()&&Drop->IsPickedUp()))return;
+   if(!Kind||!Mesh||!Drop->HasActorBegunPlay()){
+    if(Loose&&Attempt<4){
+     FTimerHandle Retry;
+     World->GetTimerManager().SetTimer(Retry,FTimerDelegate::CreateWeakLambda(Drop,[Drop,Attempt](){
+      FitDrop(Drop,Attempt+1);
+     }),.15f*(1<<Attempt),false);
+    }
+    return;
+   }
+   static const FName Tag(TEXT("HWLooseItemTarget"));
+   TInlineComponentArray<UBoxComponent*> Boxes(Drop);
+   for(auto* Box:Boxes)if(Box->ComponentHasTag(Tag))return;
+   const auto Bounds=Mesh->GetStaticMesh()->GetBounds();
+   auto* Target=NewObject<UBoxComponent>(Drop);
+   Target->ComponentTags.Add(Tag);
+   Target->SetMobility(Mesh->Mobility);
+   Target->SetupAttachment(Mesh);
+   Target->SetRelativeLocation(Bounds.Origin);
+   Target->InitBoxExtent((Bounds.BoxExtent+FVector(2.)).ComponentMax(FVector(6.)));
+   Target->SetGenerateOverlapEvents(false);
+   Target->SetCanEverAffectNavigation(false);
+   Target->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+   // Native drop placement needs a surface to trace against, as well as
+   // an interaction target. The exported item meshes have no simple hull.
+   Target->SetCollisionObjectType(ECC_WorldStatic);
+   Target->SetCollisionResponseToAllChannels(ECR_Ignore);
+   if(Loose&&Kind->GetOutermost()==UHWStock::StaticClass()->GetOutermost()){
+    Target->SetCollisionResponseToChannel(ECC_WorldStatic,ECR_Block);
+    Target->SetCollisionResponseToChannel(ECC_WorldDynamic,ECR_Block);
+    Target->SetCollisionResponseToChannel(ECC_GameTraceChannel3,ECR_Block);
+   }
+   Target->SetCollisionResponseToChannel(ECC_Visibility,ECR_Block);
+   // FactoryGame 588266 DefaultEngine.ini maps Interact to trace channel 13.
+   Target->SetCollisionResponseToChannel(ECC_GameTraceChannel13,ECR_Block);
+   Target->RegisterComponent();
+   UE_LOG(LogHighwater,Verbose,TEXT("Pickup target %s bounds %s"),*Kind->GetName(),*Bounds.BoxExtent.ToString());
+ }
+public:
+ static void TargetDrop(AActor* Actor)
+ {
+  auto* Drop=Cast<AFGItemPickup>(Actor);
+  if(auto* World=PickupWorld(Drop))
+   World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(Drop,[Drop](){FitDrop(Drop,0);}));
+ }
+private:
+ void InstallTargets(const UWorld::FActorsInitializedParams& Params)
+ {
+  if(!HatcherHandle.IsValid())HatcherHandle=SUBSCRIBE_METHOD(AFGCrabHatcher::SpawnBabyCrab,&FHighwaterModule::GuardDeck);
+  if(!DrillHandle.IsValid())DrillHandle=SUBSCRIBE_METHOD_AFTER(AFGBuildableManufacturer::GetAvailableRecipes,&HWFilterDrillRecipes);
+  if(!MessageHandle.IsValid())MessageHandle=SUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,&FHighwaterModule::FilterMessages);
+  if(!SnapHandle.IsValid()){
+   if(const auto* Sample=GetDefault<AFGConveyorBeltHologram>()){
+    SnapHandle=SUBSCRIBE_METHOD_VIRTUAL(AFGConveyorBeltHologram::TrySnapToActor,Sample,&FHighwaterModule::AimBelt);
+    ClearanceHandle=SUBSCRIBE_METHOD_VIRTUAL_AFTER(AFGConveyorBeltHologram::GetIgnoredClearanceActors,Sample,&FHighwaterModule::AllowRecessedEnds);
+   }
+  }
+  UWorld* World=Params.World;
+  if(!World||!World->IsGameWorld())return;
+  World->AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateStatic(&TargetDrop));
+  for(TActorIterator<AFGItemPickup> It(World);It;++It)TargetDrop(*It);
+ }
  static void GatherSolids(UWorld*,TSet<TSubclassOf<UFGItemDescriptor>>& Items)
  {
   UClass* const Solids[]={
@@ -38,13 +210,27 @@ public:
  void StartupModule() override
  {
   BeltHandle=AFGConveyorChainSubsystem::GetAdditionalItemDescriptors.AddStatic(&FHighwaterModule::GatherSolids);
+  WorldHandle=FWorldDelegates::OnWorldInitializedActors.AddRaw(this,&FHighwaterModule::InstallTargets);
  }
  void ShutdownModule() override
  {
+  if(HatcherHandle.IsValid())UNSUBSCRIBE_METHOD(AFGCrabHatcher::SpawnBabyCrab,HatcherHandle);
+  if(DrillHandle.IsValid())UNSUBSCRIBE_METHOD(AFGBuildableManufacturer::GetAvailableRecipes,DrillHandle);
+  if(MessageHandle.IsValid())UNSUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,MessageHandle);
   AFGConveyorChainSubsystem::GetAdditionalItemDescriptors.Remove(BeltHandle);
+  FWorldDelegates::OnWorldInitializedActors.Remove(WorldHandle);
+  if(SnapHandle.IsValid()){
+   UNSUBSCRIBE_METHOD(AFGConveyorBeltHologram::TrySnapToActor,SnapHandle);
+   SnapHandle.Reset();
+  }
+  if(ClearanceHandle.IsValid()){
+   UNSUBSCRIBE_METHOD(AFGConveyorBeltHologram::GetIgnoredClearanceActors,ClearanceHandle);
+   ClearanceHandle.Reset();
+  }
  }
 };
 IMPLEMENT_MODULE(FHighwaterModule, Highwater)
+void HWStreamedDrop(AActor* Actor){FHighwaterModule::TargetDrop(Actor);}
 
 namespace HWPlant
 {
@@ -60,6 +246,11 @@ namespace HWPlant
   else {UE_LOG(LogHighwater,Error,TEXT("Missing artwork %s"),*File);}
   return Object;
  }
+ UTexture2D* ResearchIcon(const TCHAR* Key)
+ {
+  if (IsRunningDedicatedServer() || !Key || !*Key) return nullptr;
+  return Art<UTexture2D>(TEXT("I_"),Key);
+ }
  void Envelopes(TArray<FFGClearanceData>& Out,const TCHAR* Key,int32 L,int32 W,int32 H)
  {
   auto Add=[&Out](double X,double Y,double Z,double U,double V,double T){
@@ -67,6 +258,7 @@ namespace HWPlant
    Bounds.ClearanceBox=FBox(FVector(X,Y,Z),FVector(U,V,T));
    Out.Add(Bounds);
   };
+  if(FCString::Strcmp(Key,TEXT("Field"))==0){Add(-99,-99,1,99,99,H);return;}
   #include "WorksVolumes.inl"
   Add(-L*.5+4,-W*.5+4,1,L*.5-4,W*.5-4,H);
  }
@@ -115,6 +307,14 @@ namespace HWPlant
  {
   #include "WorksAccess.inl"
  }
+ const TCHAR* BodyAsset(const TCHAR* Key)
+ {
+  #include "WorksRefits.inl"
+  if(!FCString::Strcmp(Key,TEXT("FieldPress")))return TEXT("BenchPress");
+  if(!FCString::Strcmp(Key,TEXT("FieldFurnace")))return TEXT("BenchFurnace");
+  if(!FCString::Strcmp(Key,TEXT("FieldCrusher")))return TEXT("BenchCrusher");
+  return Key;
+ }
  UStaticMeshComponent* Body(AActor* Owner,const TCHAR* Key)
  {
   auto* Model=Owner->CreateDefaultSubobject<UStaticMeshComponent>(TEXT("HighwaterBody"));
@@ -122,17 +322,20 @@ namespace HWPlant
   else Owner->SetRootComponent(Model);
   Model->SetMobility(EComponentMobility::Static);
   Model->SetCollisionProfileName(TEXT("BlockAll"));
-  ConstructorHelpers::FObjectFinder<UStaticMesh> Shape(*FString::Printf(TEXT("/Highwater/Works/SM_%s.SM_%s"),Key,Key));
+  ConstructorHelpers::FObjectFinder<UStaticMesh> Shape(*FString::Printf(TEXT("/Highwater/Works/SM_%s.SM_%s"),BodyAsset(Key),BodyAsset(Key)));
   Model->SetStaticMesh(Shape.Object);
-  if(Owner->IsA<AFGBuildable>()){UHWDrive::Fit(Owner,Model,Key);Access(Owner,Model,Key);}
+  if(Owner->IsA<AHWCompactDrill>())return Model;
+  if(Owner->IsA<AFGBuildable>()){UHWDrive::Fit(Owner,Model,Key);if(!Owner->IsA<AHWFieldStand>())Access(Owner,Model,Key);}
   return Model;
  }
  UFGPowerConnectionComponent* Terminal(AFGBuildable* Owner,USceneComponent* Frame,int32 W,int32 H,bool Generator)
  {
-  auto* Socket=Owner->CreateDefaultSubobject<UFGPowerConnectionComponent>(TEXT("PowerConnection"));
+  UFGPowerConnectionComponent* Socket=nullptr;
+  if(!Owner->IsA<AHWFieldStand>()&&!Owner->IsA<AHWFieldDrill>()){
+  Socket=Owner->CreateDefaultSubobject<UFGPowerConnectionComponent>(TEXT("PowerConnection"));
   Socket->SetupAttachment(Frame);
   Socket->SetRelativeLocation(FVector(0,W*.5-70,FMath::Min(H-64,355)+35));
-  if(auto* Max=FindFProperty<FIntProperty>(Socket->GetClass(),TEXT("mMaxNumConnectionLinks"))) Max->SetPropertyValue_InContainer(Socket,1);
+  if(auto* Max=FindFProperty<FIntProperty>(Socket->GetClass(),TEXT("mMaxNumConnectionLinks"))) Max->SetPropertyValue_InContainer(Socket,1);}
   auto* Use=FindFProperty<FBoolProperty>(AFGBuildable::StaticClass(),TEXT("mIsUseable"));
   auto* Widget=FindFProperty<FSoftClassProperty>(AFGBuildable::StaticClass(),TEXT("mInteractWidgetSoftClass"));
   if(Use&&Widget)
@@ -160,6 +363,19 @@ void UHWStock::Setup(UClass* Peer,const TCHAR* Key,const TCHAR* Title,const TCHA
  mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Key);
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
  mFluidColor=mGasColor=FString(Key).Contains(TEXT("SmelterGas"))?FColor(192,199,78):Fluid==2?FColor(198,177,141):FString(Key).Contains(TEXT("Coolant"))?FColor(38,215,184):FString(Key).Contains(TEXT("iron"))?FColor(246,80,15):FColor(218,175,65);
+ if(Fluid && (FString(Key).StartsWith(TEXT("P_OT_DP")) || FString(Key).StartsWith(TEXT("P_V3_DP")))){
+  const FString Part(Key);
+  if(Part.Contains(TEXT("Water")))mFluidColor=Part.Contains(TEXT("Waste"))?FColor(106,126,92):Part.Contains(TEXT("Warm"))?FColor(83,186,179):FColor(60,145,220);
+  else if(Part.Contains(TEXT("Sludge"))||Part.Contains(TEXT("BlackLiquor")))mFluidColor=FColor(84,66,54);
+  else if(Part.Contains(TEXT("Glass")))mFluidColor=FColor(255,121,34);
+  else if(Part.Contains(TEXT("Oil")))mFluidColor=Part.Contains(TEXT("Vegetable"))?FColor(222,198,61):FColor(111,77,41);
+  else if(Part.Contains(TEXT("Brine")))mFluidColor=FColor(80,169,161);
+  else if(Part.Contains(TEXT("Oxygen")))mFluidColor=FColor(96,173,235);
+  else if(Part.Contains(TEXT("Nitrogen")))mFluidColor=FColor(139,115,199);
+  else if(Part.Contains(TEXT("Chlorine")))mFluidColor=FColor(181,210,52);
+  else if(Part.Contains(TEXT("Steam"))||Part.Contains(TEXT("Air")))mFluidColor=FColor(202,218,233);
+  mGasColor=mFluidColor;
+ }
 }
 void UHWCassiterite::Setup(UClass* Peer,const TCHAR* Details)
 {
@@ -168,8 +384,8 @@ void UHWCassiterite::Setup(UClass* Peer,const TCHAR* Details)
  mDescription=FText::FromString(Details);
  mForm=EResourceForm::RF_SOLID;mStackSize=EStackSize::SS_BIG;mCanBeDiscarded=true;mCategory=UFGItemDescriptor::GetCategory(Peer);
  UpdateCachedStackSize();
- mCompassTexture=mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_Cassiterite"));
- mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),TEXT("P_Cassiterite"));
+ mCompassTexture=mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_V3_Cassiterite"));
+ mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),TEXT("P_V3_Cassiterite"));
  mDepositMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),TEXT("Outcrop"));
  mCollectSpeedMultiplier=1;mPingColor=FLinearColor(.15f,.91f,.74f);
 }
@@ -190,24 +406,27 @@ void UHWSeam::Setup(UClass* ParentOre,const TCHAR* Key,const TCHAR* Title,const 
  mCompassTexture=mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Key);
  mConveyorMesh=HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
 }
-void UHWBuilding::Setup(UClass* Building,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 SortIndex)
+void UHWBuilding::Setup(UClass* Building,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 SortIndex,TSubclassOf<UFGBuildSubCategory> Section,bool IsGenerator)
 {
  mBuildableClass=Building;mUseDisplayNameAndDescription=true;
- HWPlant::Art<UStaticMesh>(TEXT("SM_"),Key);
+ HWPlant::Art<UStaticMesh>(TEXT("SM_"),HWPlant::BodyAsset(Key));
  mDisplayName=FText::FromString(Title);mDescription=FText::FromString(Details);
- mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),Key);
- // Use the same construction groups as the base machinery.
- const TCHAR* Peer=(SortIndex==17||SortIndex==18)?TEXT("/Game/FactoryGame/Buildable/Factory/GeneratorCoal/Desc_GeneratorCoal.Desc_GeneratorCoal_C"):
-  SortIndex==0||SortIndex==1||SortIndex==5||SortIndex==6||SortIndex==9?TEXT("/Game/FactoryGame/Buildable/Factory/SmelterMk1/Desc_SmelterMk1.Desc_SmelterMk1_C"):
-  TEXT("/Game/FactoryGame/Buildable/Factory/ConstructorMk1/Desc_ConstructorMk1.Desc_ConstructorMk1_C");
+ const TCHAR* BodyName=HWPlant::BodyAsset(Key);
+ mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),FCString::Strncmp(BodyName,TEXT("Grid9_"),6)==0?Key:BodyName);
+ if(Building==AHWPortableRift::StaticClass())mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_V3_Mirror"));
+ if(Building==AHWOutpostFoundation::StaticClass()){
+  if(auto* Hub=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/TradingPost/Desc_TradingPost.Desc_TradingPost_C"))){
+   if(auto* Small=UFGItemDescriptor::GetSmallIcon(Hub))mSmallIcon=Small;
+   if(auto* Large=UFGItemDescriptor::GetBigIcon(Hub))mPersistentBigIcon=Large;
+  }
+ }
+ // Retain the top-level Production and Power tabs. Every machine gets a specific submenu.
+ const TCHAR* Peer=IsGenerator?TEXT("/Game/FactoryGame/Buildable/Factory/GeneratorCoal/Desc_GeneratorCoal.Desc_GeneratorCoal_C"):TEXT("/Game/FactoryGame/Buildable/Factory/ConstructorMk1/Desc_ConstructorMk1.Desc_ConstructorMk1_C");
  auto* Template=LoadClass<UFGItemDescriptor>(nullptr,Peer);
  if(Template)mCategory=UFGItemDescriptor::GetCategory(Template);
+ if(!mCategory)mCategory=UHWBuildGroup::StaticClass();
  mSubCategories.Reset();
- if(Template)UFGItemDescriptor::GetSubCategories(Template,mSubCategories);
- if(!mCategory||mSubCategories.IsEmpty()){
-  mCategory=UHWBuildGroup::StaticClass();mSubCategories={UHWPlantGroup::StaticClass()};
-  UE_LOG(LogHighwater,Warning,TEXT("Fallback category %s"),Title);
- }
+ mSubCategories.Add(Section);
  mMenuPriority=SortIndex+20;
 }
 void UHWPlan::Setup(const TCHAR* Title,const FBill& Needs,const FBill& Goods,float Seconds,UClass* Producer,UClass* Manual,UClass* Secondary)
@@ -215,6 +434,28 @@ void UHWPlan::Setup(const TCHAR* Title,const FBill& Needs,const FBill& Goods,flo
  mDisplayNameOverride=true;mDisplayName=FText::FromString(Title);
  mIngredients=Needs;mProduct=Goods;mManufactoringDuration=Seconds;mManualManufacturingMultiplier=.5f;
  mProducedIn.Reset();mProducedIn.Emplace(Producer);if(Manual)mProducedIn.Emplace(Manual);if(Secondary)mProducedIn.Emplace(Secondary);
+}
+bool AHWWorksPreview::TrySnapToActor(const FHitResult& Hit)
+{
+ if(mBuildClass&&mBuildClass->IsChildOf(AHWGridDrill::StaticClass())){
+  extern AFGResourceNode* HWPoweredNode(UWorld*,FVector,AFGResourceNode*);
+  auto* Node=HWPoweredNode(GetWorld(),Hit.ImpactPoint,Cast<AFGResourceNode>(Hit.GetActor()));
+  if(!Node)return false;
+  const auto Socket=Node->GetPlacementLocation(Node->GetActorLocation());
+  const auto BaseYaw=Node->GetPlacementRotation(Node->GetActorLocation()).Yaw;
+  SetActorLocationAndRotation(Socket,FRotator(0.,ApplyScrollRotationTo(BaseYaw),0.));
+  return true;
+ }
+ extern bool HWSnapWorkshop(AActor*,const FHitResult&);
+ if(mBuildClass&&mBuildClass->IsChildOf(AHWFieldStand::StaticClass())&&HWSnapWorkshop(this,Hit))return true;
+ auto* Stand=Cast<AHWFieldStand>(Hit.GetActor());
+ if(!Stand||!mSnapToGuideLines||!mBuildClass||!mBuildClass->IsChildOf(AHWFieldStand::StaticClass()))
+  return Super::TrySnapToActor(Hit);
+ const auto& Frame=Stand->GetActorTransform();
+ const FVector P=Frame.InverseTransformPositionNoScale(Hit.ImpactPoint);
+ const FVector Step=FMath::Abs(P.X)>FMath::Abs(P.Y)?FVector(P.X<0?-200:200,0,0):FVector(0,P.Y<0?-200:200,0);
+ SetActorLocationAndRotation(Frame.TransformPositionNoScale(Step),Frame.GetRotation());
+ return true;
 }
 void AHWWorksPreview::BeginPlay()
 {
@@ -242,10 +483,15 @@ void AHWMachine::InitWorks(const TCHAR* Key,const TCHAR* Title,const TCHAR* Deta
  // Use the factory preview to show the game's directional frames and arrows
  // on the same connectors used by belts, pipes and alignment guidelines.
  mHologramClass=AHWWorksPreview::StaticClass();
- HWPlant::Envelopes(mClearanceData,Key,Length,Width,Height);mAllowColoring=mShouldApplyCustomizationData=false;
+ HWPlant::Envelopes(mClearanceData,IsA<AHWFieldStand>()?TEXT("Field"):(IsA<AHWFieldDrill>()?TEXT("FieldDrill"):Key),Length,Width,Height);mAllowColoring=mShouldApplyCustomizationData=true;
  mPowerConsumptionExponent=1.321928f;mCanChangePotential=true;mManufacturingSpeed=1;
  if(auto* Power=FindFProperty<FFloatProperty>(AFGBuildableFactory::StaticClass(),TEXT("mPowerConsumption")))Power->SetPropertyValue_InContainer(this,float(MW));
  auto* Frame=HWPlant::Body(this,Key);
+ if(IsA<AHWFieldStand>()){
+  CastChecked<AHWFieldStand>(this)->FitWorkshop(Frame,Key);
+  mCanChangePotential=false;
+  OverridePowerConsumption(false);
+ }
  if(!mPowerInfo)mPowerInfo=CreateDefaultSubobject<UFGPowerInfoComponent>(TEXT("WorksPower"));
  WorksPlug=HWPlant::Terminal(this,Frame,Width,Height,false);
  for(int32 End=0;End<=1;++End)
@@ -267,22 +513,61 @@ void AHWMachine::InitWorks(const TCHAR* Key,const TCHAR* Title,const TCHAR* Deta
    {
     auto* Belt=CreateDefaultSubobject<UFGFactoryConnectionComponent>(Label);
     Belt->SetDirection(End?EFactoryConnectionDirection::FCD_OUTPUT:EFactoryConnectionDirection::FCD_INPUT);
-    Belt->SetConnectorClearance(75);Port=Belt;
+    // The pin is already recessed. A long lead-in eats the straight run
+    // available when a machine and a merger share a footprint edge.
+    Belt->SetConnectorClearance(15);Port=Belt;
    }
    // The belt frame projects 20.6 cm past its pin. Seat the front of the
    // overlay 9.4 cm behind the folded lip. Pipe frames end at the pin.
    // Add the inset back to the lead-in so bends start 40 cm outside.
    const double Face=(End?1.:-1.)*(Length*.5-(Pipe?14.:35.));
-   Port->SetupAttachment(Frame);Port->SetRelativeLocation(FVector(Face,(Idx-(Total-1)*.5)*Pitch,Pipe?180:100));
-   Port->SetRelativeRotation(FRotator(0,End?0:180,0));
+   FVector Position(Face,(Idx-(Total-1)*.5)*Pitch,Pipe?180:100);
+   double Yaw=End?0.:180.;
+   if(IsA<AHWGridDrill>()){
+    Port->SetupAttachment(GetRootComponent());
+    Port->SetRelativeLocation(FVector(200,0,100));
+    BeltTrimOffsets.Add(Label,FVector(-10,0,0));
+    continue;
+   }
+   #include "WorksSockets.inl"
+   if(!Pipe){
+    const FVector Normal=FRotator(0,Yaw,0).Vector();
+    Position-=Normal*27.;
+    const FVector Original=Position;
+    Position.X=FMath::GridSnap(Position.X+Normal.X*62.,100.)-Normal.X*200.;
+    Position.Y=FMath::GridSnap(Position.Y,100.);
+    FVector TrimOffset=FRotator(0,Yaw,0).UnrotateVector(Original-Position);
+    TrimOffset.Y=0.;
+    BeltTrimOffsets.Add(Label,TrimOffset);
+   }
+   Port->SetupAttachment(Frame);Port->SetRelativeLocation(Position);
+   Port->SetRelativeRotation(FRotator(0,Yaw,0));
   }
+ }
+ if(!IsA<AHWFieldStand>()&&!IsA<AHWFieldDrill>() && !mClearanceData.IsEmpty()){
+  // Round the enclosing footprint outward symmetrically in 4 m increments.
+  FBox Bounds(ForceInit);
+  for(const auto& Volume:mClearanceData)Bounds+=Volume.ClearanceBox;
+  auto HalfSize=[](double Low,double High){
+   return FMath::CeilToDouble(FMath::Max(-Low,High)/200.)*200.;
+  };
+  const double X=HalfSize(Bounds.Min.X,Bounds.Max.X);
+  const double Y=HalfSize(Bounds.Min.Y,Bounds.Max.Y);
+  auto& Base=mClearanceData[0].ClearanceBox;
+  Base.Min.X=-X; Base.Max.X=X;
+  Base.Min.Y=-Y; Base.Max.Y=Y;
  }
 }
 void AHWGenerator::InitWorks(const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Length,int32 Width,int32 Height,int32 MW)
 {
  mDisplayName=FText::FromString(Title);mDescription=FText::FromString(Details);mHologramClass=AFGGenericBuildableHologram::StaticClass();
- HWPlant::Envelopes(mClearanceData,Key,Length,Width,Height);mAllowColoring=mShouldApplyCustomizationData=false;
+ HWPlant::Envelopes(mClearanceData,IsA<AHWFieldStand>()?TEXT("Field"):(IsA<AHWFieldDrill>()?TEXT("FieldDrill"):Key),Length,Width,Height);mAllowColoring=mShouldApplyCustomizationData=true;
  mPowerProduction=float(MW);mCanChangePotential=false;
+ if(!mClearanceData.IsEmpty()){
+  auto& Base=mClearanceData[0].ClearanceBox;
+  Base.Min.X=-(Base.Max.X=FMath::CeilToDouble(Length/400.)*200.);
+  Base.Min.Y=-(Base.Max.Y=FMath::CeilToDouble(Width/400.)*200.);
+ }
  if(!mPowerInfo)mPowerInfo=CreateDefaultSubobject<UFGPowerInfoComponent>(TEXT("WorksPower"));
  WorksPlug=HWPlant::Terminal(this,HWPlant::Body(this,Key),Width,Height,true);
 }
@@ -331,3 +616,219 @@ void UHWStock::Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details
  UpdateCachedStackSize();
 }
 
+
+
+#include "OutpostFootprint.h"
+extern const TCHAR* HWOutpostDeck();
+
+AHWOutpostFoundation::AHWOutpostFoundation()
+{
+ mAllowColoring=mShouldApplyCustomizationData=true;
+ mHologramClass=AHWOutpostPreview::StaticClass();
+ mDisplayName=NSLOCTEXT("Overtime","OutpostName","Outpost");
+ mDescription=NSLOCTEXT("Overtime","OutpostHelp","Landing platform with a HUB terminal, two biomass burner bays, drive workshop docks and a Rift console.");
+ auto* Model=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LandingDeck"));
+ if(GetRootComponent())Model->SetupAttachment(GetRootComponent());
+ else SetRootComponent(Model);
+ const TCHAR* Key=HWOutpostDeck();
+ ConstructorHelpers::FObjectFinder<UStaticMesh> Deck(*FString::Printf(TEXT("/Highwater/Works/%s.%s"),Key,Key));
+ Model->SetStaticMesh(Deck.Object);
+ Model->SetRelativeLocation(FVector(0,0,HWOutpostFootprint::DeckRise));
+ Model->SetCollisionProfileName(TEXT("NoCollision"));
+ LandingMesh=Model;
+ DeckFrame=CreateDefaultSubobject<USceneComponent>(TEXT("AssemblyOrigin"));
+ DeckFrame->SetupAttachment(GetRootComponent());
+ DeckFrame->SetRelativeLocation(FVector(0,0,HWOutpostFootprint::DeckRise+55.));
+ // Only reserve the surface structures. The buried shaft never blocks placement.
+ auto Region=[this](FVector Min,FVector Max){
+  FFGClearanceData Bounds;
+  Bounds.ClearanceBox=FBox(Min,Max+FVector(0,0,HWOutpostFootprint::DeckRise));
+  mClearanceData.Add(Bounds);
+ };
+ Region(FVector(-1620,-1620,1),FVector(1620,1620,580));
+ Region(FVector(1620,-938,1),FVector(2980,938,860));
+ for(const auto& E:HWOutpostFootprint::Extensions){
+  Region(FVector(E.Start,E.Lateral-E.HalfWidth,1),FVector(E.End,E.Lateral+E.HalfWidth,E.Top));
+  mClearanceData.Last().RelativeTransform.SetRotation(FRotator(0.,E.Yaw,0.).Quaternion());
+ }
+ Region(FVector(-3537,-1849,1),FVector(-2301,1849,300));
+ Region(FVector(-2301,-411,1),FVector(-1620,411,200));
+}
+
+void AHWOutpostPreview::CheckValidPlacement()
+{
+ Super::CheckValidPlacement();
+ auto* Site=GetWorld()->GetSubsystem<UHighwaterWorld>();
+ if(!Site||!Site->Book.IsValid()||!Site->Book->NeedsOutpost()||Site->Landing.IsValid()||Site->Platform.IsValid())
+  AddConstructDisqualifier(UHWOneOutpost::StaticClass());
+}
+
+AActor* AHWOutpostPreview::Construct(TArray<AActor*>& OutActors,FNetConstructionID ID)
+{
+ auto* Site=GetWorld()->GetSubsystem<UHighwaterWorld>();
+ if(HasAuthority()&&(!Site||!Site->Book.IsValid()||!Site->Book->NeedsOutpost()||Site->Landing.IsValid()||Site->Platform.IsValid()))return nullptr;
+ auto* Built=Super::Construct(OutActors,ID);
+ if(Built&&HasAuthority()&&Site&&Site->Book.IsValid()){
+  Site->Book->Site=Built->GetActorLocation()+FVector(0,0,HWOutpostFootprint::DeckRise);
+  Site->Book->SiteYaw=Built->GetActorRotation().Yaw;
+  Site->Book->Expedition=FMath::Max(1,Site->Book->Expedition);
+  Site->Book->bOutpostPacked=false;
+  Site->SiteStage=-1;
+  Site->NativeCheck=0;
+  Site->SiteRefresh=0;
+  Site->bBoard=false;
+
+  // Keep the native save and swatch owner. Only the preview shell retires.
+  Site->Landing=Cast<AHWOutpostFoundation>(Built);
+ }
+ return Built;
+}
+
+bool HWRetiredPlan(FName Key)
+{
+ static const TSet<FName> Retired={
+  TEXT("Recipe_TradingPost_C"),TEXT("Recipe_SpaceElevator_C"),TEXT("Recipe_WorkBench_C"),
+  TEXT("Recipe_MinerMk1_C"),TEXT("Recipe_MinerMk2_C"),TEXT("Recipe_MinerMk3_C"),
+  TEXT("Recipe_PortableMiner_C"),TEXT("Recipe_Alternate_AutomatedMiner_C"),
+  TEXT("Recipe_ConstructorMk1_C"),TEXT("Recipe_SmelterBasicMk1_C"),TEXT("Recipe_SmelterMk1_C"),
+  TEXT("Recipe_AssemblerMk1_C"),TEXT("Recipe_ManufacturerMk1_C"),TEXT("Recipe_OilRefinery_C"),
+  TEXT("Recipe_Packager_C"),TEXT("Recipe_Blender_C"),TEXT("Recipe_HadronCollider_C"),
+  TEXT("Recipe_Converter_C"),TEXT("Recipe_QuantumEncoder_C"),TEXT("Recipe_GeneratorAlienPower_C")
+ };
+ return Retired.Contains(Key);
+}
+extern void HWGuideLanding(UWorld*,bool);
+extern int HWTraining(UWorld* World);
+extern UClass* HWLesson(int Index);
+extern void HWOutpostUtilities(UWorld* World,int Order);
+
+// Replace the ore at its source. Never exchange stacks already carried by a
+// player or touch the salvage on exploration wrecks.
+static void HWLandingKit(UWorld* World,AHWLogbook* Ledger)
+{
+ if(!Ledger||!Ledger->HasAuthority()||Ledger->Expedition||Ledger->bOutpostKitIssued)return;
+ auto* Intro=AFGTutorialIntroManager::Get(World);
+ if(!Intro)return;
+ auto* Kit=UHWOutpostKit::StaticClass();
+ const auto* PodField=FindFProperty<FObjectPropertyBase>(Intro->GetClass(),TEXT("mStartingPod"));
+ auto* Pod=PodField?Cast<AFGStartingPod>(PodField->GetObjectPropertyValue_InContainer(Intro)):nullptr;
+ if(!IsValid(Pod)&&!Intro->GetIsTutorialCompleted()){
+  for(TActorIterator<AFGStartingPod> It(World);It;++It){Pod=*It;break;}
+ }
+ if(IsValid(Pod)&&!Pod->IsActorBeingDestroyed()){
+  const auto* Loot=FindFProperty<FArrayProperty>(Pod->GetClass(),TEXT("mDismantleStacks"));
+  const auto* Entry=Loot?CastField<FStructProperty>(Loot->Inner):nullptr;
+  if(Entry&&Entry->Struct==FInventoryStack::StaticStruct()){
+   auto& Stacks=*Loot->ContainerPtrToValuePtr<TArray<FInventoryStack>>(Pod);
+   bool Found=false;
+   for(auto& Stack:Stacks){
+    auto* Item=Stack.Item.GetItemClass().Get();
+    if(Item==Kit)return;
+    if(!Item||Item->GetFName()!=TEXT("Desc_OreIron_C"))continue;
+    Stack=FInventoryStack(1,Kit);
+    Found=true;
+    break;
+   }
+   if(Found){
+    TArray<FInventoryStack> Refund;
+    IFGDismantleInterface::Execute_GetDismantleRefund(Pod,Refund,false);
+    int Kits=0,Iron=0;
+    for(const auto& Stack:Refund){
+     auto* Item=Stack.Item.GetItemClass().Get();
+     if(Item==Kit)Kits+=Stack.NumItems;
+     if(Item&&Item->GetFName()==TEXT("Desc_OreIron_C"))Iron+=Stack.NumItems;
+    }
+    UE_LOG(LogHighwater,Display,TEXT("Outpost pod salvage kits=%d iron=%d"),Kits,Iron);
+   }
+  }
+  return;
+ }
+ // Older pre-placement saves and skipped onboarding have no pod left.
+ // Let the native starting inventory/refund win, and retry a full bag.
+ auto* Dismantled=FindFProperty<FBoolProperty>(Intro->GetClass(),TEXT("mDidDismantleDropPod"));
+ if(!Intro->GetIsTutorialCompleted()&&!(Dismantled&&Dismantled->GetPropertyValue_InContainer(Intro)))return;
+ auto* PC=World->GetFirstPlayerController();
+ auto* Player=PC?Cast<AFGCharacterPlayer>(PC->GetPawn()):nullptr;
+ auto* Bag=Player?Player->GetInventory():nullptr;
+ if(!Bag)return;
+ const int Have=Bag->GetNumItems(Kit);
+ if(!Have&&Bag->AddStack(FInventoryStack(1,Kit),false)!=1)return;
+ Ledger->bOutpostKitIssued=true;
+ UE_LOG(LogHighwater,Display,TEXT("Outpost kit available=%d fallback=%d"),Bag->GetNumItems(Kit),int(!Have));
+}
+
+void UHighwaterWorld::MaintainOutpostMenu()
+{
+
+ auto* RM=AFGRecipeManager::Get(GetWorld());
+ if(!RM)return;
+ auto* Recipe=UHWPlaceOutpost::StaticClass();
+ if(GetDefault<UHWPlaceOutpost>()->GetProducts().IsEmpty()){
+  auto* Gun=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C"));
+  if(!Gun)return;
+  GetMutableDefault<UHWBuildOutpost>()->Setup(AHWOutpostFoundation::StaticClass(),TEXT("FieldCrusher"),TEXT("Outpost"),TEXT("Deploy the HUB, two biomass burner bays, workshop platforms and Rift terminal. One per world."),0,UHWSectionWorkshop::StaticClass(),false);
+  GetMutableDefault<UHWPlaceOutpost>()->Setup(TEXT("Outpost"),{FItemAmount(UHWOutpostKit::StaticClass(),1)},{FItemAmount(UHWBuildOutpost::StaticClass(),1)},1,Gun);
+ }
+ // The engine may grant the full tutorial set when the drop sequence is skipped.
+ // Reconstruct the build menu from saved Outpost progress instead of accepting
+ // those grants as evidence of delivered shipments.
+ const int Order=FMath::Max(Book.IsValid()?Book->Expedition:0,ShotIndex);
+ const auto& List=RM->GetAllAvailableRecipes();
+ if(!ShotIndex){
+  HWLandingKit(GetWorld(),Book.Get());
+  HWGuideLanding(GetWorld(),Order>0);
+ }
+ const int Course=ShotIndex>0?6:(Order>0?HWTraining(GetWorld()):-1);
+ if(!ShotIndex&&Book.IsValid()&&Order<=1){
+  auto* Intro=AFGTutorialIntroManager::Get(GetWorld());
+  if(Intro){
+   const bool Skip=Intro->ShouldSkipOnboarding();
+   if(!Order&&!Skip&&!Intro->GetIsTutorialCompleted()){
+    if(Book->bOutpostKitIssued&&!KitSpoken){
+     KitSpoken=true;
+     Inbox.Remove(TEXT("Exp33"));
+     Queue(TEXT("Exp34"));
+    }else if(!Book->bOutpostKitIssued&&!LandingSpoken&&Intro->GetIsIntroSequenceDone()){
+     LandingSpoken=true;
+     Queue(TEXT("Exp33"));
+    }
+   }
+   if(Order==1&&LastInduction!=Course){
+    const int32 Previous=LastInduction;
+    LastInduction=Course;
+    if(Previous<0){
+     Inbox.Remove(TEXT("Exp33"));Inbox.Remove(TEXT("Exp34"));
+     if(Skip)Queue(TEXT("Exp35"));
+     else if(Course==0)Queue(TEXT("Exp0"));
+    }else if(!Skip&&Course>Previous&&Course<6){
+     UnlockChime();
+     Queue(FString::Printf(TEXT("Exp%d"),27+Course));
+    }
+   }
+  }
+ }
+ if(LandingOrders.IsEmpty()){
+  for(int Gate=0;Gate<=6;++Gate){
+   auto* Schema=HWLesson(Gate);
+   if(!Schema)continue;
+   for(auto* Reward:UFGSchematic::GetUnlocks(Schema))if(auto* Unlock=Cast<UFGUnlockRecipe>(Reward))
+    for(auto Plan:Unlock->GetRecipesToUnlock())if(Plan&&!LandingOrders.Contains(Plan))LandingOrders.Add(Plan,Gate);
+  }
+ }
+ FPlans Hide;
+ for(auto Plan:List)if(Plan&&(HWRetiredPlan(Plan->GetFName())||(LandingOrders.Contains(Plan)&&Course<LandingOrders.FindRef(Plan))))Hide.Add(Plan);
+ if(Hide.Num())RM->RemoveAvailableRecipes(Hide);
+ for(const auto& Entry:LandingOrders)if(Course>=Entry.Value&&!List.Contains(Entry.Key))RM->AddAvailableRecipe(Entry.Key);
+ extern void HWScannerAccess(UWorld*,int);
+ HWScannerAccess(GetWorld(),Course);
+ HWFieldDrillPlans(GetWorld(),Order);
+ HWOutpostUtilities(GetWorld(),Order);
+ // Sampling also looks up the available recipe. Enforce uniqueness in the
+ // hologram and authoritative construct path, never by hiding the recipe.
+ if(!List.Contains(Recipe)){
+  RM->AddAvailableItemDescriptor(UHWOutpostKit::StaticClass());
+  RM->AddAvailableItemDescriptor(UHWBuildOutpost::StaticClass());
+  RM->AddAvailableRecipe(Recipe);
+  UE_LOG(LogHighwater,Display,TEXT("Outpost Build Gun entry %d, retired %d original entries"),int(List.Contains(Recipe)),Hide.Num());
+ }
+}

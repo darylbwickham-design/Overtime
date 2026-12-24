@@ -1,0 +1,14 @@
+Use case: product photography for a single transparent inventory texture atlas, 5 columns x 2 rows, wide 2.5:1 layout. ONE sheet of exactly ten separate photographic cutouts of REAL hardware supplier and mining stock. No scenery, no ground or external shadows, no borders or text captions. Genuine alpha transparency. Invisible regular grid of 5 equal columns and 2 equal rows. Each object has a compact silhouette and is centered in its own cell with air around every edge. Object centres x=10%,30%,50%,70%,90% y=25%,75%. Never touch or crop. Each object fills 82% of its own cell width.
+Camera looking down 32 degrees in three-quarter view. High-end 90mm macro photographs, sharp details, deep focus, soft overcast daylight, dark contact shadows between parts. Authentic, heavy, lightly handled industrial material from a British builders' merchant or metal stockyard. Surface detail at every scale, scuffed, grainy, tiny irregularities and tool marks. Absolutely NO 3D render appearance, toy plastic, drawing, cartoon, glowing, or glossy CAD look.
+TOP ROW left to right:
+1. Low round steel sieve filled with crushed dark silver and rusty brown mixed ore grains, chipped yellow stripe on the sieve rim.
+2. A compact natural cluster of metallic grey galena ore, shiny irregular stepped cubic cleavage in charcoal-grey matrix, fractured jagged edges like a real mineral specimen.
+3. A handful of honey amber and reddish brown sphalerite mineral chunks with resinous crystalline facets and traces of milky quartz.
+4. One long heavy rough dull bluish grey cast lead pig ingot, low trapezoid, worn cast edges and two small recessed lifting lugs at ends.
+5. Four thick pale blue-white spangled raw zinc slabs in a compact bundle, secured by two tight dark teal flat packing bands wrapping around them with silver clips and small white paper dispatch sticker.
+BOTTOM ROW left to right:
+1. Three small gleaming irregular poured silver bullion bars side-by-side, shallow die stamps, slightly pitted, pale bright polished silver highlights.
+2. A bundle of seven long gold yellow brass solid hexagonal rods, neatly nested visible sawn hex ends facing front left with two thin tight black shipping straps wrapping the bundle.
+3. One squat black iron industrial crane counterweight with two chunky, scratched orange steel retaining brackets each topped by a round lifting eye, welded and bolted, worn paint, small diagonal yellow black warning patch on front.
+4. Stack of three thin dark lead-lined steel shielding sheets, slightly staggered, folded metallic rims and line of small rivets each side, small diagonal yellow black hazard band at one corner.
+5. Two real large steel roller bearings with gold cages nested flat in a low dark teal protective fitted foam tray, white inspection label.

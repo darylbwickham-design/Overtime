@@ -12,11 +12,16 @@ function lowerRails(a,d,entry){
 function layout(b){
  const W=b.w/2,L=b.l/2,active=W>=800;
  if(!active)return null;
- const front=-W,entry=(b.id==='Kiln'||b.id==='Melttower')?L-394:-L+394,start=-L+254,end=L-260;
+ const site=require('./district/siting.cjs')(b);
+ const front=-W,entry=site?site.entry:(b.id==='Kiln'||b.id==='Melttower')?L-394:-L+394,start=site?.lo??(-L+254),end=site?.hi??(L-260);
  const upper=routes[b.id];
  const ladders=[[entry,front+11,0,400]],platforms=[[start,front+16,381,end,front+202,400]];
  const coreY=front+(upper?upper[2]:207);
- const blockers=[[-L+14,front+52,6,L-14,coreY+1,123]];
+ const blockers=[[site?start:-L+14,front+52,6,site?end:L-14,coreY+1,123]];
+ if(site){
+  // The back of a short landing is exposed. Keep the operator on the grating.
+  blockers.push([start+10,front+189,400,end-10,front+201,509]);
+ }
  if(upper){
   const [x,top,depth]=upper;
   // A real screen behind the first landing ends a held-forward climb on the deck.
@@ -65,6 +70,7 @@ function build(b){
   for(let x of [a+10,d-10])rail(x,y+6,x,v-9,h);
   if(h===400){
    for(const [a0,b0] of lowerRails(a,d,entry))rail(a0,y+7,b0,y+7,h);
+   if(require('./district/siting.cjs')(b))rail(a+14,v-7,d-14,v-7,h);
    if(plan.ladders.length>1){
     const gy=v-7;
     for(const u of [-59,59]){

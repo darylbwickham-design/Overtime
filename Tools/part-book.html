@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Highwater • Parts catalogue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171d;color:#d9e4e8;font:16px/1.54 "Segoe UI",system-ui,sans-serif}header,main,footer{width:min(1140px,94%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;flex-wrap:wrap;border-bottom:1px solid #47525c}header strong,small,.tag,label{letter-spacing:.12em;font:700 12px/1.5 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}header strong{font-size:17px;color:white}header strong:before{content:"";display:inline-block;background:repeating-linear-gradient(115deg,#ffab43 0 5px,transparent 5px 9px);height:13px;width:38px;margin-right:9px}a{color:#77e0d8;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:7px 0 15px;letter-spacing:-.035em}h2{font-size:26px;margin:24px 0 9px}p+ p{margin-top:12px}button,input,select{font:inherit;color:#f4fafa;background:#25343f;border:1px solid #5e7180;border-radius:4px;padding:10px}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#ffad51;color:#ffb967}*:focus-visible{outline:3px solid #76ead9}#picker{display:grid;grid-template-columns:1fr auto minmax(210px,1.1fr) auto;gap:9px;margin:24px auto}#picker>*{min-width:0}section{margin-bottom:26px}#composite{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:14px;align-items:stretch}.photo{display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin:0;border-radius:5px;position:relative;overflow:hidden;background:#c8d0d3;background-image:linear-gradient(#778c991a 1px,transparent 1px),linear-gradient(90deg,#778c991a 1px,transparent 1px),radial-gradient(ellipse at 50% 42%,#f7f9f7,#bbc8ce);background-size:24px 24px,24px 24px,100% 100%}.photo img{width:100%;max-width:285px;aspect-ratio:1;object-fit:contain;padding:4px 10px;filter:drop-shadow(1px 12px 6px #25394538)}.photo div{width:100%;display:flex;justify-content:space-between;padding:12px 16px;color:#243c4b;align-items:center;gap:4px;flex-wrap:wrap}figcaption{background:#25333e;width:100%;padding:10px 15px;font-size:14px;border-top:4px solid #657e92}.fresh figcaption{border-color:#ffab4e}.tag,small,label{color:#ffbc6e}article{padding:18px 18px;background:#1c2731;border-top:3px solid #4fcab7;border-radius:3px}article h3{font-size:19px;color:white;margin:4px 0 8px}#meta{font-size:15px}#meta p,article p{margin:4px 0 12px}#meta strong{color:#a0efe4;font-size:18px}#meta select{width:100%;margin:4px 0 10px;padding:6px 4px;font-size:14px}#native{margin:14px 0 22px;background:#1c2731;border:1px solid #354956;border-radius:4px;overflow:hidden}#native img{display:block;width:100%;height:auto}.tray{display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch}.tray>*{border-radius:0;padding:12px 3px;background:#18232b;border:0;border-top:3px solid #3a525f;text-align:center;font-weight:600;font-size:clamp(11px,1.4vw,15px);overflow-wrap:anywhere}.tray span{color:#bbccd3}.tray [aria-pressed=true]{background:#293844}#native>p{padding:10px 15px;font-size:14px;color:#b9cad2}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair article{border-color:#415a68}summary{cursor:pointer;font-size:19px;font-weight:600;padding:12px 0}#catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}#catalog img{max-width:100%;display:block}#catalog button{font-size:13px;line-height:1.24;padding:5px;font-weight:600}footer{padding:24px 0;border-top:1px solid #41525e;color:#bfd1d9}#counts{margin:0 0 9px;color:#a8bfc9;font-size:14px}
+@media(max-width:850px){#composite{grid-template-columns:1fr 1fr}article#meta{grid-column:1/-1}.photo img{max-width:250px}#picker{grid-template-columns:auto 1fr auto}#picker input{grid-column:1/-1}.pair{grid-template-columns:1fr}nav{gap:12px;font-size:14px}.photo div,figcaption{padding:8px;font-size:12px}.tray>*{hyphens:auto}#native img{min-height:112px;object-fit:contain}}
+</style>
+<header><strong>HIGHWATER &nbsp; / &nbsp; 1.4</strong><nav><a href="#floor">In game</a><a href="#shelf">All parts</a><a href="#compare">Other overhauls</a><a href="Highwater%20Field%20Guide.html">Field guide</a><a href="Highwater%20Model%20Viewer.html">3D viewer</a></nav></header>
+<main>
+<div id="picker"><input id="query" type="search" placeholder="Find a part, e.g. motor" aria-label="Search names"><button id="prev" aria-label="Previous part">←</button><select aria-label="Select item" id="pick"></select><button id="next" aria-label="Next part">→</button></div>
+<div id="counts"></div><small id="idx"></small><h1 id="title" aria-live="polite"></h1>
+<section id="composite"><figure class="photo"><div><b>1.3</b><span id="oldnum"></span></div><img id="before" alt="Previous inventory icon"><figcaption>Previous inventory model</figcaption></figure>
+<figure class="photo fresh"><div><b>1.4</b><span id="newnum"></span></div><img id="after" alt="Current inventory icon"><figcaption>Current inventory model</figcaption></figure>
+<article id="meta"></article></section>
+<p id="uses"></p>
+<section id="floor"><h2>On the factory floor</h2>
+<p><a href="Highwater%20Conveyors.mp4">Watch the five conveyor belts</a> &nbsp; Pause near 14 seconds to compare all 76 solids with four Iron Plates. The four fluids travel by pipe.</p>
+<div id="native"><img id="row" alt="Satisfactory game capture of five items side by side"><div class="tray" id="tray"></div><p>Rendered in Satisfactory at original mesh scale. The left item is a vanilla Iron Plate. A temporary test fixture places the four registered Highwater meshes beside it on a foundation. The labels below select a part. Fluid containers are visual references for pipe products.</p></div></section>
+<details id="shelf"><summary>Open the parts drawer &nbsp; / &nbsp; 80 items</summary><div id="catalog"></div></details>
+<section id="compare"><h2>How the campaigns differ</h2>
+<p>Highwater asks you to reuse an early factory through five orders. These are design comparisons. The factory tests cover Highwater and a vanilla reference. The other mods were compared from documentation and player reports.</p><br>
+<div class="pair"><article><small>Satisfactory</small><h3>Read the job from across a foundation</h3><p>The stock Blender has a taller vessel, a broad asymmetric frame and a clear loading bay. The Highwater Mixer shows its dosing streams, foam and liquid surface directly from above. The biggest remaining gap is readability at ground level. <a href="Mixer%20and%20Blender.mp4">Compare their motion in the same scene</a>.</p></article><article><small>Refined Power</small><h3>Power as a separate production line</h3><p><a href="https://docs.ficsit.app/refinedrd/latest/rp/buildings/modularpower/MP-Platforms.html">Refined Power</a> combines heater, boiler and conversion equipment. Highwater keeps wind power straightforward while the manufacturing lines grow. The tradeoff is a space cost. Five 24 MW turbines cover Intake at full clocks with two Mk.1 miners.</p></article><article><small>Satisfactory Plus</small><h3>Where the complexity begins</h3><p>The <a href="https://k-mods.com/production-modeler/catalog/manifest.json">K-Mods catalogue</a> snapshot from August 2026 includes impure iron smelting, iron smelting and reformer casting. Highwater keeps one early iron route. By the third HUB milestone, ten recipes consume wrought iron directly. Later sorting adds tin and induction raises iron yield.</p><a href="https://ficsit.app/mod/SatisfactoryPlus">Satisfactory Plus</a></article>
+<article><small>Krastorio 2</small><h3>A readable next objective</h3><p><a href="https://mods.factorio.com/mod/Krastorio2">Krastorio 2</a> rebuilds research and adds equipment as production grows. <a href="https://www.reddit.com/r/factorio/comments/1bx4h4m">Players discussing first overhauls</a> often recommend its familiar opening. Highwater now puts the next HUB bill, items carried and early setup instructions on F8.</p></article>
+<article><small>Pyanodons</small><h3>Waste worth routing</h3><p><a href="https://mods.factorio.com/mod/pycoalprocessing">Coal Processing</a> introduces ash, tar and coke during early burner production. Highwater leaves that problem until you can make use of the second output. Route tin into bronze and kiln gas into paper. Automatic relief sacrifices some surplus when storage backs up.</p></article>
+<article><small>Space Exploration</small><h3>Help where the decision happens</h3><p><a href="https://mods.factorio.com/mod/space-exploration">Space Exploration</a> uses in-game reference pages to explain new systems. Highwater keeps the long calculations in the offline planner and gives F7 exact shortages and rated output at the machine after Machine Diagnostics research.</p></article></div></section>
+</main><footer>Steam 1.2.6 &nbsp; / &nbsp; CL 523335 &nbsp; / &nbsp; SML 3.12.1 &nbsp; · &nbsp; All previews are available offline. Source links require internet access.</footer>
+<script>
+const list=/*PART_LIST*/,trays=/*IN_GAME*/;
+const by=id=>document.getElementById(id);let current,filtered;
+const tag=(t,txt)=>{const e=document.createElement(t);e.textContent=txt;return e};
+function choose(id){
+ const a=list.find(o=>o.id===id)||list[0];current=a;
+ if(!filtered.includes(a)){by('query').value='';filter()}
+ by('pick').value=a.id;
+ by('idx').textContent='Part '+String(a.idx+1).padStart(2,'0')+' / 80     •     '+(a.fluid?'Pipeline':'Solid');
+ by('title').textContent=a.title;
+ by('oldnum').textContent=a.p.toLocaleString('en-GB')+' triangles';
+ by('newnum').textContent=a.t.toLocaleString('en-GB')+' triangles';
+ by('before').src=a.first;by('after').src=a.last;
+ const info=by('meta');info.replaceChildren();
+ const chooser=tag('select','');chooser.setAttribute('aria-label','Recipe');
+ for(let r of a.output)chooser.add(new Option(r.name));
+ if(a.output.length>1)info.append(tag('label','Production route'),chooser);
+ const body=tag('div','');info.append(body);
+ function recipe(){
+  let r=a.output[chooser.selectedIndex<0?0:chooser.selectedIndex];body.replaceChildren();
+  if(!r){body.append(tag('small','Extraction'),tag('h3','Local cassiterite deposit'),tag('p','A Miner Mk.1 on the impure deposit supplies 30/min. Use an Ore Separator to make tin concentrate from your existing iron line instead.'));return}
+  body.append(tag('small',r.gate),tag('h3',r.where),tag('p',r.in+' → '+r.out),tag('strong',r.rate+(a.fluid?' m³':'')+' / min'),tag('p','Per machine at 100%'));
+ }
+ chooser.onchange=recipe;recipe();
+ const view=tag('a','Inspect this part in 3D →');view.href='Highwater%20Model%20Viewer.html#P_'+a.id;info.append(view);
+ by('uses').textContent=[a.use.length?'Feeds '+a.use.join(', '):'',a.builds.length?'Builds '+a.builds.join(', '):'',a.hubs.length?'Research and unlocks include '+a.hubs.slice(0,4).join(', '):'',a.orders.length?'Elevator orders '+a.orders.join(', '):''].filter(Boolean).join('   •   ');
+ const i=Math.floor(a.idx/4);by('floor').hidden=!trays.length;
+ if(trays.length){
+  by('row').src=trays[i];const tray=by('tray');tray.replaceChildren(tag('span','Iron Plate'));
+  for(let v of list.slice(i*4,i*4+4)){let b=tag('button',v.title);b.setAttribute('aria-pressed',v===a);b.onclick=()=>choose(v.id);tray.append(b)}
+ }
+ for(const b of by('catalog').children)b.setAttribute('aria-pressed',b.dataset.id===id);
+}
+function filter(){
+ const q=by('query').value.toLowerCase().trim();filtered=list.filter(x=>x.title.toLowerCase().includes(q));
+ const p=by('pick');p.replaceChildren();for(let v of filtered)p.add(new Option(v.title,v.id));
+ by('counts').textContent=filtered.length?filtered.length+' matching parts. Use the arrows to browse.':'No matching parts. Clear the search to see all 80.';
+ for(let k of ['pick','prev','next'])by(k).disabled=!filtered.length;
+}
+for(const a of list){const b=tag('button',a.title),im=tag('img','');im.src=a.last;im.alt='';im.loading='lazy';b.prepend(im);b.dataset.id=a.id;b.onclick=()=>{choose(a.id);by('picker').scrollIntoView()};by('catalog').append(b)}
+by('shelf').addEventListener('toggle',()=>{if(by('shelf').open)by('shelf').scrollIntoView()});
+document.querySelector('a[href="#shelf"]').onclick=()=>{by('shelf').open=true};
+by('query').oninput=()=>{filter();if(filtered.length)choose(filtered[0].id)};
+by('pick').onchange=e=>choose(e.target.value);
+for(let [id,d] of [['prev',-1],['next',1]])by(id).onclick=()=>choose(filtered[(filtered.indexOf(current)+filtered.length+d)%filtered.length].id);
+filter();choose('Cloudengine');
+</script></html>

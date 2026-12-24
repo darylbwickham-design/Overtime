@@ -3,6 +3,7 @@ import hashlib,json,shutil,os
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
 mod=Path(__file__).resolve().parents[1]
+raise SystemExit('Release packaging is disabled in OvertimeDev. Use Tools/dev-package.py.')
 releases=Path('D:/Highwater')
 out=Path('D:/Overtime/Overtime-7.0.2/SMM')
 out.mkdir(exist_ok=True,parents=True)

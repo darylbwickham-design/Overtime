@@ -32,10 +32,6 @@ void AHWSteamBase::BeginPlay()
   mPowerInfo->SetMaximumTargetConsumption(0.f);
   mPowerInfo->SetBaseProduction(0.f);
  }
- // Set only a new, unconfigured unit. Reapplying the saved job would reset
- // the pressure charge, fluid filters and progress on a partially run batch.
- if (!GetCurrentRecipe() && GetInputInventory() && GetOutputInventory())
-  SetRecipe(UHWMakeExpandSteam::StaticClass());
 }
 
 void AHWSteamBase::EndPlay(const EEndPlayReason::Type EndPlayReason)

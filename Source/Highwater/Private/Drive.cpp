@@ -1,11 +1,13 @@
 #include "Works.h"
 #include "FGRecipe.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "UObject/ConstructorHelpers.h"
 #include "UObject/StrongObjectPtr.h"
 
+#include "Heading.inl"
 namespace HWDriveData
 {
  struct FPart {const TCHAR* Plant;const TCHAR* Key;FVector Origin;int32 Kind,Offset,Count;double Period,Up,Down,Park,Beat;bool Hardware;const TCHAR* Recipes;};
@@ -44,7 +46,36 @@ void UHWDrive::Fit(AActor* Plant,USceneComponent* Frame,const TCHAR* Key)
   }
   Part->SetStaticMesh(Shapes.FindChecked(FName(P.Key)).Get());
   Part->SetupAttachment(Frame);
+  if(FCString::Strcmp(P.Key,TEXT("Drive_Toolbench_4"))==0){
+   static ConstructorHelpers::FObjectFinder<UStaticMesh> Platen(TEXT("/Highwater/Works/SM_FieldPunch.SM_FieldPunch"));
+   if(Platen.Succeeded()){
+    auto* Die=Plant->CreateDefaultSubobject<UStaticMeshComponent>(TEXT("HeadingPlaten"));
+    Die->SetMobility(EComponentMobility::Movable);
+    Die->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Die->SetCanEverAffectNavigation(false);
+    Die->SetupAttachment(Part);
+    Die->SetStaticMesh(Platen.Object);
+    Die->SetVisibility(false);
+   }
+  }
   Part->Origin=P.Origin;
+  if(P.Kind==2){
+   static ConstructorHelpers::FObjectFinder<UStaticMesh> Lens(TEXT("/Highwater/Works/SM_FieldLens.SM_FieldLens"));
+   if(Lens.Succeeded())Part->SetStaticMesh(Lens.Object);
+  }
+  if(P.Kind==4){
+   static ConstructorHelpers::FObjectFinder<UStaticMesh> Gauge(TEXT("/Highwater/Works/SM_FieldGauge.SM_FieldGauge"));
+   if(Gauge.Succeeded()){
+    auto* Dial=Plant->CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LoadDial"));
+    Dial->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Dial->SetCanEverAffectNavigation(false);
+    Dial->SetupAttachment(Frame);
+    Dial->SetStaticMesh(Gauge.Object);
+    Dial->SetRelativeLocation(P.Origin);
+    Part->Origin.Y-=6.;
+   }
+   Part->SetRelativeLocation(Part->Origin);
+  }
   Part->Kind=P.Kind;
   Part->Track=int32(&P-HWDriveData::Parts);
   Part->PrimaryComponentTick.bStartWithTickEnabled=(P.Kind==2);
@@ -90,7 +121,8 @@ void UHWDrive::Pose(double Clock,double Load,double Lamp,double Pressure)
  const FQuat R0(A[3]/32767.,A[4]/32767.,A[5]/32767.,A[6]/32767.);
  const FQuat R1(B[3]/32767.,B[4]/32767.,B[5]/32767.,B[6]/32767.);
  const FQuat Rotation=FQuat::FastLerp(R0,R1,Blend).GetNormalized();
- SetRelativeTransform(FTransform(Rotation,Origin+FVector(L(0),L(1),L(2))/32.,Scale));
+ Scale*=StockFit;
+ SetRelativeTransform(FTransform(Rotation,Origin+FVector(L(0),L(1),L(2))/32.+Rotation.RotateVector(StockOffset*Scale),Scale));
 }
 
 void UHWDrive::TickComponent(float dt,ELevelTick TickType,FActorComponentTickFunction* TickFunction)
@@ -111,7 +143,10 @@ void UHWDrive::TickComponent(float dt,ELevelTick TickType,FActorComponentTickFun
  auto* PC=GetWorld()->GetFirstPlayerController();
  auto* Camera=PC?PC->GetViewTarget():nullptr;
  const double Dist=Camera?FVector::DistSquared(Camera->GetActorLocation(),Plant->GetActorLocation()):0.;
- const bool Far=Dist>FMath::Square(Wind?50000.:20000.);
+ const bool DormantVisual=!Plant->GetIsSignificant()||Dist>FMath::Square(Wind?50000.:16000.)||
+  (Dist>FMath::Square(4000.)&&!Plant->WasRecentlyRendered(1.f));
+ const bool Wake=WasDormant&&!DormantVisual;
+ WasDormant=DormantVisual;
  const bool Off=Plant->IsProductionPaused()||(!Wind&&!Plant->HasPower());
  const bool Live=!Off&&Plant->IsProducing();
  // Follow the manufacturer directly, including overclocking, reload, blocked
@@ -119,16 +154,55 @@ void UHWDrive::TickComponent(float dt,ELevelTick TickType,FActorComponentTickFun
  bool Changed=false;
  if(auto* Machine=Cast<AHWMachine>(Plant)){
   UClass* Job=Machine->GetCurrentRecipe().Get();
+  LampCheck-=dt;
+  if(LampCheck<=0.){Machine->RefreshSignals();LampCheck=DormantVisual?1.:.3;}
   const FName JobName=Job?Job->GetFName():NAME_None;
   const double Now=Job?FMath::Clamp(double(Machine->GetProductionProgress()),0.,1.):0.;
   if(JobName!=DisplayRecipe){
    DisplayRecipe=JobName;
    IndexStep=0;
    Changed=true;
-   const FString Token=TEXT("|")+JobName.ToString()+TEXT("|");
+   FString Motion=JobName.ToString();
+   if(Plant->IsA<AHWFieldStand>()){
+    Motion.RemoveFromStart(TEXT("HWMakeField"));
+    if(Motion==TEXT("Wire")||Motion==TEXT("Cable"))Motion=TEXT("Spring");
+    if(Motion==TEXT("Bar")||Motion==TEXT("WireRod"))Motion=TEXT("Spindle");
+    if(Motion==TEXT("Order")||Motion==TEXT("Tools"))Motion=TEXT("Rivets");
+    Motion=TEXT("HWMake")+Motion;
+   }
+   const FString Token=TEXT("|")+Motion+TEXT("|");
+   const UFGRecipe* Recipe=Job?Job->GetDefaultObject<UFGRecipe>():nullptr;
    for(UHWDrive* D:Followers)if(IsValid(D)){
     const auto* Filter=HWDriveData::Parts[D->Track].Recipes;
     D->Selected=HWDriveData::Parts[D->Track].Hardware||(Job&&(!Filter[0]||FCString::Strstr(Filter,*Token)!=nullptr));
+    if(!Recipe||D->Kind!=40)continue;
+    const FString Key(HWDriveData::Parts[D->Track].Key);
+    const bool Feed=Key.StartsWith(TEXT("Feed0_DP"));
+    const bool Goods=Key.StartsWith(TEXT("Goods0_DP"));
+    const bool Sight=Key.StartsWith(TEXT("Sight"));
+    if(!Feed&&!Goods&&!Sight)continue;
+    const bool In=Feed||Key.StartsWith(TEXT("Sight1_"));
+    const auto& Amounts=In?Recipe->GetIngredients():Recipe->GetProducts();
+    D->Selected=false;
+    for(const auto& Row:Amounts){
+     if(!Row.ItemClass)continue;
+     const bool Solid=UFGItemDescriptor::GetForm(Row.ItemClass)==EResourceForm::RF_SOLID;
+     if(Sight==Solid)continue;
+     if(Sight){
+      if(auto* Paint=D->CreateDynamicMaterialInstance(0)){
+       Paint->SetVectorParameterValue(TEXT("ProcessColour"),UFGItemDescriptor::GetFluidColorLinear(Row.ItemClass));
+       D->Selected=true;
+      }
+     }else if(auto* Mesh=UFGItemDescriptor::GetItemMesh(Row.ItemClass)){
+      D->SetStaticMesh(Mesh);
+      const FBox Box=Mesh->GetBoundingBox();
+      D->StockFit=86./FMath::Max(1.,Box.GetSize().GetMax());
+      D->StockOffset=-Box.GetCenter();
+      D->StockOffset.Z=-Box.Min.Z;
+      D->Selected=true;
+     }
+     break;
+    }
    }
   }else if(Batch>.5&&Now<Batch-.5){
    ++IndexStep;
@@ -136,15 +210,21 @@ void UHWDrive::TickComponent(float dt,ELevelTick TickType,FActorComponentTickFun
   Changed|=Batch!=Now;
   Batch=Now;
  }
+ bool Heading=false;
+ if(FCString::Strcmp(P.Plant,TEXT("Toolbench"))==0){
+  for(UHWDrive* D:Followers)if(IsValid(D)&&D->Selected&&D->GetFName()==TEXT("Drive_Toolbench_41")){Heading=true;break;}
+  if(Changed||Band<0)for(UHWDrive* D:Followers)if(IsValid(D)&&D->GetFName()==TEXT("Drive_Toolbench_4"))
+   for(USceneComponent* C:D->GetAttachChildren())if(C&&C->GetFName()==TEXT("HeadingPlaten"))C->SetVisibility(Heading);
+ }
  const int32 Next=Live?2:Off?0:1;
- const float Interval=Far?.25f:Dist>144000000.?.05f:0.f;
+ const float Interval=DormantVisual?.5f:Dist>64000000.?.1f:Dist>16000000.?.05f:0.f;
  if(!FMath::IsNearlyEqual(GetComponentTickInterval(),Interval))SetComponentTickInterval(Interval);
  double Seconds=dt;
  if(Live&&Lead>0){const double Skip=FMath::Min(Lead,Seconds);Lead-=Skip;Seconds-=Skip;}
  Gap=Live?0.:Gap+Seconds;
  const bool Run=Live||(!Off&&Band==2&&Gap<.18);
  const int32 State=Run?2:Next;
- if(!Changed&&State==Band&&!Run&&Speed==0&&Signal==Band&&Needle==0&&Rest<0)return;
+ if(!Wake&&!Changed&&State==Band&&!Run&&Speed==0&&Signal==Band&&Needle==0&&Rest<0)return;
  Band=State;
  const double Target=Run?(Wind?1.:FMath::Sqrt(FMath::Clamp(double(Plant->GetCurrentPotential()),.01,2.5))):0.;
  Signal+=(Band-Signal)*(1.-FMath::Exp(-Seconds*10.));
@@ -181,6 +261,7 @@ void UHWDrive::TickComponent(float dt,ELevelTick TickType,FActorComponentTickFun
  const double Gauge=FMath::Clamp(.79*Speed+.022*Acceleration+.012*Speed*FMath::Sin(Phase*11.),0.,1.);
  Needle+=(Gauge-Needle)*(1.-FMath::Exp(-Seconds*13.));
  if(Gauge==0&&Needle<.0001)Needle=0;
+ if(DormantVisual)return;
  for(UHWDrive* D:Followers)if(IsValid(D)){
   const auto& Part=HWDriveData::Parts[D->Track];
   // A completed batch advances a carousel by ONE station. Shafts without
@@ -193,6 +274,7 @@ void UHWDrive::TickComponent(float dt,ELevelTick TickType,FActorComponentTickFun
    const double Drawn=Web[I]+(Web[I+1]-Web[I])*(U-I);
    Clock=Part.Beat*(IndexStep+Drawn/Web[1000]);
   }
+  if(Heading&&HWHeadingPose(D,FCString::Atoi(Part.Key+16),Batch))continue;
   D->Pose(Clock,Live?Speed:0.,Signal,Needle);
  }
 }

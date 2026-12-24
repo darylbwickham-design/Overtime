@@ -1,0 +1,86 @@
+1|1|Strip punching|Sheet:12 Rivets:12|Pierce Upset BlankRod
+1|2|Tubular stock|Iron:12 Spindle:4|Tube Casing Spring
+1|2|Wire cloth|CuRod:8 Sheet:6|FieldGauze Gauze
+1|2|Cable termination|Cable:6 Rivets:12|CableEnds
+1|1|Conveyor hardware|Gear:4 Channel:6|IdlerTrain TapCabinet
+1|1|Heavy sand separation|@1|WindSand KilnFlux
+1|2|Pump mechanisms|@Tubular stock+Wire cloth|Checkvalve Liftpump
+2|2|Harness loom|@Cable termination+Wire cloth|TieLoom
+2|1|Tin recovery|@Heavy sand separation|TinStarter TinBatch TinnedWire
+2|1|Aggregate binders|@Heavy sand separation|DryMix GritMix
+2|2|Hoisting gear|@1|Cablehoist
+2|1|Laminated plate|@Strip punching|StackedPlate
+2|2|Formed shims|@Strip punching|Shim
+2|11|Trace minerals|@11|GoldBreak
+2|3|Interchangeable fittings|@3|BeltBush SpunSpring StampedCase
+3|12|Ash recovery|@12|AshCement CureAsh BlendedBinder
+3|4|Gravity concentration|@4|Leantin Gravitysplit Recoveredtin Cassiteritereduction PanTin
+3|4|Bearing bronze|@Gravity concentration|Bronze Bearingset CastPin
+3|4|Switch contacts|@4|Ribbon Contact Switchblock StampContacts
+3|4|Magnetic materials|@4|FerriteBake DirectFerrite Magnetise
+3|4|Field surveying|@4|Fieldsurvey Escapement
+3|4|Copper roasting|@4|RoastMatte CleanCopper CopperTubeDraw WeaveCopper
+3|4|Solder recovery|@Copper roasting|TinSolder SolderCast ReturnTrim ScrapSolder SolderLeads ShieldLoom
+4|5|Powder bearings|@5|PowderBearing BearingBlend AlloyBearing CastRace
+4|5|Tool finishing|@5|ToolGrind MountBroach WetGrind Reface
+4|5|Motor rotors|@5|WindRotor MagneticMotor
+4|13|Bulk ropeway freight|@13|LiftAshLoad LiftAshReturn LiftPanelsLoad LiftPanelsReturn LiftSteelLoad LiftSteelReturn
+5|6|Tar distillation|@6|TarRecovery SoftPitch PetroleumPitch Lampblack CleanTar SteamStrip
+5|6|Carbon electrodes|@Tar distillation|PressFines WashFines PressCarbon Graphitise BrushPair BreakCarbon
+5|6|Chlorine cells|@6|BrineLeach LimeBurn ChlorAlkali BleachScrub
+5|6|Alkali binders|@Chlorine cells|AlkaliConcrete SetRetarder CarbonatedConcrete
+5|6|Ceramic insulators|@6|ClayForm PorcelainLiner Insulator
+5|6|Machining oils|@6|MachineOil CutBearing CutGear CutAxle
+5|6|Copper laminates|@6|LaminatePress FreshBath PanelEtching StripCopper CopperPress
+6|7|Paper sizing|@7|Cardstock Felt BypassPulp ShredRag ImpregnatedFelt BleachedStock
+6|7|Fine filtration|@Paper sizing|FilterPaper CarbonFilter PleatedFilter ClothCartridge
+6|7|Survey printing|@Paper sizing|Surveyroll Publishatlas PaperCircuitBoard PaperSpacer
+6|7|Catalyst beds|@7|PackCatalyst CrackResidue WashCatalyst Raffinate
+6|7|Solvent recovery|@7|SolventCut SolventReclaim SolventKiln Degrease
+6|7|Thin film circuits|@7|CopperInk BathReturn FilmCoat FilmEtching SolderBoard
+6|7|Wafer finishing|@7|Wafer LapPad WaferPolish GritBond
+6|7|Power inverters|@7|InverterModule CompactInverter
+7|8|Optical glass|@8|DepositGlass GlassCast GlassPreform
+7|8|Lens grinding|@Optical glass|CutLens LapLens UsedPad SplitPad OpticalGauge
+7|8|Heat exchangers|@8|Jacket Heatstack CoiledJacket
+7|8|Residue cracking|@8|LightOilCoking BlendedFuel CrackTar StripCatalyst
+7|8|Polymer compounding|@8|ResinExtraction RubberCompounding CreosoteResin
+7|8|Bauxite digestion|@8|BayerCharge BayerReturn BayerCement Desilicate
+7|8|Furnace refractories|@8|BauxiteBrick GraphiteLining SinterRing
+8|9|Cryogenic heads|@9|Coldhead NitrogenColdHead JacketCooling
+8|9|Signal relays|@9|SwitchLimiter RelayConnector FlexConnector RelayRack
+8|9|Optical switching|@Signal relays|OpticalComputer PhotoLimiter
+8|9|Scrubber return|@9|BauxiteScrub SulfurScrub SpentWash
+8|9|Survey telemetry|@9|SurveyRadio WetBattery
+8|9|Heat sink brazing|@9|BrazedHeatSink FormJacket
+9|10|Servo electronics|@10|Potting Servoboard
+9|10|Precision slew drives|@Servo electronics|Servodrive Slewring Slewframe RingFrame
+9|10|Atmospheric steering|@Precision slew drives|Trimvane Skyrudder Cloudlouvre
+9|10|Thermal packing|@10|ThermalFiller CooledBattery
+9|10|Alumina recovery|@10|SilicaRecovery CalcinedAluminum
+9|17|Optical servos|@17|PhotoServo PrecisionDrive
+9|11|Resonant minerals|@10|VioletBreak
+1|1|Ore grading|@1|StarterScreen
+2|11|Core microscopy|@11+Heavy sand separation|MountSection
+2|3|Machine tooling|@3+Tubular stock|IndexJig Cartridge
+2|3|Pump stations|@3+Pump mechanisms|Sumppack
+3|12|Steam recovery|@12|ExpandSteam RecoverWater
+3|12|Precast decking|@Ash recovery|CastPanel
+3|4|Mill recycling|@4|Remelt ScrapLath OxideCement Hone
+3|4|Relay assembly|@Switch contacts+Harness loom|BackplaneFrame
+4|5|Shaft packing|@5+Switch contacts|CopperSeal Oakum
+4|5|Rail running gear|@Shaft packing+Bearing bronze|DrawShaft Journal WheelForge
+4|5|Winch controls|@5+Magnetic materials+Field surveying|Fieldcage Governor Poweredwinch
+5|6|Process valves|@6+Shaft packing|Valvechest Manifold Maintenance
+5|6|Refractory ceramics|@6|SaltRoast Permeable Sintered LiningBrick
+5|6|Oil reclamation|@Machining oils|Settle BrakeFuel Extrude
+5|6|Optical blanks|@Machining oils+Copper roasting|QuartzSaw CopperLap
+6|7|Pressure vessels|@7+Refractory ceramics|Pressurebed EncasedPressure WeldedHeavyFrame
+6|7|Drive protection|@7+Ceramic insulators|Triprelay Compressor
+6|7|Fibre insulation|@Paper sizing+Ceramic insulators|InsulatedStator FibreBraid
+7|8|Continuous casting|@8|Liquidiron Continuousiron
+7|8|Optical sensors|@8|Seal Sightglass Sightpack
+7|8|Electrode stacks|@8+Refractory ceramics|AnodeStack
+8|9|Closed loop cooling|@9+Cryogenic heads|Linecondenser
+9|10|Beam splitting|@10+Lens grinding|Prism
+9|17|Printed controls|@17+Servo electronics+Wafer finishing|PrintedServo

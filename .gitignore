@@ -5,3 +5,8 @@ DerivedDataCache/
 __pycache__/
 *.pyc
 .vs/
+
+/Installer/**/bin/
+/Installer/**/obj/
+/dist/
+*.dpapi

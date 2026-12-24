@@ -16,9 +16,13 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "Components/StaticMeshComponent.h"
 #include "FGSaveInterface.h"
+#include "FGGamePhase.h"
+#include "Buildables/FGBuildableHubTerminal.h"
+#include "Buildables/FGBuildableSpaceElevator.h"
 #include "Works.generated.h"
 
 class UModContentRegistry;
+void HWPaintEnamel(class UMaterialInstanceDynamic* Paint,const FFactoryCustomizationData& Swatch);
 class UFGPowerConnectionComponent;
 class UFGGamePhase;
 class UFGPowerInfoComponent;
@@ -45,9 +49,12 @@ public:
  double Phase=0,Speed=0,Acceleration=0,Signal=0,Needle=0,Gap=0,Lead=0,Rest=-1,Brake=0;
  // Transient presentation state only. Manufacturing and save data belong to the factory.
  FName DisplayRecipe=NAME_None;
- double Batch=0.;
+ double Batch=0.,LampCheck=0.;
  int32 IndexStep=0;
  bool Selected=true;
+ bool WasDormant=false;
+ FVector StockOffset=FVector::ZeroVector;
+ double StockFit=1.;
  int32 Band=-1;
 };
 
@@ -82,6 +89,18 @@ public:
  void Fabricate(UClass* Original,const TCHAR* Name,const TCHAR* Details,const TCHAR* Art);
 };
 UCLASS()
+class UHWOutpostKit : public UHWStock
+{
+ GENERATED_BODY()
+public:
+ void Prepare(UClass* Peer){
+  Setup(Peer,TEXT("P_V3_DPStructuralKit"),TEXT("Outpost Kit"),TEXT("The recovered landing pod systems and folding frame. Use the Build Gun to deploy your Outpost."),0);
+  mStackSize=EStackSize::SS_ONE;
+  mCanBeDiscarded=false;
+  UpdateCachedStackSize();
+ }
+};
+UCLASS()
 class UHWCassiterite : public UFGResourceDescriptor
 {
  GENERATED_BODY()
@@ -100,7 +119,7 @@ class UHWBuilding : public UFGBuildingDescriptor
 {
  GENERATED_BODY()
 public:
- void Setup(UClass* Building,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 SortIndex);
+ void Setup(UClass* Building,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 SortIndex,TSubclassOf<UFGBuildSubCategory> Section,bool IsGenerator);
  virtual FText GetItemNameInternal() const override {return mDisplayName;}
  virtual FText GetItemDescriptionInternal() const override {return mDescription;}
 };
@@ -111,12 +130,47 @@ class UHWPlan : public UFGRecipe
 public:
  void Setup(const TCHAR* Title,const FBill& Needs,const FBill& Goods,float Seconds,UClass* Producer,UClass* Manual=nullptr,UClass* Secondary=nullptr);
 };
+UCLASS()
+class UHWBuildOutpost : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlaceOutpost : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWOutpostFoundation : public AFGBuildable
+{
+ GENERATED_BODY()
+public:
+ AHWOutpostFoundation(); void ReleaseRiftDisplay();
+ UPROPERTY() TObjectPtr<UStaticMeshComponent> LandingMesh;
+ UPROPERTY() TObjectPtr<USceneComponent> DeckFrame;
+ virtual void BeginPlay() override; virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+ virtual void ApplyCustomizationData_Native(const FFactoryCustomizationData& Data) override;
+ virtual bool ShouldSave_Implementation() const override {return true;}
+ virtual bool CanSample_Implementation() const override {return true;}
+ virtual TSubclassOf<UFGRecipe> GetSampledRecipe_Implementation() const override {return UHWPlaceOutpost::StaticClass();}
+ virtual bool CanDismantle_Implementation() const override;
+ virtual void GetChildDismantleActors_Implementation(TArray<AActor*>& OutChildren) const override;
+ virtual void GetDismantleRefund_Implementation(TArray<FInventoryStack>& Refund,bool NoCost) const override;
+ virtual void Dismantle_Implementation() override;
+};
 UCLASS(Abstract)
 class AHWMachine : public AFGBuildableManufacturer
 {
  GENERATED_BODY()
 public:
+ virtual void ApplyCustomizationData_Native(const FFactoryCustomizationData& Data) override;
  virtual void BeginPlay() override;
+ void InstallSignals();
+ void RefreshSignals();
+ struct FOutletLight {TWeakObjectPtr<USceneComponent> Port; TWeakObjectPtr<class UMaterialInstanceDynamic> Ink; bool On;};
+ TArray<FOutletLight> OutputLights;
+ TMap<FName,FVector> BeltTrimOffsets;
+ TMap<FName,float> BeltTrimScales;
  UFUNCTION() void Received(TSubclassOf<UFGItemDescriptor> Product,int32 Count,UFGInventoryComponent* Source);
  int32 ReadCount(int32 Slot){return FPlatformAtomics::InterlockedExchange(&Counts[Slot],0);}
 protected:
@@ -127,10 +181,54 @@ protected:
  UPROPERTY() TObjectPtr<UFGPowerConnectionComponent> WorksPlug;
 };
 UCLASS(Abstract)
+class AHWFieldStand : public AHWMachine
+{
+ GENERATED_BODY()
+public:
+ virtual void BeginPlay() override;
+ virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+ virtual bool AssignInputAccessIndices(TSubclassOf<UFGRecipe>) override {return true;}
+ virtual bool AssignOutputAccessIndices(TSubclassOf<UFGRecipe>) override {return true;}
+ virtual bool Factory_HasPower() const override {return Drive.Load();}
+ virtual void Factory_ProductionCycleCompleted(float Rate) override;
+ virtual void PreSaveGame_Implementation(int32 Version,int32 GameVersion) override;
+ void Release();
+ FString SlotName() const {return GetName();}
+ friend class UHWWorkshopRemote;
+ FString PlanList(class AFGPlayerController* PC,class AFGCharacterPlayer* Player);
+ void StartNextOrder();
+ bool ChangingOrder=false;
+ UPROPERTY(SaveGame) TArray<TSubclassOf<UFGRecipe>> PendingJobs;
+ UPROPERTY(SaveGame) TArray<int32> PendingAmounts;
+ virtual bool CanProduce_Implementation() const override {return Drive.Load()&&Batches.Load()!=0&&Super::CanProduce_Implementation();}
+ virtual void SetIsProductionPaused(bool Paused) override;
+ UFUNCTION() void ClaimDrive(TSubclassOf<UFGRecipe> Recipe);
+ static bool HasFreeDrive(UWorld* World,int32& Used,int32& Total);
+ void EnsureTrays();
+ static void Reconcile(UWorld* World);
+ virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+ void FitWorkshop(USceneComponent* Frame,const TCHAR* Key);
+ void ToolMotion();
+ FTimerHandle ToolTimer;
+ UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Tools;
+ UFUNCTION() void DisplayDrive();
+ UPROPERTY() TObjectPtr<UStaticMeshComponent> Pack;
+private:
+ UPROPERTY(ReplicatedUsing=DisplayDrive) bool bDriveInstalled=false;
+ void InstallDrive(bool Enabled);
+ UPROPERTY(SaveGame) int32 SavedBatches=-1;
+ UPROPERTY(SaveGame) int32 Slot=-1;
+ TAtomic<int32> Batches{-1};
+ TAtomic<bool> Drive{false};
+};
+UCLASS(Abstract)
 class AHWGenerator : public AFGBuildableGenerator
 {
  GENERATED_BODY()
+public:
+ virtual void ApplyCustomizationData_Native(const FFactoryCustomizationData& Data) override;
 protected:
+ virtual void BeginPlay() override;
  void InitWorks(const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 Length,int32 Width,int32 Height,int32 MW);
  virtual void PostInitializeComponents() override;
  virtual bool CanStartPowerProduction_Implementation() const override {return true;}
@@ -147,6 +245,14 @@ public:
  void Link(const FSteps& Parents){mSchematics=Parents;mRequireAllSchematicsToBePurchased=true;}
 };
 UCLASS()
+class UHWRiftDeliveryGate : public UFGAvailabilityDependency
+{
+ GENERATED_BODY()
+public:
+ int32 Required=0;
+ virtual bool AreDependenciesMet(UObject* Context) const override;
+};
+UCLASS()
 class UHWGrant : public UFGUnlockRecipe
 {
  GENERATED_BODY()
@@ -157,11 +263,49 @@ UCLASS(Abstract)
 class UHWStep : public UFGSchematic
 {
  GENERATED_BODY()
-public:
+public: friend class UHWTree;
  virtual FPrimaryAssetId GetPrimaryAssetId() const override {return FPrimaryAssetId(UFGSchematic::StaticClass()->GetFName(),GetClass()->GetFName());}
  void Setup(const TCHAR* Title,const TCHAR* Details,int32 Tier,const TCHAR* Icon,const FBill& Cost,const FSteps& Parents,const FPlans& Grants,int32 Index);
  FText Brief()const{return mDescription;}
 };
+UCLASS()
+class UHWRiftCommission : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPortableSurvey : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWPlacePortableRift : public UHWPlan
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWBuildPortableRift : public UHWBuilding
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class AHWPortableRift : public AFGBuildable
+{
+ GENERATED_BODY()
+public:
+ AHWPortableRift();
+};
+UCLASS()
+class UHWOutpostCopper : public UHWStep
+{
+ GENERATED_BODY()
+};
+UCLASS()
+class UHWOutpostMinerals : public UHWStep
+{
+ GENERATED_BODY()
+};
+void HWRegisterOutpostOrders(UModContentRegistry* Registry);
 struct FHWNode{UClass* Step;int32 X;int32 Y;TArray<FIntPoint> Parents;};
 UCLASS(Abstract)
 class UHWTree : public UFGResearchTree
@@ -179,10 +323,57 @@ public:
  virtual bool ShouldSave_Implementation() const override {return true;}
  virtual bool NeedTransform_Implementation() override {return false;}
  UPROPERTY(SaveGame) int32 Trials=0;
+ UPROPERTY(SaveGame) int32 Expedition=0;
+ // Older saves with progress but no serialised deck still require migration.
+ UPROPERTY(SaveGame) bool bOutpostPacked=false;
+ bool NeedsOutpost() const {return Expedition==0||bOutpostPacked;}
+ UPROPERTY(SaveGame) bool bRiftStorySent=false;
+ UPROPERTY(SaveGame) bool bOutpostKitIssued=false;
+ UPROPERTY(SaveGame) FVector Site=FVector::ZeroVector;
+ // Older sites were always aligned to the world axes.
+ UPROPERTY(SaveGame) double SiteYaw=0.;
+ FRotator SiteRotation(double Offset=0.) const{return FRotator(0.,SiteYaw+Offset,0.);}
+ FVector SitePoint(const FVector& Local) const{return Site+SiteRotation().RotateVector(Local);}
+ UPROPERTY(SaveGame) TMap<FString,int32> Delivered;
+ UPROPERTY(SaveGame) TObjectPtr<class AFGBuildableStorage> RiftFeed;
+ // Save actor references, leaving fuel, wires and production to the native factories.
+ UPROPERTY(SaveGame) TArray<TObjectPtr<class AFGBuildableGeneratorFuel>> OutpostBurners;
  UPROPERTY(SaveGame) FString LastMessage;
+ AHWLogbook();
+ virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+ UPROPERTY(Replicated,SaveGame) TArray<FString> DriveOwners;
 };
 
 struct FHWSample{int32 Output[6]={};};
+// Stable class-default paths for the three intermediate Rift shipments.
+UCLASS()
+class UHWRiftInstrumentation : public UFGGamePhase { GENERATED_BODY() };
+UCLASS()
+class UHWRiftSync : public UFGGamePhase { GENERATED_BODY() };
+UCLASS()
+class UHWRiftAperture : public UFGGamePhase { GENERATED_BODY() };
+
+// UI owners only. The platform owns the visuals and the save record.
+UCLASS(Transient)
+class AHWOutpostDesk : public AFGBuildableHubTerminal
+{
+ GENERATED_BODY()
+public:
+ virtual bool ShouldSave_Implementation() const override {return false;}
+ virtual bool CanDismantle_Implementation() const override {return false;}
+};
+UCLASS(Transient)
+class AHWRiftDesk : public AFGBuildableSpaceElevator
+{
+ GENERATED_BODY()
+public:
+ virtual bool ShouldSave_Implementation() const override {return false;}
+ virtual bool CanDismantle_Implementation() const override {return false;}
+ virtual bool AddAsRepresentation() override {return false;}
+ virtual bool UpdateRepresentation() override {return false;}
+ virtual void UpgradeTowTruck_Implementation() override;
+};
+
 UCLASS()
 class UHighwaterWorld : public UWorldSubsystem
 {
@@ -201,10 +392,91 @@ private:
  void Sample();
  FString Orders() const;
  void PollKeys();
+ friend class AHWRiftDesk;
+ friend class AHWOutpostPreview;
+ friend bool HWSnapWorkshop(AActor*,const FHitResult&);
+ UPROPERTY(Transient) TMap<TSubclassOf<UFGRecipe>,int32> LandingOrders;
+ double NextOutpostMenu=0.;
+ TSharedPtr<class STextBlock> UseHint;
+ void MaintainOutpostMenu();
+ bool PollPhaseControls(APlayerController* PC,int32& DisplayOrder,bool Walk);
+ void PollSite(APlayerController* PC);
+ void SyncOutpost(APlayerController* PC,bool Preview);
+ bool OpenOutpost(APlayerController* PC,int Desk);
+ bool RiftLaunch=false,SiteUseHeld=false;
+ TWeakObjectPtr<AHWRiftDesk> NativeRift;
+ TWeakObjectPtr<AHWOutpostDesk> NativeHub;
+ UPROPERTY(Transient) TArray<TObjectPtr<UFGGamePhase>> RiftPhases;
+ UPROPERTY(Transient) TArray<FKey> SiteUseKeys;
+ double NativeCheck=0;
+ void BuildSite(int32 Stage,FVector At);
+ void SiteOrder(APlayerController* PC,bool Send,bool Auto=false);
+ double SiteRefresh=0;
+ bool BrowseSite=false;
+ UPROPERTY(Transient) TSubclassOf<UFGSchematic> SideOrder;
+ double MastGround=-70.;
+ double AnchorGround[4]={},PreviousGround[4]={};
+ bool SiteSequence=false,bRiftInstalled=false;
+ int SiteQueued=-1;
+ static double RiftSeconds(int Level){return Level>=6?36.:Level>=4?26.:18.;}
+ int32 ShotIndex=0,ReelFrame=0;
+ double ShotTime=0;
+ TWeakObjectPtr<class ACameraActor> SiteLens;
+ bool SiteHeld=false;
+ int8 ActiveDesk=0;
+ bool DeskOpen=false;
+ float DeskProgress=0;
+ FString DeskText;
+ int32 SiteStage=-1;
+ FString SiteText;
+ int32 VisualOrder=0,PhaseKeyMask=0;
+ friend class AHWOutpostFoundation;
+ void PaintSite(const FFactoryCustomizationData& Swatch);
+ TWeakObjectPtr<AHWOutpostFoundation> Landing;
+ TWeakObjectPtr<AHWOutpostFoundation> Platform;
+ TArray<TWeakObjectPtr<UStaticMeshComponent>> SiteParts;
+ TArray<int32> SiteRows;
+ TSharedPtr<struct FLanceRuntime> Lance;
+ TWeakObjectPtr<UMaterialInstanceDynamic> SitePaint;
+ UPROPERTY(Transient) TObjectPtr<UStaticMesh> LegacySphere;
+ UPROPERTY(Transient) TObjectPtr<UClass> SphereKind;
+ TSet<TWeakObjectPtr<AActor>> WildSpheres;
+ bool SphereRefreshQueued=false;
+ void RefreshSpheres();
+ TWeakObjectPtr<class UPointLightComponent> SiteLight;
+ TWeakObjectPtr<UStaticMeshComponent> SiteRay,SiteBurst;
+ struct FSiteEmber { FVector Origin,Velocity; double Birth=-100.; float Width=1.f; };
+ TArray<FSiteEmber> HotMetal;
+ TWeakObjectPtr<class UInstancedStaticMeshComponent> SiteSpray[2];
+ TWeakObjectPtr<class UPointLightComponent> WeldLight;
+ double LastWeld=-100.;
+ int32 WeldCursor=0;
+ void UpdateWelds(double Now,const FVector* Points,int32 Count,double Size);
+ void CommissionSphere(AActor* A);
+ void PrepareSpheres();
+ void MoveSite(double Now);
+ double SitePulse=-100.,SiteDeploy=-100.,SiteLastUpdate=-100.;
+ UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> WellFinish;
+ UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> NeckFinish;
+ UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> TowerFinish;
+ int SiteFrom=0,SiteNext=0;
+ double SiteFoldSeconds=3.6;
+ void BeginSiteMotion(int NextTier);
+ int SiteRift=0;
+ bool SiteRested=false;
+ void PollWorkshop(APlayerController* PC);
+ bool WorkshopHeld=false,WorkshopOpen=false,BeltHeld=false;
+ double ReadWorkshopAt=0;
+ FString WorkshopDisplay;
  void Dispatch();
+ void UnlockChime();
+ int32 LastInduction=-1;
+ bool LandingSpoken=false,KitSpoken=false;
  void Silence();
  int32 CheckRadio();
- FTimerHandle MeterTimer,KeyTimer;
+ TSharedPtr<struct FStreamableHandle> SiteStream;
+ void AnimateSite();
+ FTimerHandle MeterTimer,KeyTimer,RigTimer;
  TWeakObjectPtr<AHWLogbook> Book;
  FHWSample History[120],Rolling;
  int32 Cursor=0,Elapsed=0;
@@ -220,7 +492,9 @@ private:
  bool bReady=false;
  bool bMeter=false;
  TSharedPtr<class SWidget> Overlay;
- TSharedPtr<class SHWConsole> Panel,Board,Receiver;
+ TSharedPtr<class SOverlay> RouteRows;
+ FString LastRowKey;
+ TSharedPtr<class SHWConsole> Panel,Board,Receiver,SiteDesk;
  FString Notice;
  double NoticeEnds=0;
  double NoticeDuration=1;

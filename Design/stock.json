@@ -2,16 +2,16 @@
   {
     "kind": "schematic",
     "id": "Schematic_StartingRecipes_C",
-    "title": "Starting Blueprints",
+    "title": "Landing kit",
     "path": "/Game/FactoryGame/Schematics/Schematic_StartingRecipes.Schematic_StartingRecipes_C",
     "grant": "Hub0",
     "icon": "Siderite",
-    "text": "Unlocks Ore Crusher, Smelting Furnace, Rolling Mill, Machining Center, Mechanical Assembler, Crushed Siderite."
+    "text": "Place the Outpost on clear ground with the Build Gun under Production, Field Workshop."
   },
   {
     "kind": "schematic",
     "id": "Schematic_1-1_C",
-    "title": "Base Building",
+    "title": "Outpost 4 / Structural deck",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_1-1.Schematic_1-1_C",
     "i": {
       "Sheet": 30,
@@ -20,12 +20,12 @@
     },
     "grant": "Hub2",
     "icon": "Channel",
-    "text": "Unlocks Iron Tube, Machine Casing, Spring, Wire Mesh, Check Valve, Lift Pump."
+    "text": "Roll channels and crush chalk for the concrete crew. Lay out foundations before setting the first row of machines. Unlocks Iron Tube, Machine Casing, Spring, Wire Mesh, Check Valve, Lift Pump."
   },
   {
     "kind": "schematic",
     "id": "Schematic_1-2_C",
-    "title": "Logistics",
+    "title": "Outpost 3 / Mechanical handling",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_1-2.Schematic_1-2_C",
     "i": {
       "Sheet": 40,
@@ -34,12 +34,12 @@
     },
     "grant": "Hub1",
     "icon": "Gear",
-    "text": "Unlocks Ore Separator, Support Frame, Cable Drum, Punched Strip, Cold-Headed Rivets, Punching Remelt."
+    "text": "Put a belt between the crusher and the furnace. The new separator also recovers heavy sand from screenings. Unlocks the Ore Separator, Support Frame, Cable Drum and Punched Strip. Dry Siderite Screening produces 60 crushed siderite and 20 screenings per minute."
   },
   {
     "kind": "schematic",
     "id": "Schematic_1-3_C",
-    "title": "Field Research",
+    "title": "Outpost 4 / Sample laboratory",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_1-3.Schematic_1-3_C",
     "i": {
       "Core": 3,
@@ -48,13 +48,13 @@
       "Rivets": 24
     },
     "icon": "Core",
-    "text": "Unlocks Quartz Sand, Refined Sulfur, Caterium Concentrate, SAM Concentrate, Mount a Polished Section.",
+    "text": "Bring a cut core. The MAM can compare polished sections with samples from a copper seam. Unlocks Quartz Sand, Refined Sulfur, Caterium Concentrate, SAM Concentrate, Mount a Polished Section.",
     "grant": "Hub11"
   },
   {
     "kind": "schematic",
     "id": "Schematic_2-1_C",
-    "title": "Part Assembly",
+    "title": "Outpost 4 / Assembly line",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_2-1.Schematic_2-1_C",
     "i": {
       "Trestle": 6,
@@ -64,12 +64,12 @@
     },
     "grant": "Hub3",
     "icon": "Jig",
-    "text": "Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
+    "text": "Use a jig to keep repeated drilling operations aligned. Fit the first pump and commission the mechanical shop. Unlocks Pump Kit, Gusseted Support, Wire Springs, Stamped Machine Casing, Turbine Cartridge, Indexing Jig."
   },
   {
     "kind": "schematic",
     "id": "Schematic_2-2_C",
-    "title": "Obstacle Clearing",
+    "title": "Outpost / Clearing Detail",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_2-2.Schematic_2-2_C",
     "i": {
       "Desc_IronScrew_C": 40,
@@ -82,7 +82,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_2-5_C",
-    "title": "Resource Sink Bonus Program",
+    "title": "Outpost / Surplus Depot",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_2-5.Schematic_2-5_C",
     "i": {
       "Desc_Cement_C": 80,
@@ -96,7 +96,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_3-2_C",
-    "title": "Logistics Mk.2",
+    "title": "Outpost 4 / Powered conveyors",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-2.Schematic_3-2_C",
     "i": {
       "Desc_IronPlateReinforced_C": 20,
@@ -104,13 +104,13 @@
       "Channel": 30
     },
     "icon": "Drum",
-    "text": "Unlocks Mine Head, Siderite Extraction, Chalcopyrite Extraction, Chalk Extraction, Bituminous Coal Extraction.",
+    "text": "Build drives and frames for the next belt speed. Unlocks Mine Head blueprints. Build with steel and bearings after Basic Steel Production. Supply water from Coal Power and keep both outputs clear.",
     "grant": "Hub14"
   },
   {
     "kind": "schematic",
     "id": "Schematic_3-1_C",
-    "title": "Coal Power",
+    "title": "Outpost 5 / Steam plant",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-1.Schematic_3-1_C",
     "i": {
       "Desc_Rotor_C": 20,
@@ -119,13 +119,13 @@
       "Cable": 60
     },
     "icon": "Sump pack",
-    "text": "Unlocks Water-Tube Boiler, Steam Turbine, Coal Screening, Coal Firing, Mixed Coke Firing, Steam Expansion.",
+    "text": "Prime the coal supply with graded bituminous coal. Keep water flowing while the first fuel arrives. Unlocks Water-Tube Boiler, Steam Turbine, Coal Screening, Coal Firing, Mixed Coke Firing, Steam Expansion.",
     "grant": "Hub12"
   },
   {
     "kind": "schematic",
     "id": "Schematic_3-4_C",
-    "title": "Basic Steel Production",
+    "title": "Outpost 5 / Ironworks",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-4.Schematic_3-4_C",
     "i": {
       "Desc_ModularFrame_C": 20,
@@ -136,12 +136,12 @@
     },
     "grant": "Hub4",
     "icon": "Liner",
-    "text": "Unlocks Alloy Furnace, Rotary Kiln, Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot."
+    "text": "Protect the kiln with fired liners. Flux and grit also give the copper line a use for siderite screenings. Unlocks Ore Washer, Tin from Heavy Sand, Siderite and Cassiterite Separation, Tin Ingot, Iron Billet (Concentrate), Bronze Ingot. Siderite Classification increases recovery to 70 crushed siderite per minute."
   },
   {
     "kind": "schematic",
     "id": "Schematic_3-3_C",
-    "title": "Vehicular Transport",
+    "title": "Outpost 6 / Freight handling",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_3-3.Schematic_3-3_C",
     "i": {
       "Desc_ModularFrame_C": 15,
@@ -149,13 +149,13 @@
       "Desc_Rotor_C": 25
     },
     "icon": "Cable hoist",
-    "text": "Unlocks Ropeway Terminal, Cable Sheave, Winding Rope, Siderite - Loading, Siderite - Receiving, Chalcopyrite - Loading.",
+    "text": "Send heavy parts to an outlying mine. Bring back graded mineral loads. Unlocks Ropeway Terminal, Cable Sheave, Winding Rope, Siderite - Loading, Siderite - Receiving, Chalcopyrite - Loading.",
     "grant": "Hub13"
   },
   {
     "kind": "schematic",
     "id": "Schematic_4-1_C",
-    "title": "Advanced Steel Production",
+    "title": "Outpost 6 / Heavy rolling",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-1.Schematic_4-1_C",
     "i": {
       "Desc_SteelPipe_C": 60,
@@ -166,12 +166,12 @@
     },
     "grant": "Hub5",
     "icon": "Bearing set",
-    "text": "Unlocks Wind Turbine Mk.1, Field Winding, Speed Governor, Powered Winch, Crush Washer, Fibre Gland Packing."
+    "text": "Smelt tin from sand and alloy it with copper. Machine the races before assembling the bearings. Unlocks Wind Turbine Mk.1, Field Winding, Speed Governor, Powered Winch, Crush Washer, Fibre Gland Packing."
   },
   {
     "kind": "schematic",
     "id": "Schematic_4-3_C",
-    "title": "Expanded Power Infrastructure",
+    "title": "Outpost / Grid Protection",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-3.Schematic_4-3_C",
     "i": {
       "Desc_SteelPlateReinforced_C": 20,
@@ -185,7 +185,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_4-4_C",
-    "title": "Hypertubes",
+    "title": "Outpost / Pneumatic Transit",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-4.Schematic_4-4_C",
     "i": {
       "Desc_SteelPipe_C": 70,
@@ -198,7 +198,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_4-5_C",
-    "title": "FICSIT Blueprints",
+    "title": "Outpost / Jig Shop",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_4-5.Schematic_4-5_C",
     "i": {
       "Desc_ModularFrame_C": 32,
@@ -213,7 +213,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_5-3_C",
-    "title": "Logistics Mk.3",
+    "title": "Outpost / Steel Beltways",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-3.Schematic_5-3_C",
     "i": {
       "Desc_SteelPlate_C": 100,
@@ -226,7 +226,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_5-1_C",
-    "title": "Oil Processing",
+    "title": "Outpost 7 / Chemical works",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-1.Schematic_5-1_C",
     "i": {
       "Desc_Motor_C": 30,
@@ -239,12 +239,12 @@
     },
     "grant": "Hub6",
     "icon": "Manifold",
-    "text": "Unlocks Solvent Still, Industrial Mixer, Precision Assembler, Hydraulic Press, Settling Tank, Feed Heater."
+    "text": "Settle the crude, recover heat and feed the column. Reserve space for both fractions. Unlocks Solvent Still, Precision Assembler, Settling Tank, Feed Heater, Fractionating Column, Process Reactor."
   },
   {
     "kind": "schematic",
     "id": "Schematic_5-4_C",
-    "title": "Fluid Packaging",
+    "title": "Outpost 7 / Fluid handling",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-4.Schematic_5-4_C",
     "i": {
       "Desc_Plastic_C": 160,
@@ -252,13 +252,13 @@
       "Valve chest": 10
     },
     "icon": "Casing",
-    "text": "Unlocks Filling Station.",
+    "text": "Fill and empty drums at opposite ends of a freight line. Allow space for the return belt. Unlocks Filling Station.",
     "grant": "Hub15"
   },
   {
     "kind": "schematic",
     "id": "Schematic_5-2_C",
-    "title": "Industrial Manufacturing",
+    "title": "Outpost 8 / Heavy industry",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-2.Schematic_5-2_C",
     "i": {
       "Desc_ModularFrame_C": 60,
@@ -269,12 +269,12 @@
     },
     "grant": "Hub7",
     "icon": "Rack",
-    "text": "Unlocks Assembly Gantry, Paper Mill, Pressure Plate, Safety Relay, Compressor, Mineral Pulp."
+    "text": "Interlock the gantry drives and plumb the manifold before lifting heavy frames. Unlocks Paper Mill, Pressure Plate, Safety Relay, Compressor, Mineral Pulp, Cardstock."
   },
   {
     "kind": "schematic",
     "id": "Schematic_5-5_C",
-    "title": "Petroleum Power",
+    "title": "Outpost / Fuel Manifolds",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_5-5.Schematic_5-5_C",
     "i": {
       "Desc_Motor_C": 40,
@@ -288,7 +288,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-1_C",
-    "title": "Logistics Mk.4",
+    "title": "Outpost / Governor Drives",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-1.Schematic_6-1_C",
     "i": {
       "Desc_SteelPlateReinforced_C": 50,
@@ -301,7 +301,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-3_C",
-    "title": "Monorail Train Technology",
+    "title": "Outpost / Rope and Rail",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-3.Schematic_6-3_C",
     "i": {
       "Desc_Motor_C": 60,
@@ -317,7 +317,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-5_C",
-    "title": "Pipeline Engineering Mk.2",
+    "title": "Outpost / Pressure Mains",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-5.Schematic_6-5_C",
     "i": {
       "Desc_Plastic_C": 120,
@@ -330,7 +330,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-7_C",
-    "title": "Railway Signalling",
+    "title": "Outpost / Block Signals",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-7.Schematic_6-7_C",
     "i": {
       "Desc_Computer_C": 20,
@@ -344,7 +344,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_6-6_C",
-    "title": "FICSIT Blueprints Mk.2",
+    "title": "Outpost / Drawing Office",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_6-6.Schematic_6-6_C",
     "i": {
       "Desc_Computer_C": 24,
@@ -357,7 +357,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_7-1_C",
-    "title": "Bauxite Refinement",
+    "title": "Outpost 9 / Alloy casting",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-1.Schematic_7-1_C",
     "i": {
       "Desc_Computer_C": 30,
@@ -368,12 +368,12 @@
     },
     "grant": "Hub8",
     "icon": "Laterite",
-    "text": "Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation."
+    "text": "Screen laterite into bauxite and grit. Route the grit back to the kiln and wash the bauxite separately. Unlocks Induction Furnace, Continuous Caster, Induction Ring, Molten Iron, Iron Billet (Continuous Casting), Resin Distillation. Screen laterite in the Ore Separator for washed laterite and silica grit."
   },
   {
     "kind": "schematic",
     "id": "Schematic_7-2_C",
-    "title": "Logistics Mk.5",
+    "title": "Outpost / Lightweight Conveyors",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-2.Schematic_7-2_C",
     "i": {
       "Desc_AluminumPlate_C": 150,
@@ -386,7 +386,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_7-5_C",
-    "title": "Control System Development",
+    "title": "Outpost / Optical Controls",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-5.Schematic_7-5_C",
     "i": {
       "Desc_AluminumCasing_C": 100,
@@ -401,7 +401,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_7-4_C",
-    "title": "Aeronautical Engineering",
+    "title": "Outpost / Flight Instruments",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_7-4.Schematic_7-4_C",
     "i": {
       "Desc_ModularFrameLightweight_C": 24,
@@ -415,7 +415,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_8-2_C",
-    "title": "Advanced Aluminum Production",
+    "title": "Outpost 9 / Precision works",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-2.Schematic_8-2_C",
     "i": {
       "Desc_ModularFrameLightweight_C": 32,
@@ -425,12 +425,12 @@
     },
     "grant": "Hub9",
     "icon": "Jacket",
-    "text": "Unlocks Wind Turbine Mk.2, Cold Head, Line Condenser, Switched AI Limiter, High-Speed Relay Connector, Calibrated Radio Control Unit."
+    "text": "Fit a cooling jacket around the hot end. Keep the return circuit clear. Unlocks Wind Turbine Mk.2, Cold Head, Line Condenser, Switched AI Limiter, High-Speed Relay Connector, Calibrated Radio Control Unit."
   },
   {
     "kind": "schematic",
     "id": "Schematic_8-1_C",
-    "title": "Nuclear Power",
+    "title": "Outpost 10 / Power conversion",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-1.Schematic_8-1_C",
     "i": {
       "Desc_ComputerSuper_C": 24,
@@ -439,13 +439,13 @@
       "Trip relay": 60
     },
     "icon": "Veinstone",
-    "text": "Unlocks Uranium Concentrate.",
+    "text": "Separate uraninite with water. Keep the ore line shielded and provide a route for the residue. Unlocks Uranium Concentrate.",
     "grant": "Hub16"
   },
   {
     "kind": "schematic",
     "id": "Schematic_8-4_C",
-    "title": "Leading-Edge Production",
+    "title": "Outpost / Cryogenic Works",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-4.Schematic_8-4_C",
     "i": {
       "Desc_ModularFrameFused_C": 20,
@@ -458,7 +458,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_8-5_C",
-    "title": "Particle Enrichment",
+    "title": "Outpost / Beam Cooling",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_8-5.Schematic_8-5_C",
     "i": {
       "Desc_MotorLightweight_C": 20,
@@ -471,7 +471,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_9-1_C",
-    "title": "Matter Conversion",
+    "title": "Outpost 11 / Matter processing",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-1.Schematic_9-1_C",
     "i": {
       "Desc_ModularFrameFused_C": 32,
@@ -481,12 +481,12 @@
     },
     "grant": "Hub10",
     "icon": "Mirror",
-    "text": "Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound."
+    "text": "Align the optics and supply the final process cells with power and cooling. Unlocks Matter Separator, Quantum Imprinter, Caustic Alumina Recovery, Aluminium-Copper Alloy, Slewing Ring, Potting Compound."
   },
   {
     "kind": "schematic",
     "id": "Schematic_9-2_C",
-    "title": "Quantum Encoding",
+    "title": "Outpost 12 / Control core",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-2.Schematic_9-2_C",
     "i": {
       "Desc_TimeCrystal_C": 24,
@@ -496,13 +496,13 @@
       "Rack": 8
     },
     "icon": "Servo drive",
-    "text": "Unlocks Printed Servo Board, Servo Turbo Motor, Photolithographic Servo Board.",
+    "text": "Mount the servo drives alongside the timing lattice. Unlocks Printed Servo Board, Servo Turbo Motor, Photolithographic Servo Board.",
     "grant": "Hub17"
   },
   {
     "kind": "schematic",
     "id": "Schematic_9-3_C",
-    "title": "FICSIT Blueprints Mk.3",
+    "title": "Outpost / Master Patterns",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-3.Schematic_9-3_C",
     "i": {
       "Desc_TemporalProcessor_C": 20,
@@ -515,7 +515,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_9-4_C",
-    "title": "Spatial Energy Regulation",
+    "title": "Outpost / Phase Alignment",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-4.Schematic_9-4_C",
     "i": {
       "Desc_QuantumOscillator_C": 24,
@@ -528,7 +528,7 @@
   {
     "kind": "schematic",
     "id": "Schematic_9-5_C",
-    "title": "Peak Efficiency",
+    "title": "Outpost / Final Calibration",
     "path": "/Game/FactoryGame/Schematics/Progression/Schematic_9-5.Schematic_9-5_C",
     "i": {
       "Desc_FicsiteMesh_C": 250,
@@ -545,11 +545,12 @@
     "path": "/Game/FactoryGame/Recipes/Smelter/Recipe_IngotIron.Recipe_IngotIron_C",
     "build": false,
     "i": {
-      "Crush": 1
+      "Crush": 3
     },
     "o": {
-      "Iron": 1
-    }
+      "Iron": 2
+    },
+    "s": 3
   },
   {
     "kind": "recipe",
@@ -1329,7 +1330,7 @@
       "Sight pack": 2,
       "Desc_ModularFrameLightweight_C": 1,
       "Desc_AluminumPlate_C": 8,
-      "BP_ItemDescriptorPortableMiner_C": 1
+      "Jig": 1
     }
   },
   {
@@ -7834,7 +7835,7 @@
       "Sheet": 16,
       "Cable": 25
     },
-    "title": "Jump Pads",
+    "title": "Outpost / Spring Launchers",
     "icon": "Spring",
     "text": "Wind the springs and fit the stops before connecting the launch pads."
   },
@@ -7847,7 +7848,7 @@
       "Spindle": 20,
       "Wire": 80
     },
-    "title": "Enhanced Asset Security",
+    "title": "Outpost / Secured Stores",
     "icon": "Jig",
     "text": "Drill matching locks for remote inventory access."
   },
@@ -7860,7 +7861,7 @@
       "Loom": 8,
       "Desc_Motor_C": 16
     },
-    "title": "Jetpack",
+    "title": "Outpost / Personal Thrusters",
     "icon": "Manifold",
     "text": "Fit a compact fuel manifold and test the harness."
   },
@@ -7873,7 +7874,7 @@
       "Gauze": 60,
       "Desc_AluminumCasing_C": 32
     },
-    "title": "Hazmat Suit",
+    "title": "Outpost / Sealed Workwear",
     "icon": "Liner",
     "text": "Prepare insulation and fine filters before handling uraninite."
   },
@@ -7886,7 +7887,7 @@
       "Desc_AluminumPlate_C": 60,
       "Desc_Computer_C": 20
     },
-    "title": "Hoverpack",
+    "title": "Outpost / Lift Controls",
     "icon": "Rack",
     "text": "Fit a local regulator to the aerial work platform."
   },
@@ -7895,74 +7896,75 @@
     "id": "Schematic_Tutorial1_C",
     "path": "/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1.Schematic_Tutorial1_C",
     "i": {
-      "Crush": 6
+      "Siderite": 4
     },
-    "title": "HUB Upgrade 1",
+    "title": "Sample preparation",
     "icon": "Crush",
-    "text": "Deliver the requested parts to the HUB to complete this upgrade."
+    "text": "Place a Field Drill beside a siderite deposit. Collect the ore for the sample crusher upgrade.",
+    "grant": "Hub20"
   },
   {
     "kind": "schematic",
     "id": "Schematic_Tutorial1_5_C",
     "path": "/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial1_5.Schematic_Tutorial1_5_C",
     "i": {
-      "Sheet": 4,
-      "Rivets": 8
+      "Crush": 6
     },
-    "title": "HUB Upgrade 2",
-    "icon": "Sheet",
-    "text": "Deliver the requested parts to the HUB to complete this upgrade."
+    "title": "First heat",
+    "icon": "Iron",
+    "text": "Set the Sample Crusher to Crushed Siderite. Run two batches to unlock the Crucible Furnace.",
+    "grant": "Hub18"
   },
   {
     "kind": "schematic",
     "id": "Schematic_Tutorial2_C",
     "path": "/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial2.Schematic_Tutorial2_C",
     "i": {
-      "Spindle": 4,
-      "Wire": 12
+      "Iron": 4
     },
-    "title": "HUB Upgrade 3",
+    "title": "Press tooling",
     "icon": "Spindle",
-    "text": "Deliver the requested parts to the HUB to complete this upgrade."
+    "text": "Smelt six Crushed Siderite in the Crucible Furnace to make the billets for the Workshop Press.",
+    "grant": "Hub19"
   },
   {
     "kind": "schematic",
     "id": "Schematic_Tutorial3_C",
     "path": "/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial3.Schematic_Tutorial3_C",
     "i": {
-      "Gear": 4,
-      "Sheet": 8,
-      "Cable": 6
+      "Sheet": 4,
+      "Rivets": 8
     },
-    "title": "HUB Upgrade 4",
-    "icon": "Gear",
-    "text": "Deliver the requested parts to the HUB to complete this upgrade."
+    "title": "Copper service",
+    "icon": "Sheet",
+    "text": "Use the Workshop Press. Roll six iron billets into sheet and press two more into rivets.",
+    "grant": "Hub21"
   },
   {
     "kind": "schematic",
     "id": "Schematic_Tutorial4_C",
     "path": "/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial4.Schematic_Tutorial4_C",
     "i": {
-      "Channel": 6,
-      "Desc_Cement_C": 10,
-      "Cable": 8
+      "Spindle": 4,
+      "Wire": 12
     },
-    "title": "HUB Upgrade 5",
-    "icon": "Channel",
-    "text": "Deliver the requested parts to the HUB to complete this upgrade."
+    "title": "Mineral preparation",
+    "icon": "Gear",
+    "text": "Press iron billets into spindles. Crush and smelt chalcopyrite, then press the copper into rod and draw wire.",
+    "grant": "Hub22"
   },
   {
     "kind": "schematic",
     "id": "Schematic_Tutorial5_C",
     "path": "/Game/FactoryGame/Schematics/Tutorial/Schematic_Tutorial5.Schematic_Tutorial5_C",
     "i": {
-      "Core": 4,
-      "Sheet": 16,
-      "Gear": 8,
-      "Wire": 30
+      "Gear": 4,
+      "Desc_Cement_C": 10,
+      "Cable": 8
     },
-    "title": "HUB Upgrade 6",
-    "icon": "Core",
-    "text": "Deliver the requested parts to the HUB to complete this upgrade."
+    "title": "Factory floor",
+    "icon": "Channel",
+    "text": "Crush chalk and press the meal into concrete. Press iron billets into gears and wire into cable.",
+    "grant": "Hub23"
   }
 ]

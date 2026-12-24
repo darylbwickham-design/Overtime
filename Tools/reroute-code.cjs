@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict');
 
 // Called after the stock cost/unlock batch. Only the machine slot of an
-// existing recipe changes. Its class, purchase, hard drive and manual slots
-// stay intact. Derive build grants from this installation's actual export.
+// existing recipe changes along with its optional Craft Bench slot.
+// Preserve the class and all purchases, hard drive and Equipment Workshop grants.
 module.exports=function routing({redirects=[],retire=[],buildings}){
  if(!redirects.length&&!retire.length)return '';
  const {plans,steps}=require('./database.cjs');
@@ -21,7 +21,11 @@ module.exports=function routing({redirects=[],retire=[],buildings}){
   assert(/^Build_\w+_C$/.test(r.from)&&plan.at.includes(r.from),'Missing producer '+r.id);
   assert(/^[A-Za-z][A-Za-z0-9_]*$/.test(r.to)&&typeof r.to==='string','Invalid destination '+r.id);
   if(buildings)assert(buildings.some(b=>b.id===r.to&&b.ports[0]>0),'Unknown factory '+r.to);
-  routes.push('{'+lit(r.path)+','+lit(r.from)+',AHWPlant'+r.to+'::StaticClass()}');
+  const migrate=!!(r.workshop||r.fieldOrder);
+  assert.equal(plan.at.includes('BP_WorkBenchComponent_C'),migrate,r.id);
+  if(r.workshop)assert(buildings.some(b=>b.field&&b.id===r.workshop));
+  const field=r.workshop?'AHWPlant'+r.workshop+'::StaticClass()':'nullptr';
+  routes.push('{'+lit(r.path)+','+lit(r.from)+',AHWPlant'+r.to+'::StaticClass()'+(migrate?',true,'+field:'')+'}');
  }
  for(const r of retire){
   const plan=check(r,true);

@@ -1,0 +1,5 @@
+{
+ "20":{"Viewport":8,"Rack":4,"Sightpack":10,"Heatstack":8,"Coldhead":4,"ServiceKit":8},
+ "24":{"Mirror":12,"BackingPump":4,"Prism":6,"Servoboard":8,"Linecondenser":3,"CellStack":6},
+ "26":{"Spectrometer":6,"Assay":24,"Slewframe":3,"Skyrudder":4,"Interferometer":4,"Servodrive":6,"Cloudlouvre":2}
+}

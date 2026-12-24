@@ -4,10 +4,12 @@
 #include "Works.h"
 #include "Engine/World.h"
 #include "FGRecipeManager.h"
+#include "FGSchematicManager.h"
 #include "Unlocks/FGUnlock.h"
 #include "UObject/StrongObjectPtr.h"
 #include "UObject/UnrealType.h"
 
+extern void HWRestoreCards();
 namespace HWFoundations
 {
  static bool Equal(const FBill& A, const FBill& B)
@@ -163,6 +165,8 @@ namespace HWFoundations
   const TCHAR* Path;
   const TCHAR* Source;
   UClass* Destination;
+  bool MoveBench = false;
+  UClass* Workshop = nullptr;
  };
 
  struct FRecipeRoute
@@ -198,6 +202,19 @@ namespace HWFoundations
    {
     if (!Next->IsChildOf(AHWMachine::StaticClass()) || Next->HasAnyClassFlags(CLASS_Abstract)) return TEXT("factory");
     After[Slot] = TSoftClassPtr<UObject>(Next);
+    if (Definition.MoveBench)
+    {
+     const int32 Bench = After.IndexOfByPredicate([](const TSoftClassPtr<UObject>& P){
+      return P.GetAssetName() == TEXT("BP_WorkBenchComponent_C");
+     });
+     if (Bench == INDEX_NONE) return TEXT("missing Craft Bench");
+     if (Definition.Workshop)
+     {
+      if (!Definition.Workshop->IsChildOf(AHWFieldStand::StaticClass())) return TEXT("field station");
+      After[Bench] = TSoftClassPtr<UObject>(Definition.Workshop);
+     }
+     else After.RemoveAt(Bench); // An existing, separately timed order covers this job.
+    }
    }
    else
    {
@@ -211,6 +228,10 @@ namespace HWFoundations
   {
    if (*Field != After) return false;
    if (!Definition.Destination) return !UFGRecipe::HasAnyProducers(Target);
+   if (Definition.MoveBench && After.ContainsByPredicate([](const TSoftClassPtr<UObject>& P){
+    return P.GetAssetName() == TEXT("BP_WorkBenchComponent_C");
+   })) return false;
+   if (Definition.Workshop && !UFGRecipe::IsProducedIn(Target, Definition.Workshop)) return false;
    return UFGRecipe::IsProducedIn(Target, Definition.Destination);
   }
  };
@@ -236,7 +257,8 @@ namespace HWFoundations
    for (int32 I = 0; I < Plans.Num(); ++I)
    {
     const auto& Row = Recipes[I].Definition;
-    if (Row.Destination != Plans[I].Destination || FCString::Strcmp(Row.Path, Plans[I].Path) != 0 ||
+    if (Row.MoveBench != Plans[I].MoveBench || Row.Workshop != Plans[I].Workshop ||
+        Row.Destination != Plans[I].Destination || FCString::Strcmp(Row.Path, Plans[I].Path) != 0 ||
         FCString::Strcmp(Row.Source, Plans[I].Source) != 0) return false;
    }
    for (int32 I = 0; I < Sources.Num(); ++I)
@@ -393,6 +415,7 @@ namespace HWFoundations
 
   void Restore()
   {
+   HWRestoreCards();
    Routes.Restore();
    for (const auto& Change : Changes) Change.Restore();
    Changes.Reset();
@@ -408,6 +431,35 @@ namespace HWFoundations
    Active.Restore();
   }
 
+  // Older worlds can retain the standalone bench plan and omit orders that
+  // moved to a previously purchased tutorial reward. Never buy a milestone
+  // or remove an existing building as part of this repair.
+  void SyncWorkshop(UWorld* World) const
+  {
+   auto* Recipes = AFGRecipeManager::Get(World);
+   auto* Milestones = AFGSchematicManager::Get(World);
+   if (!Recipes || !Recipes->HasAuthority() || !Milestones) return;
+   FPlans Withdraw, RestoreOrders;
+   for (UClass* Plan : Routes.Retired)
+    if (Plan->GetFName() == TEXT("Recipe_WorkBench_C") && Recipes->IsRecipeAvailable(Plan))
+     Withdraw.Add(Plan);
+   for (const auto& Change : Changes)
+   {
+    if (!Change.Grant || !Milestones->IsSchematicPurchased(Change.Target)) continue;
+    for (UFGUnlock* Reward : Change.Added)
+     if (auto* Grant = Cast<UFGUnlockRecipe>(Reward))
+      for (const auto& Plan : Grant->GetRecipesToUnlock())
+      {
+       if (!Plan || Recipes->IsRecipeAvailable(Plan)) continue;
+       for (auto Maker : UFGRecipe::GetProducedIn(Plan))
+        if (Maker && Maker->IsChildOf(AHWFieldStand::StaticClass()))
+         RestoreOrders.AddUnique(Plan);
+      }
+   }
+   if (!Withdraw.IsEmpty()) Recipes->RemoveAvailableRecipes(Withdraw);
+   if (!RestoreOrders.IsEmpty()) Recipes->AddAvailableRecipes(RestoreOrders);
+  }
+
   void Join(UWorld* World)
   {
    if (Worlds.Contains(World)) return;
@@ -418,6 +470,7 @@ namespace HWFoundations
     const auto& Active = FSession::Get();
     if (Active.Worlds.Contains(World))
     {
+     Active.SyncWorkshop(World);
      Active.Check(TEXT("BeginPlay"));
      Active.Routes.Check(TEXT("BeginPlay"), World);
     }

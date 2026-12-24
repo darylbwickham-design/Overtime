@@ -227,4 +227,26 @@ module.exports=(work,stock)=>{
   cyl([514,0,343],72,11,6,Z,36,0,1);
   place([514,0,0],Z,0,()=>slugs(313.5,26,4,.75));
  },41,358,t=>stroke(t,.581,.637)+22/41*strike(t)-(1+22/41)*stroke(t,.691,.766));
+ // A comb die divides the cut strip into parallel bars under the closing tool.
+ // The exchange is hidden only while the die covers the entire blank.
+ const bars=['DPMI04','DPMI12'];
+ equipment('Slitting bolster',bars,()=>{
+  box(514,0,246,148,206,114,2,6);
+  for(let j=-5;j<=5;j++)box(514,j*17,305,148,15,7,4,1)
+ });
+ const shearStroke=t=>hold(t,.575,.637,.723,.781);
+ ram('Slitting comb',bars,()=>{
+  box(514,0,329,154,202,26,2,3);
+  for(let j=-5;j<=5;j++)box(514,j*17,315,148,15,5,4,1);
+  for(const d of sides)box(514,d*100,314,154,7,27,6,1)
+ },42,342,shearStroke);
+ part('Bar blank',bars,()=>box(0,0,0,146,184,5,3,1),t=>t<.671?follow(t):off);
+ for(const [id,ribbed] of [['DPMI04',false],['DPMI12',true]]){
+  part(ribbed?'Deformed reinforcing bars':'Round bars',[id],()=>{
+   for(let j=-5;j<=5;j++){
+    cyl([0,j*17,0],5.1,146,3,X,12);
+    if(ribbed)for(let i=-6;i<=6;i++)cyl([i*11,j*17,0],6.2,2,2,X,10)
+   }
+  },t=>t<.671?off:follow(t,2.6))
+ }
 }

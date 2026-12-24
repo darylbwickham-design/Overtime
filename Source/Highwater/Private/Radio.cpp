@@ -1,6 +1,7 @@
 #include "Works.h"
 #include "RopeBase.h"
 #include "Audio.h"
+#include "AkAudioEvent.h"
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "FGGameUserSettings.h"
@@ -21,6 +22,7 @@ namespace HWSpeech
  struct FLine{const TCHAR* Name;const TCHAR* Caption;float Duration;};
  const FLine Table[]={
  #include "WorksVoice.inl"
+ #include "ExpeditionVoice.inl"
  };
  const FLine* Find(const FString& Key)
  {
@@ -30,9 +32,11 @@ namespace HWSpeech
  float Volume()
  {
   auto Settings=UFGGameUserSettings::GetOptionInterface();
-  if(!Settings)return 1.f;
+  // Matched to the landing VO through the game mixer. Preserve a true zero.
+  constexpr float Trim=1.70f;
+  if(!Settings)return Trim;
   auto Value=[&Settings](const TCHAR* Key){return FMath::Clamp(Settings->GetOptionValueTyped<float>(Key,1.f),0.f,1.f);};
-  return Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
+  return Trim*Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
  }
  USoundWaveProcedural* Read(const FLine& Line)
  {
@@ -46,9 +50,14 @@ namespace HWSpeech
   if(!Info.ReadWaveInfo(Bytes.GetData(),Bytes.Num())||*Info.pFormatTag!=FWaveModInfo::WAVE_INFO_FORMAT_PCM||
     *Info.pChannels!=1||*Info.pSamplesPerSec!=24000||*Info.pBitsPerSample!=16||
     Info.SampleDataStart<Bytes.GetData()||Info.SampleDataEnd>Bytes.GetData()+Bytes.Num()||
-    Info.SampleDataSize%2||FMath::Abs(Info.SampleDataSize/48000.f-Line.Duration)>.005f)return nullptr;
+    Info.SampleDataSize%2)return nullptr;
+  // Steam intercom masters include a one-second reverb tail. Dry masters
+  // remain valid for editor builds.
+  const float Seconds=Info.SampleDataSize/48000.f;
+  const float Tail=Seconds-Line.Duration;
+  if(FMath::Abs(Tail)>.005f&&FMath::Abs(Tail-1.f)>.005f)return nullptr;
   auto* Wave=NewObject<USoundWaveProcedural>(GetTransientPackage(),NAME_None,RF_Transient);
-  Wave->SetSampleRate(24000);Wave->NumChannels=1;Wave->Duration=Line.Duration;
+  Wave->SetSampleRate(24000);Wave->NumChannels=1;Wave->Duration=Seconds;
   Wave->QueueAudio(Info.SampleDataStart,Info.SampleDataSize);
   return Wave;
  }
@@ -59,6 +68,16 @@ int32 UHighwaterWorld::CheckRadio()
  for(const auto& Line:HWSpeech::Table)if(HWSpeech::Read(Line))++Good;
  UE_LOG(LogHighwater,Display,TEXT("Highwater radio decoded %d/%d"),Good,int32(UE_ARRAY_COUNT(HWSpeech::Table)));
  return int32(UE_ARRAY_COUNT(HWSpeech::Table))-Good;
+}
+void UHighwaterWorld::UnlockChime()
+{
+ auto* W=GetWorld();
+ if(!W||W->GetNetMode()==NM_DedicatedServer||FParse::Param(FCommandLine::Get(),TEXT("nosound"))||FParse::Param(FCommandLine::Get(),TEXT("HighwaterCheck")))return;
+ // Let the game's own upgrade event handle routing and volume.
+ auto* Lead=LoadObject<UAkAudioEvent>(nullptr,TEXT("/Game/WwiseAudio/Events/Interface/UpgradeVisuals/Play_UI_UnlockUpgradeJuice_Lead.Play_UI_UnlockUpgradeJuice_Lead"));
+ if(Lead&&Lead->PostAmbient(nullptr,nullptr,nullptr,AkCallbackType{},nullptr)!=AK_INVALID_PLAYING_ID){
+  UE_LOG(LogHighwater,Display,TEXT("Outpost milestone: native upgrade lead"));
+ }else UE_LOG(LogHighwater,Warning,TEXT("Could not play native upgrade lead"));
 }
 void UHighwaterWorld::Queue(const FString& Key)
 {
@@ -115,25 +134,34 @@ void UHighwaterWorld::Dispatch()
  if(FParse::Param(FCommandLine::Get(),TEXT("nosound"))||FParse::Param(FCommandLine::Get(),TEXT("HighwaterCheck")))return;
  if(auto* Wave=HWSpeech::Read(*Script))
  {
+  NoticeDuration=Wave->Duration+.55;NoticeEnds=Clock+NoticeDuration;
   Radio=UGameplayStatics::CreateSound2D(Controller,Wave);
-  if(Radio){Radio->SetVolumeMultiplier(HWSpeech::Volume());Radio->Play();}
- }
+  if(Radio){Radio->SetVolumeMultiplier(HWSpeech::Volume());Radio->Play();
+   UE_LOG(LogHighwater,Display,TEXT("ADA playback %s gain=%.2f"),*Cue,HWSpeech::Volume());}
+ }else UE_LOG(LogHighwater,Warning,TEXT("Missing or invalid ADA recording %s"),*Cue);
 }
 void UHighwaterWorld::PollKeys()
 {
  auto* PC=GetWorld()->GetFirstPlayerController();if(!PC||!PC->IsLocalController())return;
  HWRope::Poll(PC);
+ PollSite(PC);
+ PollWorkshop(PC);
  const bool Press=PC->IsInputKeyDown(EKeys::F7),Show=PC->IsInputKeyDown(EKeys::F8);
  if(!PC->bShowMouseCursor)
  {
   if(Press&&!bHeld){RefreshStudies();if(Known&1){bMeter=!bMeter;bBoard=false;}}
   if(Show&&!bBoardHeld)
   {
-   if(PC->IsInputKeyDown(EKeys::LeftAlt)||PC->IsInputKeyDown(EKeys::RightAlt)){Silence();Inbox.Reset();}
+   if(PC->IsInputKeyDown(EKeys::LeftShift)||PC->IsInputKeyDown(EKeys::RightShift)){
+    if(ActiveDesk==1){DeskOpen=true;bBoard=false;bMeter=false;BrowseSite=true;SiteRefresh=0;}
+    else {bBoard=true;bMeter=false;SiteRefresh=0;}
+   }
+   else if(PC->IsInputKeyDown(EKeys::LeftAlt)||PC->IsInputKeyDown(EKeys::RightAlt)){Silence();Inbox.Reset();}
    else if(PC->IsInputKeyDown(EKeys::LeftControl)||PC->IsInputKeyDown(EKeys::RightControl)){
     if(Book.IsValid()&&Notice.IsEmpty())Queue(Book->LastMessage);
    }
-   else {bBoard=!bBoard;bMeter=false;}
+   else if(ActiveDesk){DeskOpen=!DeskOpen;bBoard=false;bMeter=false;SideOrder=nullptr;SiteRefresh=0;}
+   else {bBoard=!bBoard;bMeter=false;SideOrder=nullptr;SiteRefresh=0;}
   }
  }
  bHeld=Press;bBoardHeld=Show;

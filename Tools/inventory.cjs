@@ -109,6 +109,8 @@ function art(k){
  }
 }
 const write=(n,v)=>fs.writeFileSync(path.join(raw,n),v);
+module.exports.special=id=>M.stockFinish(()=>M.extract(()=>{if(!distinct(id))art(id);details(id)}));
+if(require.main===module){
 const parts=require('./parts701.cjs').concat(require('./distinct-stock.cjs').map(id=>({id,art:'OT_'+id})));
 const w=96,W=w*10,H=w*12,grid=Buffer.alloc(W*H*4);
 for(const [i,{id,art:key}] of parts.entries()){
@@ -126,6 +128,7 @@ write('../inventory.png',png(W,H,grid));
 const maps=make(false);
 for(const k of ['finish','normal','surface'])write('T_OT'+k+'.png',png(maps.N,maps.N,maps[k]));
 
+}
 // Single loose fraction, shallow sample pan or sealed transport bin.
 function mineral(col,grain,style,count){
  if(style===1){c(O,28,6,2,Z,24);c([0,0,5],28,9,3,Z,24,25);both(s=>b(28*s,0,7,6,16,5,6))}

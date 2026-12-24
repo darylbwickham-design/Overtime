@@ -159,9 +159,9 @@ function portals(b,cover){
  for(let s of sides){
   const belts=b.ports[s===-1?1:2],pipes=b.ports[s===-1?3:4],n=belts+pipes;
   for(let i=0;i<n;i++){
-   const y=(i-(n-1)*.5)*Math.min(275,(b.w-230)/Math.max(1,n-1)),fluid=i>=belts;
-   port(b,s,i,n,fluid);
-   place([s*L,y,0],Z,s===-1?PI:0,()=>{
+   const fluid=i>=belts;
+   const {y,support}=port(b,s,i,n,fluid);
+   place([s*L,y,0],Z,s===-1?PI:0,()=>M.across(support,()=>{
     const h=fluid?336:307;
     box(-233,0,h*.5+8,178,229,h-13,1,18);
     box(-112,0,14,218,245,24,2,5);
@@ -174,7 +174,7 @@ function portals(b,cover){
      }
     }
     cover(fluid,s,i,h,y,n)
-   })
+   }))
   }
  }
 }

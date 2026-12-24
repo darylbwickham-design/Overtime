@@ -1,12 +1,12 @@
 {
   "FileVersion": 3,
-  "Version": 70002,
-  "VersionName": "7.0.2",
-  "SemVersion": "7.0.2",
+  "Version": 10,
+  "VersionName": "8.2.5",
+  "SemVersion": "8.2.5",
   "GameVersion": ">=588266 <588267",
   "FriendlyName": "Overtime",
   "CreatedBy": "LumiCon",
-  "Description": "An unfinished industrial overhaul for Satisfactory. Progression can stall. Start a fresh world and expect to start over when the overhaul lands.",
+  "Description": "New save required. Salvage your landing pod or skip onboarding to receive the Outpost Kit and workshop training. Place the Outpost with the Build Gun. Commission the Rift at the desk, then supply eight shipments. Each step takes one Mercer Sphere. F8 tracks orders. In active development. Some assets are unfinished.",
   "Category": "Modding",
   "CanContainContent": true,
   "Modules": [
@@ -17,6 +17,16 @@
     }
   ],
   "Plugins": [
+    {
+      "Name": "ProceduralMeshComponent",
+      "Enabled": true,
+      "BasePlugin": true
+    },
+    {
+      "Name": "Wwise",
+      "Enabled": true,
+      "BasePlugin": true
+    },
     {
       "Name": "SML",
       "Enabled": true,

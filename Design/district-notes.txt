@@ -1,0 +1,173 @@
+charcoal Porous carbon left after the volatile compounds in wood have burned off.
+furnace_slag A brittle crust of flux and unwanted minerals skimmed from a melt.
+iron_scrap The curled edges and short ends left by the rolling mill.
+foundry_sand Fine grains that hold a mould together while hot metal fills the cavity.
+spent_foundry_sand Broken mould sand mixed with binder and fragments of scale.
+rebar Ribbed bar that grips the concrete around it under tension.
+aggregate Graded stone that forms the load-bearing skeleton of a concrete mix.
+steel_plate Thick flat stock for shells and heavily loaded fabrications.
+pig_iron Carbon-rich iron tapped from a blast furnace.
+coal_gas A fuel gas stripped of most of its tar and suspended dust.
+compressed_air Pressurised air for converter lances and pneumatic equipment.
+oxygen The oxygen-rich fraction from air separation.
+rail A rolled steel section with a wide foot and a hardened running surface.
+axle A forged shaft with machined seats for two railway wheels.
+wheel_blank An unfinished forging with extra material around the rim.
+railway_wheel A flanged wheel with a tapered tread that centres the wheelset on the track.
+lubricating_oil An oil film separates moving surfaces and carries heat away from bearings.
+blister_copper Rough copper cast from a converter tap. Small gas pockets mark the surface.
+enamelled_wire A thin insulating film keeps adjacent turns of copper from shorting.
+bearing_shell A curved bronze liner that takes the wear inside a bearing housing.
+bronze_swarf Short bronze curls cut from the bore of a bearing.
+worn_bearing A scored bearing with enough sound metal left for a new lining.
+hydrated_lime A fine alkaline powder formed when quicklime takes up water.
+raw_meal Ground mineral feed blended to a consistent composition for the kiln.
+hot_clinker Dense nodules discharged from the hot end of a cement kiln.
+cement A powdered binder that sets when mixed with water.
+granulated_slag Rapid cooling gives the slag a glassy structure suitable for grinding.
+precast_section A reinforced concrete member cured before it leaves the casting bed.
+waste_water Process discharge carrying suspended fines and dissolved salts.
+backfill Graded fines and coarse stone for filling excavations.
+sulfur A yellow mineral feed separated from native sulfur deposits.
+prepared_clay Screened clay with an even moisture content.
+ceramic A hard, heat-resistant body formed by firing prepared clay.
+porcelain_body A fine ceramic blend for dense electrical insulators.
+ceramic_pipe A fired pipe with a smooth, corrosion-resistant bore.
+spent_refractory Worn pieces of furnace lining with a layer of fused slag.
+grog Crushed fired ceramic that limits shrinkage in fresh refractory mixes.
+glass A flat sheet cooled slowly enough to relieve internal stress.
+potash Soluble potassium salts recovered from wood ash.
+molten_glass A viscous glass melt ready for forming.
+hot_glass A continuous ribbon of hot glass leaving the float bath.
+glass_tube Hollow glass stock for instrument windows and sight gauges.
+cullet Clean glass fragments that melt back into the furnace charge.
+process_water Filtered water for washing, cooling and chemical processing.
+glass_fibre Fine strands drawn from a glass melt under tension.
+precious_concentrate The heavy, gold-bearing fraction separated from crushed ore.
+steel_wire High-tensile steel strand for ropes and reinforcement.
+pressure_shell A formed steel casing that contains the working fluid under pressure.
+wood Straight lengths of timber trimmed for further processing.
+tree_seed A seed selected from a stand of mature timber.
+fibre A bundle of plant stems stripped of loose leaves and dirt.
+fibre_seed Seed stock for crops grown for their long stems.
+ash The mineral fraction left after a fuel has burned.
+coal Graded pieces of coal small enough for a continuous feed.
+bark The fibrous outer layer removed from harvested timber.
+compost A moist growing medium rich in decomposed plant matter.
+green_waste Fresh stems and leaves left after the useful crop has been separated.
+oil_seed Small kernels with a high proportion of extractable oil.
+vegetable_oil Oil pressed from seed kernels and separated from the meal.
+seed_meal The compacted solids left in the press after oil extraction.
+filter_cloth Closely woven fabric that traps fine particles as water passes through.
+cloth_scrap Narrow strips trimmed from the edges of a woven roll.
+pulp A wet mat of separated fibres ready for sheet forming.
+water_sludge A suspension of silt and organic matter from water filtration.
+spent_filter_cloth A loaded filter with sediment lodged between the threads.
+contaminated_cloth A heavily stained filter that retained fines after the first wash.
+mineral_sludge Dense mineral fines suspended in a small volume of water.
+raw_coal_gas Gas from the coke ovens carrying tar droplets and dust.
+coke_fines Carbon-rich particles screened out of the coke charge.
+phenol A coal tar fraction used in industrial resins.
+heavy_oil A slow-flowing residue from the lower end of the distillation column.
+treated_timber Timber impregnated with preservative for outdoor service.
+waterproof_sheet A flexible sheet sealed against rain and surface moisture.
+liquid_fuel A blend of light and middle distillates with a consistent burn rate.
+gypsum_board A gypsum core faced with paper for interior partitions.
+metal_sludge Wet solids carrying metal compounds from liquid treatment.
+turpentine A volatile solvent fraction recovered from wood resin.
+long_fibre Long strands that give rope and filter fabric their strength.
+short_fibre Short fibres that form a smooth, even layer in paper pulp.
+insulation_paper Dense, dry paper that separates the layers of a winding.
+coated_paper A sealed mineral coating gives the sheet a smooth printing surface.
+rope Plant fibres twisted into strands and laid together under tension.
+concentrated_brine A salt solution concentrated ahead of crystallisation.
+salt Crystals separated from concentrated brine.
+mother_liquor The remaining liquid after salt crystals have been removed.
+wood_chip Small, evenly cut pieces of timber for the pulp digester.
+white_liquor Fresh alkaline cooking liquor for breaking down wood chips.
+black_liquor Spent cooking liquor containing dissolved wood compounds.
+green_liquor A solution of recovered pulping salts awaiting treatment with lime.
+lime_mud A wet calcium-rich residue from the pulp recovery circuit.
+demin_water Water stripped of salts that would otherwise form scale inside a boiler.
+mineral_scale Hard deposits removed from heated water circuits.
+desalted_crude A heavy refinery cut washed to remove salts before vacuum separation.
+oily_water A mixture of wash water and entrained hydrocarbons.
+naphtha A light hydrocarbon cut reserved for the cracking furnaces.
+middle_oil A middle distillate suitable for blending into engine fuel.
+refinery_gas Light gases recovered from petroleum processing.
+hydrogen The light gas fraction recovered during brine electrolysis.
+diesel A middle distillate for compression-ignition engines.
+ethylene A light hydrocarbon feedstock for polymer production.
+propylene A three-carbon building block for plastics and resins.
+butadiene A flexible polymer feedstock for synthetic rubber.
+chlorine The gas released at the anode during brine electrolysis.
+treatment_reagent A solution for treating process water before reuse.
+hazardous_residue Concentrated waste kept separate from ordinary plant drainage.
+soda_ash A soluble carbonate that lowers the melting temperature of a glass batch.
+calcium_chloride A salt that readily absorbs moisture from the surrounding air.
+desiccant_cartridge A replaceable bed of drying material for compressed air.
+wet_desiccant A saturated cartridge with little remaining capacity to absorb moisture.
+dust_suppressant A moisture-retaining compound for unsealed haul roads.
+epoxy A resin that bonds glass cloth to copper foil in layered boards.
+rubber_scrap Clean offcuts from rubber sheet and seal production.
+dirty_lubricating_oil Oil carrying fine metal particles from bearings and gear teeth.
+survey_compass A damped magnetic needle in a calibrated housing.
+relay_panel A bank of relays with a common supply and numbered terminals.
+thermostat A temperature-operated switch with a fixed response threshold.
+insulated_coil A wound conductor separated from its core by a dielectric layer.
+process_instrument A calibrated gauge assembly for monitoring plant conditions.
+circuit_breaker A resettable switch that interrupts an overloaded circuit.
+switch_panel An enclosed group of breakers, relays and insulated busbars.
+alternator A rotating magnetic field induces alternating current in stationary windings.
+freight_interlock A relay assembly that prevents conflicting movements during loading.
+clad_panel A copper skin bonded to an insulating board.
+etchant_waste Used etching solution carrying dissolved copper.
+spent_rinse Dilute wash water collected after panel etching.
+etch_sludge Fine solids separated from the rinse stream.
+stabilised_etch_residue A bound cake of fine solids from the etching line.
+resistor A component with a controlled resistance to current flow.
+paper_capacitor Thin metal foils wound around layers of insulating paper.
+tension_member A reinforced member that carries a suspended load.
+handling_frame A rigid frame with mounting points for hoist gear.
+hoist_assembly A geared lifting drum mounted in a load-bearing frame.
+load_handling_module A complete lifting unit with controls and a freight interlock.
+thermal_skid A pressure vessel and heat exchange circuit mounted on a common base.
+automated_load_module A powered hoist with electronic controls and a dedicated cooling circuit.
+exhaust_steam Low-pressure steam leaving the heating circuit.
+warm_cooling_water Water carrying heat away from a condenser.
+cooling_blowdown A small discharge that carries accumulated salts out of the cooling circuit.
+nitrogen The nitrogen-rich fraction of separated air.
+dry_instrument_air Compressed air with a low moisture content for pneumatic controls.
+hose A flexible line with reinforced walls and crimped end fittings.
+cargo_frame A steel frame that transfers the load from a freight body to its chassis.
+empty_drum A sealed steel container with a removable filling plug.
+acid_drum A filled transport drum with a corrosion-resistant lining.
+ropeway_carrier A suspended cargo cradle with a grip for the moving rope.
+tire A resilient rubber casing that spreads the load across the road.
+belt_section A short conveyor run with a reinforced carrying surface.
+industrial_belt_section A steel-reinforced belt section for heavy bulk cargo.
+pipe_section A prefabricated pipe length with matching couplings.
+rail_panel A pair of rails fixed at a common gauge.
+diesel_engine A compression-ignition engine assembled for freight service.
+gearbox Enclosed gear pairs that trade shaft speed for torque.
+freight_truck A heavy road vehicle prepared for shipment to a freight terminal.
+small_engine A compact power unit for workshop vehicles.
+haul_tractor A short-wheelbase towing unit for moving loaded trailers.
+cargo_deck A reinforced platform that distributes freight across a trailer chassis.
+road_wheel A hub and rim assembly for a loaded road vehicle.
+cargo_trailer A detachable load platform with a drawbar and running gear.
+steam_locomotive A rail traction unit with a pressure vessel and coupled drive.
+hopper_wagon A bulk freight body with sloped floors and bottom discharge doors.
+tank_wagon A pressure shell secured to a wheeled freight chassis.
+structural_kit A matched set of load-bearing members and fasteners.
+precast_kit Cured concrete members bundled for a single installation.
+utility_kit Pipework and fittings for a site service connection.
+site_hoist A compact lifting rig for positioning heavy plant during construction.
+survey_tool A sighting instrument for setting out levels and alignments.
+protective_clothing A set of reinforced garments for industrial site work.
+air_filter A replaceable filter that traps airborne particles and vapours.
+roadbed_fill A compactable mix that spreads wheel loads into the ground.
+seed_packet A sealed batch of tree seed for a new nursery bed.
+fibre_seed_packet A sealed batch of fibre crop seed for propagation.
+carbon_dioxide A dense gas released during carbonate processing.
+inert_residue A compact solid left after liquid has been removed or bound.

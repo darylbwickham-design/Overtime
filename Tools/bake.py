@@ -145,6 +145,13 @@ for f in sorted(raw.glob('SM_*.json')):
         small=f.stem.startswith(('SM_P_','SM_Drive_Mixer_', 'SM_Drive_Washdeck_', 'SM_Drive_Rollstand_', 'SM_Drive_Cylindermill_', 'SM_Drive_Alloypot_', 'SM_Drive_Gantry_'))
         levels=[(1,1),(.54,.071 if small else .28),(.24,.025 if small else .105)]
         if len(spec['tri'])>5000: levels.append((.08,.010 if small else .045))
+        if f.stem in globals().get('profile_lod',{}):
+            # Thin pieces on belts can flare outside the authored silhouette
+            # when reduced to 24%. Keep the last stable level on these parts.
+            limit=profile_lod[f.stem]
+            levels=[(1,1)]+([(limit,.071)] if limit<1 else [])
+        if f.stem.startswith('SM_Field') and f.stem in ('SM_FieldCrusher','SM_FieldPress','SM_FieldFurnace','SM_FieldMotor'):
+            levels=[(1,1),(.72,.14),(.32,.06),(.1,.023)]
         lod=u.StaticMeshReductionOptions(False,[u.StaticMeshReductionSettings(r,s) for r,s in levels])
         editor.set_lods(obj,lod)
         assert editor.get_lod_count(obj)==len(levels),f.stem

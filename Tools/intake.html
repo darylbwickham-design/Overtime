@@ -1,0 +1,36 @@
+<section class="intake" aria-label="Intake production split"><style>
+.intake{padding:clamp(12px,3vw,27px);background:#19262d;border:1px solid #0a151a;border-top:5px solid #f39b38;color:#dce6e9;margin:24px auto;border-radius:7px;box-shadow:0 2px 3px #0004}
+.intake *{box-sizing:border-box}.intake h3{color:#fff;margin:0 0 5px;font-size:24px}.intake p{font-size:15px;margin:5px 0 13px;color:#d5e1e6}.intake .trace{display:flex;gap:7px;flex-wrap:wrap}
+.intake button{border:1px solid #61717a;background:#20343c;color:#f8fbff;box-shadow:none;padding:9px;min-height:40px;cursor:pointer;font-size:15px;line-height:1.3;text-transform:none;letter-spacing:0;font-weight:600;margin:0}
+.intake button[aria-pressed=true]{background:#ffb858;color:#171b1c;border-color:#ffc988}.intake button:focus-visible{outline:2px solid #fff}
+.intake .dial{display:flex;gap:13px;align-items:center;margin:19px 0 13px}.intake .dial b{color:#89ece1;font-size:26px}.intake .dial span{font-size:14px;color:#c4d4d9}
+.intake .route{display:grid;grid-template-columns:48px minmax(126px,1.05fr) 1.4fr minmax(180px,1.65fr);gap:14px;align-items:center;border-top:1px solid #40545f;padding:8px 0;letter-spacing:0;font:15px/1.43 "Segoe UI",sans-serif}
+.intake .route img{width:48px;height:48px;object-fit:contain}.intake .route strong{color:#ffca87;font-size:16px}.intake .route small{font:13px "Segoe UI",sans-serif;letter-spacing:0;text-transform:none;color:#b9cdd6;display:block}
+.intake .flow{height:7px;background:#34434a;overflow:hidden}.intake .flow i{height:100%;display:block;background:#67d9d1}.intake .split{display:flex;gap:4px;margin-top:14px;font-size:14px;font-weight:700}
+.intake .split span{background:#64d8cc;color:#13272c;padding:7px 9px;width:75%;overflow-wrap:anywhere}.intake .split span+span{background:#ffb858;width:25%}
+.intake footer{border-top:1px solid #627682;font-size:14px;margin:0;padding:12px 0 0;color:#c6dee1;background:none}
+@media(max-width:680px){.intake .route{grid-template-columns:36px minmax(0,1fr) minmax(80px,.75fr);gap:5px 10px;font-size:14px}.intake .route img{width:36px;height:36px}.intake .route .links{grid-column:2/4;color:#bdd2de}.intake .split span{font-size:12px;padding:5px}.intake .dial{flex-wrap:wrap}.intake .trace button{font-size:13px}}
+</style>
+<h3>One iron line, ten parts</h3><p>One crusher and two furnaces supply 60 wrought iron ingots per minute. Follow either order part to see where those ingots go.</p>
+<div class="trace" id="trace"><button type="button" aria-pressed="true">Full Intake line</button><button type="button">3 Cable Hoists</button><button type="button">1 Pump Kit</button></div>
+<div class="split"><span>45 for hoists</span><span>15 for kits</span></div>
+<div class="dial" aria-live="polite"><b id="ironIn">60</b><span>ingots per minute<br>at steady production</span></div>
+<div id="ironRoutes">/*ROWS*/</div>
+<footer>The bars show ingots consumed per minute on a shared scale. Output goes to the named machines’ recipes. Each subassembly can share a line between consumers. A 3 to 1 split describes the demand after buffers fill. You can feed a common manifold and let each machine draw its share.</footer>
+<script>
+(()=>{
+const dataset=/*FLOWS*/,keys=Array.from(document.querySelectorAll('#trace button')),lanes=Array.from(document.querySelectorAll('#ironRoutes .route'));
+const show=n=>{
+ keys.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+ document.getElementById('ironIn').textContent=dataset.totals[n];
+ lanes.forEach((div,i)=>{
+  const f=dataset.branchesByItem[i].rows[n];
+  div.style.display=f.iron?'grid':'none';
+  div.querySelector('.use').textContent=f.iron+' ingots';
+  div.querySelector('i').style.width=(100*f.iron/12)+'%';
+  div.querySelector('.links').textContent=Object.entries(f.to).map(([name,n])=>n+' → '+name).join('   ·   ');
+ });
+};
+keys.forEach((b,j)=>b.onclick=()=>show(j));show(0);
+})();
+</script></section>

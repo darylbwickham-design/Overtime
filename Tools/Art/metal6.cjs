@@ -39,9 +39,9 @@ function access(b){
  // Cabling bridges the clearance between the machine and its cabinets.
  // Keep each run above the floor and below the back of the enclosures.
  for(let [x,y,x1,y1] of [
-  [A,-W+87,A*.91,W===400?-124:W===800?-208:-695],
-  [B,-W+170,B*.87,W===400?-95:W===800?-164:-710],
-  [0,W-76,0,W===400?184:W===800?111:711]
+  [A,-W+87,A*.91,W<800?-124:W===800?-208:-695],
+  [B,-W+170,B*.87,W<800?-95:W===800?-164:-710],
+  [0,W-76,0,W<800?184:W===800?111:711]
  ]){
   beam([x,y,48],[x1,y1,48],61,46,2,4);
   for(let r of pair){
@@ -53,7 +53,7 @@ function access(b){
    cyl([xx,yy,88],5,6,4,Z,6)
   }
  }
- if(W>400){
+ if(W>=800){
   // Back the cleats of the projecting grating, leaving the ladder face open.
   box(0,-W+204,243,b.l-446,49,48,2,5);
   box(0,-W+203,269,b.l-442,57,10,3,2);
@@ -82,9 +82,9 @@ function sockets(b,draw){
  for(let s of pair){
   const belts=s<0?si:so,n=belts+(s<0?fi:fo);
   for(let i=0;i<n;i++){
-   const y=(i-(n-1)/2)*275,fluid=i>=belts;
-   port(b,s,i,n,fluid);
-   place([s*b.l/2,y,0],Z,s<0?PI:0,()=>{
+   const fluid=i>=belts;
+   const {y,support}=port(b,s,i,n,fluid);
+   place([s*b.l/2,y,0],Z,s<0?PI:0,()=>require('./mesh.cjs').across(support,()=>{
     box(-99,0,14,182,243,16,2,4);
     box(-176,0,146,134,224,268,1,14);
     for(let d of pair){
@@ -92,7 +92,7 @@ function sockets(b,draw){
      for(let z of [42,251])cyl([-18,121*d,z],5,7,4,X,6)
     }
     draw(s,i,y,fluid)
-   })
+   }))
   }
  }
 }
