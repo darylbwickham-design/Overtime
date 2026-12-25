@@ -14,7 +14,7 @@ static class Catalog {
  public const string Repo="darylbwickham-design/Overtime";
  public const string Site="https://github.com/"+Repo+"/releases";
  static readonly HttpClient Web=new(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromMinutes(3)};
- static Catalog(){ Web.DefaultRequestHeaders.UserAgent.ParseAdd("OvertimeUpdater/1.0.1"); }
+ static Catalog(){ Web.DefaultRequestHeaders.UserAgent.ParseAdd("OvertimeUpdater/1.1.0"); }
  public static bool Eligible(string v)=>Regex.IsMatch(v,@"^8\.2\.(0|[1-9]\d*)\z") && Version.TryParse(v,out var parsed)&&parsed>=new Version(8,2,2);
  public static string Name(string v)=>"Overtime-"+v+"-Windows.zip";
  public static IEnumerable<Release> Parse(JsonElement page){
@@ -137,6 +137,7 @@ record Game(string Root,string Store,string Version){
 
  public string[] Backups()=>!Directory.Exists(Vault)?[]:Directory.GetDirectories(Vault,"backup-*").OrderDescending().Where(d=>File.Exists(Path.Combine(d,"Highwater.uplugin"))).ToArray();
  public void Swap(string prepared){
+  if(Disabled)throw new IOException("Enable Overtime before updating or restoring.");
   Safe(prepared);Safe(Mod);Safe(Vault);
   if(!Path.GetFullPath(prepared).StartsWith(Vault+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new IOException("Invalid staging location.");
   if(Inspect(Root)!=this)throw new IOException("Installation changed. Check the path again.");
@@ -163,7 +164,13 @@ record Game(string Root,string Store,string Version){
   Directory.CreateDirectory(tmp);
   try{
    string file=local??Path.Combine(tmp,"package.zip");
-   if(release!=null){
+   var cache=Path.Combine(Vault,"Packages");
+   Safe(cache);
+   string cached=Path.Combine(cache,release==null?"local.zip":Catalog.Name(release.Version));
+   if(release!=null&&File.Exists(cached)&&File.Exists(cached+".sig")){
+    file=cached;
+    progress.Report("Using local package…");
+   }else if(release!=null){
     await Catalog.Download(release.Signature,file+".sig",64,progress,ct);
     await Catalog.Download(release.Zip,file,3L<<30,progress,ct);
    }
@@ -179,5 +186,61 @@ record Game(string Root,string Store,string Version){
    try{Directory.Delete(tmp,true);}catch(IOException){}catch(UnauthorizedAccessException){}
   }
  }
+ public string Parked=>Path.Combine(Vault,"Disabled");
+ public bool Disabled=>Directory.Exists(Parked);
+ public void Toggle(){
+  Stopped();Safe(Parked);
+  if(Inspect(Root)!=this)throw new IOException("Installation changed. Check again.");
+  if(Disabled){
+   CheckMod(Parked,false);
+   if(Directory.Exists(Mod))throw new IOException("Another copy is active. Move it outside Mods before enabling the saved copy.");
+   Directory.Move(Parked,Mod);
+  }else{
+   CheckMod(Mod,false);
+   Directory.CreateDirectory(Vault);
+   Directory.Move(Mod,Parked);
+  }
+ }
+ public async Task<Game> Duplicate(string parent,IProgress<string> progress,CancellationToken ct){
+  Stopped();
+  parent=Path.GetFullPath(parent);Safe(parent);
+  var dest=Path.Combine(parent,"Satisfactory - Overtime");
+  if(!Directory.Exists(parent)||(dest+"\\").StartsWith(Root.TrimEnd((char)92)+"\\",StringComparison.OrdinalIgnoreCase)
+     ||Directory.Exists(dest)||File.Exists(dest))throw new IOException("Choose a separate parent folder with no existing Satisfactory - Overtime folder.");
+  var files=new List<FileInfo>();
+  void Walk(DirectoryInfo dir){
+   ct.ThrowIfCancellationRequested();
+   foreach(var item in dir.EnumerateFileSystemInfos()){
+    if(item.FullName.Equals(Vault,StringComparison.OrdinalIgnoreCase))continue;
+    if((item.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Cannot copy linked file or folder "+item.FullName);
+    if(item is DirectoryInfo child)Walk(child);else files.Add((FileInfo)item);
+   }
+  }
+  Walk(new DirectoryInfo(Root));
+  if(Disabled){Safe(Parked);Walk(new DirectoryInfo(Parked));}
+  long total=files.Sum(f=>f.Length),done=0;
+  if(new DriveInfo(Path.GetPathRoot(parent)!).AvailableFreeSpace<total+(1L<<30))throw new IOException($"Copy requires {total/1073741824d+1:F1} GiB free.");
+  var stage=Directory.CreateDirectory(Path.Combine(parent,"OT-copy-"+Guid.NewGuid().ToString("N")));
+  try{
+   var buffer=new byte[1048576];
+   long next=0;
+   foreach(var file in files){
+    ct.ThrowIfCancellationRequested();
+    var path=Path.Combine(stage.FullName,Path.GetRelativePath(Root,file.FullName));
+    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+    using var input=file.OpenRead();
+    using var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None);
+    int n;
+    while((n=await input.ReadAsync(buffer,ct))>0){
+     await output.WriteAsync(buffer.AsMemory(0,n),ct);
+     done+=n;
+     if(done>=next){progress.Report($"Copying game   {done*100/total}%");next=done+16777216;}
+    }
+   }
+   ct.ThrowIfCancellationRequested();Stopped();
+   if(Inspect(stage.FullName).Version!=Version||Inspect(Root)!=this)throw new IOException("Game changed during copy.");
+   Directory.Move(stage.FullName,dest);
+   return Inspect(dest);
+  }finally{if(stage.Exists&&Directory.Exists(stage.FullName))stage.Delete(true);}
+ }
 }
-

@@ -18,21 +18,44 @@ This is the classic, single-plugin edition. Its folder and internal plugin name 
 
 ## Use the installer
 
-1. Install SML 3.12.1 for your store. Close Satisfactory and Satisfactory Mod Manager (SMM).
-2. Download [OvertimeUpdater.exe](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/OvertimeUpdater.exe). This standalone Windows app includes its own .NET runtime. Existing updater users can click **Refresh**.
-3. Open the updater. Click **Browse…** and select the Satisfactory installation folder containing both `Engine` and `FactoryGame`. Click **Check** and verify the displayed store, build and installed version.
-4. Select **8.2.5** in the release list. Click **Download & install** and confirm the location. The updater verifies the package signature before installing.
-5. After the success message, launch directly from Steam or Epic. Check **Mods → Overtime** for the version. SMM may replace a manual installation when syncing a profile.
+**[Download Overtime Updater 1.1.0](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/OvertimeUpdater.exe)** for Windows x64. If you have an older updater, download the EXE again. **Refresh** checks for mod releases only.
 
-For an offline install, put the Windows ZIP and its matching `.zip.sig` in the same directory and select **Signed ZIP**. To roll back, close the game and SMM and click **Restore previous build**. Backups are under `OvertimeBackups` in the game folder. They contain the previous plugin, not your saves.
+1. Install SML 3.12.1 for your store. Close Satisfactory and Satisfactory Mod Manager (SMM).
+2. Run the updater, click **Browse…** and select the game folder containing `Engine` and `FactoryGame`. Click **Check** and confirm the store, path and game version.
+3. To keep a separate installation, click **Copy game…** and choose a parent folder outside the original game and its launcher library. The updater creates and selects **Satisfactory - Overtime** there. Allow space for the entire game and its current mods. Skip this step to use the original installation.
+4. Select **8.2.5**, click **Install selected** or **Update / reinstall**, then confirm the destination. The updater verifies the package signature.
+5. For a copy, click **Open game folder** and [create a desktop shortcut](#create-a-desktop-shortcut). For the original installation, launch through Steam or Epic. Check **Mods → Overtime** for version **8.2.5** before loading a save.
+
+### Manage your installation
+
+Close the game and SMM before changing files. Check which folder is selected.
+
+- **Update** — Click **Refresh**, choose a version and click **Update / reinstall**. Enable the mod first if disabled.
+- **Disable Overtime** moves the mod to `OvertimeBackups\Disabled` in the selected game folder. **Enable Overtime** moves it back without downloading it again.
+- **Reuse a download** — The updater caches signed downloads in `OvertimeBackups\Packages`. For an offline install, keep the Windows ZIP and its matching `.zip.sig` together and click **Signed ZIP…**.
+- **Restore previous build** switches back to the last plugin backup. Back up your saves separately.
 
 ## Install the mod manually
 
-1. Install SML 3.12.1 and close the game and SMM. Download [Overtime-8.2.5-Windows.zip](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/Overtime-8.2.5-Windows.zip) and [SHA256SUMS.txt](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/SHA256SUMS.txt). GitHub's **Source code** downloads are for developers.
-2. In PowerShell in the download folder run `Get-FileHash .\Overtime-8.2.5-Windows.zip -Algorithm SHA256`. Compare the result with the ZIP entry in the checksums file. Stop if they differ.
-3. Extract the ZIP to a temporary folder. Move any existing `FactoryGame\Mods\Highwater` folder outside `Mods` as a backup. Leave SML and unrelated mods in place.
-4. Create `FactoryGame\Mods\Highwater` and copy the **contents of Windows** into it. Check the layout below. An extra `Windows` directory prevents discovery.
-5. Launch from Steam or Epic. To undo, close the game, move the new Highwater folder out and put your backup back in its place.
+Install SML 3.12.1 first. Close Satisfactory and SMM. Download [Overtime-8.2.5-Windows.zip](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/Overtime-8.2.5-Windows.zip) and [SHA256SUMS.txt](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/SHA256SUMS.txt). In PowerShell in the download folder run `Get-FileHash .\Overtime-8.2.5-Windows.zip -Algorithm SHA256`. Compare the result with the ZIP entry. Stop if they differ.
+
+### Option 1 — Install in your existing game
+
+Find the Satisfactory folder containing `Engine` and `FactoryGame`. [Install the files](#install-the-files) there and launch through Steam or Epic. SMM may replace manual changes when it syncs that installation.
+
+### Option 2 — Create a separate Overtime installation
+
+1. Check that you have room for a second copy of the entire game. In File Explorer, **copy** the whole Satisfactory folder to a location outside the launcher library, such as `D:\Games\Satisfactory - Overtime`. This copies SML and your current mods too.
+2. Open the copy. Confirm that `FactoryGame\Mods\SML\SML.uplugin` is present. Keep SMM pointed at the original folder.
+3. [Install the files](#install-the-files) in the **copy**, then [create a desktop shortcut](#create-a-desktop-shortcut). If the original already had 8.2.5 installed, go straight to the shortcut.
+
+Both installations can see the same saves. Use a distinct save name for Overtime. Store updates to the original game may leave the copy on an older build.
+
+### Install the files
+
+1. Extract the ZIP into a temporary folder. In your chosen installation, move any existing `FactoryGame\Mods\Highwater` folder outside `Mods` as a backup.
+2. Create `FactoryGame\Mods\Highwater` and copy the **contents of the extracted Windows folder** into it. Check the layout below.
+3. To undo the install, close the game and SMM, move the new Highwater folder out and put your backup back in its place.
 
 ```text
 Satisfactory/
@@ -44,6 +67,13 @@ Satisfactory/
       Content/Paks/Windows/
       Resources/
 ```
+
+### Create a desktop shortcut
+
+1. Open the copied folder. Find the game application beside `Engine` and `FactoryGame`. On Steam this is `FactoryGameSteam.exe`. On Epic look for the FactoryGame application for your store.
+2. Right-click the application and choose **Show more options → Send to → Desktop (create shortcut)**. Rename the shortcut **Satisfactory – Overtime**.
+3. Right-click the desktop shortcut and open **Properties → Shortcut**. Check that **Target** points to the copy and **Start in** is the copied folder. A Steam target might be `"D:\Games\Satisfactory - Overtime\FactoryGameSteam.exe"`.
+4. Open your store client and use the new shortcut. Check **Mods → Overtime** for **8.2.5**. To confirm which installation started, right-click the running game in Task Manager and choose **Open file location**.
 
 ## Build the mod from source
 
