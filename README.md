@@ -18,17 +18,17 @@ This is the classic, single-plugin edition. Its folder and internal plugin name 
 
 ## Use the installer
 
-**[Download Overtime Updater 1.1.1](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/OvertimeUpdater.exe)** for Windows x64. If you have an older updater, download the EXE again. **Refresh** checks for mod releases only.
+**[Download Overtime Updater 1.1.2](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/OvertimeUpdater.exe)** for Windows x64. If you have an older updater, download the EXE again. **Refresh** checks for mod releases only.
 
 1. Install SML 3.12.1 for your store. Close Satisfactory and Satisfactory Mod Manager (SMM).
 2. Run the updater, click **Browse…** and select the game folder containing `Engine` and `FactoryGame`. Click **Check** and confirm the store, path and game version.
 3. To keep a separate installation, click **Create second profile** and choose a parent folder outside the original game and its launcher library. The updater creates and selects **Satisfactory - Overtime** there. Allow space for the entire game and its current mods. After copying, choose **Yes** for an optional desktop shortcut to the second profile. Saves are shared. Skip this step to use the original installation.
 4. Select **8.2.5**, click **Install selected** or **Update / reinstall**, then confirm the destination. The updater verifies the package signature.
-5. For a copy, use its desktop shortcut. If you skipped it, click **Open game folder** and [create a desktop shortcut](#create-a-desktop-shortcut). For the original installation, launch through Steam or Epic. Check **Mods → Overtime** for version **8.2.5** before loading a save.
+5. Close SMM, open your store client, choose the folder from **Game profile** and click **Launch game**. You can also [create a desktop shortcut](#create-a-desktop-shortcut). Check **Mods → Overtime** for version **8.2.5** before loading a save.
 
 ### Manage your installation
 
-Close the game and SMM before changing files. Check which folder is selected.
+Close the game and SMM before changing files. Use the **Game profile** dropdown to switch folders. To add a copy made with an older updater, use **Browse…** once and click **Check**. The updater remembers checked folders and the last selection. Switching profiles leaves both folders unchanged. Launch uses the selected folder and its current mods.
 
 - **Update** — Click **Refresh**, choose a version and click **Update / reinstall**. Enable the mod first if disabled.
 - **Disable Overtime** moves the mod to `OvertimeBackups\Disabled` in the selected game folder. **Enable Overtime** moves it back without downloading it again.

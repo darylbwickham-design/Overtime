@@ -1,7 +1,12 @@
 using System.Diagnostics;
 namespace Overtime;
 class Window:Form {
- readonly TextBox folder=new(){PlaceholderText="Select the folder containing Engine and FactoryGame"};
+ readonly ComboBox folder=new(){DropDownStyle=ComboBoxStyle.DropDown,DropDownWidth=640,FlatStyle=FlatStyle.Flat};
+ readonly Button launch=new(){Text="Launch game",Enabled=false};
+ void Remember(string path){
+  if(Path.IsPathFullyQualified(path)&&!folder.Items.Cast<string>().Contains(path,StringComparer.OrdinalIgnoreCase))
+   folder.Items.Add(path);
+ }
  readonly ComboBox choices=new(){DropDownStyle=ComboBoxStyle.DropDownList};
  readonly TextBox notes=new(){Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,BackColor=Color.White,BorderStyle=BorderStyle.FixedSingle};
  readonly Label status=new(){Text="Select your Satisfactory folder to begin.",AutoEllipsis=true};
@@ -34,7 +39,7 @@ class Window:Form {
   Put(header,new PictureBox{Image=Art("Clock"),SizeMode=PictureBoxSizeMode.Zoom},24,12,62,62);
   Put(header,new PictureBox{Image=Art("Rift"),SizeMode=PictureBoxSizeMode.Zoom},552,0,132,85);
   Put(header,new Label{Text="OVERTIME",Font=new Font("Segoe UI",21,FontStyle.Bold),ForeColor=orange},100,6,366,43);
-  Put(header,new Label{Text="Classic edition    /    Mod manager    1.1.1",ForeColor=cyan},103,50,420,24);
+  Put(header,new Label{Text="Classic edition    /    Mod manager    1.1.2",ForeColor=cyan},103,50,420,24);
   Put(header,new Panel{BackColor=orange},0,85,694,3);
   void Heading(string title,int y)=>Put(panel,new Label{Text=title,Font=new Font("Segoe UI",11,FontStyle.Bold)},24,y,430,26);
   Heading("Game profile",101);
@@ -42,13 +47,14 @@ class Window:Form {
   foreach(Control field in new Control[]{folder,notes,choices}){
    field.BackColor=BackColor;field.ForeColor=ForeColor;
   }
-  folder.BorderStyle=BorderStyle.FixedSingle;
+  folder.SelectionChangeCommitted+=(_,_)=>BeginInvoke(new Action(Check));
+  folder.KeyDown+=(_,e)=>{if(e.KeyCode==Keys.Enter){e.SuppressKeyPress=true;Check();}};
   notes.BorderStyle=BorderStyle.None;
   choices.FlatStyle=FlatStyle.Flat;
   Put(panel,folder,24,135,435,31);
   ButtonAt("Browse...",467,131,102,()=>{using var pick=new FolderBrowserDialog{Description="Satisfactory game folder",UseDescriptionForTitle=true};if(pick.ShowDialog()==DialogResult.OK){folder.Text=pick.SelectedPath;Check();}});
   ButtonAt("Check",578,131,90,Check);
-  folder.TextChanged+=(_,_)=>{toggle.Enabled=false;installed.Text="Check the selected folder before installing.";};
+  folder.TextChanged+=(_,_)=>{launch.Enabled=false;toggle.Enabled=false;installed.Text="Check the selected folder before installing.";};
   Put(panel,installed,24,173,645,36);
   Heading("Overtime releases",267);
   Put(panel,choices,24,302,435,32);
@@ -68,19 +74,30 @@ class Window:Form {
     await Task.Run(g.Restore);Check();status.Text="Previous build restored.";
    }}));
   Put(this,status,24,604,525,46);Put(this,cancel,564,604,104,36);
-  Put(panel,toggle,24,211,198,40);
+  Put(panel,toggle,24,211,152,40);
+  Put(panel,launch,522,211,146,40);
+  launch.Click+=(_,_)=>Run(ct=>{
+   var game=Game.Inspect(folder.Text);
+   Game.Stopped();
+   var exe=Path.Combine(game.Root,"FactoryGame"+game.Store+".exe");
+   if(!File.Exists(exe))throw new IOException("Game launcher missing in "+game.Root);
+   Process.Start(new ProcessStartInfo(exe){WorkingDirectory=game.Root,UseShellExecute=true});
+   status.Text="Launch requested from "+game.Root;
+   return Task.CompletedTask;
+  });
   toggle.Click+=(_,_)=>Run(async ct=>{
    var game=Game.Inspect(folder.Text);
    bool enable=game.Disabled;
    await Task.Run(game.Toggle,ct);
    Check();status.Text=enable?"Overtime enabled.":"Overtime disabled. Files kept locally.";
   });
-  ButtonAt("Create second profile",232,211,224,()=>Run(async ct=>{
+  ButtonAt("Create second profile",184,211,179,()=>Run(async ct=>{
    var game=Game.Inspect(folder.Text);
    using var pick=new FolderBrowserDialog{Description="Choose a parent folder outside the managed game installation",UseDescriptionForTitle=true};
    if(pick.ShowDialog()!=DialogResult.OK||!Confirm($"Copy the full game and current mods to {Path.Combine(pick.SelectedPath,"Satisfactory - Overtime")}? The original stays unchanged. Saves are shared."))return;
    status.Text="Measuring game size...";
    var progress=new Progress<string>(s=>status.Text=s);
+   Remember(game.Root);
    var copy=await Task.Run(()=>game.Duplicate(pick.SelectedPath,progress,ct));
    folder.Text=copy.Root;Check();status.Text="Second profile selected. Keep SMM pointed at your original game.";
    if(Confirm("Create a desktop shortcut for the second profile?")){
@@ -102,7 +119,7 @@ class Window:Form {
    }
    if(copy.Version=="Not installed")status.Text+=" Select Install selected to add Overtime.";
   }));
-  ButtonAt("Open game folder",466,211,202,()=>Run(ct=>{
+  ButtonAt("Open game folder",371,211,143,()=>Run(ct=>{
    Process.Start(new ProcessStartInfo(Game.Inspect(folder.Text).Root){UseShellExecute=true});return Task.CompletedTask;
   }));
   foreach(var button in panel.Controls.OfType<Button>().Append(cancel)){
@@ -115,21 +132,25 @@ class Window:Form {
    button.Font=new Font("Segoe UI",9.5f,FontStyle.Bold);
    button.Cursor=Cursors.Hand;
   }
+  launch.BackColor=cyan;launch.ForeColor=Color.Black;launch.FlatAppearance.MouseOverBackColor=Color.LightCyan;
   cancel.Click+=(_,_)=>running?.Cancel();
   FormClosing+=(_,e)=>{if(running!=null){running.Cancel();e.Cancel=true;}};
   Shown+=(_,_)=>{
    string saved=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OvertimeUpdater","game.txt");
-   try{if(File.Exists(saved))folder.Text=File.ReadAllText(saved);
-    else foreach(var drive in DriveInfo.GetDrives().Where(d=>d.DriveType==DriveType.Fixed))
+   try{
+    var profiles=Path.Combine(Path.GetDirectoryName(saved)!,"profiles.txt");
+    if(File.Exists(profiles))foreach(var path in File.ReadLines(profiles))Remember(path);
+    if(File.Exists(saved)){var last=File.ReadAllText(saved);Remember(last);if(Directory.Exists(last))folder.Text=last;}
+    foreach(var drive in DriveInfo.GetDrives().Where(d=>d.DriveType==DriveType.Fixed))
     foreach(var suffix in new[]{@"Program Files (x86)\Steam\steamapps\common\Satisfactory",@"Program Files\Steam\steamapps\common\Satisfactory",@"SteamLibrary\steamapps\common\Satisfactory",@"Program Files\Epic Games\Satisfactory"}){
-     string p=Path.Combine(drive.Name,suffix);if(folder.Text==""&&Directory.Exists(p))folder.Text=p;
+     string p=Path.Combine(drive.Name,suffix);if(Directory.Exists(p)){Remember(p);if(folder.Text=="")folder.Text=p;}
     }
    }catch(IOException){}
    if(folder.Text!="")Check();Fetch();
   };
  }
  void Check(){
-  toggle.Enabled=false;
+  launch.Enabled=false;toggle.Enabled=false;
   try{
    var g=Game.Inspect(folder.Text);folder.Text=g.Root;
    toggle.Text=g.Disabled?"Enable Overtime":"Disable Overtime";
@@ -139,6 +160,9 @@ class Window:Form {
    var count=g.Backups().Length;
    installed.Text=$"{g.Store}  |  CL 588266  |  SML 3.12.1  |  Overtime {label}  |  {count} backup{(count==1?"":"s")}";
    var dir=Directory.CreateDirectory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OvertimeUpdater"));
+   Remember(g.Root);
+   launch.Enabled=File.Exists(Path.Combine(g.Root,"FactoryGame"+g.Store+".exe"));
+   File.WriteAllLines(Path.Combine(dir.FullName,"profiles.txt"),folder.Items.Cast<string>());
    File.WriteAllText(Path.Combine(dir.FullName,"game.txt"),g.Root);
   }catch(Exception ex){installed.Text=ex.Message;}
  }

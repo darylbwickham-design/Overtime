@@ -21,7 +21,7 @@ static class Catalog {
  public const string Repo="darylbwickham-design/Overtime";
  public const string Site="https://github.com/"+Repo+"/releases";
  static readonly HttpClient Web=new(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromMinutes(3)};
- static Catalog(){ Web.DefaultRequestHeaders.UserAgent.ParseAdd("OvertimeUpdater/1.1.1"); }
+ static Catalog(){ Web.DefaultRequestHeaders.UserAgent.ParseAdd("OvertimeUpdater/1.1.2"); }
  public static bool Eligible(string v)=>Regex.IsMatch(v,@"^8\.2\.(0|[1-9]\d*)\z") && Version.TryParse(v,out var parsed)&&parsed>=new Version(8,2,2);
  public static string Name(string v)=>"Overtime-"+v+"-Windows.zip";
  public static IEnumerable<Release> Parse(JsonElement page){
