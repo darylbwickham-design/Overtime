@@ -18,7 +18,7 @@ This is the classic, single-plugin edition. Its folder and internal plugin name 
 
 ## Use the installer
 
-**[Download Overtime Updater 1.1.2](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/OvertimeUpdater.exe)** for Windows x64. If you have an older updater, download the EXE again. **Refresh** checks for mod releases only.
+**[Download Overtime Updater 1.1.3](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.5/OvertimeUpdater.exe)** for Windows x64. If you have an older updater, download the EXE again. **Refresh** checks for mod releases only.
 
 1. Install SML 3.12.1 for your store. Close Satisfactory and Satisfactory Mod Manager (SMM).
 2. Run the updater, click **Browse…** and select the game folder containing `Engine` and `FactoryGame`. Click **Check** and confirm the store, path and game version.
@@ -28,7 +28,7 @@ This is the classic, single-plugin edition. Its folder and internal plugin name 
 
 ### Manage your installation
 
-Close the game and SMM before changing files. Use the **Game profile** dropdown to switch folders. To add a copy made with an older updater, use **Browse…** once and click **Check**. The updater remembers checked folders and the last selection. Switching profiles leaves both folders unchanged. Launch uses the selected folder and its current mods.
+Close the game and SMM before changing files. Use **Game profile** to switch installations. Click **Rename** to give the selected profile a name such as Main Game or Overtime. New copies prompt you for a name. The path below the dropdown shows where the game is installed. Renaming a profile leaves the folder and shortcut unchanged. To add a copy made with an older updater, use **Browse…** once and click **Check**. The updater remembers checked folders and the last selection. Switching profiles leaves both folders unchanged. Launch uses the selected folder and its current mods.
 
 - **Update** — Click **Refresh**, choose a version and click **Update / reinstall**. Enable the mod first if disabled.
 - **Disable Overtime** moves the mod to `OvertimeBackups\Disabled` in the selected game folder. **Enable Overtime** moves it back without downloading it again.
