@@ -8,13 +8,20 @@ using System.Text.RegularExpressions;
 
 namespace Overtime;
 record Release(string Version,string Notes,Uri Zip,Uri Signature,bool Preview) {
- public override string ToString()=>Version+(Preview?"   •   Prerelease":"");
+ public string DisplayNotes {
+  get {
+   var text=Regex.Replace(Notes,@"\[([^\]\r\n]+)\]\(https?://[^)\r\n]+\)","$1",RegexOptions.None,TimeSpan.FromSeconds(1));
+   var lines=text.Replace("**","").Replace(((char)96).ToString(),"").ReplaceLineEndings("\n").Split('\n');
+   return string.Join(Environment.NewLine,lines.Select(line=>line.TrimStart('#').Trim())).Trim();
+  }
+ }
+ public override string ToString()=>Version+(Preview?"   |   Prerelease":"");
 }
 static class Catalog {
  public const string Repo="darylbwickham-design/Overtime";
  public const string Site="https://github.com/"+Repo+"/releases";
  static readonly HttpClient Web=new(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromMinutes(3)};
- static Catalog(){ Web.DefaultRequestHeaders.UserAgent.ParseAdd("OvertimeUpdater/1.1.0"); }
+ static Catalog(){ Web.DefaultRequestHeaders.UserAgent.ParseAdd("OvertimeUpdater/1.1.1"); }
  public static bool Eligible(string v)=>Regex.IsMatch(v,@"^8\.2\.(0|[1-9]\d*)\z") && Version.TryParse(v,out var parsed)&&parsed>=new Version(8,2,2);
  public static string Name(string v)=>"Overtime-"+v+"-Windows.zip";
  public static IEnumerable<Release> Parse(JsonElement page){
@@ -169,18 +176,18 @@ record Game(string Root,string Store,string Version){
    string cached=Path.Combine(cache,release==null?"local.zip":Catalog.Name(release.Version));
    if(release!=null&&File.Exists(cached)&&File.Exists(cached+".sig")){
     file=cached;
-    progress.Report("Using local package�");
+    progress.Report("Using local package...");
    }else if(release!=null){
     await Catalog.Download(release.Signature,file+".sig",64,progress,ct);
     await Catalog.Download(release.Zip,file,3L<<30,progress,ct);
    }
-   progress.Report("Checking signature and extracting the build…");
+   progress.Report("Checking signature and extracting the build...");
    string ready=Path.Combine(tmp,"Highwater");
    if(new FileInfo(file+".sig").Length!=64)throw new IOException("Missing or invalid signature.");
    using(var fs=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read))
     Extract(fs,File.ReadAllBytes(file+".sig"),ready,release?.Version,ct);
    ct.ThrowIfCancellationRequested();
-   progress.Report("Switching builds…");
+   progress.Report("Switching builds...");
    Swap(ready);
   }finally{
    try{Directory.Delete(tmp,true);}catch(IOException){}catch(UnauthorizedAccessException){}

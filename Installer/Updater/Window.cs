@@ -5,7 +5,7 @@ class Window:Form {
  readonly ComboBox choices=new(){DropDownStyle=ComboBoxStyle.DropDownList};
  readonly TextBox notes=new(){Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,BackColor=Color.White,BorderStyle=BorderStyle.FixedSingle};
  readonly Label status=new(){Text="Select your Satisfactory folder to begin.",AutoEllipsis=true};
- readonly Label installed=new(){Text="Steam or Epic  •  CL 588266  •  SML 3.12.1"};
+ readonly Label installed=new(){Text="Steam or Epic  |  CL 588266  |  SML 3.12.1"};
  readonly Button toggle=new(){Text="Enable / disable",Enabled=false};
  readonly Button install=new(){Text="Download && install",BackColor=Color.FromArgb(249,163,58),FlatStyle=FlatStyle.Flat};
  readonly Button cancel=new(){Text="Cancel",Enabled=false};
@@ -17,51 +17,104 @@ class Window:Form {
   var b=new Button{Text=label};Put(panel,b,x,y,w,36);b.Click+=(_,_)=>action();
  }
  public Window(){
-  Text="Overtime Updater   /   Classic";Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(242,244,246);
-  ClientSize=new Size(694,606);FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
-  Put(this,panel,0,0,694,532);
-  Put(panel,new Label{Text="OVERTIME    /    CLASSIC",BackColor=Color.FromArgb(28,38,49),ForeColor=Color.White,TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(22,0,0,0),Font=new Font("Segoe UI",16,FontStyle.Bold)},0,0,694,62);
-  Put(panel,new Label{Text="Satisfactory installation"},24,78,440,23);
-  Put(panel,folder,24,106,435,31);
-  ButtonAt("Browse…",467,101,102,()=>{using var pick=new FolderBrowserDialog{Description="Satisfactory game folder",UseDescriptionForTitle=true};if(pick.ShowDialog()==DialogResult.OK){folder.Text=pick.SelectedPath;Check();}});
-  ButtonAt("Check",578,101,90,Check);
+  Text="Overtime Updater";Font=new Font("Segoe UI",10);
+  BackColor=Color.FromArgb(17,23,29);ForeColor=Color.FromArgb(237,242,245);
+  ClientSize=new Size(694,654);FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+  Put(this,panel,0,0,694,591);
+  panel.BackColor=Color.FromArgb(31,40,49);
+  var orange=Color.FromArgb(255,163,53);
+  var cyan=Color.FromArgb(128,225,228);
+  var header=new Panel{BackColor=BackColor};
+  Put(panel,header,0,0,694,88);
+  static Bitmap Art(string name){
+   using var stream=typeof(Window).Assembly.GetManifestResourceStream(name)!;
+   using var image=Image.FromStream(stream);
+   return new Bitmap(image);
+  }
+  Put(header,new PictureBox{Image=Art("Clock"),SizeMode=PictureBoxSizeMode.Zoom},24,12,62,62);
+  Put(header,new PictureBox{Image=Art("Rift"),SizeMode=PictureBoxSizeMode.Zoom},552,0,132,85);
+  Put(header,new Label{Text="OVERTIME",Font=new Font("Segoe UI",21,FontStyle.Bold),ForeColor=orange},100,6,366,43);
+  Put(header,new Label{Text="Classic edition    /    Mod manager    1.1.1",ForeColor=cyan},103,50,420,24);
+  Put(header,new Panel{BackColor=orange},0,85,694,3);
+  void Heading(string title,int y)=>Put(panel,new Label{Text=title,Font=new Font("Segoe UI",11,FontStyle.Bold)},24,y,430,26);
+  Heading("Game profile",101);
+  installed.ForeColor=cyan;status.ForeColor=cyan;
+  foreach(Control field in new Control[]{folder,notes,choices}){
+   field.BackColor=BackColor;field.ForeColor=ForeColor;
+  }
+  folder.BorderStyle=BorderStyle.FixedSingle;
+  notes.BorderStyle=BorderStyle.None;
+  choices.FlatStyle=FlatStyle.Flat;
+  Put(panel,folder,24,135,435,31);
+  ButtonAt("Browse...",467,131,102,()=>{using var pick=new FolderBrowserDialog{Description="Satisfactory game folder",UseDescriptionForTitle=true};if(pick.ShowDialog()==DialogResult.OK){folder.Text=pick.SelectedPath;Check();}});
+  ButtonAt("Check",578,131,90,Check);
   folder.TextChanged+=(_,_)=>{toggle.Enabled=false;installed.Text="Check the selected folder before installing.";};
-  Put(panel,installed,24,143,645,36);
-  Put(panel,new Label{Text="GitHub releases   /   Classic 8.2.x builds"},24,186,510,24);
-  Put(panel,choices,24,214,435,32);
-  choices.SelectedIndexChanged+=(_,_)=>notes.Text=(choices.SelectedItem as Release)?.Notes??"";
-  ButtonAt("Refresh",467,209,102,Fetch);
-  ButtonAt("GitHub",578,209,90,()=>Process.Start(new ProcessStartInfo(Catalog.Site){UseShellExecute=true}));
-  Put(panel,notes,24,254,644,146);
-  Put(panel,install,24,417,210,40);
+  Put(panel,installed,24,173,645,36);
+  Heading("Overtime releases",267);
+  Put(panel,choices,24,302,435,32);
+  choices.SelectedIndexChanged+=(_,_)=>notes.Text=(choices.SelectedItem as Release)?.DisplayNotes??"";
+  ButtonAt("Refresh",467,298,102,Fetch);
+  ButtonAt("GitHub",578,298,90,()=>Process.Start(new ProcessStartInfo(Catalog.Site){UseShellExecute=true}));
+  var card=new Panel{BackColor=BackColor};
+  Put(panel,card,24,347,644,171);
+  Put(card,notes,13,10,620,151);
+  Put(panel,install,24,534,210,40);
   install.Click+=(_,_)=>{if(choices.SelectedItem is Release r)Begin(r,null);};
-  ButtonAt("Signed ZIP…",250,419,162,()=>{using var pick=new OpenFileDialog{Filter="Overtime ZIP|*.zip",Title="Select the ZIP with its .sig file alongside it"};if(pick.ShowDialog()==DialogResult.OK)Begin(null,pick.FileName);});
-  ButtonAt("Restore previous build",426,419,242,()=>Run(async ct=>{
+  ButtonAt("Signed ZIP...",250,536,162,()=>{using var pick=new OpenFileDialog{Filter="Overtime ZIP|*.zip",Title="Select the ZIP with its .sig file alongside it"};if(pick.ShowDialog()==DialogResult.OK)Begin(null,pick.FileName);});
+  ButtonAt("Restore previous build",426,536,242,()=>Run(async ct=>{
    var g=Game.Inspect(folder.Text);
    string old=g.Backups().FirstOrDefault()??throw new IOException("No previous build in this game folder.");
    if(Confirm($"Restore {Game.CheckMod(old,false)} in {g.Root}? The current build will be backed up.")){
     await Task.Run(g.Restore);Check();status.Text="Previous build restored.";
    }}));
-  Put(this,status,24,536,525,66);Put(this,cancel,564,540,104,36);
-  Put(panel,toggle,24,473,210,40);
+  Put(this,status,24,604,525,46);Put(this,cancel,564,604,104,36);
+  Put(panel,toggle,24,211,198,40);
   toggle.Click+=(_,_)=>Run(async ct=>{
    var game=Game.Inspect(folder.Text);
    bool enable=game.Disabled;
    await Task.Run(game.Toggle,ct);
    Check();status.Text=enable?"Overtime enabled.":"Overtime disabled. Files kept locally.";
   });
-  ButtonAt("Copy game�",250,473,190,()=>Run(async ct=>{
+  ButtonAt("Create second profile",232,211,224,()=>Run(async ct=>{
    var game=Game.Inspect(folder.Text);
    using var pick=new FolderBrowserDialog{Description="Choose a parent folder outside the managed game installation",UseDescriptionForTitle=true};
    if(pick.ShowDialog()!=DialogResult.OK||!Confirm($"Copy the full game and current mods to {Path.Combine(pick.SelectedPath,"Satisfactory - Overtime")}? The original stays unchanged. Saves are shared."))return;
-   status.Text="Measuring game size�";
+   status.Text="Measuring game size...";
    var progress=new Progress<string>(s=>status.Text=s);
    var copy=await Task.Run(()=>game.Duplicate(pick.SelectedPath,progress,ct));
-   folder.Text=copy.Root;Check();status.Text="Copy selected. Launch from this folder and keep it outside SMM.";
+   folder.Text=copy.Root;Check();status.Text="Second profile selected. Keep SMM pointed at your original game.";
+   if(Confirm("Create a desktop shortcut for the second profile?")){
+    try{
+     var exe=Path.Combine(copy.Root,"FactoryGame"+copy.Store+".exe");
+     if(!File.Exists(exe))throw new IOException("Game launcher missing in "+copy.Root);
+     var desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+     if(!Directory.Exists(desktop))throw new IOException("Desktop unavailable.");
+     string link=Path.Combine(desktop,"Satisfactory - Overtime.lnk");
+     for(int n=2;Path.Exists(link);n++)link=Path.Combine(desktop,$"Satisfactory - Overtime ({n}).lnk");
+     dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell",true)!)!;
+     dynamic shortcut=shell.CreateShortcut(link);
+     shortcut.TargetPath=exe;
+     shortcut.WorkingDirectory=copy.Root;
+     shortcut.Save();
+     if(!File.Exists(link))throw new IOException("Windows did not save the shortcut.");
+     status.Text="Second profile selected. Desktop shortcut created.";
+    }catch(Exception ex){throw new IOException("Profile created. Shortcut failed. "+ex.Message);}
+   }
+   if(copy.Version=="Not installed")status.Text+=" Select Install selected to add Overtime.";
   }));
-  ButtonAt("Open game folder",454,473,214,()=>Run(ct=>{
+  ButtonAt("Open game folder",466,211,202,()=>Run(ct=>{
    Process.Start(new ProcessStartInfo(Game.Inspect(folder.Text).Root){UseShellExecute=true});return Task.CompletedTask;
   }));
+  foreach(var button in panel.Controls.OfType<Button>().Append(cancel)){
+   bool main=button==install;
+   button.FlatStyle=FlatStyle.Flat;
+   button.FlatAppearance.BorderSize=0;
+   button.BackColor=main?orange:Color.FromArgb(53,67,80);
+   button.ForeColor=main?Color.Black:ForeColor;
+   button.FlatAppearance.MouseOverBackColor=main?Color.FromArgb(255,184,82):Color.FromArgb(68,89,104);
+   button.Font=new Font("Segoe UI",9.5f,FontStyle.Bold);
+   button.Cursor=Cursors.Hand;
+  }
   cancel.Click+=(_,_)=>running?.Cancel();
   FormClosing+=(_,e)=>{if(running!=null){running.Cancel();e.Cancel=true;}};
   Shown+=(_,_)=>{
@@ -83,7 +136,8 @@ class Window:Form {
    toggle.Enabled=g.Disabled||Directory.Exists(g.Mod);
    install.Text=Directory.Exists(g.Mod)?"Update / reinstall":"Install selected";
    var label=g.Disabled?Game.CheckMod(g.Parked,false)+" (disabled)":g.Version;
-   installed.Text=$"{g.Store}  •  CL 588266  •  SML 3.12.1  •  Overtime {label}  •  {g.Backups().Length} backups";
+   var count=g.Backups().Length;
+   installed.Text=$"{g.Store}  |  CL 588266  |  SML 3.12.1  |  Overtime {label}  |  {count} backup{(count==1?"":"s")}";
    var dir=Directory.CreateDirectory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OvertimeUpdater"));
    File.WriteAllText(Path.Combine(dir.FullName,"game.txt"),g.Root);
   }catch(Exception ex){installed.Text=ex.Message;}
@@ -97,11 +151,11 @@ class Window:Form {
   finally{running.Dispose();running=null;panel.Enabled=true;cancel.Enabled=false;install.Enabled=choices.SelectedItem!=null;}
  }
  void Fetch()=>Run(async ct=>{
-  status.Text="Checking GitHub Releases…";choices.DataSource=null;notes.Clear();
+  status.Text="Checking GitHub Releases...";choices.DataSource=null;notes.Clear();
   var all=await Catalog.List(ct);choices.DataSource=all;
   if(all.Count>0){
    choices.SelectedIndex=0;
-   notes.Text=all[0].Notes;
+   notes.Text=all[0].DisplayNotes;
   }
   status.Text=all.Count==0?"No signed classic releases published yet. You can still install a signed local ZIP.":$"Selected {all[0]}. Close the game and SMM before installing.";
  });
