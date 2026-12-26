@@ -483,6 +483,11 @@ private:
  bool bBoard=false,bBoardHeld=false,bInterrupted=false;
  TArray<FString> Inbox;
  UPROPERTY(Transient) TObjectPtr<class UAudioComponent> Radio;
+ UPROPERTY(Transient) TObjectPtr<class UFGMessage> NativeRadioMessage;
+ double NativeRadioDeadline=0;
+ float NativeRadioDuration=0;
+ bool bNativeRadioStarted=false;
+ bool bNativeRadioUnavailable=false;
  double InterruptedAt=0;
  void Survey();
  int32 MapScanner(UObject* Owner,FName Field);

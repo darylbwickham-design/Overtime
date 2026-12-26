@@ -32,5 +32,5 @@
 {TEXT("Exp31"), TEXT("Copper service online. Process chalcopyrite into copper rod, then draw twelve wire. The press also needs to make four iron spindles."), 9.00383f},
 {TEXT("Exp32"), TEXT("Mineral preparation online. Crush chalk and press the meal into ten units of concrete. Deliver these with four gears and eight insulated cables."), 9.07379f},
 {TEXT("Exp33"), TEXT("Landing confirmed. Dismantle your drop pod to recover the outpost kit. Retain the portable drives for your field equipment."), 7.69800f},
-{TEXT("Exp34"), TEXT("Outpost kit recovered. Open the build gun and select Field Workshop under Production. Position the outpost on clear ground."), 7.79183f},
+{TEXT("Exp34"), TEXT("There’s enough left in the cartridge for one platform. Find a clear patch of ground. The Outpost is under Field Workshop on your Build Gun."), 8.35979f},
 {TEXT("Exp35"), TEXT("Outpost online. Workshop training has been credited. Open the first tier at the desk to review rift commissioning requirements."), 8.18067f},

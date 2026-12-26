@@ -1,8 +1,8 @@
 {
   "FileVersion": 3,
-  "Version": 10,
-  "VersionName": "8.2.5",
-  "SemVersion": "8.2.5",
+  "Version": 11,
+  "VersionName": "8.2.6",
+  "SemVersion": "8.2.6",
   "GameVersion": ">=588266 <588267",
   "FriendlyName": "Overtime",
   "CreatedBy": "LumiCon",
