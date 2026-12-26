@@ -173,7 +173,8 @@ void UHighwaterWorld::Dispatch()
  if(IsValid(Radio))Radio->SetVolumeMultiplier(HWSpeech::Volume());
  if(NoticeEnds>Clock)return;
  Silence();
- if(Inbox.IsEmpty()||!IsValid(Controller)||Controller->bShowMouseCursor||Controller->IsPlayingIntroSequence())return;
+ if(Inbox.IsEmpty()||!IsValid(Controller)||Controller->bShowMouseCursor)return;
+ if((Inbox[0]==TEXT("Exp33")||Inbox[0]==TEXT("Exp34"))&&(!UI||Controller->IsPlayingIntroSequence()))return;
  const FString Cue=Inbox[0];Inbox.RemoveAt(0);
  auto* Script=HWSpeech::Find(Cue);if(!Script)return;
  if(Book.IsValid()){

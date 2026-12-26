@@ -1,8 +1,21 @@
 using System.Text.Json;
+using System.IO.Compression;
+using System.Security.Cryptography;
 using Overtime;
 void Assert(bool value,string msg){
  if(!value)throw new Exception(msg);
  Console.WriteLine("PASS "+msg);
+}
+void VerifyPayload(string archive,Game installed){
+ using var zip=ZipFile.OpenRead(archive);
+ var files=Directory.EnumerateFiles(installed.Mod,"*",SearchOption.AllDirectories)
+  .ToDictionary(p=>"Windows/"+Path.GetRelativePath(installed.Mod,p).Replace('\\','/'));
+ foreach(var entry in zip.Entries){
+  using var expected=entry.Open();
+  using var actual=File.OpenRead(files[entry.FullName]);
+  if(!SHA256.HashData(expected).SequenceEqual(SHA256.HashData(actual)))throw new IOException(entry.FullName);
+ }
+ Assert(files.Count==zip.Entries.Count,$"{installed.Version} installed files and hashes ({files.Count})");
 }
 object Entry(string ver,bool draft=false,bool sig=true)=>new{draft,prerelease=true,body="notes",tag_name="v"+ver,assets=new[]{new{name=Catalog.Name(ver),state="uploaded"},new{name=Catalog.Name(ver)+".sig",state=sig?"uploaded":"new"}}};
 var data=JsonSerializer.SerializeToElement(new[]{Entry("8.2.1"),Entry("8.2.2"),Entry("8.2.3",true),Entry("8.2.4",false,false),Entry("8.7.1")});
@@ -36,12 +49,32 @@ try{
  try{g.Swap(Path.Combine(g.Vault,"missing"));throw new Exception();}catch(IOException){Assert(Game.Inspect(target)==g,"Failed swap preserves 8.2.1");}
  if(args.Length>1){
   string file=Path.GetFullPath(args[1]);
+  if(args.Length>3){
+   await g.Install(null,Path.GetFullPath(args[3]),new Progress<string>(),default);
+   g=Game.Inspect(target);
+   Assert(g.Version=="8.2.5","Installed signed 8.2.5 baseline");
+  }
   await g.Install(null,file,new Progress<string>(),default);
   var installed=Game.Inspect(target);
   var expected=args.Length>2?args[2]:"8.2.5";
   Assert(installed.Version==expected&&!File.Exists(Path.Combine(g.Mod,"original")),"Clean update to signed "+expected);
+  VerifyPayload(file,installed);
+  installed.Toggle();
+  var disabled=Game.Inspect(target);
+  Assert(disabled.Disabled&&!Directory.Exists(g.Mod),"Disabled candidate in test profile");
+  disabled.Toggle();
+  Assert(Game.Inspect(target)==installed&&!installed.Disabled,"Re-enabled candidate");
   installed.Restore();
-  Assert(Game.Inspect(target)==g&&File.ReadAllText(Path.Combine(g.Mod,"original"))=="test","Restore backup");
+  if(args.Length>3){
+   Assert(Game.Inspect(target)==g,"Rolled back to signed 8.2.5");
+   VerifyPayload(args[3],g);
+   g.Restore();
+   Assert(Game.Inspect(target)==installed,"Reinstated candidate from backup");
+   await installed.Install(null,file,new Progress<string>(),default);
+   VerifyPayload(file,Game.Inspect(target));
+  }else{
+   Assert(Game.Inspect(target)==g&&File.ReadAllText(Path.Combine(g.Mod,"original"))=="test","Restore backup");
+  }
   Assert(File.Exists(Path.Combine(g.Mods,@"SML\SML.uplugin")),"SML still present");
  }
 }finally{

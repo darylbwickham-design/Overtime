@@ -171,7 +171,6 @@ public:
  struct FOutletLight {TWeakObjectPtr<USceneComponent> Port; TWeakObjectPtr<class UMaterialInstanceDynamic> Ink; bool On;};
  TArray<FOutletLight> OutputLights;
  TMap<FName,FVector> BeltTrimOffsets;
- TMap<FName,float> BeltTrimScales;
  UFUNCTION() void Received(TSubclassOf<UFGItemDescriptor> Product,int32 Count,UFGInventoryComponent* Source);
  int32 ReadCount(int32 Slot){return FPlatformAtomics::InterlockedExchange(&Counts[Slot],0);}
 protected:

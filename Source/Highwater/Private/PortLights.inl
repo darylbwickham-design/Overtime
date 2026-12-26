@@ -17,8 +17,6 @@ namespace HWPortLight
   Part->SetupAttachment(Port);
   if(const FVector* Offset=Owner->BeltTrimOffsets.Find(Port->GetFName()))
    Part->SetRelativeLocation(*Offset);
-  if(const float* Width=Owner->BeltTrimScales.Find(Port->GetFName()))
-   Part->SetRelativeScale3D(FVector(1.,*Width,1.));
   Part->RegisterComponent();
   return Part;
  }

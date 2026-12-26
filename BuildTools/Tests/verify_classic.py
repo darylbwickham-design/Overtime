@@ -63,6 +63,9 @@ def grid(art):
         pins = {(int(end),int(idx)): ([int(v) for v in xyz.split(',')], int(yaw))
                 for end,idx,xyz,yaw in re.findall(r'End==(\d) && Idx==(\d+)\)\{ Position=FVector\(([^)]+)\); Yaw=(\d+)', sockets[key])}
         assert len(pins) == len(plan['slots']), key
+        if key == 'Rollstand':
+            assert [pins[0,n][0] for n in range(3)] == [[-700,-400,100],[-700,0,100],[-800,400,180]]
+            assert [pins[1,n][0] for n in range(2)] == [[700,-200,100],[700,200,100]]
         spec = re.search(r'InitWorks\(TEXT\("' + key + r'"\),.*?,(\d+),(\d+),(\d+),(\d+)\);', CAT)
         counts = list(map(int,spec.groups()))
         assert counts == [sum(p['fluid']==fluid and p['s']==side for p in plan['slots'])
@@ -129,7 +132,15 @@ def studies():
     assert studies['UHWStudy02'][1]=={'BaseHub5','UHWStudy01'}
     assert studies['UHWTailWater'][1]=={'BaseHub8','UHWPolishWater','UHWStudy05'}
     assert len(studies['UHWDPCPolymer'][1])==14
-    assert 'Outpost 6 / Heavy rolling' in text('ExpeditionSteps.inl')
+    for parent,step in [('BaseHub3','Outpost 4 / Assembly line'), ('BaseHub5','Outpost 6 / Heavy rolling')]:
+        target = re.search(r'UClass\* '+parent+r'=LoadClass<UObject>\(nullptr,TEXT\("([^"]+)"',CAT)[1]
+        assert f'TEXT("{step}"),TEXT("{target}")' in text('ExpeditionSteps.inl')
+    research = text('Research.cpp')
+    for clause in ['TArray<TStrongObjectPtr<UFGResearchTreeNode>> Pending',
+                   'ResearchObjects().Emplace(Node.Get())', 'GetSchematicDisplayName(Parent)',
+                   'FString::Join(Names, TEXT(" + "))', 'mHiddenUntilDependenciesMet = false']:
+        assert clause in research
+    assert 'TMap<FString,TStrongObjectPtr<T>> Library' in text('Works.cpp')
     milestones=set(re.findall(r'Place\((\w+)::StaticClass',text('RiftTiers.inl')))
     for cls,(title,needs,_,_) in studies.items():
         for dep in needs:
@@ -142,7 +153,9 @@ def other():
     config=(ROOT/'BuildTools/Art/Config/DefaultEngine.ini').read_text()
     for shader in ('PCD3D_SM5','PCD3D_SM6','SF_VULKAN_SM5','SF_VULKAN_SM6'):
         assert shader in config
-    for key,duration in re.findall(r'TEXT\("(Exp3[34])"\).*?, ([\d.]+)f',text('ExpeditionVoice.inl')):
+    lines=re.findall(r'TEXT\("(Exp3[34])"\).*?, ([\d.]+)f',text('ExpeditionVoice.inl'))
+    assert [key for key,_ in lines]==['Exp33','Exp34']
+    for key,duration in lines:
         with wave.open(str(ROOT/'Resources/Voice'/(key+'.wav'))) as wav:
             assert (wav.getnchannels(),wav.getsampwidth(),wav.getframerate())==(1,2,24000)
             seconds=wav.getnframes()/24000

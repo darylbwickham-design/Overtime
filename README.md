@@ -1,4 +1,6 @@
-# Overtime 8.2.5
+# Classic Overtime 8.2.6 candidate
+
+This branch contains the [8.2.6 candidate changes](CHANGELOG-826.md). The public downloads and installation examples below still refer to the previous release. Keep candidate tests in a separate installation with a fresh disposable profile. Opening SMM can overwrite the manual copy. Do not load a modular save.
 
 ![Overtime](Resources/Icon128.png)
 
@@ -79,10 +81,10 @@ Satisfactory/
 
 Use Windows x64, Visual Studio 2022 with Desktop development with C++, MSVC v143 and Windows SDK, Python 3.12, the Satisfactory **5.6.1-CSS** Unreal fork and a prepared SML 3.12.1 development project for CL 588266. Obtain the engine and game SDK separately from the [Satisfactory modding setup guide](https://docs.ficsit.app/satisfactory-modding/latest/Development/BeginnersGuide/index.html). The SDK project must include its normal SML and Wwise dependencies.
 
-1. Clone the release and open PowerShell in the checkout. Use short paths for Unreal.
+1. Extract the accompanying source archive and open PowerShell in its root. Use short paths for Unreal. For the public development branch, use the commands below and check the revision against the candidate receipt before building.
 
 ```powershell
-git clone --branch v8.2.5 https://github.com/darylbwickham-design/Overtime.git
+git clone --branch development-8.2.6 https://github.com/darylbwickham-design/Overtime.git
 Set-Location Overtime
 ```
 
@@ -93,7 +95,7 @@ py -3.12 .\BuildTools\build.py --engine "D:\UECSS\Engine" --sdk "D:\OT\SDK" --ar
 ```
 
 3. The script reconstructs and verifies the Rift rig, builds the Steam and Epic Shipping DLLs, cooks the Unreal source assets in a separate content project, then creates the IoStore containers and ZIP. The [build script](BuildTools/build.py) is the current build entry point. The older generators in Tools are optional.
-4. Find `Overtime-8.2.5-Windows.zip` in the output folder and follow the manual layout above. Your build is unsigned. The official updater accepts packages signed with the release key.
+4. Find `Overtime-8.2.6-Windows.zip` in the output folder and follow the manual layout above. Your build is unsigned. The official updater accepts packages signed with the release key.
 
 ## Build the installer from source
 

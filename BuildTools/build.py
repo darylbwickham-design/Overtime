@@ -44,8 +44,10 @@ def containers(engine, art, stage, rig):
     content = plugin / "Content"
     mount = "../../../FactoryGame/Mods/Highwater"
     files = sorted(f for f in content.rglob("*") if f.suffix in {".uasset", ".ubulk", ".uptnl"})
-    if sum(f.suffix == ".uasset" for f in files) != 4179:
-        raise ValueError("Unexpected cooked asset count")
+    authored = {f.relative_to(ROOT / "Content") for f in (ROOT / "Content").rglob("*.uasset")}
+    cooked = {f.relative_to(content) for f in files if f.suffix == ".uasset"}
+    if len(authored) != 4179 or cooked != authored:
+        raise ValueError(f"Cook mismatch: {len(cooked)} assets, missing {authored-cooked}, extra {cooked-authored}")
     response = stage / "io.rsp"
     response.write_text("".join(f'"{f}" "{mount}/Content/{f.relative_to(content).as_posix()}" -compress\n'
                                 for f in files), encoding="utf8")
@@ -64,7 +66,7 @@ def containers(engine, art, stage, rig):
 def package(owner, stage, dest):
     version = json.loads((ROOT / "Highwater.uplugin").read_text())["SemVersion"]
     output = dest / f"Overtime-{version}-Windows.zip"
-    files = {ROOT / name: name for name in ("Highwater.uplugin", "Commissioning.md", "Industry.md", "Journey.md")}
+    files = {ROOT / name: name for name in ("Highwater.uplugin", "Commissioning.md", "Industry.md", "Journey.md", "CHANGELOG-826.md")}
     for file in (ROOT / "Resources").rglob("*"):
         if file.is_file():
             files[file] = file.relative_to(ROOT).as_posix()
@@ -118,7 +120,7 @@ def cook(engine, art, stage, rig):
                     "-run=cook", "-targetplatform=Windows", "-DLCName=Highwater",
                     "-BasedOnReleaseVersion=SMLNonExistentBasedOnReleaseVersion", "-AllowUncookedAssetReferences",
                     "-errorOnEngineContentUse", f"-CookDir={art / 'Mods/Highwater/Content'}", "-unattended",
-                    "-nullrhi", "-NoSound", "-NoLiveCoding", "-NoP4", "-NoZenAutoLaunch",
+                    "-nullrhi", "-NoSound", "-NoSplash", "-NoLiveCoding", "-NoP4", "-NoZenAutoLaunch",
                     "-ddc=InstalledNoZenLocalFallback", "-stdout", "-NoAssetRegistryCache"], check=True, cwd=art)
     containers(engine, art, stage, rig)
 
