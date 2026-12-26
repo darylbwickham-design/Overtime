@@ -98,8 +98,15 @@ def grid(art):
                     px,py,bx,by,dx,dy=-py,px,-by,bx,-dy,dx
                 assert px%100==py%100==0 and (px-bx,py-by)==(900*dx,900*dy)
                 totals['rotations']+=1
-        rows.append(dict(id=key,body=name,early=key in early,ports=counts,triangles=saved['triangles'],
-                         raw=saved['model'],classic=sha(ART/(name+'.uasset')) if art else None))
+        title=re.search(r'InitWorks\(TEXT\("'+key+r'"\),TEXT\("([^"]+)"', CAT)[1]
+        connectors=[dict(side='out' if slot['s']>0 else 'in', index=slot['j'],
+                         type='pipe' if slot['fluid'] else 'belt',pinCm=slot['pin'],
+                         yawDegrees=slot['yaw'],trimCm=slot['trim']) for slot in plan['slots']]
+        rows.append(dict(id=key,title=title,body=name,early=key in early,ports=counts,
+                         widthCm=plan['width'],lengthCm=plan['length'],connectors=connectors,
+                         clearanceCm=boxes,triangles=saved['triangles'],raw=saved['model'],
+                         reference=saved['asset'],classic=sha(ART/(name+'.uasset')) if art else None,
+                         nativePlacement='untested'))
     assert totals == dict(belts=229,pipes=140,early=60,rotations=916), totals
     print('PASS 78 housing, socket, motion and clearance sets, 14 early machines', dict(totals))
     if art:
