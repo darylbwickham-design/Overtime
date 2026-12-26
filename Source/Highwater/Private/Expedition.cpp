@@ -248,8 +248,13 @@ void HWGuideLanding(UWorld* W,bool Built)
  if(LastIntro.Get()!=Intro||LastStep.Get()!=Step||WasLanded!=Landed){
   // The pod can post its landing VO outside the narrative queue.
   if(Landed&&W->GetNetMode()!=NM_DedicatedServer&&(LastIntro.Get()!=Intro||!WasLanded||(Step&&Step->LegacyID==ID::ITS_INTRO))){
-   if(auto* Msg=LoadObject<UFGMessage>(nullptr,TEXT("/Game/FactoryGame/Narrative/Onboarding/MSG_Onboarding_Landing.MSG_Onboarding_Landing")))
-    if(auto* Event=Msg->mAudioEvent.LoadSynchronous())Event->ExecuteAction(EAkActionOnEventType::Stop,nullptr);
+   if(auto* Msg=LoadObject<UFGMessage>(nullptr,TEXT("/Game/FactoryGame/Narrative/Onboarding/MSG_Onboarding_Landing.MSG_Onboarding_Landing"))){
+    TSet<UAkAudioEvent*> Events;
+    if(auto* Event=Msg->mAudioEvent.LoadSynchronous())Events.Add(Event);
+    for(const auto& Line:Msg->mDialogueData)if(IsValid(Line.AudioEvent))Events.Add(Line.AudioEvent.Get());
+    for(auto* Event:Events)Event->ExecuteAction(EAkActionOnEventType::Stop,nullptr);
+    UE_LOG(LogHighwater,Display,TEXT("Outpost landing: stopped %d landing events"),Events.Num());
+   }
   }
   LastIntro=Intro;LastStep=Step;WasLanded=Landed;ChangedAt=W->GetTimeSeconds();
   UE_LOG(LogHighwater,Display,TEXT("Outpost onboarding step=%s id=%d landed=%d lessons=%d"),*GetNameSafe(Step),Step?int(Step->LegacyID):-1,int(Landed),HWTraining(W));

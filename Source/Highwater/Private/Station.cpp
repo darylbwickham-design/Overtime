@@ -917,6 +917,27 @@ static const HWInduction::FRow* HWWorkshopHit(const FHitResult& Hit,FTransform& 
  Deck=Foundation->DeckFrame->GetComponentTransform();
  return HWWorkshopSeat(Deck.InverseTransformPosition(Hit.ImpactPoint),135.,18.);
 }
+bool AHWWorksPreview::WorkshopSeat(int32& Seat) const
+{
+ Seat=INDEX_NONE;
+ const FVector Here=GetActorLocation();
+ for(TActorIterator<AHWOutpostFoundation> It(GetWorld());It;++It){
+  if(!It->DeckFrame||It->GetIsDismantled()||It->IsActorBeingDestroyed())continue;
+  const auto Local=It->DeckFrame->GetComponentTransform().InverseTransformPosition(Here);
+  const auto* Row=HWWorkshopSeat(Local,99.,22.);
+  if(!Row)continue;
+  if(HWWorkshopSeat(Local,1.,1.)!=Row)return false;
+  Seat=Row->Index;
+  break;
+ }
+ // Free-standing workshops are allowed too. During the dismantle animation
+ // the old actor can still exist after its seat has been released.
+ for(TActorIterator<AHWFieldStand> It(GetWorld());It;++It){
+  if(!It->IsActorBeingDestroyed()&&!It->GetIsDismantled()&&!It->GetIsPendingDismantleRemoval()
+      &&Here.Equals(It->GetActorLocation(),5.))return false;
+ }
+ return true;
+}
 bool HWSnapWorkshop(AActor* Ghost,const FHitResult& Hit)
 {
  FTransform Deck;

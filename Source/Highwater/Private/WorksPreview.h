@@ -27,7 +27,11 @@ class AHWWorksPreview : public AFGFactoryHologram
  GENERATED_BODY()
 public:
  virtual void CheckValidPlacement() override;
+ bool WithWorkshopReservation(TFunctionRef<void()> Build);
+ bool WorkshopSeat(int32& Seat) const;
+ struct FHWWorkshopReservation* PendingReservation=nullptr;
  virtual bool IsValidHitResult(const FHitResult& Hit) const override;
+ virtual int32 GetRotationStep() const override;
  virtual void SetHologramLocationAndRotation(const FHitResult& Hit) override;
  virtual bool TrySnapToActor(const FHitResult& Hit) override;
  virtual void GetIgnoredClearanceActors(TSet<AActor*>& IgnoredActors) const override;
@@ -47,6 +51,8 @@ class AHWOutpostPreview : public AFGGenericBuildableHologram
 {
  GENERATED_BODY()
 public:
+ bool CanDeploy() const;
+ bool FitTerrain(bool AllowMove);
  virtual void CheckValidPlacement() override;
  virtual bool TrySnapToActor(const FHitResult&) override {return false;}
  virtual void GetIgnoredClearanceActors(TSet<AActor*>& IgnoredActors) const override;

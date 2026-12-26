@@ -4,6 +4,7 @@
 #include "UI/FGGameUI.h"
 #include "Narrative/FGMessage.h"
 #include "FGTutorialIntroManager.h"
+#include "FGPlayerController.h"
 #include "FGOnboardingStep.h"
 #include "FGStartingPod.h"
 #include "FGInventoryComponent.h"
@@ -17,8 +18,10 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "WorksPreview.h"
+#include "Equipment/FGBuildGunBuild.h"
 #include "Hologram/FGGenericBuildableHologram.h"
 #include "FGClearanceData.h"
+#include "Buildables/FGBuildableFoundation.h"
 #include "FGAttachmentPoint.h"
 #include "FGAttachmentPointComponent.h"
 #include "FGLadderComponent.h"
@@ -45,6 +48,28 @@ class FHighwaterModule final : public FDefaultModuleImpl
  FDelegateHandle MessageHandle;
  FDelegateHandle DrillHandle;
  FDelegateHandle HatcherHandle;
+ FDelegateHandle ConstructHandle;
+ static bool ValidTree(const AFGHologram* Root)
+ {
+  if(!IsValid(Root)||Root->IsActorBeingDestroyed())return false;
+  for(const auto* Child:Root->GetHologramChildren())if(!ValidTree(Child))return false;
+  return true;
+ }
+ static void GuardConstruction(TCallScope<void(*)(UFGBuildGunStateBuild*,FNetConstructionID)>& Scope,
+                               UFGBuildGunStateBuild* State,FNetConstructionID ID)
+ {
+  auto* Root=IsValid(State)?State->GetHologram():nullptr;
+  if(ValidTree(Root)){
+   if(auto* Preview=Cast<AHWWorksPreview>(Root)){
+    if(Preview->WithWorkshopReservation([&]{Scope(State,ID);}))return;
+   }else{
+    auto* Outpost=Cast<AHWOutpostPreview>(Root);
+    if(!Outpost||!Outpost->HasAuthority()||(Outpost->CanDeploy()&&Outpost->FitTerrain(false)))return;
+   }
+  }
+  UE_LOG(LogHighwater,Warning,TEXT("Rejected unavailable placement before construction: %s"),*GetNameSafe(Root));
+  Scope.Cancel();
+ }
  static void GuardDeck(TCallScope<AFGFlyingBabyCrab*(*)(AFGCrabHatcher*)>& Scope,AFGCrabHatcher* Hatcher)
  {
   // A hostile player may already have started a hatch timer before placement.
@@ -52,29 +77,22 @@ class FHighwaterModule final : public FDefaultModuleImpl
  }
  static void FilterMessages(TCallScope<void(*)(UFGGameUI*,const TArray<UFGMessage*>&)>& Scope,UFGGameUI* UI,const TArray<UFGMessage*>& Messages)
  {
-  TArray<UFGMessage*> Keep;
-  for(auto* Msg:Messages){
-   if(Msg&&Msg->GetPathName().StartsWith(TEXT("/Game/FactoryGame/"))&&
-     (Msg->GetPathName().Contains(TEXT("/Narrative/Onboarding/"))||Msg->mSenderClass.ToString().Contains(TEXT("ADA"))||(Msg->mSenderClass.IsNull()&&!Msg->mAudioEvent.IsNull()))){
-    // The tutorial waits for this particular message to finish before it
-    // enables dismantling. Defer the normal UI notification until the
-    // story subsystem has finished delivering the current batch.
-    UWorld* World=UI?UI->GetWorld():nullptr;
-    auto* Intro=World?AFGTutorialIntroManager::Get(World):nullptr;
-    if(Intro&&!Intro->GetIsTutorialCompleted()){
-     auto* Landing=FindFProperty<FObjectPropertyBase>(Intro->GetClass(),TEXT("mLandingOnboardingMessage"));
-     if(Landing&&Landing->GetObjectPropertyValue_InContainer(Intro)==Msg){
-      UE_LOG(LogHighwater,Display,TEXT("Outpost landing: muted %s, forwarding completion"),*Msg->GetName());
-      World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(UI,[UI,Pending=TWeakObjectPtr<UFGMessage>(Msg)](){
-       if(auto* Notice=Pending.Get())UI->mOnMessageFinishedDelegate.Broadcast(Notice);
-      }));
-     }
-    }
-    continue;
-   }
-   Keep.Add(Msg);
-  }
-  if(Keep.Num()!=Messages.Num()){if(Keep.IsEmpty())Scope.Cancel();else Scope(UI,Keep);}
+  auto* World=IsValid(UI)?UI->GetWorld():nullptr;
+  if(!World||World->bIsTearingDown||World->GetMapName().Contains(TEXT("Menu")))return;
+  auto* Intro=AFGTutorialIntroManager::Get(World);
+  if(!IsValid(Intro)||Intro->ShouldSkipOnboarding()||Intro->GetIsTutorialCompleted())return;
+  const auto* Field=FindFProperty<FObjectPropertyBase>(Intro->GetClass(),TEXT("mLandingOnboardingMessage"));
+  auto* Landing=Field?Cast<UFGMessage>(Field->GetObjectPropertyValue_InContainer(Intro)):nullptr;
+  if(!Landing||!Messages.Contains(Landing))return;
+  auto Keep=Messages;
+  Keep.Remove(Landing);
+  // Acknowledge just the displaced landing line after the native batch.
+  UE_LOG(LogHighwater,Display,TEXT("Outpost landing: replacing %s, retained %d messages"),*Landing->GetName(),Keep.Num());
+  World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(UI,[UI,Pending=TWeakObjectPtr<UFGMessage>(Landing)](){
+   if(auto* W=UI->GetWorld();W&&!W->bIsTearingDown&&Pending.IsValid())
+    UI->mOnMessageFinishedDelegate.Broadcast(Pending.Get());
+  }));
+  if(Keep.IsEmpty())Scope.Cancel();else Scope(UI,Keep);
  }
  FDelegateHandle SnapHandle;
  FDelegateHandle ClearanceHandle;
@@ -185,6 +203,9 @@ public:
 private:
  void InstallTargets(const UWorld::FActorsInitializedParams& Params)
  {
+  UWorld* World=Params.World;
+  if(!World||!World->IsGameWorld()||World->GetMapName().Contains(TEXT("Menu"))||World->GetMapName().StartsWith(TEXT("Untitled")))return;
+  if(!ConstructHandle.IsValid())ConstructHandle=SUBSCRIBE_METHOD(UFGBuildGunStateBuild::InternalConstructHologram,&FHighwaterModule::GuardConstruction);
   if(!HatcherHandle.IsValid())HatcherHandle=SUBSCRIBE_METHOD(AFGCrabHatcher::SpawnBabyCrab,&FHighwaterModule::GuardDeck);
   if(!DrillHandle.IsValid())DrillHandle=SUBSCRIBE_METHOD_AFTER(AFGBuildableManufacturer::GetAvailableRecipes,&HWFilterDrillRecipes);
   if(!MessageHandle.IsValid())MessageHandle=SUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,&FHighwaterModule::FilterMessages);
@@ -194,8 +215,6 @@ private:
     ClearanceHandle=SUBSCRIBE_METHOD_VIRTUAL_AFTER(AFGConveyorBeltHologram::GetIgnoredClearanceActors,Sample,&FHighwaterModule::AllowRecessedEnds);
    }
   }
-  UWorld* World=Params.World;
-  if(!World||!World->IsGameWorld())return;
   World->AddOnActorSpawnedHandler(FOnActorSpawned::FDelegate::CreateStatic(&TargetDrop));
   for(TActorIterator<AFGItemPickup> It(World);It;++It)TargetDrop(*It);
  }
@@ -215,6 +234,7 @@ public:
  void ShutdownModule() override
  {
   if(HatcherHandle.IsValid())UNSUBSCRIBE_METHOD(AFGCrabHatcher::SpawnBabyCrab,HatcherHandle);
+  if(ConstructHandle.IsValid())UNSUBSCRIBE_METHOD(UFGBuildGunStateBuild::InternalConstructHologram,ConstructHandle);
   if(DrillHandle.IsValid())UNSUBSCRIBE_METHOD(AFGBuildableManufacturer::GetAvailableRecipes,DrillHandle);
   if(MessageHandle.IsValid())UNSUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,MessageHandle);
   AFGConveyorChainSubsystem::GetAdditionalItemDescriptors.Remove(BeltHandle);
@@ -334,7 +354,7 @@ namespace HWPlant
   if(!Owner->IsA<AHWFieldStand>()&&!Owner->IsA<AHWFieldDrill>()){
   Socket=Owner->CreateDefaultSubobject<UFGPowerConnectionComponent>(TEXT("PowerConnection"));
   Socket->SetupAttachment(Frame);
-  Socket->SetRelativeLocation(FVector(0,W*.5-70,FMath::Min(H-64,355)+35));
+  Socket->SetRelativeLocation(Owner->IsA<AHWGridDrill>()?FVector(-94,146,280):FVector(0,W*.5-70,FMath::Min(H-64,355)+35));
   if(auto* Max=FindFProperty<FIntProperty>(Socket->GetClass(),TEXT("mMaxNumConnectionLinks"))) Max->SetPropertyValue_InContainer(Socket,1);}
   auto* Use=FindFProperty<FBoolProperty>(AFGBuildable::StaticClass(),TEXT("mIsUseable"));
   auto* Widget=FindFProperty<FSoftClassProperty>(AFGBuildable::StaticClass(),TEXT("mInteractWidgetSoftClass"));
@@ -435,12 +455,20 @@ void UHWPlan::Setup(const TCHAR* Title,const FBill& Needs,const FBill& Goods,flo
  mIngredients=Needs;mProduct=Goods;mManufactoringDuration=Seconds;mManualManufacturingMultiplier=.5f;
  mProducedIn.Reset();mProducedIn.Emplace(Producer);if(Manual)mProducedIn.Emplace(Manual);if(Secondary)mProducedIn.Emplace(Secondary);
 }
+int32 AHWWorksPreview::GetRotationStep() const
+{
+ if(mBuildClass&&mBuildClass->IsChildOf(AHWGridDrill::StaticClass()))return 0;
+ return Super::GetRotationStep();
+}
 bool AHWWorksPreview::TrySnapToActor(const FHitResult& Hit)
 {
  if(mBuildClass&&mBuildClass->IsChildOf(AHWGridDrill::StaticClass())){
   extern AFGResourceNode* HWPoweredNode(UWorld*,FVector,AFGResourceNode*);
   auto* Node=HWPoweredNode(GetWorld(),Hit.ImpactPoint,Cast<AFGResourceNode>(Hit.GetActor()));
   if(!Node)return false;
+  mSnappedBuilding=nullptr;
+  mSnappedFloor=nullptr;
+  mSnappedWall=nullptr;
   const auto Socket=Node->GetPlacementLocation(Node->GetActorLocation());
   const auto BaseYaw=Node->GetPlacementRotation(Node->GetActorLocation()).Yaw;
   SetActorLocationAndRotation(Socket,FRotator(0.,ApplyScrollRotationTo(BaseYaw),0.));
@@ -461,6 +489,10 @@ void AHWWorksPreview::BeginPlay()
 {
  Super::BeginPlay();
  if(!mBuildClass||!GetRootComponent())return;
+ if(mBuildClass->IsChildOf(AHWGridDrill::StaticClass())){
+  SetNeedsValidFloor(false);
+  mUseBuildClearanceOverlapSnapp=false;
+ }
  TArray<UObject*> Templates;
  mBuildClass->GetDefaultObject()->GetDefaultSubobjects(Templates);
  for(UObject* Object:Templates)
@@ -513,14 +545,9 @@ void AHWMachine::InitWorks(const TCHAR* Key,const TCHAR* Title,const TCHAR* Deta
    {
     auto* Belt=CreateDefaultSubobject<UFGFactoryConnectionComponent>(Label);
     Belt->SetDirection(End?EFactoryConnectionDirection::FCD_OUTPUT:EFactoryConnectionDirection::FCD_INPUT);
-    // The pin is already recessed. A long lead-in eats the straight run
-    // available when a machine and a merger share a footprint edge.
-    Belt->SetConnectorClearance(15);Port=Belt;
+    Belt->SetConnectorClearance(IsA<AHWGridDrill>()?15:100);Port=Belt;
    }
-   // The belt frame projects 20.6 cm past its pin. Seat the front of the
-   // overlay 9.4 cm behind the folded lip. Pipe frames end at the pin.
-   // Add the inset back to the lead-in so bends start 40 cm outside.
-   const double Face=(End?1.:-1.)*(Length*.5-(Pipe?14.:35.));
+   const double Face=(End?1.:-1.)*(Length*.5-(Pipe?0.:100.));
    FVector Position(Face,(Idx-(Total-1)*.5)*Pitch,Pipe?180:100);
    double Yaw=End?0.:180.;
    if(IsA<AHWGridDrill>()){
@@ -529,17 +556,10 @@ void AHWMachine::InitWorks(const TCHAR* Key,const TCHAR* Title,const TCHAR* Deta
     BeltTrimOffsets.Add(Label,FVector(-10,0,0));
     continue;
    }
+   bool GridHousing=false;
    #include "WorksSockets.inl"
-   if(!Pipe){
-    const FVector Normal=FRotator(0,Yaw,0).Vector();
-    Position-=Normal*27.;
-    const FVector Original=Position;
-    Position.X=FMath::GridSnap(Position.X+Normal.X*62.,100.)-Normal.X*200.;
-    Position.Y=FMath::GridSnap(Position.Y,100.);
-    FVector TrimOffset=FRotator(0,Yaw,0).UnrotateVector(Original-Position);
-    TrimOffset.Y=0.;
-    BeltTrimOffsets.Add(Label,TrimOffset);
-   }
+   // Trim sits 62 cm inside the lip. The belt pin is 100 cm inside.
+   if(GridHousing)BeltTrimOffsets.Add(Label,FVector(Pipe?-14.:38.,0.,0.));
    Port->SetupAttachment(Frame);Port->SetRelativeLocation(Position);
    Port->SetRelativeRotation(FRotator(0,Yaw,0));
   }
@@ -655,18 +675,69 @@ AHWOutpostFoundation::AHWOutpostFoundation()
  Region(FVector(-2301,-411,1),FVector(-1620,411,200));
 }
 
+bool AHWOutpostPreview::CanDeploy() const
+{
+ auto* Site=GetWorld()->GetSubsystem<UHighwaterWorld>();
+ return Site&&Site->Book.IsValid()&&Site->Book->NeedsOutpost()&&!Site->Landing.IsValid()&&!Site->Platform.IsValid();
+}
+bool AHWOutpostPreview::FitTerrain(bool AllowMove)
+{
+ // Sample the constructed Classic regions, including rotated wings. The
+ // workshop floor is 55 cm above the landing mesh's saved origin.
+ constexpr double Deck=HWOutpostFootprint::DeckRise+55.;
+ constexpr double Limit=1800.;
+ auto* World=GetWorld();
+ if(!World)return false;
+ const FVector Origin=GetActorLocation();
+ const FTransform Pose(FRotator(0.,GetActorRotation().Yaw,0.),Origin);
+ FCollisionQueryParams Query(SCENE_QUERY_STAT(HWOutpostTerrain),false,this);
+ for(auto* Child:GetHologramChildren())Query.AddIgnoredActor(Child);
+ double Height=Origin.Z;
+ for(const auto& Area:GetDefault<AHWOutpostFoundation>()->SurfaceRegions()){
+  const auto& Box=Area.ClearanceBox;
+  const auto Frame=Area.RelativeTransform*Pose;
+  const int32 Columns=FMath::Max(1,FMath::CeilToInt(Box.GetSize().X/240.));
+  const int32 Rows=FMath::Max(1,FMath::CeilToInt(Box.GetSize().Y/240.));
+  for(int32 I=0;I<=Columns;++I)for(int32 J=0;J<=Rows;++J){
+   const auto Point=Frame.TransformPosition(FVector(FMath::Lerp(Box.Min.X,Box.Max.X,double(I)/Columns),
+                                                   FMath::Lerp(Box.Min.Y,Box.Max.Y,double(J)/Rows),0.));
+   FHitResult Hit;
+   if(!World->LineTraceSingleByChannel(Hit,Point+FVector(0,0,Limit+1200.),Point-FVector(0,0,Deck+Limit),ECC_Visibility,Query))continue;
+   if(!Hit.GetComponent()||Hit.GetComponent()->Mobility!=EComponentMobility::Static||Cast<AFGBuildable>(Hit.GetActor()))continue;
+   if(Hit.bStartPenetrating)return false;
+   Height=FMath::Max(Height,Hit.ImpactPoint.Z+40.-Deck);
+   if(Height-Origin.Z>Limit-20.)return false;
+  }
+ }
+ if(Height-Origin.Z<=1.)return true;
+ return AllowMove&&SetActorLocation(FVector(Origin.X,Origin.Y,Height),false,nullptr,ETeleportType::TeleportPhysics);
+}
 void AHWOutpostPreview::CheckValidPlacement()
 {
+ const bool Fits=FitTerrain(!IsHologramLocked());
  Super::CheckValidPlacement();
- auto* Site=GetWorld()->GetSubsystem<UHighwaterWorld>();
- if(!Site||!Site->Book.IsValid()||!Site->Book->NeedsOutpost()||Site->Landing.IsValid()||Site->Platform.IsValid())
-  AddConstructDisqualifier(UHWOneOutpost::StaticClass());
+ if(!Fits)AddConstructDisqualifier(UFGCDInvalidPlacement::StaticClass());
+ else{
+  TArray<TSubclassOf<UFGConstructDisqualifier>> Reasons;
+  GetConstructDisqualifiers(Reasons);
+  if(Reasons.Remove(UFGCDInvalidFloor::StaticClass())){
+   // A raised deck may stand on its feet. Keep all other native blockers.
+   const auto Centre=GetActorLocation();
+   FHitResult Hit;
+   if(GetWorld()->LineTraceSingleByChannel(Hit,Centre+FVector(0,0,190),Centre-FVector(0,0,1800),ECC_Visibility,
+      FCollisionQueryParams(SCENE_QUERY_STAT(HWOutpostSupport),false,this))&&Hit.ImpactNormal.Z>=.55&&Hit.GetComponent()&&
+      (Cast<AFGBuildableFoundation>(Hit.GetActor())||(!Cast<AFGBuildable>(Hit.GetActor())&&Hit.GetComponent()->Mobility==EComponentMobility::Static))){
+    ResetConstructDisqualifiers();
+    for(const auto& Reason:Reasons)AddConstructDisqualifier(Reason);
+   }
+  }
+ }
+ if(!CanDeploy())AddConstructDisqualifier(UHWOneOutpost::StaticClass());
 }
 
 AActor* AHWOutpostPreview::Construct(TArray<AActor*>& OutActors,FNetConstructionID ID)
 {
  auto* Site=GetWorld()->GetSubsystem<UHighwaterWorld>();
- if(HasAuthority()&&(!Site||!Site->Book.IsValid()||!Site->Book->NeedsOutpost()||Site->Landing.IsValid()||Site->Platform.IsValid()))return nullptr;
  auto* Built=Super::Construct(OutActors,ID);
  if(Built&&HasAuthority()&&Site&&Site->Book.IsValid()){
   Site->Book->Site=Built->GetActorLocation()+FVector(0,0,HWOutpostFootprint::DeckRise);
@@ -784,11 +855,15 @@ void UHighwaterWorld::MaintainOutpostMenu()
   if(Intro){
    const bool Skip=Intro->ShouldSkipOnboarding();
    if(!Order&&!Skip&&!Intro->GetIsTutorialCompleted()){
-    if(Book->bOutpostKitIssued&&!KitSpoken){
+    auto* PC=Cast<AFGPlayerController>(GetWorld()->GetFirstPlayerController());
+    auto* Step=Intro->GetCurrentOnboardingStep();
+    if(Book->bOutpostKitIssued&&!KitSpoken&&!Book->bKitAnnounced){
      KitSpoken=true;
      Inbox.Remove(TEXT("Exp33"));
      Queue(TEXT("Exp34"));
-    }else if(!Book->bOutpostKitIssued&&!LandingSpoken&&Intro->GetIsIntroSequenceDone()){
+    }else if(!Book->bOutpostKitIssued&&!LandingSpoken&&!Book->bLandingAnnounced&&Intro->GetIsIntroSequenceDone()
+             &&PC&&!PC->IsPlayingIntroSequence()&&Step&&Step->LegacyID!=EIntroTutorialSteps::ITS_INTRO){
+     UE_LOG(LogHighwater,Display,TEXT("Outpost landing: pod sequence complete, queuing Exp33 at %s"),*Step->GetName());
      LandingSpoken=true;
      Queue(TEXT("Exp33"));
     }

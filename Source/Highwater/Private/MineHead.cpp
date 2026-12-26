@@ -380,7 +380,17 @@ void AHWCompactDrill::BeginPlay()
  if(!HasAuthority())return;
  if(mInputInventory&&mInputInventory->GetSizeLinear()<1)mInputInventory->Resize(1);
  if(mOutputInventory&&mOutputInventory->GetSizeLinear()<1)mOutputInventory->Resize(1);
+ mCurrentRecipeChanged.AddUniqueDynamic(this,&AHWCompactDrill::SyncOreOutput);
  DetectOre();
+ SyncOreOutput(GetCurrentRecipe());
+}
+void AHWCompactDrill::SyncOreOutput(TSubclassOf<UFGRecipe> Recipe)
+{
+ auto* Output=GetOutputInventory();
+ if(!HasAuthority()||!Recipe||!Output||Output->GetSizeLinear()<1)return;
+ const auto& Products=Recipe.GetDefaultObject()->GetProducts();
+ if(Products.Num()==1&&Products[0].ItemClass&&Output->GetAllowedItemOnIndex(0)!=Products[0].ItemClass)
+  Output->SetAllowedItemOnIndex(0,Products[0].ItemClass);
 }
 void AHWFieldDrill::BeginPlay()
 {
@@ -441,5 +451,6 @@ void AHWFieldDrill::EndPlay(const EEndPlayReason::Type Reason)
 void AHWCompactDrill::EndPlay(const EEndPlayReason::Type Reason)
 {
  GetWorldTimerManager().ClearTimer(DrillTimer);
+ mCurrentRecipeChanged.RemoveDynamic(this,&AHWCompactDrill::SyncOreOutput);
  Super::EndPlay(Reason);
 }

@@ -146,6 +146,7 @@ class AHWOutpostFoundation : public AFGBuildable
  GENERATED_BODY()
 public:
  AHWOutpostFoundation(); void ReleaseRiftDisplay();
+ const TArray<FFGClearanceData>& SurfaceRegions() const {return mClearanceData;}
  UPROPERTY() TObjectPtr<UStaticMeshComponent> LandingMesh;
  UPROPERTY() TObjectPtr<USceneComponent> DeckFrame;
  virtual void BeginPlay() override; virtual void EndPlay(const EEndPlayReason::Type Reason) override;
@@ -193,6 +194,7 @@ public:
  virtual void Factory_ProductionCycleCompleted(float Rate) override;
  virtual void PreSaveGame_Implementation(int32 Version,int32 GameVersion) override;
  void Release();
+ virtual void Dismantle_Implementation() override;
  FString SlotName() const {return GetName();}
  friend class UHWWorkshopRemote;
  FString PlanList(class AFGPlayerController* PC,class AFGCharacterPlayer* Player);
@@ -329,6 +331,8 @@ public:
  bool NeedsOutpost() const {return Expedition==0||bOutpostPacked;}
  UPROPERTY(SaveGame) bool bRiftStorySent=false;
  UPROPERTY(SaveGame) bool bOutpostKitIssued=false;
+ UPROPERTY(SaveGame) bool bLandingAnnounced=false;
+ UPROPERTY(SaveGame) bool bKitAnnounced=false;
  UPROPERTY(SaveGame) FVector Site=FVector::ZeroVector;
  // Older sites were always aligned to the world axes.
  UPROPERTY(SaveGame) double SiteYaw=0.;
@@ -342,6 +346,9 @@ public:
  AHWLogbook();
  virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
  UPROPERTY(Replicated,SaveGame) TArray<FString> DriveOwners;
+ // Game-thread holds live only for the duration of a build-gun call.
+ TSet<int32> HeldDrives;
+ TSet<int32> HeldSeats;
 };
 
 struct FHWSample{int32 Output[6]={};};

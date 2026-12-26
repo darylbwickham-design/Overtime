@@ -47,6 +47,7 @@ bool AHWFieldStand::HasFreeDrive(UWorld* W,int32& Used,int32& Total)
  auto* Book=WorkshopBook(W);
  if(!Book)return false;
  for(const auto& Owner:Book->DriveOwners)if(!Owner.IsEmpty())++Used;
+ Used+=Book->HeldDrives.Num();
  return Used<Total;
 }
 void AHWWorksPreview::CheckValidPlacement()
@@ -56,19 +57,65 @@ void AHWWorksPreview::CheckValidPlacement()
     !HWDrillSite(GetWorld(),GetActorLocation(),GetBuildClass()->IsChildOf(AHWFieldDrill::StaticClass())))
   AddConstructDisqualifier(UHWNoDrillOre::StaticClass());
  int32 Used,Total;
+ int32 Seat;
+ if(GetBuildClass()&&GetBuildClass()->IsChildOf(AHWFieldStand::StaticClass())&&!WorkshopSeat(Seat))
+  AddConstructDisqualifier(UFGCDInvalidPlacement::StaticClass());
  if(GetBuildClass() && (GetBuildClass()->IsChildOf(AHWFieldStand::StaticClass())||GetBuildClass()->IsChildOf(AHWFieldDrill::StaticClass())) &&
     !AHWFieldStand::HasFreeDrive(GetWorld(),Used,Total))AddConstructDisqualifier(UHWNoWorkshopDrive::StaticClass());
 }
+// Never put a provisional identity in the replicated, saved owner array.
+// Scope exit releases both holds even when another gun hook cancels the build.
+struct FHWWorkshopReservation
+{
+ AHWLogbook* Ledger;
+ int32 Seat,Drive;
+ ~FHWWorkshopReservation(){
+  if(!IsValid(Ledger))return;
+  if(Seat!=INDEX_NONE)Ledger->HeldSeats.Remove(Seat);
+  Ledger->HeldDrives.Remove(Drive);
+  AHWFieldStand::Reconcile(Ledger->GetWorld());
+ }
+ void Commit(AActor* Built){
+  if(!IsValid(Built)||!IsValid(Ledger)||Built->IsActorBeingDestroyed())return;
+  if(!Built->IsA<AHWFieldStand>()&&!Built->IsA<AHWFieldDrill>())return;
+  auto& Owners=Ledger->DriveOwners;
+  if(Owners.IsValidIndex(Drive)&&Owners[Drive].IsEmpty()&&!Owners.Contains(Built->GetName()))
+   Owners[Drive]=Built->GetName();
+  Ledger->ForceNetUpdate();
+ }
+};
+bool AHWWorksPreview::WithWorkshopReservation(TFunctionRef<void()> Build)
+{
+ const auto Class=GetBuildClass();
+ if(!Class||PendingReservation)return false;
+ if(!HasAuthority()){Build();return true;}
+ auto* World=GetWorld();
+ const bool Stand=Class->IsChildOf(AHWFieldStand::StaticClass());
+ const bool Drill=Class->IsChildOf(AHWFieldDrill::StaticClass());
+ if(Class->IsChildOf(AHWCompactDrill::StaticClass())&&!HWDrillSite(World,GetActorLocation(),Drill))return false;
+ if(!Stand&&!Drill){Build();return true;}
+ AHWFieldStand::Reconcile(World);
+ auto* Ledger=WorkshopBook(World);
+ if(!Ledger)return false;
+ int32 Seat=INDEX_NONE;
+ if(Stand&&(!WorkshopSeat(Seat)||Ledger->HeldSeats.Contains(Seat)))return false;
+ const int32 Limit=Capacity(World);
+ for(int32 Slot=0;Slot<Limit;++Slot){
+  if(!Ledger->DriveOwners.IsValidIndex(Slot)||!Ledger->DriveOwners[Slot].IsEmpty()||Ledger->HeldDrives.Contains(Slot))continue;
+  FHWWorkshopReservation Hold{Ledger,Seat,Slot};
+  if(Seat!=INDEX_NONE)Ledger->HeldSeats.Add(Seat);
+  Ledger->HeldDrives.Add(Slot);
+  TGuardValue<FHWWorkshopReservation*> Active(PendingReservation,&Hold);
+  Build();
+  return true;
+ }
+ return false;
+}
 AActor* AHWWorksPreview::Construct(TArray<AActor*>& OutActors,FNetConstructionID ID)
 {
- int32 Used,Total;
- if(HasAuthority()&&GetBuildClass()&&GetBuildClass()->IsChildOf(AHWCompactDrill::StaticClass())&&
-    !HWDrillSite(GetWorld(),GetActorLocation(),GetBuildClass()->IsChildOf(AHWFieldDrill::StaticClass())))return nullptr;
- if(HasAuthority() && GetBuildClass() && (GetBuildClass()->IsChildOf(AHWFieldStand::StaticClass())||GetBuildClass()->IsChildOf(AHWFieldDrill::StaticClass()))){
-  AHWFieldStand::Reconcile(GetWorld());
-  if(!AHWFieldStand::HasFreeDrive(GetWorld(),Used,Total))return nullptr;
- }
- return Super::Construct(OutActors,ID);
+ auto* Built=Super::Construct(OutActors,ID);
+ if(PendingReservation)PendingReservation->Commit(Built);
+ return Built;
 }
 void AHWFieldStand::EnsureTrays()
 {
@@ -133,9 +180,14 @@ void AHWFieldStand::Release()
  InstallDrive(false);
  if(auto* Book=WorkshopBook(GetWorld())){
   auto& Pool=Book->DriveOwners;
-  if(Pool.IsValidIndex(Slot)&&Pool[Slot]==SlotName())Pool[Slot].Reset();
+  if(auto* OwnerName=Pool.FindByKey(SlotName()))OwnerName->Reset();
  }
  Slot=-2;
+}
+void AHWFieldStand::Dismantle_Implementation()
+{
+ if(HasAuthority())Release();
+ Super::Dismantle_Implementation();
 }
 void AHWFieldStand::EndPlay(const EEndPlayReason::Type Reason)
 {
@@ -167,7 +219,9 @@ void AHWFieldStand::Reconcile(UWorld* W)
 {
  if(!W||W->GetNetMode()==NM_Client)return;
  auto* Book=WorkshopBook(W);
- if(!Book)return;
+ // BeginPlay runs inside Construct. Bind the returned actor before assigning
+ // drives to any pending jobs, including restored machines.
+ if(!Book||!Book->HeldDrives.IsEmpty())return;
  auto& Pool=Book->DriveOwners;
  const int32 Max=Capacity(W);
  if(Pool.Num()<Max)Pool.SetNum(Max);
@@ -175,7 +229,7 @@ void AHWFieldStand::Reconcile(UWorld* W)
  TArray<AHWFieldStand*> Pending;
  for(TActorIterator<AHWFieldStand> It(W);It;++It){
   auto* S=*It;
-  if(S->IsActorBeingDestroyed()||!S->HasActorBegunPlay())continue;
+  if(S->IsActorBeingDestroyed()||S->GetIsDismantled()||S->GetIsPendingDismantleRemoval()||!S->HasActorBegunPlay())continue;
   if(S->Slot>=0&&(!Pool.IsValidIndex(S->Slot)||Pool[S->Slot]!=S->SlotName())){
    S->Slot=-2;
    S->InstallDrive(false);

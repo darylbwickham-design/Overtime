@@ -38,7 +38,8 @@ try{
   string file=Path.GetFullPath(args[1]);
   await g.Install(null,file,new Progress<string>(),default);
   var installed=Game.Inspect(target);
-  Assert(installed.Version=="8.2.5"&&!File.Exists(Path.Combine(g.Mod,"original")),"Clean update to signed 8.2.5");
+  var expected=args.Length>2?args[2]:"8.2.5";
+  Assert(installed.Version==expected&&!File.Exists(Path.Combine(g.Mod,"original")),"Clean update to signed "+expected);
   installed.Restore();
   Assert(Game.Inspect(target)==g&&File.ReadAllText(Path.Combine(g.Mod,"original"))=="test","Restore backup");
   Assert(File.Exists(Path.Combine(g.Mods,@"SML\SML.uplugin")),"SML still present");

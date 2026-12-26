@@ -19,6 +19,7 @@
 #include "UI/Message/FGAudioMessage.h"
 #include "UI/Message/FGMessageSender.h"
 #include "Narrative/FGMessage.h"
+#include "KitMessage.h"
 
 namespace HWSpeech
 {
@@ -65,6 +66,20 @@ namespace HWSpeech
   return Wave;
  }
 }
+UHWKitMessage::UHWKitMessage()
+{
+ // All message fields are immutable during playback. The sound component,
+ // timing, cancellation and subtitle tracking belong to the current world.
+ const auto* Line=HWSpeech::Find(TEXT("Exp34"));
+ if(!Line)return;
+ mTitle=FText::FromString(TEXT("Outpost kit recovered"));
+ mMessage=FText::FromString(Line->Caption);
+ mSenderClass=TSoftClassPtr<UFGMessageSender>(FSoftObjectPath(TEXT("/Game/FactoryGame/Interface/UI/Message/Sender/Sender_ADA.Sender_ADA_C")));
+ mIsLegacyMessage=true;
+ mCanBeRepeated=true;
+ mMessageSharing=EMessageSharing::EMS_NeverShare;
+ mCanInterrupt=false;
+}
 int32 UHighwaterWorld::CheckRadio()
 {
  int32 Good=0;
@@ -100,27 +115,33 @@ void UHighwaterWorld::Completed(bool Suppressed)
 }
 void UHighwaterWorld::Silence()
 {
- if(IsValid(Radio))Radio->Stop();
- if(NativeRadioMessage){
-  auto* PC=Cast<AFGPlayerController>(GetWorld()->GetFirstPlayerController());
-  auto* UI=PC?PC->GetGameUI():nullptr;
-  auto* Widget=UI?UI->GetActiveAudioMessage():nullptr;
-  if(Widget&&Widget->GetMessage()==NativeRadioMessage)Widget->CancelPlayback();
-  NativeRadioMessage=nullptr;
- }
+ auto* Message=NativeRadioMessage.Get();
+ NativeRadioMessage=nullptr;
+ auto* Sound=Radio.Get();
  Radio=nullptr;bInterrupted=false;Notice.Reset();NoticeEnds=0;
+ if(IsValid(Sound))Sound->Stop();
+ auto* W=GetWorld();
+ if(Message&&W&&!W->bIsTearingDown){
+  auto* PC=Cast<AFGPlayerController>(W->GetFirstPlayerController());
+  auto* UI=IsValid(PC)?PC->GetGameUI():nullptr;
+  auto* Widget=IsValid(UI)?UI->GetActiveAudioMessage():nullptr;
+  if(IsValid(Widget)&&Widget->GetMessage()==Message)Widget->CancelPlayback();
+ }
 }
 void UHighwaterWorld::Dispatch()
 {
  if(Notice.IsEmpty()&&Inbox.IsEmpty()&&!NativeRadioMessage)return;
  if(UFGLocalSettings::Get()->mNoNarrativeMessages){Silence();Inbox.Reset();return;}
  auto* W=GetWorld();
+ if(!W||W->bIsTearingDown)return;
  auto* Controller=Cast<AFGPlayerController>(W->GetFirstPlayerController());
- auto* UI=Controller?Controller->GetGameUI():nullptr;
+ auto* UI=IsValid(Controller)?Controller->GetGameUI():nullptr;
+ if(!IsValid(UI))UI=nullptr;
  double Clock=W->GetTimeSeconds();
  if(NativeRadioMessage){
   auto* Widget=UI?UI->GetActiveAudioMessage():nullptr;
-  if(Widget&&Widget->GetMessage()==NativeRadioMessage&&Clock<NativeRadioDeadline){
+  if(!Widget&&!bNativeRadioStarted&&Clock<NativeRadioDeadline)return;
+  if(IsValid(Widget)&&Widget->GetMessage()==NativeRadioMessage&&Clock<NativeRadioDeadline){
    if(IsValid(Radio)&&!bNativeRadioStarted&&!Widget->GetCurrentSubtitle().Subtitle.IsEmpty()){
     bNativeRadioStarted=true;
     Radio->Play();
@@ -136,7 +157,7 @@ void UHighwaterWorld::Dispatch()
   }else UE_LOG(LogHighwater,Display,TEXT("Native ADA probe: message ended"));
   Silence();
  }
- if(UI&&(UI->GetActiveAudioMessage()||!UI->mMessageQueue.IsEmpty()))
+ if(UI&&(UI->GetActiveAudioMessage()||UI->mPendingInterruptMessage||!UI->mMessageQueue.IsEmpty()))
  {
   if(!bInterrupted&&!Notice.IsEmpty())
   {
@@ -152,23 +173,26 @@ void UHighwaterWorld::Dispatch()
  if(IsValid(Radio))Radio->SetVolumeMultiplier(HWSpeech::Volume());
  if(NoticeEnds>Clock)return;
  Silence();
- if(Inbox.IsEmpty()||!Controller||Controller->bShowMouseCursor)return;
+ if(Inbox.IsEmpty()||!IsValid(Controller)||Controller->bShowMouseCursor||Controller->IsPlayingIntroSequence())return;
  const FString Cue=Inbox[0];Inbox.RemoveAt(0);
  auto* Script=HWSpeech::Find(Cue);if(!Script)return;
- if(Book.IsValid())Book->LastMessage=Cue;
+ if(Book.IsValid()){
+  Book->LastMessage=Cue;
+  if(Cue==TEXT("Exp33"))Book->bLandingAnnounced=true;
+  if(Cue==TEXT("Exp34"))Book->bKitAnnounced=true;
+ }
  if(UI&&!bNativeRadioUnavailable&&Cue==TEXT("Exp34")&&FParse::Param(FCommandLine::Get(),TEXT("HWNativeAdaProbe"))){
-  auto* Sender=LoadClass<UFGMessageSender>(nullptr,TEXT("/Game/FactoryGame/Interface/UI/Message/Sender/Sender_ADA.Sender_ADA_C"));
+  auto* Kit=GetMutableDefault<UHWKitMessage>();
+  auto* Sender=Kit->mSenderClass.LoadSynchronous();
   auto* Wave=Sender?HWSpeech::Read(*Script):nullptr;
   if(Wave&&(Radio=UGameplayStatics::CreateSound2D(Controller,Wave))){
    Radio->SetVolumeMultiplier(HWSpeech::Volume()/1.70f);
-   NativeRadioMessage=NewObject<UFGMessage>(this);
-   NativeRadioMessage->mTitle=FText::FromString(TEXT("Outpost kit recovered"));
-   NativeRadioMessage->mMessage=FText::FromString(Script->Caption);
-   NativeRadioMessage->mSenderClass=Sender;
-   NativeRadioMessage->mIsLegacyMessage=true;
-   auto& Subtitle=NativeRadioMessage->mSubtitles.Emplace_GetRef(NativeRadioMessage->mMessage,Sender);
-   Subtitle.TimeOnScreen=Wave->Duration;
-   NativeRadioMessage->mDialogueData.AddDefaulted_GetRef().MessageSubtitles.Add(Subtitle);
+   if(Kit->mSubtitles.IsEmpty()){
+    auto& Subtitle=Kit->mSubtitles.Emplace_GetRef(Kit->mMessage,Sender);
+    Subtitle.TimeOnScreen=Wave->Duration;
+    Kit->mDialogueData.AddDefaulted_GetRef().MessageSubtitles.Add(Subtitle);
+   }
+   NativeRadioMessage=Kit;
    NativeRadioDeadline=Clock+Wave->Duration+5.;
    NativeRadioDuration=Wave->Duration;
    bNativeRadioStarted=false;

@@ -53,6 +53,7 @@ public:
  virtual bool AssignInputAccessIndices(TSubclassOf<UFGRecipe>) override {return true;}
  void DetectOre();
 private:
+ UFUNCTION() void SyncOreOutput(TSubclassOf<UFGRecipe> Recipe);
  UPROPERTY() TObjectPtr<UStaticMeshComponent> Auger;
  UPROPERTY() TObjectPtr<UStaticMeshComponent> Cartridge;
  FTimerHandle DrillTimer;
