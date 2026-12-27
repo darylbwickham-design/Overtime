@@ -3,6 +3,7 @@
 #include "UObject/ConstructorHelpers.h"
 #include "WorksCatalog.h"
 #include "FGRecipeManager.h"
+#include "Registry/ModContentRegistry.h"
 #include "Buildables/FGBuildableResourceExtractorBase.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -255,6 +256,15 @@ namespace HWMine
    Entry.Plan->GetDefaultObject<UHWPlan>()->Setup(Entry.Title,{},{FItemAmount(Entry.Ore,1)},1.5f,AHWFieldDrill::StaticClass(),nullptr,AHWGridDrill::StaticClass());
   return true;
  }
+}
+void HWRegisterDrillRecipes(UModContentRegistry* Registry)
+{
+ // Saved producers validate their recipe during PostLoadGame. Register the
+ // definitions before that check. HWFieldDrillPlans still controls unlocks.
+ if(!HWMine::PrepareDrill())return;
+ Registry->RegisterRecipe(TEXT("Highwater"),UHWPlaceFieldDrill::StaticClass());
+ Registry->RegisterRecipe(TEXT("Highwater"),UHWPlaceGridDrill::StaticClass());
+ for(const auto& Job:HWMine::Jobs())Registry->RegisterRecipe(TEXT("Highwater"),Job.Plan);
 }
 // One entry per unlocked ore, even when multiple nodes have the same grade.
 static FPlans HWLocalOres(UWorld* W,FVector Here,bool Portable,const AFGResourceNode* Own)

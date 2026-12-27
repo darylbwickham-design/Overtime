@@ -1,6 +1,7 @@
 #include "Works.h"
 #include "MineHead.h"
 #include "FGRecipeManager.h"
+#include "Registry/ModContentRegistry.h"
 #include "UI/FGGameUI.h"
 #include "Narrative/FGMessage.h"
 #include "FGTutorialIntroManager.h"
@@ -828,18 +829,24 @@ static void HWLandingKit(UWorld* World,AHWLogbook* Ledger)
  UE_LOG(LogHighwater,Display,TEXT("Outpost kit available=%d fallback=%d"),Bag->GetNumItems(Kit),int(!Have));
 }
 
-void UHighwaterWorld::MaintainOutpostMenu()
+void HWRegisterOutpostRecipe(UModContentRegistry* Registry)
 {
-
- auto* RM=AFGRecipeManager::Get(GetWorld());
- if(!RM)return;
- auto* Recipe=UHWPlaceOutpost::StaticClass();
+ // PostLoadGame validates saved recipes before the first workshop update.
+ // Register the definition here. The kit and world state still govern availability.
  if(GetDefault<UHWPlaceOutpost>()->GetProducts().IsEmpty()){
   auto* Gun=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C"));
   if(!Gun)return;
   GetMutableDefault<UHWBuildOutpost>()->Setup(AHWOutpostFoundation::StaticClass(),TEXT("FieldCrusher"),TEXT("Outpost"),TEXT("Deploy the HUB, two biomass burner bays, workshop platforms and Rift terminal. One per world."),0,UHWSectionWorkshop::StaticClass(),false);
   GetMutableDefault<UHWPlaceOutpost>()->Setup(TEXT("Outpost"),{FItemAmount(UHWOutpostKit::StaticClass(),1)},{FItemAmount(UHWBuildOutpost::StaticClass(),1)},1,Gun);
  }
+ Registry->RegisterRecipe(TEXT("Highwater"),UHWPlaceOutpost::StaticClass());
+}
+
+void UHighwaterWorld::MaintainOutpostMenu()
+{
+ auto* RM=AFGRecipeManager::Get(GetWorld());
+ if(!RM||GetDefault<UHWPlaceOutpost>()->GetProducts().IsEmpty())return;
+ auto* Recipe=UHWPlaceOutpost::StaticClass();
  // The engine may grant the full tutorial set when the drop sequence is skipped.
  // Reconstruct the build menu from saved Outpost progress instead of accepting
  // those grants as evidence of delivered shipments.

@@ -307,6 +307,8 @@ class UHWOutpostMinerals : public UHWStep
  GENERATED_BODY()
 };
 void HWRegisterOutpostOrders(UModContentRegistry* Registry);
+void HWRegisterOutpostRecipe(UModContentRegistry* Registry);
+void HWRegisterDrillRecipes(UModContentRegistry* Registry);
 struct FHWNode{UClass* Step;int32 X;int32 Y;TArray<FIntPoint> Parents;};
 UCLASS(Abstract)
 class UHWTree : public UFGResearchTree

@@ -181,6 +181,8 @@ bool UHWRiftDeliveryGate::AreDependenciesMet(UObject* Context) const
 void HWRegisterOutpostOrders(UModContentRegistry* Registry)
 {
  using namespace Expedition;
+ HWRegisterOutpostRecipe(Registry);
+ HWRegisterDrillRecipes(Registry);
  HWRebuildRewards();
  HWIndustry(Registry);
  // Keep the original schematic identities and paid amounts. The same
