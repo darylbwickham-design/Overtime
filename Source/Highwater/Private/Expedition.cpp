@@ -238,6 +238,28 @@ void HWRegisterOutpostOrders(UModContentRegistry* Registry)
  for(int N:{3,4,5,6,7,10,11,12,15,16,19})Require(OrderClass(N),OrderClass(N-1));
 }
 
+// The last vanilla voice starts before the landing step. Fade the pod event
+// before that line, leaving the sequence, controls and tutorial intact.
+void HWEndPodPresentation(UWorld* W,int32 FadeMs)
+{
+ auto* PodAudio=LoadObject<UAkAudioEvent>(nullptr,TEXT("/Game/WwiseAudio/Events/Cinematics/DropPod/Play_Cinematic_DropPod.Play_Cinematic_DropPod"));
+ if(PodAudio)PodAudio->ExecuteAction(EAkActionOnEventType::Stop,nullptr,0,FadeMs);
+ int32 Hidden=0;
+ if(auto* Cutscene=FindObject<UClass>(nullptr,TEXT("/Game/FactoryGame/Interface/UI/Message/BPW_CutsceneSubtitles.BPW_CutsceneSubtitles_C"))){
+  TArray<UUserWidget*> Captions;
+  UWidgetBlueprintLibrary::GetAllWidgetsOfClass(W,Captions,Cutscene,false);
+  const auto* Field=FindFProperty<FObjectPropertyBase>(Cutscene,TEXT("mMessage"));
+  for(auto* Caption:Captions){
+   auto* Message=Field?Field->GetObjectPropertyValue_InContainer(Caption):nullptr;
+   if(!IsValid(Message)||Message->GetPathName()!=TEXT("/Game/FactoryGame/Narrative/IntroSequence/MSG_IntroSequence.MSG_IntroSequence"))continue;
+   // Let the widget finish its own timers and release itself normally.
+   Caption->SetRenderOpacity(0.f);
+   ++Hidden;
+  }
+ }
+ UE_LOG(LogHighwater,Display,TEXT("Outpost landing: drop pod event=%d intro captions retired=%d fadeMs=%d"),int(PodAudio!=nullptr),Hidden,FadeMs);
+}
+
 void HWGuideLanding(UWorld* W,bool Built)
 {
  auto* Intro=AFGTutorialIntroManager::Get(W);
@@ -250,26 +272,9 @@ void HWGuideLanding(UWorld* W,bool Built)
  static bool WasLanded=false;
  static double ChangedAt=0.;
  if(LastIntro.Get()!=Intro||LastStep.Get()!=Step||WasLanded!=Landed){
-  // The cinematic keeps its own voice and timed subtitles alive after
-  // control returns. End only that presentation on the live landing edge.
-  if(Landed&&!WasLanded&&LastIntro.Get()==Intro&&W->GetNetMode()!=NM_DedicatedServer){
-   auto* PodAudio=LoadObject<UAkAudioEvent>(nullptr,TEXT("/Game/WwiseAudio/Events/Cinematics/DropPod/Play_Cinematic_DropPod.Play_Cinematic_DropPod"));
-   if(PodAudio)PodAudio->ExecuteAction(EAkActionOnEventType::Stop,nullptr);
-   int32 Hidden=0;
-   if(auto* Cutscene=FindObject<UClass>(nullptr,TEXT("/Game/FactoryGame/Interface/UI/Message/BPW_CutsceneSubtitles.BPW_CutsceneSubtitles_C"))){
-    TArray<UUserWidget*> Captions;
-    UWidgetBlueprintLibrary::GetAllWidgetsOfClass(W,Captions,Cutscene,false);
-    const auto* Field=FindFProperty<FObjectPropertyBase>(Cutscene,TEXT("mMessage"));
-    for(auto* Caption:Captions){
-     auto* Message=Field?Field->GetObjectPropertyValue_InContainer(Caption):nullptr;
-     if(!IsValid(Message)||Message->GetPathName()!=TEXT("/Game/FactoryGame/Narrative/IntroSequence/MSG_IntroSequence.MSG_IntroSequence"))continue;
-     // Let the widget finish its own timers and release itself normally.
-     Caption->SetRenderOpacity(0.f);
-     ++Hidden;
-    }
-   }
-   UE_LOG(LogHighwater,Display,TEXT("Outpost landing: drop pod event=%d intro captions retired=%d"),int(PodAudio!=nullptr),Hidden);
-  }
+  // Retire any late-created subtitle and cover skipped exits.
+  if(Landed&&!WasLanded&&LastIntro.Get()==Intro&&W->GetNetMode()!=NM_DedicatedServer)
+   HWEndPodPresentation(W,0);
   // The pod can post its landing VO outside the narrative queue.
   if(Landed&&W->GetNetMode()!=NM_DedicatedServer&&(LastIntro.Get()!=Intro||!WasLanded||(Step&&Step->LegacyID==ID::ITS_INTRO))){
    if(auto* Msg=LoadObject<UFGMessage>(nullptr,TEXT("/Game/FactoryGame/Narrative/Onboarding/MSG_Onboarding_Landing.MSG_Onboarding_Landing"))){

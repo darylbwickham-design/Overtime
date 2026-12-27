@@ -2,6 +2,16 @@
 
 Local candidate only. No release clearance. Use CL 588266 with SML 3.12.1 and a new disposable profile. The modular project, its saves, and its plugins are outside this test.
 
+## RC4 audio check on 27 December
+
+RC3 stopped the pod cinematic after its last vanilla acknowledgement had already started. An audio-enabled comparison confirmed a partial sentence. Allowing the cinematic to run on created an overlap. On game CL 588266 the local pod exit event fires about 24.5 seconds before the native landing message. RC4 starts a 300 ms fade 20.5 seconds after the exit event, provided the local pod is still playing the intro. The timed fade also retires the matching cinematic caption. The native landing completion signal and the existing gameplay filter remain in place.
+
+The signed RC4 Steam client ran through the full descent offscreen on DX12 SM6 with Wwise and Unreal audio enabled. The fade began 4.02 seconds before the landing message. The old congratulations interval fell from −28.51 to −57.23 dBFS RMS. The recording contains ambient effects followed by the complete Overtime announcement. The equipment objective became active. The test controller stopped the client at 245 seconds, so this run does not establish graceful shutdown. The Steam process exited and no game remained.
+
+An earlier diagnostic build confirmed the remaining three onboarding lines and the upgrade sound in the same world. A separate skipped-tutorial test filtered a native ADA and an alien message together. Both pickup loops were audible. One pickup triggered an active voice stop. No intelligible alien speech was heard. The other pickup did not start a voice during this test.
+
+See `dist/Classic-8.2.6-RC4/TEST-REPORT.md` and run `BuildTools/Tests/verify_radio_capture.py` against its Evidence directory for the recorded checks. All 15 offline updater checks passed. Epic compiled only. The Vulkan caution and earlier crash-test limits still apply.
+
 ## RC3 follow-up on 27 December
 
 The signed Steam and Epic package under `dist/Classic-8.2.6-RC3` has 99 files. Compared with RC2, only the two DLLs, changelog and new Outpost render changed. All 15 offline updater checks passed, including upgrade, rollback and reinstall. The source archive and test logs are separate from the playable ZIP.

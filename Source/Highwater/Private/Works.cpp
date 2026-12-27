@@ -43,12 +43,14 @@
 
 #include "OutpostWildlife.inl"
 DEFINE_LOG_CATEGORY(LogHighwater);
+extern void HWEndPodPresentation(UWorld* World,int32 FadeMs);
 // Our descriptors are native classes, so a scan of Blueprint asset tags alone
 // misses them. Supply the full list before either conveyor lookup is built.
 class FHighwaterModule final : public FDefaultModuleImpl
 {
  FDelegateHandle BeltHandle;
  FDelegateHandle MessageHandle;
+ FDelegateHandle PodExitHandle;
  FDelegateHandle DrillHandle;
  FDelegateHandle HatcherHandle;
  FDelegateHandle ConstructHandle;
@@ -77,6 +79,23 @@ class FHighwaterModule final : public FDefaultModuleImpl
  {
   // A hostile player may already have started a hatch timer before placement.
   if(HWOutpostWildlife::Covered.Contains(TWeakObjectPtr<AFGCrabHatcher>(Hatcher)))Scope.Override(nullptr);
+ }
+ static void OnPodExit(AFGStartingPod* Pod)
+ {
+  auto* World=IsValid(Pod)?Pod->GetWorld():nullptr;
+  if(!World||World->bIsTearingDown||World->GetNetMode()==NM_DedicatedServer)return;
+  auto* Owner=Pod->GetOwnerPlayer();
+  if(!IsValid(Owner)||!Owner->IsLocallyControlled())return;
+  // CL 588266 starts the congratulations about 22.5 seconds after this cue.
+  // Keep the exit sound effects, then fade the cinematic before its final VO.
+  // Use game time and drop the callback on a skipped intro, teardown or travel.
+  FTimerHandle Fade;
+  World->GetTimerManager().SetTimer(Fade,FTimerDelegate::CreateWeakLambda(Pod,[Pod](){
+   auto* W=Pod->GetWorld();
+   if(!W||W->bIsTearingDown||Pod->IsActorBeingDestroyed()||!Pod->IsIntroSequencePlaying())return;
+   auto* Player=Pod->GetOwnerPlayer();
+   if(IsValid(Player)&&Player->IsLocallyControlled())HWEndPodPresentation(W,300);
+  }),20.5f,false);
  }
  // Vanilla can store the speaker on the message, the legacy subtitles or
  // the individual dialogue lines. Overtime uses ADA's sender too.
@@ -242,6 +261,7 @@ private:
   if(!HatcherHandle.IsValid())HatcherHandle=SUBSCRIBE_METHOD(AFGCrabHatcher::SpawnBabyCrab,&FHighwaterModule::GuardDeck);
   if(!DrillHandle.IsValid())DrillHandle=SUBSCRIBE_METHOD_AFTER(AFGBuildableManufacturer::GetAvailableRecipes,&HWFilterDrillRecipes);
   if(!MessageHandle.IsValid())MessageHandle=SUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,&FHighwaterModule::FilterMessages);
+  if(!PodExitHandle.IsValid())PodExitHandle=SUBSCRIBE_METHOD_AFTER(AFGStartingPod::RequestDropPodExit,&FHighwaterModule::OnPodExit);
   if(!SnapHandle.IsValid()){
    if(const auto* Sample=GetDefault<AFGConveyorBeltHologram>()){
     SnapHandle=SUBSCRIBE_METHOD_VIRTUAL(AFGConveyorBeltHologram::TrySnapToActor,Sample,&FHighwaterModule::AimBelt);
@@ -270,6 +290,7 @@ public:
   if(ConstructHandle.IsValid())UNSUBSCRIBE_METHOD(UFGBuildGunStateBuild::InternalConstructHologram,ConstructHandle);
   if(DrillHandle.IsValid())UNSUBSCRIBE_METHOD(AFGBuildableManufacturer::GetAvailableRecipes,DrillHandle);
   if(MessageHandle.IsValid())UNSUBSCRIBE_METHOD(UFGGameUI::AddPendingMessages,MessageHandle);
+  if(PodExitHandle.IsValid())UNSUBSCRIBE_METHOD(AFGStartingPod::RequestDropPodExit,PodExitHandle);
   AFGConveyorChainSubsystem::GetAdditionalItemDescriptors.Remove(BeltHandle);
   FWorldDelegates::OnWorldInitializedActors.Remove(WorldHandle);
   if(SnapHandle.IsValid()){
