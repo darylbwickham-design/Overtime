@@ -2,6 +2,7 @@
 #include "RopeBase.h"
 #include "Audio.h"
 #include "AkAudioEvent.h"
+#include "AkComponent.h"
 #include "Components/AudioComponent.h"
 #include "Engine/World.h"
 #include "FGGameUserSettings.h"
@@ -33,14 +34,25 @@ namespace HWSpeech
   for(auto& Line:Table)if(Key==Line.Name)return &Line;
   return nullptr;
  }
+ // Player comparison with the vanilla dialogue mix, +3 dB over RC2.
+ constexpr float VoiceTrim=1.70f*1.41253754f;
+ // Only round off the highest peaks. Leave room for both sliders at 100%.
+ static int16 LimitVoicePeak(int16 Sample)
+ {
+  const int32 Magnitude=Sample<0?-int32(Sample):int32(Sample);
+  constexpr int32 Knee=11500,Room=1800;
+  static_assert((Knee+Room)*VoiceTrim<32767.f);
+  if(Magnitude<=Knee)return Sample;
+  const int32 Excess=Magnitude-Knee;
+  const int32 Limited=Knee+Room*Excess/(Room+Excess);
+  return int16(Sample<0?-Limited:Limited);
+ }
  float Volume()
  {
   auto Settings=UFGGameUserSettings::GetOptionInterface();
-  // Matched to the landing VO through the game mixer. Preserve a true zero.
-  constexpr float Trim=1.70f;
-  if(!Settings)return Trim;
+  if(!Settings)return VoiceTrim;
   auto Value=[&Settings](const TCHAR* Key){return FMath::Clamp(Settings->GetOptionValueTyped<float>(Key,1.f),0.f,1.f);};
-  return Trim*Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
+  return VoiceTrim*Value(TEXT("RTPC.Menu_Volume_Master"))*Value(TEXT("RTPC.Menu_Volume_Dialogue"));
  }
  USoundWaveProcedural* Read(const FLine& Line)
  {
@@ -60,9 +72,13 @@ namespace HWSpeech
   const float Seconds=Info.SampleDataSize/48000.f;
   const float Tail=Seconds-Line.Duration;
   if(FMath::Abs(Tail)>.005f&&FMath::Abs(Tail-1.f)>.005f)return nullptr;
+  TArray<int16> Samples;
+  Samples.SetNumUninitialized(Info.SampleDataSize/sizeof(int16));
+  FMemory::Memcpy(Samples.GetData(),Info.SampleDataStart,Info.SampleDataSize);
+  for(auto& Sample:Samples)Sample=LimitVoicePeak(Sample);
   auto* Wave=NewObject<USoundWaveProcedural>(GetTransientPackage(),NAME_None,RF_Transient);
   Wave->SetSampleRate(24000);Wave->NumChannels=1;Wave->Duration=Seconds;
-  Wave->QueueAudio(Info.SampleDataStart,Info.SampleDataSize);
+  Wave->QueueAudio(reinterpret_cast<const uint8*>(Samples.GetData()),Info.SampleDataSize);
   return Wave;
  }
 }
@@ -173,7 +189,10 @@ void UHighwaterWorld::Dispatch()
  if(IsValid(Radio))Radio->SetVolumeMultiplier(HWSpeech::Volume());
  if(NoticeEnds>Clock)return;
  Silence();
- if(Inbox.IsEmpty()||!IsValid(Controller)||Controller->bShowMouseCursor)return;
+ if(Inbox.IsEmpty()||!IsValid(Controller))return;
+ // The player often opens the Build Gun immediately on recovering the kit.
+ // Its placement prompt must start while the instruction is still useful.
+ if(Controller->bShowMouseCursor&&(Inbox[0]!=TEXT("Exp34")||UGameplayStatics::IsGamePaused(W)))return;
  if((Inbox[0]==TEXT("Exp33")||Inbox[0]==TEXT("Exp34"))&&(!UI||Controller->IsPlayingIntroSequence()))return;
  const FString Cue=Inbox[0];Inbox.RemoveAt(0);
  auto* Script=HWSpeech::Find(Cue);if(!Script)return;
@@ -215,9 +234,26 @@ void UHighwaterWorld::Dispatch()
    UE_LOG(LogHighwater,Display,TEXT("ADA playback %s gain=%.2f"),*Cue,HWSpeech::Volume());}
  }else UE_LOG(LogHighwater,Warning,TEXT("Missing or invalid ADA recording %s"),*Cue);
 }
+void UHighwaterWorld::SilenceProximityVoices()
+{
+ // Both native artefacts create the voice component when the player gets
+ // close. It is independent of the narrative UI and the ambient loop.
+ for(auto It=ProximitySpeakers.CreateIterator();It;++It){
+  auto* Pickup=(*It).Get();
+  if(!Pickup||Pickup->GetWorld()!=GetWorld()){It.RemoveCurrent();continue;}
+  const auto* Field=FindFProperty<FObjectPropertyBase>(Pickup->GetClass(),TEXT("m_MercerSphereVO"));
+  auto* Voice=Field?Cast<UAkComponent>(Field->GetObjectPropertyValue_InContainer(Pickup)):nullptr;
+  if(!IsValid(Voice)||Voice->GetWorld()!=GetWorld()||!Voice->IsRegistered()||!Voice->HasActiveEvents())continue;
+  const auto* Loop=FindFProperty<FObjectPropertyBase>(Pickup->GetClass(),TEXT("m_WeirdAlienLoop"));
+  if(!Loop||Loop->GetObjectPropertyValue_InContainer(Pickup)==Voice)continue;
+  Voice->SetOutputBusVolume(0.f);
+  Voice->Stop();
+ }
+}
 void UHighwaterWorld::PollKeys()
 {
  auto* PC=GetWorld()->GetFirstPlayerController();if(!PC||!PC->IsLocalController())return;
+ SilenceProximityVoices();
  HWRope::Poll(PC);
  PollSite(PC);
  PollWorkshop(PC);

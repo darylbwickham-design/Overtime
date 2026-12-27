@@ -6,7 +6,9 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 import wave
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'Source/Highwater/Private'
@@ -155,7 +157,42 @@ def studies():
     print('PASS 18 trees, 103 studies, all drawn parents, Diagnostics / Monitor / Heavy rolling, Tailings Recovery, 14 polymer prerequisites')
 
 
+def outpost_icon():
+    png=(ROOT/'Resources/Rift/Outpost.png').read_bytes()
+    assert png[:8]==b'\x89PNG\r\n\x1a\n'
+    offset=8
+    compressed=bytearray()
+    while offset<len(png):
+        length,kind=struct.unpack_from('>I4s',png,offset)
+        data=png[offset+8:offset+8+length]
+        assert zlib.crc32(kind+data)==struct.unpack_from('>I',png,offset+8+length)[0]
+        if kind==b'IHDR':
+            assert struct.unpack('>IIBBBBB',data)==(512,512,8,6,0,0,0)
+        if kind==b'IDAT':
+            compressed.extend(data)
+        offset+=12+length
+    assert kind==b'IEND' and offset==len(png)
+    # The rig renderer emits unfiltered RGBA rows. A clipped or blank render fails.
+    rows=zlib.decompress(compressed)
+    stride=1+512*4
+    assert len(rows)==stride*512 and not any(rows[::stride])
+    solid=0
+    for y in range(512):
+        alpha=rows[y*stride+4:(y+1)*stride:4]
+        assert not any(alpha[:6]+alpha[-6:])
+        if y<6 or y>=506:
+            assert not any(alpha)
+        solid+=sum(a>=128 for a in alpha)
+    assert .20<solid/512**2<.80
+    descriptor=text('Works.cpp').split('void UHWBuilding::Setup(',1)[1].split('void UHWPlan::Setup(',1)[0]
+    assert 'HWRiftArtwork::Outpost()' in descriptor
+    assert 'mSmallIcon=mPersistentBigIcon=Icon?' in descriptor and 'Desc_TradingPost' not in descriptor
+    assert 'Load(TEXT("Outpost.png"))' in text('Research.cpp')
+    print('PASS Outpost PNG, transparency, silhouette, both descriptor icons and packaged filename')
+
+
 def other():
+    outpost_icon()
     assert sha(ART/'M_HWStrata.uasset')==sha(ROOT/'Reference/Repair-Verified/Modules/Overtime/Content/Works/M_HWStrata.uasset')
     config=(ROOT/'BuildTools/Art/Config/DefaultEngine.ini').read_text()
     for shader in ('PCD3D_SM5','PCD3D_SM6','SF_VULKAN_SM5','SF_VULKAN_SM6'):

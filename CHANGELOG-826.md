@@ -13,7 +13,9 @@ For Satisfactory CL 588266 and SML 3.12.1 on Windows. This is the single Highwat
 - Compact drills match the output filter to the selected ore, including chalk. Existing stacks and the choice between local deposits are retained.
 - Outpost and drill recipes now register before a save loads. This keeps a working drill from losing its selected recipe during loading. Lessons and delivery tiers still control availability.
 - Outpost placement samples the Classic footprint for raised terrain. The resource seam uses the revised strata material.
-- The landing cue waits for the pod sequence and initial tutorial step. Only the landing message is replaced. Exp34 still supports the experimental native presentation with `-HWNativeAdaProbe`. The existing radio is the default and fallback.
+- The Outpost tile and detail panel show the deployed platform and folded Rift.
+- Overtime ADA speaks after the pod sequence and initial tutorial step. Vanilla ADA and alien messages are filtered during gameplay. The tutorial still receives its landing signal. Kit guidance can start while the Build Gun is open.
+- Overtime speech gains 3 dB of trim with peak protection. Master and dialogue volume controls still apply. The existing radio remains the default. The experimental kit presentation is available with `-HWNativeAdaProbe`.
 
 ## Testing status
 

@@ -43,6 +43,10 @@ function Get-MethodBlock([string]$FileName,[string]$StartText,[string]$EndText) 
 ) | Set-Content -LiteralPath "$testDir/ClassicMethods.inl" -Encoding utf8
 Get-MethodBlock Radio.cpp 'void UHighwaterWorld::Silence()' 'void UHighwaterWorld::PollKeys()' |
     Set-Content -LiteralPath "$testDir/RadioMethods.inl" -Encoding utf8
+@(
+    Get-MethodBlock Works.cpp ' static bool ReplaceVanillaVoice(' ' static void FilterMessages('
+    Get-MethodBlock Radio.cpp ' constexpr float VoiceTrim=' ' float Volume()'
+) | Set-Content -LiteralPath "$testDir/VoiceRules.inl" -Encoding utf8
 $vsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 $vsRoot = & $vsWhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 Import-Module "$vsRoot/Common7/Tools/Microsoft.VisualStudio.DevShell.dll"

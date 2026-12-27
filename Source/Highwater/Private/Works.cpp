@@ -1,8 +1,10 @@
 #include "Works.h"
+#include "RiftArtwork.h"
 #include "MineHead.h"
 #include "FGRecipeManager.h"
 #include "Registry/ModContentRegistry.h"
 #include "UI/FGGameUI.h"
+#include "UI/Message/FGMessageSender.h"
 #include "Narrative/FGMessage.h"
 #include "FGTutorialIntroManager.h"
 #include "FGPlayerController.h"
@@ -76,23 +78,53 @@ class FHighwaterModule final : public FDefaultModuleImpl
   // A hostile player may already have started a hatch timer before placement.
   if(HWOutpostWildlife::Covered.Contains(TWeakObjectPtr<AFGCrabHatcher>(Hatcher)))Scope.Override(nullptr);
  }
+ // Vanilla can store the speaker on the message, the legacy subtitles or
+ // the individual dialogue lines. Overtime uses ADA's sender too.
+ static bool ReplaceVanillaVoice(const UFGMessage* Msg)
+ {
+  if(!IsValid(Msg))return false;
+  const FString Path=Msg->GetPathName();
+  if(!Path.StartsWith(TEXT("/Game/FactoryGame/"))||
+     Path.Contains(TEXT("/Narrative/IntroSequence/"))||Path.Contains(TEXT("/Narrative/OutroSequence/")))return false;
+  bool Target=false,Other=false;
+  auto Speaker=[&](const FString& Name){
+   if(Name.IsEmpty())return;
+   if(Name==TEXT("Sender_ADA_C")||Name==TEXT("Sender_ADA_Ficsmas_C")||
+      Name==TEXT("Sender_ADA_Pelevator_C")||Name==TEXT("Sender_Aliens_C"))Target=true;
+   else Other=true;
+  };
+  Speaker(Msg->mSenderClass.ToSoftObjectPath().GetAssetName());
+  auto ReadSenders=[&](const auto& Lines){
+   for(const auto& Line:Lines)if(auto* Sender=Line.SenderClass.Get())Speaker(Sender->GetName());
+  };
+  ReadSenders(Msg->mSubtitles);
+  for(const auto& Dialogue:Msg->mDialogueData)ReadSenders(Dialogue.MessageSubtitles);
+  if(Other)return false;
+  // Older game messages sometimes specify only an audio event.
+  return Target||Path.Contains(TEXT("/Narrative/Onboarding/"))||Path.Contains(TEXT("/Narrative/Alien/"))||
+         (Path.Contains(TEXT("/Narrative/"))&&!Msg->mAudioEvent.IsNull());
+ }
  static void FilterMessages(TCallScope<void(*)(UFGGameUI*,const TArray<UFGMessage*>&)>& Scope,UFGGameUI* UI,const TArray<UFGMessage*>& Messages)
  {
   auto* World=IsValid(UI)?UI->GetWorld():nullptr;
   if(!World||World->bIsTearingDown||World->GetMapName().Contains(TEXT("Menu")))return;
-  auto* Intro=AFGTutorialIntroManager::Get(World);
-  if(!IsValid(Intro)||Intro->ShouldSkipOnboarding()||Intro->GetIsTutorialCompleted())return;
-  const auto* Field=FindFProperty<FObjectPropertyBase>(Intro->GetClass(),TEXT("mLandingOnboardingMessage"));
-  auto* Landing=Field?Cast<UFGMessage>(Field->GetObjectPropertyValue_InContainer(Intro)):nullptr;
-  if(!Landing||!Messages.Contains(Landing))return;
   auto Keep=Messages;
-  Keep.Remove(Landing);
-  // Acknowledge just the displaced landing line after the native batch.
-  UE_LOG(LogHighwater,Display,TEXT("Outpost landing: replacing %s, retained %d messages"),*Landing->GetName(),Keep.Num());
-  World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(UI,[UI,Pending=TWeakObjectPtr<UFGMessage>(Landing)](){
-   if(auto* W=UI->GetWorld();W&&!W->bIsTearingDown&&Pending.IsValid())
-    UI->mOnMessageFinishedDelegate.Broadcast(Pending.Get());
-  }));
+  if(!Keep.RemoveAll([](UFGMessage* Msg){return ReplaceVanillaVoice(Msg);}))return;
+  UE_LOG(LogHighwater,Display,TEXT("Overtime radio: suppressed %d vanilla messages, retained %d"),Messages.Num()-Keep.Num(),Keep.Num());
+  // Only landing needs a synthetic finish. Filtering continues in skipped,
+  // completed and reloaded worlds, independently of the tutorial manager.
+  auto* Intro=AFGTutorialIntroManager::Get(World);
+  if(IsValid(Intro)&&!Intro->ShouldSkipOnboarding()&&!Intro->GetIsTutorialCompleted()){
+   const auto* Field=FindFProperty<FObjectPropertyBase>(Intro->GetClass(),TEXT("mLandingOnboardingMessage"));
+   auto* Landing=Field?Cast<UFGMessage>(Field->GetObjectPropertyValue_InContainer(Intro)):nullptr;
+   if(Landing&&Messages.Contains(Landing)&&!Keep.Contains(Landing)){
+    UE_LOG(LogHighwater,Display,TEXT("Outpost landing: replacing %s, retained %d messages"),*Landing->GetName(),Keep.Num());
+    World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(UI,[UI,Pending=TWeakObjectPtr<UFGMessage>(Landing)](){
+     if(auto* W=UI->GetWorld();W&&!W->bIsTearingDown&&Pending.IsValid())
+      UI->mOnMessageFinishedDelegate.Broadcast(Pending.Get());
+    }));
+   }
+  }
   if(Keep.IsEmpty())Scope.Cancel();else Scope(UI,Keep);
  }
  FDelegateHandle SnapHandle;
@@ -430,16 +462,16 @@ void UHWSeam::Setup(UClass* ParentOre,const TCHAR* Key,const TCHAR* Title,const 
 void UHWBuilding::Setup(UClass* Building,const TCHAR* Key,const TCHAR* Title,const TCHAR* Details,int32 SortIndex,TSubclassOf<UFGBuildSubCategory> Section,bool IsGenerator)
 {
  mBuildableClass=Building;mUseDisplayNameAndDescription=true;
- HWPlant::Art<UStaticMesh>(TEXT("SM_"),HWPlant::BodyAsset(Key));
  mDisplayName=FText::FromString(Title);mDescription=FText::FromString(Details);
- const TCHAR* BodyName=HWPlant::BodyAsset(Key);
- mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),FCString::Strncmp(BodyName,TEXT("Grid9_"),6)==0?Key:BodyName);
- if(Building==AHWPortableRift::StaticClass())mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_V3_Mirror"));
  if(Building==AHWOutpostFoundation::StaticClass()){
-  if(auto* Hub=LoadClass<UFGItemDescriptor>(nullptr,TEXT("/Game/FactoryGame/Buildable/Factory/TradingPost/Desc_TradingPost.Desc_TradingPost_C"))){
-   if(auto* Small=UFGItemDescriptor::GetSmallIcon(Hub))mSmallIcon=Small;
-   if(auto* Large=UFGItemDescriptor::GetBigIcon(Hub))mPersistentBigIcon=Large;
-  }
+  // The deck is assembled from many meshes. Both Build Gun views use its full render.
+  auto* Icon=HWRiftArtwork::Outpost();
+  mSmallIcon=mPersistentBigIcon=Icon?Icon:HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_V3_DPStructuralKit"));
+ }else{
+  const TCHAR* BodyName=HWPlant::BodyAsset(Key);
+  HWPlant::Art<UStaticMesh>(TEXT("SM_"),BodyName);
+  mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),FCString::Strncmp(BodyName,TEXT("Grid9_"),6)==0?Key:BodyName);
+  if(Building==AHWPortableRift::StaticClass())mSmallIcon=mPersistentBigIcon=HWPlant::Art<UTexture2D>(TEXT("I_"),TEXT("P_V3_Mirror"));
  }
  // Retain the top-level Production and Power tabs. Every machine gets a specific submenu.
  const TCHAR* Peer=IsGenerator?TEXT("/Game/FactoryGame/Buildable/Factory/GeneratorCoal/Desc_GeneratorCoal.Desc_GeneratorCoal_C"):TEXT("/Game/FactoryGame/Buildable/Factory/ConstructorMk1/Desc_ConstructorMk1.Desc_ConstructorMk1_C");
@@ -836,7 +868,7 @@ void HWRegisterOutpostRecipe(UModContentRegistry* Registry)
  if(GetDefault<UHWPlaceOutpost>()->GetProducts().IsEmpty()){
   auto* Gun=LoadClass<UObject>(nullptr,TEXT("/Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C"));
   if(!Gun)return;
-  GetMutableDefault<UHWBuildOutpost>()->Setup(AHWOutpostFoundation::StaticClass(),TEXT("FieldCrusher"),TEXT("Outpost"),TEXT("Deploy the HUB, two biomass burner bays, workshop platforms and Rift terminal. One per world."),0,UHWSectionWorkshop::StaticClass(),false);
+  GetMutableDefault<UHWBuildOutpost>()->Setup(AHWOutpostFoundation::StaticClass(),TEXT("Outpost"),TEXT("Outpost"),TEXT("Deploy the HUB, two biomass burner bays, workshop platforms and Rift terminal. One per world."),0,UHWSectionWorkshop::StaticClass(),false);
   GetMutableDefault<UHWPlaceOutpost>()->Setup(TEXT("Outpost"),{FItemAmount(UHWOutpostKit::StaticClass(),1)},{FItemAmount(UHWBuildOutpost::StaticClass(),1)},1,Gun);
  }
  Registry->RegisterRecipe(TEXT("Highwater"),UHWPlaceOutpost::StaticClass());

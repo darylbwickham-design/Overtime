@@ -13,14 +13,13 @@ namespace HWPlant { UTexture2D* ResearchIcon(const TCHAR* Key); }
 namespace HWRiftArtwork
 {
     // Both packages ship the same UI renders, independently of the mesh texture tier.
-    static UTexture2D* Load(int32 Index)
+    static UTexture2D* Load(const FString& File)
     {
-        if (IsRunningDedicatedServer() || Index < 0) return nullptr;
-        static TMap<int32, TStrongObjectPtr<UTexture2D>> Art;
-        if (const auto* Existing = Art.Find(Index)) return Existing->Get();
+        if (IsRunningDedicatedServer()) return nullptr;
+        static TMap<FString, TStrongObjectPtr<UTexture2D>> Art;
+        if (const auto* Existing = Art.Find(File)) return Existing->Get();
         const auto Plugin = IPluginManager::Get().FindPlugin(TEXT("Highwater"));
         if (!Plugin) return nullptr;
-        const FString File = Index == 0 ? FString(TEXT("MercerSphere.png")) : FString::Printf(TEXT("Column%d.png"), Index);
         auto* Image = FImageUtils::ImportFileAsTexture2D(Plugin->GetBaseDir()/TEXT("Resources/Rift")/File);
         if (!Image)
         {
@@ -29,11 +28,12 @@ namespace HWRiftArtwork
         }
         Image->LODGroup = TEXTUREGROUP_UI;
         Image->NeverStream = true;
-        Art.Emplace(Index, TStrongObjectPtr<UTexture2D>(Image));
+        Art.Emplace(File, TStrongObjectPtr<UTexture2D>(Image));
         return Image;
     }
-    UTexture2D* MercerSphere() {return Load(0);}
-    UTexture2D* Column(int32 Stage) {return Stage>0 ? Load(Stage) : nullptr;}
+    UTexture2D* MercerSphere() {return Load(TEXT("MercerSphere.png"));}
+    UTexture2D* Outpost() {return Load(TEXT("Outpost.png"));}
+    UTexture2D* Column(int32 Stage) {return Stage>0 ? Load(FString::Printf(TEXT("Column%d.png"), Stage)) : nullptr;}
 }
 
 // The MAM stores its node coordinates and roads in a Blueprint struct.

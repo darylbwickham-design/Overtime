@@ -4,6 +4,8 @@ struct FString:std::string {
  using std::string::string;
  FString(const std::string& value):std::string(value){}
  bool IsEmpty() const{return empty();}
+ bool StartsWith(const char* prefix) const{return starts_with(prefix);}
+ bool Contains(const char* part) const{return find(part)!=npos;}
  void Reset(){clear();}
 };
 template<class T> struct Ptr {
@@ -86,11 +88,112 @@ struct AFGPlayerController{
  UIState* GetGameUI(){return ui;}
 };
 struct UGameplayStatics{
+ static inline bool paused=false;
+ template<class T> static bool IsGamePaused(T*){return paused;}
  static Sound* CreateSound2D(AFGPlayerController* pc,Clip*){return &pc->component;}
 };
+using int16=short;
+struct Speaker {
+ FString name;
+ const Speaker& ToSoftObjectPath()const{return *this;}
+ FString GetAssetName()const{return name;}
+ FString GetName()const{return name;}
+};
+struct Subtitle { Ptr<Speaker> SenderClass; };
+struct Dialogue { std::vector<Subtitle> MessageSubtitles; };
+struct UFGMessage {
+ FString path;
+ FString GetPathName()const{return path;}
+ Speaker mSenderClass;
+ std::vector<Subtitle> mSubtitles;
+ std::vector<Dialogue> mDialogueData;
+ struct Event{bool empty=true;bool IsNull()const{return empty;}}mAudioEvent;
+};
+#include "VoiceRules.inl"
+void TestVoiceRules(){
+ Speaker ada{"Sender_ADA_C"},alien{"Sender_Aliens_C"},ceo{"Sender_CEO_C"};
+ const FString game="/Game/FactoryGame/Narrative/";
+ assert(!ReplaceVanillaVoice(nullptr));
+ for(auto id:{"Landing","Equip","Dismantle","Scan","HUB","HUB_Upgrade2","Completed"}){
+  UFGMessage step{game+"Onboarding/MSG_Onboarding_"+id};
+  assert(ReplaceVanillaVoice(&step));
+ }
+ UFGMessage message{game+"Tier3/MSG_Tier3"};
+ assert(!ReplaceVanillaVoice(&message));
+ message.mAudioEvent.empty=false;
+ assert(ReplaceVanillaVoice(&message));
+ message.mAudioEvent.empty=true;
+ message.mSubtitles.push_back({{&ada}});
+ assert(ReplaceVanillaVoice(&message));
+ message.mSubtitles.clear();
+ message.mDialogueData.emplace_back().MessageSubtitles.push_back({{&alien}});
+ assert(ReplaceVanillaVoice(&message));
+ message.mSenderClass=ada;
+ assert(ReplaceVanillaVoice(&message));
+ message.mSenderClass=ceo;
+ assert(!ReplaceVanillaVoice(&message));
+ message.mDialogueData.clear();
+ assert(!ReplaceVanillaVoice(&message));
+ for(auto sender:{"Sender_ADA_C","Sender_ADA_Ficsmas_C","Sender_ADA_Pelevator_C","Sender_Aliens_C"}){
+  message.mSenderClass.name=sender;
+  assert(ReplaceVanillaVoice(&message));
+ }
+ message.mSenderClass=ada;
+ for(auto path:{"/Script/Highwater.Default__HWKitMessage","/OtherMod/Narrative/Onboarding/Intro",
+                "/Game/FactoryGame/Narrative/IntroSequence/MSG_IntroSequence",
+                "/Game/FactoryGame/Narrative/OutroSequence/MSG_Outro"}){
+  message.path=path;
+  assert(!ReplaceVanillaVoice(&message));
+ }
+ assert(VoiceTrim>2.400f&&VoiceTrim<2.402f);
+ int last=-32768;
+ for(int i=-32768;i<=32767;++i){
+  const int value=LimitVoicePeak(int16(i));
+  assert(value>=last&&std::abs(value)*VoiceTrim<32767);
+  if(std::abs(i)<=11500)assert(i==value);
+  last=value;
+ }
+ std::cout<<"PASS gameplay ADA, legacy and mixed alien messages, preserved Overtime, cinematics, CEO, +3 dB trim and every PCM16 sample\n";
+}
 struct Saved {
  FString LastMessage;
  bool bLandingAnnounced=false,bKitAnnounced=false;
+};
+struct UAkComponent {
+ void* world;
+ bool registered=true,active=true;
+ float volume=1.f;
+ void* GetWorld()const{return world;}
+ bool IsRegistered()const{return registered;}
+ bool HasActiveEvents()const{return active;}
+ void SetOutputBusVolume(float level){volume=level;}
+ void Stop(){active=false;}
+};
+struct Pickup {
+ void* world;
+ UAkComponent* voice;
+ UAkComponent* loop;
+ void* GetWorld(){return world;}
+ auto GetClass(){return this;}
+};
+struct FObjectPropertyBase {
+ UAkComponent* Pickup::*member;
+ auto GetObjectPropertyValue_InContainer(Pickup* p)const{return p->*member;}
+};
+template<class T>const T* FindFProperty(Pickup*,const FString& name){
+ static const T voice{&Pickup::voice},loop{&Pickup::loop};
+ return name=="m_MercerSphereVO"?&voice:name=="m_WeirdAlienLoop"?&loop:nullptr;
+}
+struct Speakers:std::vector<Ptr<Pickup>> {
+ struct Iterator {
+  Speakers& items;
+  int index;
+  explicit operator bool()const{return index<int(items.size());}
+  void operator++(){++index;}
+  auto& operator*(){return items[index];}
+  void RemoveCurrent(){items.erase(items.begin()+index);--index;}
+ };
+ Iterator CreateIterator(){return {*this,0};}
 };
 struct UHighwaterWorld {
  AFGPlayerController pc;
@@ -103,6 +206,8 @@ struct UHighwaterWorld {
  bool bNativeRadioStarted=false,bNativeRadioUnavailable=false,bInterrupted=false;
  FString Notice;
  List<FString> Inbox;
+ Speakers ProximitySpeakers;
+ void SilenceProximityVoices();
  auto GetWorld(){return this;}
  double GetTimeSeconds(){return elapsed;}
  AFGPlayerController* GetFirstPlayerController(){assert(!bIsTearingDown);return &pc;}
@@ -111,7 +216,17 @@ struct UHighwaterWorld {
 };
 #include "RadioMethods.inl"
 void Test(){
+ TestVoiceRules();
  UHighwaterWorld early;
+ UAkComponent ambient{&early},voice{&early},foreign{nullptr},inactive{&early,false};
+ Pickup target{&early,&voice,&ambient},shared{&early,&ambient,&ambient};
+ Pickup stale{nullptr,&ambient,nullptr},unloaded{&early,&inactive,nullptr},other{&early,&foreign,nullptr};
+ for(Pickup* p:{&target,&shared,&stale,&unloaded,&other})early.ProximitySpeakers.push_back({p});
+ early.ProximitySpeakers.push_back({});
+ early.SilenceProximityVoices();
+ assert(!voice.active&&voice.volume==0&&ambient.active&&ambient.volume==1.f);
+ assert(foreign.active&&inactive.active&&early.ProximitySpeakers.size()==4);
+ std::cout<<"PASS distinct proximity speaker stopped, ambient loop, unregistered and foreign emitters preserved, stale pickups removed\n";
  UIState ui;
  Saved flags;
  early.Book=&flags;
@@ -143,8 +258,14 @@ void Test(){
  early.Dispatch();
  assert(!flags.bKitAnnounced);
  early.elapsed=early.NoticeEnds;
+ early.pc.bShowMouseCursor=true;
+ UGameplayStatics::paused=true;
+ early.Dispatch();
+ assert(!flags.bKitAnnounced);
+ UGameplayStatics::paused=false;
  early.Dispatch();
  assert(flags.bKitAnnounced&&early.pc.component.starts==2&&!ui.submitted);
+ early.pc.bShowMouseCursor=false;
  early.Silence();
  FParse::probe=true;
  for(int mode=0;mode<4;++mode){

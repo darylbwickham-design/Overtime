@@ -449,6 +449,8 @@ private:
  UPROPERTY(Transient) TObjectPtr<UStaticMesh> LegacySphere;
  UPROPERTY(Transient) TObjectPtr<UClass> SphereKind;
  TSet<TWeakObjectPtr<AActor>> WildSpheres;
+ TSet<TWeakObjectPtr<AActor>> ProximitySpeakers;
+ void SilenceProximityVoices();
  bool SphereRefreshQueued=false;
  void RefreshSpheres();
  TWeakObjectPtr<class UPointLightComponent> SiteLight;

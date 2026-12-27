@@ -130,7 +130,12 @@ void UHighwaterWorld::CommissionSphere(AActor* Actor)
   return;
  }
  auto* Pickup=Cast<AFGItemPickup>(Actor);
- if(!IsValid(Pickup)||!LegacySphere||Pickup->GetWorld()!=GetWorld())return;
+ if(!IsValid(Pickup)||Pickup->GetWorld()!=GetWorld())return;
+ const auto PickupClass=Pickup->GetClass()->GetFName();
+ if((PickupClass==TEXT("BP_WAT1_C")||PickupClass==TEXT("BP_WAT2_C"))&&
+    Pickup->GetClass()->GetPathName().StartsWith(TEXT("/Game/FactoryGame/Prototype/WAT/"))&&
+    GetWorld()->GetNetMode()!=NM_DedicatedServer)ProximitySpeakers.Add(Pickup);
+ if(!LegacySphere)return;
  if(!Pickup->GetClass()->GetName().StartsWith(TEXT("BP_WAT2"))&&Pickup->GetPickupItemClass().Get()!=SphereKind.Get())return;
  if(WildSpheres.Contains(Actor))return;
  WildSpheres.Add(Actor);
