@@ -1,4 +1,4 @@
-# Overtime 8.2.6
+# Overtime Classic 8.2.6 RC8
 
 ![Overtime](Resources/Icon128.png)
 
@@ -6,13 +6,16 @@ Build an Outpost, put your first workshops to work and transform the platform in
 
 [Download the Windows release](https://github.com/darylbwickham-design/Overtime/releases/tag/v8.2.6) · [Installer](#use-the-installer) · [Manual installation](#install-the-mod-manually) · [Mod build](#build-the-mod-from-source) · [Installer build](#build-the-installer-from-source)
 
-**Windows x64 • Steam or Epic • Satisfactory CL 588266 • SML 3.12.1 • Signed prerelease (RC4)**
+**Windows x64 • Steam or Epic • Satisfactory CL 588266 • SML 3.12.1 • Signed prerelease (RC8)**
 
 This is the classic, single-plugin edition. Its folder and internal plugin name are **Highwater**. Start a new save for a first playthrough. You can complete onboarding or skip it to receive the Outpost Kit and workshop training. Back up existing saves separately before testing an update. For a first playthrough or release testing, use a fresh disposable save.
 
-The current distribution is Classic 8.2.6. [Classic development history and source archive](https://github.com/darylbwickham-design/OvertimeClassic) are maintained separately from this installer and release repository.
+The current distribution is Classic 8.2.6 RC8. The updater and in-game mod list display 8.2.6. RC8 is a public test build; in-game acceptance and existing-save compatibility are not yet confirmed. Disable the standalone CryoPod prototype before installing. [Classic development history and source archive](https://github.com/darylbwickham-design/OvertimeClassic) are maintained separately from this installer and release repository.
 
 ## Changes in 8.2.6
+
+- RC8 adds the cryo wake-up and transfer to the starting pod for fresh games with onboarding enabled; the RC7 Pod 03 monitor briefing, separate ADA and display-effects tracks, English captions, landing instructions and final exit are retained.
+- RC6 adds 6 dB playback gain to ADA and artefact voices. RC4 through RC7 remain available for rollback; use each ZIP with its matching signature.
 
 - Corrected machine alignment, belt and pipe connections, clearance, housing and moving parts across 78 machine bodies.
 - Workshop construction checks and drive reservations; dismantling releases the drive. Compact drills match the selected ore, including chalk, and saved drill recipes register before loading.
@@ -20,11 +23,11 @@ The current distribution is Classic 8.2.6. [Classic development history and sour
 - Improved ADA onboarding and gameplay dialogue: the Overtime landing announcement replaces the overlapping vanilla congratulations, and the first equipment objective remains available.
 - Includes earlier MAM study registration, Outpost dismantling and research fixes.
 
-See the [8.2.6 changelog](https://github.com/darylbwickham-design/Overtime/blob/v8.2.6/CHANGELOG-826.md) for the detailed changes and test boundaries.
+See the [8.2.6 changelog](https://github.com/darylbwickham-design/OvertimeClassic/blob/3a623c9c7db39a597b47418d1622eb3d19290d4b/CHANGELOG-826.md) for the detailed changes and test boundaries.
 
 ### Compatibility and known issues
 
-- **DirectX 12 recommended.** Both Windows targets are built; the signed Steam DX12 candidate was tested. Vulkan can crash or hang on exit, including in a control run with only SML; the cause remains unresolved. Epic runtime and signed-in multiplayer have not yet received equivalent verification.
+- **DirectX 12 recommended.** Both RC8 Windows targets are built and signed; the earlier RC4 Steam DX12 candidate was playtested. RC8 gameplay validation is pending. Vulkan can crash or hang on exit, including in a control run with only SML; the cause remains unresolved. Epic runtime and signed-in multiplayer have not yet received equivalent verification.
 - Upgrading from an older version can leave a Pioneer inside changed building geometry or old conveyor endpoints out of alignment. Save on clear ground away from machines before updating, use a backup/disposable save for the first load, and retain the previous build if you need to roll back.
 
 ## Use the installer
@@ -90,11 +93,12 @@ Satisfactory/
 
 Use Windows x64, Visual Studio 2022 with Desktop development with C++, MSVC v143 and Windows SDK, Python 3.12, the Satisfactory **5.6.1-CSS** Unreal fork and a prepared SML 3.12.1 development project for CL 588266. Obtain the engine and game SDK separately from the [Satisfactory modding setup guide](https://docs.ficsit.app/satisfactory-modding/latest/Development/BeginnersGuide/index.html). The SDK project must include its normal SML and Wwise dependencies.
 
-1. Clone the release and open PowerShell in the checkout. Use short paths for Unreal.
+1. Clone the Classic development source and check out the exact RC8 release commit. Use short paths for Unreal.
 
 ```powershell
-git clone --branch v8.2.6 https://github.com/darylbwickham-design/Overtime.git
-Set-Location Overtime
+git clone https://github.com/darylbwickham-design/OvertimeClassic.git
+Set-Location OvertimeClassic
+git checkout 3a623c9c7db39a597b47418d1622eb3d19290d4b
 ```
 
 2. Use a disposable copy of your SDK containing `FactoryGame.uproject` with no existing `Mods\Highwater`. Set the engine path to the directory containing `Build\BatchFiles\Build.bat`. Choose new paths for the art project and output on each build.
@@ -103,12 +107,12 @@ Set-Location Overtime
 py -3.12 .\BuildTools\build.py --engine "D:\UECSS\Engine" --sdk "D:\OT\SDK" --art "D:\OT\Art" --out "D:\OT\Output"
 ```
 
-3. The script reconstructs and verifies the Rift rig, builds the Steam and Epic Shipping DLLs, cooks the Unreal source assets in a separate content project, then creates the IoStore containers and ZIP. The [build script](https://github.com/darylbwickham-design/Overtime/blob/v8.2.6/BuildTools/build.py) is the current build entry point. The older generators in Tools are optional.
+3. The script reconstructs and verifies the Rift rig, builds the Steam and Epic Shipping DLLs, cooks the Unreal source assets in a separate content project, then creates the IoStore containers and ZIP. The [build script](https://github.com/darylbwickham-design/OvertimeClassic/blob/3a623c9c7db39a597b47418d1622eb3d19290d4b/BuildTools/build.py) is the current build entry point. The older generators in Tools are optional.
 4. Find `Overtime-8.2.6-Windows.zip` in the output folder and follow the manual layout above. Your build is unsigned. The official updater accepts packages signed with the release key.
 
 ## Build the installer from source
 
-Use the **.NET 10 SDK** on Windows x64. Run these commands from the `v8.2.6` release checkout used above, or extract the [Updater 1.1.3 source bundle](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.6/OvertimeUpdater-source.zip) and run them from its root (the `Installer` directory is included). The updater application remains 1.1.3; the release's updater checks are current. No Unreal installation is required for the installer.
+Use the **.NET 10 SDK** on Windows x64. Run these commands from a separate `v8.2.6` checkout of the [installer repository](https://github.com/darylbwickham-design/Overtime), or extract the [Updater 1.1.3 source bundle](https://github.com/darylbwickham-design/Overtime/releases/download/v8.2.6/OvertimeUpdater-source.zip) and run them from its root (the `Installer` directory is included). The updater application remains 1.1.3; the release's updater checks are current. No Unreal installation is required for the installer.
 
 ```powershell
 dotnet publish .\Installer\Updater -c Release -o .\dist -p:DebugType=None
